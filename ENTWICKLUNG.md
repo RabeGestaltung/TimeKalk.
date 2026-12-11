@@ -43,6 +43,16 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 - Dunkelmodus (`body.dark`) bei neuen Elementen mitdenken.
 - Bedienoberfläche auf Deutsch.
 
+## Offene Punkte (Stand 11.12.2026)
+- **Karte im Kundenkontakt:** Der Inhaber möchte eine Karte beim Kunden. Google Maps geht im Claude-Viewer nicht.
+  - Mapbox ist geplant, funktioniert aber nur in der gehosteten Web-Version. Im Viewer blockiert die Sicherheitsrichtlinie fremde Kacheln.
+  - Dafür ist nur ein öffentlicher `pk.`-Token nötig, beschränkt auf die Web-Adresse der App. Niemals einen `sk.`-Token annehmen.
+  - Im Viewer soll stattdessen der Knopf „In Karten öffnen“ ein echter `<a href>`-Link werden. Solche Links öffnet der Viewer, `window.open` dagegen nicht. Das ist noch nicht umgesetzt.
+- **Hosting:** Die App läuft über GitHub Pages, vermutlich unter https://rabegestaltung.github.io/TimeKalk./ (nicht geprüft).
+  - Der Inhaber überlegt, auf Netlify zu wechseln, weil die gewerbliche Nutzung im Gratisplan erlaubt ist. Dafür reicht eine `netlify.toml` mit `[build] publish="." command=""`; danach Netlify mit diesem Repository verknüpfen.
+  - Das alte Vercel-Projekt (Stoppuhr-Prototyp aus dem gelöschten `TimeKalk.Tool`) sollte im Vercel-Dashboard gelöscht werden.
+- **Zweig `neue-version`:** Er ist veraltet, und alles daraus steckt in `main`. Er muss von Hand auf GitHub gelöscht werden, weil der Git-Proxy der Claude-Sitzung das Löschen von Zweigen verweigert.
+
 ## Änderungsprotokoll
 
 - 2026-12-11: Arbeitsgrundlage eingerichtet. Hauptversion festgelegt, diese Notizen angelegt. Am Code wurde nichts geändert.
