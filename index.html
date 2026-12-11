@@ -1478,9 +1478,145 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
 
   #main .card .empty { border: 0 !important; background: #F2F2F7 !important; border-radius: 16px !important; }
   #main .empty { border-radius: 20px !important; }
+  /* ===== Runde 4: helle Leiste, Optionen-Menü, Seitenleiste, strengere Formen ===== */
+  .pm-hidden, .pm-sortsrc { display: none !important; }
+  /* Leiste unten hell */
+  .mbar.mbar2 { background: rgba(255,255,255,.94) !important; border: 1px solid #E3E3E8 !important; box-shadow: 0 8px 24px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.05) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  .mbar2 .mb-it { color: #8E8E93; }
+  .mbar2 .mb-it.on { background: #EFEFF3; color: #1C1C1E; }
+  .theme-grau .mbar2 .mb-main.go { background: #1C1C1E; color: #fff; }
+  .mbar2 .mb-c #barTime { background: #1C1C1E; color: #fff; }
+  .mbar2 .mb-c #barTime::after { border-top-color: #1C1C1E; }
+  /* Optionen-Knopf (drei kürzer werdende Striche) */
+  .pm-btn { width: 38px; height: 38px; flex-shrink: 0; border: 1px solid #E3E3E8; border-radius: 9px; background: #fff; color: #1C1C1E; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; vertical-align: middle; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+  .pm-btn:hover { background: #F7F7F9; }
+  #main h1.pm-host { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #main h1.pm-host .pm-btn { margin-left: auto; }
+  #main > .pm-btn { float: right; margin-top: 10px; }
+  .home-tools.pm-host { padding-bottom: 6px; }
+  .pmenu { position: fixed; z-index: 300; min-width: 236px; max-width: 300px; padding: 5px; border-radius: 10px; background: rgba(252,252,253,.97); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid #E3E3E8; box-shadow: 0 12px 32px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06); opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top right; transition: opacity .14s, transform .14s; }
+  .pmenu.in { opacity: 1; transform: none; }
+  .pm-it { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; color: #1C1C1E; font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+  .pm-it:hover, .pm-it:focus-visible { background: #EFEFF3; outline: none; }
+  .pm-ic { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; color: #3A3A3C; flex-shrink: 0; }
+  .pm-ic svg { width: 19px; height: 19px; }
+  .pm-lb { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pm-cur { font-size: 13px; color: #8E8E93; white-space: nowrap; }
+  .pm-chev { color: #AEAEB2; display: flex; }
+  .pm-back .pm-lb { font-weight: 600; }
+  .pm-sep { height: 1px; margin: 5px 8px; background: #E5E5EA; }
+  /* Desktop: Seitenleiste statt Oberleiste */
+  .side { display: none; }
+  @media (min-width: 900px) {
+    body.has-side { --sdw: 256px; }
+    body.has-side.side-mini { --sdw: 72px; }
+    .side { display: flex; flex-direction: column; position: fixed; z-index: 40; left: 12px; top: 12px; bottom: 12px; width: calc(var(--sdw) - 12px); box-sizing: border-box; padding: 12px 10px; border-radius: 12px; background: #fff; border: 1px solid #E3E3E8; box-shadow: 0 6px 20px rgba(0,0,0,.05); transition: width .2s ease; }
+    body.has-side .app { margin-left: var(--sdw); max-width: none; padding-left: max(28px, calc((100vw - var(--sdw) - 1120px) / 2)); padding-right: max(28px, calc((100vw - var(--sdw) - 1120px) / 2)); }
+    body.has-side .topbar { left: var(--sdw) !important; padding: 12px max(28px, calc((100vw - var(--sdw) - 1120px) / 2)) !important; background: transparent !important; border: 0 !important; -webkit-backdrop-filter: none; backdrop-filter: none; justify-content: flex-end; pointer-events: none; }
+    body.has-side .topbar > * { pointer-events: auto; }
+    body.has-side .dtop, body.has-side .dtop-gear { display: none !important; }
+    body.has-side .topbar .sbox:not(.open) { opacity: 0; pointer-events: none; }
+    body.has-side .topbar .sbox .s-btn { width: 40px !important; height: 40px !important; border-radius: 9px !important; box-shadow: none !important; }
+    body.has-side .topbar .sbox { height: 40px !important; border-radius: 10px !important; }
+    body.has-side .topbar .sbox.open { background: #fff !important; border: 1px solid #E3E3E8; box-shadow: 0 6px 20px rgba(0,0,0,.08) !important; }
+    body.has-side .topbar .sbox.open .s-btn { background: transparent !important; color: #1C1C1E !important; }
+    body.has-side .topbar .sbox.open input { color: #1C1C1E; }
+    body.has-side .bottombar { left: calc(50% + var(--sdw) / 2) !important; width: min(1120px, calc(100vw - var(--sdw) - 56px)) !important; }
+    .sd-head { display: flex; align-items: center; gap: 10px; padding: 2px 4px 12px; border-bottom: 1px solid #EFEFF3; margin-bottom: 8px; }
+    .sd-logo { width: 34px; height: 34px; border-radius: 9px; background: #1C1C1E; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .theme-grau .sd-logo { background: #1C1C1E; } .sd-logo { background: var(--accent); color: var(--accent-on); }
+    .sd-logo svg { width: 20px; height: 20px; }
+    .sd-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; flex: 1; white-space: nowrap; overflow: hidden; }
+    .sd-tog { width: 26px; height: 26px; border-radius: 7px; border: 1px solid #E3E3E8; background: #fff; color: #636366; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; flex-shrink: 0; }
+    .sd-scroll { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -4px; padding: 0 4px; scrollbar-width: thin; }
+    .sd-sec { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #AEAEB2; padding: 12px 10px 4px; white-space: nowrap; }
+    .sd-grp { position: relative; }
+    .sd-it { position: relative; width: 100%; display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 8px 0 10px; border: 0; border-radius: 8px; background: transparent; color: #3A3A3C; font: inherit; font-size: 14px; font-weight: 500; text-align: left; cursor: pointer; white-space: nowrap; }
+    .sd-it:hover { background: #F4F4F6; color: #1C1C1E; }
+    .sd-it.on { background: #EFEFF3; color: #1C1C1E; font-weight: 600; }
+    .sd-it.on .sd-ic { color: var(--accent); }
+    .sd-ic { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sd-ic svg { width: 19px; height: 19px; }
+    .sd-lb { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .sd-badge { min-width: 20px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 5px; background: #EFEFF3; color: #636366; font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .sd-it.on .sd-badge { background: #fff; }
+    .sd-live { display: block; width: 8px; height: 8px; border-radius: 50%; background: #E10600; animation: mbPulse2 1.8s ease-out infinite; }
+    .sd-badge:has(.sd-live) { background: transparent; min-width: 0; padding: 0 4px; }
+    .sd-exp { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #8E8E93; transition: transform .2s; flex-shrink: 0; }
+    .sd-exp:hover { background: rgba(0,0,0,.06); }
+    .sd-grp.open .sd-exp { transform: rotate(180deg); }
+    .sd-sub { display: none; position: relative; margin: 2px 0 4px 19px; padding-left: 12px; border-left: 1.5px solid #E5E5EA; }
+    .sd-grp.open .sd-sub { display: block; }
+    .sd-sub-t { display: none; }
+    .sd-ch { position: relative; width: 100%; display: flex; align-items: center; height: 32px; padding: 0 10px; border: 0; border-radius: 7px; background: transparent; color: #636366; font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; white-space: nowrap; }
+    .sd-ch span { overflow: hidden; text-overflow: ellipsis; }
+    .sd-ch::before { content: ""; position: absolute; left: -13.5px; top: 50%; width: 9px; border-top: 1.5px solid #E5E5EA; }
+    .sd-ch:hover { background: #F4F4F6; color: #1C1C1E; }
+    .sd-ch.on { background: #EFEFF3; color: #1C1C1E; font-weight: 600; }
+    .sd-search { margin-bottom: 2px; color: #8E8E93; border: 1px solid #E3E3E8; height: 36px; }
+    .sd-kbd { font: inherit; font-size: 11px; color: #AEAEB2; border: 1px solid #E3E3E8; border-radius: 4px; padding: 0 5px; line-height: 16px; }
+    .sd-card { margin: 10px 0 8px; padding: 12px; border-radius: 10px; background: #F4F4F6; border: 1px solid #EBEBEF; }
+    .sd-card.run { background: #1C1C1E; color: #fff; border-color: #1C1C1E; }
+    .sd-card-t { font-size: 12px; font-weight: 600; color: #8E8E93; } .sd-card.run .sd-card-t { color: #F7D96A; }
+    .sd-card-v { font-size: 20px; font-weight: 600; margin: 2px 0 8px; letter-spacing: -.01em; }
+    .sd-card-b { width: 100%; height: 32px; border-radius: 7px; border: 1px solid #E3E3E8; background: #fff; color: #1C1C1E; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sd-foot { border-top: 1px solid #EFEFF3; padding-top: 6px; }
+    .sd-foot .sd-sub { max-height: 40vh; overflow-y: auto; }
+    /* eingeklappt: nur Symbole, Name als Hinweis, Unterpunkte als Ausklapp-Fenster */
+    .side-mini .side { padding: 12px 8px; }
+    .side-mini .sd-name, .side-mini .sd-lb, .side-mini .sd-badge, .side-mini .sd-exp, .side-mini .sd-kbd, .side-mini .sd-sec, .side-mini .sd-card { display: none; }
+    .side-mini .sd-head { flex-direction: column; padding: 0 0 10px; }
+    .side-mini .sd-it { justify-content: center; padding: 0; height: 40px; }
+    .side-mini .sd-search { border: 0; }
+    .side-mini .sd-scroll { overflow: visible; }
+    .side-mini .sd-it:hover::after { content: attr(data-tip); position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 5px 9px; border-radius: 6px; background: #1C1C1E; color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; z-index: 5; pointer-events: none; }
+    .side-mini .sd-grp.has-kids:hover .sd-it::after { display: none; }
+    .side-mini .sd-grp .sd-sub, .side-mini .sd-grp.open .sd-sub { display: none; }
+    .side-mini .sd-grp.has-kids:hover .sd-sub { display: block; position: absolute; left: calc(100% + 4px); top: -6px; margin: 0; min-width: 210px; max-height: 70vh; overflow-y: auto; padding: 6px 6px 6px 18px; border: 1px solid #E3E3E8; border-radius: 10px; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.12); z-index: 6; }
+    .side-mini .sd-grp.has-kids:hover .sd-sub::before { content: ""; position: absolute; left: -12px; top: 0; bottom: 0; width: 12px; }
+    .side-mini .sd-sub-t { display: block; font-size: 12px; font-weight: 700; padding: 6px 10px 4px; margin-left: -12px; color: #1C1C1E; }
+    .side-mini .sd-foot .sd-grp.has-kids:hover .sd-sub { top: auto; bottom: -6px; }
+    .side-mini .sd-ch::before { display: none; }
+  }
+  /* Strengere, technischere Formen: kleine Radien */
+  #main .card, #main .htile, .htile, #main .add-row:not(.card .add-row), #main .empty, #main .swipe, .swipe .swipe-main, .swipe .swipe-del, #main .pref-card, #main .kv-card, #main .list, #main.ios-set .list { border-radius: 10px !important; }
+  #main input, #main textarea, #main select, #main .text-input, #main .proc-btn, .draft-host .proc-btn, #main .seg-btn, #main .chip-btn, .sheet .sheet-btn, .conn-btn, .ui-dlg-btn, #main .qchip, #main .quick-chip, #main .add-row, #main .cust-chip, .text-input { border-radius: 7px !important; }
+  #main .card.proj .proj-icon, #main .proj-icon { border-radius: 8px !important; }
+  #main .card.proj .chev, .ht-ico, .hs-btn, .theme-sw, .home-btn, .pm-btn { border-radius: 7px !important; }
+  .ht-row, .ht-chips span, .proj-chips span, .st-chip, .badge, .ht-goal, .ht-bars u { border-radius: 5px !important; }
+  .ht-short .ht-ico { border-radius: 8px !important; }
+  .mbar.mbar2 { border-radius: 14px !important; height: 64px; }
+  .mbar2 .mb-it { border-radius: 9px !important; height: 48px; }
+  .mbar2 .mb-main, .mb-main, .mbar-prev .mbar2 .mb-main { border-radius: 11px !important; width: 52px; height: 52px; }
+  body.has-mbar #actions { border-radius: 12px !important; }
+  body.has-mbar #actions .act-time, #actions .act-time { border-radius: 8px !important; }
+  #actions .ctl, .actions .ctl, body.has-mbar #actions .ctl { border-radius: 8px !important; }
+  #actions, #actions.pill { border-radius: 12px !important; }
+  .mbar2 .mb-c #barTime { border-radius: 6px; }
+  .sheet { border-radius: 14px 14px 0 0 !important; }
+  .ui-dlg, .modal { border-radius: 12px !important; }
+  .more-sheet .more-ico { border-radius: 10px !important; }
+  .dtop-gear, .topbar .sbox .s-btn, .topbar .sbox { border-radius: 10px !important; }
+  .ht-play { border-radius: 10px !important; }
+  #main .ent-photo img, #main .ent-cover { border-radius: 8px !important; }
+  .cf-notice { border-radius: 10px !important; }
+  .home-head h1 { letter-spacing: -.035em; }
+  .htile { box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 14px rgba(0,0,0,.04) !important; border: 1px solid #EBEBEF; }
+  #main .card { border: 1px solid #EBEBEF !important; box-shadow: 0 1px 2px rgba(0,0,0,.03) !important; }
+  #main.ios-set .list .card.proj { border: 0 !important; }
+  #main .add-row:not(.card .add-row), #main .empty:not(.card .empty) { border: 1px solid #EBEBEF !important; box-shadow: 0 1px 2px rgba(0,0,0,.03) !important; }
+
+  .pmenu { max-width: 330px; }
+  .pm-lb { flex: 0 0 auto; max-width: 200px; }
+  .pm-cur { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+  .swipe .swipe-del { top: 2px !important; bottom: 2px !important; right: 2px !important; }
+
+  #main h1.pm-host { display: block; position: relative; padding-right: 50px; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+  #main h1.pm-host .pm-btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
 </style>
 </head>
 <body>
+<aside class="side" id="side"></aside>
 <div class="app">
   <header class="topbar">
     <nav class="dtop" id="dtop">
@@ -2467,6 +2603,181 @@ function appStart() {
     document.addEventListener("contextmenu", function (ev) { if (ev.target.closest && ev.target.closest("#homeGrid")) ev.preventDefault(); });
   })();
 
+
+  // ---------- Optionen-Menü: Anzeigen, Sortieren, Hinzufügen, Bearbeiten hinter einem Knopf ----------
+  var MENU_ICO = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16"/><path d="M7 12h10"/><path d="M10 17h4"/></svg>';
+  var PM_ICO = {
+    add: '<svg ' + SV + '><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+    sort: '<svg ' + SV + '><path d="M7 4v16M3.5 7.5L7 4l3.5 3.5M17 20V4M13.5 16.5L17 20l3.5-3.5"/></svg>',
+    view: MORE_ICO,
+    edit: '<svg ' + SV + '><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+    check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  var PM_ADD = ["new-project", "cust-new", "cons-new", "new-group", "new-entry-for", "kw-new", "calc-new"];
+  var PM = { items: [], open: null };
+  function pmAttrs(el) {
+    var out = "";
+    [].slice.call(el.attributes).forEach(function (a) { if (a.name.indexOf("data-") === 0) out += " " + a.name + '="' + esc(a.value) + '"'; });
+    return out;
+  }
+  function pageMenus() {
+    var main = $("main"), items = [], seen = {};
+    PM.items = [];
+    if (st.view === "home" && st.homeEdit) return;
+    if (st.searchOpen && st.query.trim()) return;
+    main.querySelectorAll("[data-act]").forEach(function (el) {
+      var a = el.getAttribute("data-act");
+      if (PM_ADD.indexOf(a) < 0 || el.closest(".sheet")) return;
+      var key = a + "|" + (el.getAttribute("data-id") || "");
+      el.classList.add("pm-hidden");
+      if (a === "calc-new") { var c = el.closest(".card"); if (c && !c.classList.contains("calc-panel")) c.classList.add("pm-hidden"); }
+      if (seen[key]) return; seen[key] = 1;
+      items.push({ kind: "add", attrs: pmAttrs(el), label: el.textContent.replace(/^\s*\+\s*/, "").trim() });
+    });
+    if (st.view === "home") {
+      items.push({ kind: "edit", attrs: ' data-act="home-edit"', label: "Kacheln bearbeiten" });
+      items.push({ kind: "add", attrs: ' data-act="home-add"', label: "Kachel hinzufügen" });
+      var ht = main.querySelector(".home-tools"); if (ht) ht.innerHTML = "";
+    }
+    var ss = main.querySelector(".pm-sortsrc");
+    if (ss) {
+      var modes = []; try { modes = JSON.parse(ss.getAttribute("data-modes")); } catch (e) {}
+      if (modes.length) items.push({ kind: "sort", scope: ss.getAttribute("data-scope"), cur: ss.getAttribute("data-cur"), modes: modes, label: "Sortieren nach" });
+    }
+    var pv = main.querySelectorAll('[data-act="photo-view"]');
+    if (pv.length) {
+      items.push({ kind: "view", label: "Ansicht", opts: [].slice.call(pv).map(function (b) { return { attrs: pmAttrs(b), label: b.textContent, on: b.classList.contains("on") }; }) });
+      var sg = pv[0].closest(".seg"); if (sg) sg.classList.add("pm-hidden");
+    }
+    var dots = main.querySelector(".dots-btn");
+    if (dots) items.push({ kind: "edit", attrs: pmAttrs(dots), label: "Bearbeiten …", more: true });
+    if (!items.length) return;
+    var order = { view: 0, sort: 1, add: 2, edit: 3 };
+    items.sort(function (x, y) { return order[x.kind] - order[y.kind]; });
+    PM.items = items;
+    var btn = document.createElement("button");
+    btn.className = "pm-btn"; btn.setAttribute("data-act", "pm-open"); btn.setAttribute("aria-label", "Optionen"); btn.title = "Anzeigen, sortieren, hinzufügen, bearbeiten";
+    btn.innerHTML = MENU_ICO;
+    if (dots) { dots.parentNode.replaceChild(btn, dots); btn.classList.add("pm-in-head"); return; }
+    var hd = main.querySelector(".home-tools") || main.querySelector("h1");
+    if (hd) { hd.classList.add("pm-host"); hd.appendChild(btn); return; }
+    main.insertBefore(btn, main.firstChild);
+  }
+  function pmRow(icon, label, attrs, extra) {
+    return '<button class="pm-it"' + attrs + ">" + '<span class="pm-ic">' + icon + '</span><span class="pm-lb">' + esc(label) + "</span>" + (extra || "") + "</button>";
+  }
+  var PM_CHEV = '<span class="pm-chev"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span>';
+  function pmRoot() {
+    var html = "", last = null;
+    PM.items.forEach(function (it, i) {
+      if (last !== null && last !== it.kind && (it.kind === "add" || it.kind === "edit")) html += '<div class="pm-sep"></div>';
+      last = it.kind;
+      if (it.kind === "sort") {
+        var cl = it.modes.filter(function (m) { return m[0] === it.cur; })[0];
+        html += pmRow(PM_ICO.sort, it.label, ' data-act="pm-sub" data-val="' + i + '"', '<span class="pm-cur">' + esc(cl ? cl[1] : "") + "</span>" + PM_CHEV);
+      } else if (it.kind === "view") {
+        html += pmRow(PM_ICO.view, it.label, ' data-act="pm-sub" data-val="' + i + '"', PM_CHEV);
+      } else {
+        html += pmRow(PM_ICO[it.kind], it.label, it.attrs, it.more ? PM_CHEV : "");
+      }
+    });
+    return html;
+  }
+  function pmSub(i) {
+    var it = PM.items[i], html = '<button class="pm-it pm-back" data-act="pm-back"><span class="pm-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="pm-lb">' + esc(it.label) + '</span></button><div class="pm-sep"></div>';
+    if (it.kind === "sort") html += it.modes.map(function (m) {
+      return pmRow(m[0] === it.cur ? PM_ICO.check : "", m[1], ' data-act="sort-set" data-id="' + esc(it.scope) + '" data-val="' + esc(m[0]) + '"');
+    }).join("");
+    else html += it.opts.map(function (o) { return pmRow(o.on ? PM_ICO.check : "", o.label, o.attrs); }).join("");
+    return html;
+  }
+  function pmOpen(anchor) {
+    pmClose();
+    var m = document.createElement("div");
+    m.className = "pmenu"; m.id = "pmenu"; m.innerHTML = pmRoot();
+    document.body.appendChild(m);
+    PM.open = { el: m, anchor: anchor };
+    pmPlace();
+    requestAnimationFrame(function () { m.classList.add("in"); });
+  }
+  function pmPlace() {
+    if (!PM.open) return;
+    var m = PM.open.el, r = PM.open.anchor.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
+    var left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w));
+    var top = r.bottom + 6;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+    m.style.left = left + "px"; m.style.top = top + "px";
+  }
+  function pmClose() { if (PM.open) { PM.open.el.remove(); PM.open = null; } }
+  document.addEventListener("click", function (ev) {
+    if (!PM.open) return;
+    var inMenu = ev.target.closest && ev.target.closest("#pmenu");
+    if (!inMenu) {
+      var again = ev.target.closest && ev.target.closest('[data-act="pm-open"]');
+      pmClose();
+      if (again) { ev.stopPropagation(); ev.preventDefault(); }
+    }
+  }, true);
+  document.addEventListener("click", function (ev) {
+    var it = ev.target.closest && ev.target.closest("#pmenu .pm-it");
+    if (it && it.getAttribute("data-act") !== "pm-sub" && it.getAttribute("data-act") !== "pm-back") pmClose();
+  });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") pmClose(); });
+  window.addEventListener("resize", pmClose);
+  window.addEventListener("scroll", pmClose, { passive: true });
+
+  // ---------- Seitenleiste am Desktop ----------
+  var SD_SET = [["general", "Allgemein"], ["home", "Startseite"], ["files", "Projekte"], ["consumables", "Verbrauchsgegenstände"], ["calc", "Kalkulation"], ["report", "Auswertung"], ["backup", "Sicherung und Geräte"], ["storage", "Speicher"]];
+  function sideKids(v) {
+    if (v === "projects") {
+      var ps = (st.projects || []).slice().sort(function (a, b) { return a.localeCompare(b, "de"); });
+      return [{ kind: "p", id: LOOSE_ID, label: LOOSE_TITLE, on: st.view === "projects" && st.detail === LOOSE_ID }].concat(ps.slice(0, 14).map(function (n) {
+        return { kind: "p", id: n, label: n, on: st.view === "projects" && st.detail === n };
+      }));
+    }
+    if (v === "customers") return (st.customers || load(K_CUST, []) || []).slice(0, 14).map(function (c) {
+      return { kind: "c", id: c.id, label: c.name || "Ohne Namen", on: st.view === "customers" && st.custEdit === c.id };
+    });
+    if (v === "settings") return SD_SET.map(function (x) { return { kind: "s", id: x[0], label: x[1], on: st.view === "settings" && st.settingsPanel === x[0] }; });
+    return [];
+  }
+  function sideItem(v, badge) {
+    var a = areaOf(v), kids = sideKids(v), on = st.view === v;
+    if (v === "projects") a = { label: "Projekte" };
+    st.sideOpen = st.sideOpen || {};
+    var open = kids.length && (st.sideOpen[v] === undefined ? on : st.sideOpen[v]);
+    var b = badge ? '<span class="sd-badge">' + badge + "</span>" : "";
+    var chev = kids.length ? '<span class="sd-exp" data-act="side-exp" data-id="' + v + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span>' : "";
+    var sub = kids.length ? '<div class="sd-sub"><div class="sd-sub-t">' + esc(a.label) + "</div>" + kids.map(function (k) {
+      return '<button class="sd-ch' + (k.on ? " on" : "") + '" data-act="side-go" data-view="' + v + '" data-kind="' + k.kind + '" data-id="' + esc(k.id) + '"><span>' + esc(k.label) + "</span></button>";
+    }).join("") + "</div>" : "";
+    return '<div class="sd-grp' + (open ? " open" : "") + (on ? " on" : "") + (kids.length ? " has-kids" : "") + '">' +
+      '<button class="sd-it' + (on ? " on" : "") + '" data-act="side-go" data-view="' + v + '" data-tip="' + esc(a.label) + '"><span class="sd-ic">' + areaIco(v) + '</span><span class="sd-lb">' + esc(a.label) + "</span>" + b + chev + "</button>" + sub + "</div>";
+  }
+  function renderSide() {
+    var el = $("side");
+    if (!el) return;
+    if (isMob()) { el.innerHTML = ""; document.body.classList.remove("has-side", "side-mini"); return; }
+    var mini = !!prefs.sideMini, r = st.running;
+    document.body.classList.add("has-side");
+    document.body.classList.toggle("side-mini", mini);
+    var trashN = 0; try { trashN = (load("zeit_trash", []) || []).length; } catch (e) {}
+    el.innerHTML =
+      '<div class="sd-head"><span class="sd-logo">' + WATCH_ICO + '</span><b class="sd-name">TimeKalk</b>' +
+        '<button class="sd-tog" data-act="side-toggle" aria-label="' + (mini ? "Seitenleiste ausklappen" : "Seitenleiste einklappen") + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="' + (mini ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6") + '"/></svg></button></div>' +
+      '<button class="sd-it sd-search" data-act="search-toggle" data-tip="Suchen"><span class="sd-ic"><svg ' + SV + '><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span class="sd-lb">Suchen</span><kbd class="sd-kbd">/</kbd></button>' +
+      '<div class="sd-scroll"><div class="sd-sec">Menü</div>' +
+        ["home", "timer", "projects", "params", "customers", "consumables", "aufmass", "calendar"].map(function (v) {
+          return sideItem(v, v === "projects" ? (st.projects || []).length : v === "timer" && r ? '<i class="sd-live"></i>' : "");
+        }).join("") +
+        '<div class="sd-sec">Daten</div>' + sideItem("restore") + sideItem("trash", trashN || "") +
+      "</div>" +
+      '<div class="sd-card' + (r ? " run" : "") + '"><div class="sd-card-t">' + (r ? (r.pauseStart ? "Pausiert" : "Zeit läuft") : "Zeiterfassung") + '</div>' +
+        '<div class="sd-card-v mono"' + (r ? ' id="sideRun"' : "") + ">" + (r ? hms(elapsedOf(r)) : "Bereit") + "</div>" +
+        '<button class="sd-card-b" data-act="nav" data-view="timer">' + (r ? "Öffnen" : "Zur Zeiterfassung") + "</button></div>" +
+      '<div class="sd-foot">' + sideItem("help") + sideItem("settings") + "</div>";
+  }
+
   function $(id) { return document.getElementById(id); }
   function pad(n) { return String(n).padStart(2, "0"); }
   function hms(t) {
@@ -2634,16 +2945,9 @@ function appStart() {
     var cur = sortMode(scope);
     var modes = scope === "projects" ? PROJS_SORT_MODES.concat([["custom", "Eigene Reihenfolge"]]) : canCustom(scope) ? PROJ_SORT_MODES.concat([["custom", "Eigene Reihenfolge"]]) : scope === "calcs" ? PROJ_SORT_MODES : scope === "params" ? KW_SORT_MODES : scope === "loose" ? SORT_MODES.concat([["tat", "Tätigkeit"]]) : SORT_MODES;
     var curLabel = modes.filter(function (m) { return m[0] === cur; })[0];
-    var open = st.sortOpen === scope;
-    var head = '<button class="sort-toggle' + (open ? " open" : "") + '" data-act="sort-toggle" data-id="' + scope + '" aria-expanded="' + (open ? "true" : "false") + '" aria-label="Sortieren: ' + esc(curLabel ? curLabel[1] : "") + '" title="Sortieren: ' + esc(curLabel ? curLabel[1] : "") + '">' +
-      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M3.5 7.5L7 4l3.5 3.5M17 20V4M13.5 16.5L17 20l3.5-3.5"/></svg></button>';
-    var row = addHtml
-      ? '<div class="add-sort"><div class="add-sort-a">' + addHtml + "</div>" + head + "</div>"
-      : '<div class="sort-wrap-r">' + head + "</div>";
-    var panel = open ? '<div class="seg chip-row sort-bar">' + modes.map(function (m) {
-      return '<button class="seg-btn' + (cur === m[0] ? " on" : "") + '" data-act="sort-set" data-id="' + scope + '" data-val="' + m[0] + '">' + m[1] + "</button>";
-    }).join("") + "</div>" : "";
-    return '<div class="sort-wrap">' + row + panel + "</div>";
+    // Sortieren und Hinzufügen stecken im Optionen-Menü (pageMenus); hier nur die Daten dafür
+    return '<div class="sort-wrap pm-sortsrc" data-scope="' + esc(scope) + '" data-cur="' + esc(cur) + '" data-modes="' + esc(JSON.stringify(modes)) + '">' +
+      (addHtml ? '<div class="pm-src">' + addHtml + "</div>" : "") + "</div>";
   }
   // items: [{name, time, created, obj}] – "Zeit" = meiste zuerst, "Erstellt" = neueste zuerst, "A–Z" alphabetisch
   function sortItems(items, scope) {
@@ -3448,6 +3752,7 @@ function appStart() {
       b.setAttribute("data-ico", "1"); b.title = lb;
       b.innerHTML = '<span class="dt-ico">' + areaIco(v) + '</span><span class="dt-lb">' + lb + "</span>";
     });
+    pmClose(); pageMenus(); renderSide();
     // Zeit und Anzahl in Ordnerkarten als kleine Chips wie auf der Startseite
     document.querySelectorAll("#main .card .proj-sub.mono").forEach(function (el) {
       var parts = el.textContent.split(" · ");
@@ -3841,6 +4146,8 @@ function appStart() {
     tickId = setInterval(function () {
       var d = $("timerDisplay");
       if (d && st.running) d.textContent = hms(elapsedOf(st.running));
+      var sr = $("sideRun");
+      if (sr && st.running) sr.textContent = hms(elapsedOf(st.running));
       var ht = $("homeRun");
       if (ht && st.running) ht.textContent = hms(elapsedOf(st.running));
       var bt = $("barTime");
@@ -4228,6 +4535,25 @@ function appStart() {
       closeSheet();
       if (t.getAttribute("data-view") === "settings") { H["settings-open"](); return; }
       H.nav(t);
+    },
+    "pm-open": function (t) { if (PM.open && PM.open.anchor === t) { pmClose(); return; } pmOpen(t); },
+    "pm-sub": function (t) { if (!PM.open) return; PM.open.el.innerHTML = pmSub(+t.getAttribute("data-val")); pmPlace(); },
+    "pm-back": function () { if (!PM.open) return; PM.open.el.innerHTML = pmRoot(); pmPlace(); },
+    "side-toggle": function () { prefs.sideMini = !prefs.sideMini; save(K_PREFS, prefs); renderSide(); },
+    "side-exp": function (t, id) {
+      st.sideOpen = st.sideOpen || {};
+      var g = t.closest(".sd-grp"), open = g && g.classList.contains("open");
+      st.sideOpen[id] = !open; renderSide();
+    },
+    "side-go": function (t, id) {
+      var v = t.getAttribute("data-view"), k = t.getAttribute("data-kind");
+      st.sideOpen = st.sideOpen || {};
+      if (prefs.sideMini || !k) { if (sideKids(v).length && st.view !== v) st.sideOpen[v] = true; }
+      H.nav(t);
+      if (k === "p") { st.view = "projects"; st.detail = id; st.group = null; st.showNewGroup = false; }
+      else if (k === "c") { st.view = "customers"; st.custEdit = id; st.custReadOnly = true; }
+      else if (k === "s") { st.view = "settings"; st.settingsPanel = id; }
+      if (k) renderMain();
     },
     "home-edit": function () { st.homeEdit = true; renderMain(); },
     "home-done": function () { st.homeEdit = false; renderMain(); },
@@ -6518,7 +6844,7 @@ function appStart() {
       body: ["TimeKalk erfasst Arbeitszeiten, Bilder und Material in der Werkstatt. Alles liegt auf dem Gerät und funktioniert ohne Internet."],
       see: ["sync"], open: null },
     { id: "menu", area: "Erste Schritte", title: "Menü und Navigation", kw: "menü leiste hauptleiste mehr bereiche navigation zahnrad",
-      body: ["Am Handy führt die Leiste unten zu den Bereichen. In der Mitte liegt der runde Zeit-Knopf: Auf der Zeitseite startet er die Zeit (Play), sonst bringt er dich dorthin. Der aktive Bereich steht als weiße Fläche mit Namen in der Leiste. „Mehr“ zeigt alle Bereiche. Welche Symbole in der Leiste stehen, stellst du unter Einstellungen › Hauptleiste ein.", "Am Computer stehen alle Bereiche als Symbole oben in der dunklen Leiste, der aktive mit Namen. Das Zahnrad oben links öffnet die Einstellungen. Das Farbkonzept stellst du unter Einstellungen › Allgemein ein."],
+      body: ["Am Handy führt die Leiste unten zu den Bereichen. In der Mitte liegt der runde Zeit-Knopf: Auf der Zeitseite startet er die Zeit (Play), sonst bringt er dich dorthin. Der aktive Bereich steht als weiße Fläche mit Namen in der Leiste. „Mehr“ zeigt alle Bereiche. Welche Symbole in der Leiste stehen, stellst du unter Einstellungen › Hauptleiste ein.", "Am Computer führt die Seitenleiste links zu allen Bereichen, mit Unterpunkten für Projekte, Kunden und Einstellungen. Der Pfeil oben klappt sie zu einer schmalen Symbolleiste ein; dann zeigt ein Mauszeiger auf ein Symbol den Namen und die Unterpunkte. Anzeigen, Sortieren, Hinzufügen und Bearbeiten stecken auf jeder Seite hinter dem Knopf mit den drei kürzer werdenden Strichen. Das Farbkonzept stellst du unter Einstellungen › Allgemein ein."],
       see: ["settings"], open: null },
     { id: "home", area: "Erste Schritte", title: "Startseite (Home)", kw: "home start startseite kacheln widget verschieben bearbeiten",
       body: ["Die Startseite zeigt Kacheln: Zeiterfassung (zeigt, ob gerade eine Zeit läuft), die Woche, zuletzt erfasste Arbeitsschritte und mehr. Ein Tipp auf eine Kachel öffnet den Bereich.", "Lange auf eine Kachel drücken oder „Bearbeiten“ tippen: Die Kacheln wackeln. Dann ziehen zum Verschieben, „−“ zum Entfernen, das Rechteck ändert die Größe und „+ Kachel“ fügt neue hinzu. „Fertig“ beendet das Bearbeiten. Dasselbe geht unter Einstellungen › Startseite."],
