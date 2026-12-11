@@ -99,3 +99,16 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
     - Die Schritte sind Zugang, Verbindung, Abgleich, Bilder, Fertig.
     - Sie stehen in `syncSteps()`/`syncWithSteps()`; `syncNow()` meldet den Fortschritt über `syncProg()`.
     - Erscheint im Verbindungsfenster und unter Einstellungen › Sicherung und Geräte. Fehler werden rot am betroffenen Schritt angezeigt.
+- 2026-12-11: Modern-analoge Gestaltung nach den Vorlagen des Inhabers (Mischpult und Audio-Rekorder). Die Regeln stehen im CSS-Block „Runde 7“.
+  - **Grundlook:** Hintergrund `#ECECEC`, weiße Kacheln mit weichem Schatten. Knöpfe und Eingabefelder sind leicht erhabene „Tasten“ (`--key`, `--key-line`, `--key-sh`). Radien 6/4/3 px (`--r-tile`/`--r-ctl`/`--r-chip`), kleinere Abstände (`--gap` 8 px).
+  - **Alles in Großbuchstaben** (nur Anzeige, gespeichert wird wie eingegeben).
+  - **Schrift „TK Godfrey“:** greift per `@font-face local()` auf Godfrey Black/Regular/Light zu, wenn die Schrift auf dem Gerät installiert ist. Sonst gilt die Systemschrift. Die Schriftdateien liegen nicht im Repository (Lizenz klären).
+  - **Feldtitel entfallen:** `fieldLabels()` macht aus dem Titel den Platzhalter und den Tooltip und blendet das Label aus (`.lbl-off`). Lineal-Felder zeigen den Namen links im Feld.
+  - **Quadratische Tasten:** `keyify()` macht Abbrechen zum roten Rückpfeil, Übernehmen/Fertig zum grünen Haken und Löschen zum roten X. Das gilt im Kundenformular und in den Fußleisten der Bearbeiten-Fenster. Ausgelöst wird es durch einen MutationObserver.
+  - **Mittlere Taste:** Start zeigt einen roten Aufnahme-Punkt.
+  - **Einstellungen:** Die Bereiche sind Kacheln wie auf der Startseite (`setTiles()`).
+  - **Bearbeiten-Fenster:** Am Handy ist es eine ganze Seite, am Desktop scrollt die Seite statt des Fensters.
+  - **Weitere Änderungen:**
+    - Die Stückzahl hat wieder eine halbe Spalte.
+    - Kurzwahl-Kacheln (z. B. Papierkorb) sind wie die anderen Kacheln aufgebaut.
+    - „Noch keine Zeit erfasst“ in den Projektkarten entfällt.

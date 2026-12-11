@@ -1655,7 +1655,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main .detail-head .dh-text, #main .loose-head .dh-text { flex: 1 1 auto; min-width: 0; text-align: left; }
   #main .detail-head .dh-text h1, #main .loose-head .dh-text h1 { padding-right: 0 !important; margin: 0 0 2px; line-height: 1.15; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
   #main .detail-head .pm-btn, #main .loose-head .pm-btn { position: static !important; transform: none !important; flex: 0 0 auto; align-self: flex-start; margin: 0 !important; }
-  .title-in { text-transform: none !important; letter-spacing: -.01em !important; }
+  .title-in { text-transform: uppercase !important; letter-spacing: -.01em !important; }
   #main .detail-head .total-big, #main .detail-head .sub { text-align: left !important; margin: 0 !important; font-size: 14px; color: #8E8E93; }
   #main .proj-icon { border-radius: 9px !important; }
   /* Listen in einer Kachel: Zeilen mit Trennlinie statt Kasten im Kasten */
@@ -1801,17 +1801,10 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   }
   .sd-card-n { font-size: 12px; color: #8E939C; margin-top: 2px; }
   #main .ph-row > .detail-head, #main .ph-row > .loose-head { background: #fff !important; border: 1px solid var(--tile-line) !important; border-radius: var(--r-tile) !important; padding: 12px 14px !important; box-shadow: none !important; }
-  /* Stückzahl-Lineal in voller Breite, Bilder darunter */
-  .draft-host .m-body > .field[data-f="images"] { grid-template-columns: minmax(0, 1fr) !important; }
-  .draft-host .img-col-r { order: -1; grid-row: auto !important; }
-  .draft-host .img-col-l, .draft-host .m-body > .field[data-f="images"] > #imgGrid { grid-row: auto !important; }
   .draft-host .img-col-l > .upload { width: auto; align-self: flex-start; padding: 0 14px; }
   #main .card.proj, #main .swipe .swipe-main, #main .swipe .swipe-del, #main .add-row:not(.card .add-row), #main .empty:not(.card .empty), body .ui-dlg, body .modal, body #actions, body #actions.pill, body.has-mbar #actions, #actions:has(.act-col) { border-radius: var(--r-tile) !important; }
   #main .card .empty, #main .file-list .empty { border-radius: var(--r-ctl) !important; }
   body .topbar .sbox, body.has-side .topbar .sbox, .dtop-gear, .topbar .sbox .s-btn, .more-sheet .more-ico, .ht-play, .cf-notice { border-radius: var(--r-ctl) !important; }
-  #main .draft-host .m-body > .field[data-f="images"] { display: flex !important; flex-direction: column !important; }
-  #main .draft-host .img-col-r { order: -1; width: 100%; }
-  #main .draft-host .m-body > .field[data-f="qty"], #main .draft-host .m-body > .field[data-f="images"], .modal .m-body > .field[data-f="qty"] { width: 100% !important; flex: 0 0 100% !important; max-width: 100% !important; grid-column: 1 / -1 !important; }
   .sync-steps { padding: 14px 24px 30px !important; align-items: center !important; }
   .sync-steps .ss { width: 26px !important; position: relative; }
   .sync-steps .ss b { position: absolute; top: 32px; left: 50%; transform: translateX(-50%); }
@@ -1822,6 +1815,109 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .conn-btns .conn-btn.conn-btn-ok { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
   .conn-btns .conn-btn.cancel-red { color: #D93A3A !important; }
   .conn-box input { border-radius: var(--r-ctl) !important; }
+  /* ===== Runde 7: modern-analoge Gestaltung (Tasten, Lineale), Großbuchstaben, Godfrey ===== */
+  @font-face { font-family: "TK Godfrey"; font-weight: 300; src: local("Godfrey Light"), local("Godfrey-Light"), local("GodfreyLight"); }
+  @font-face { font-family: "TK Godfrey"; font-weight: 400; src: local("Godfrey Regular"), local("Godfrey-Regular"), local("Godfrey"); }
+  @font-face { font-family: "TK Godfrey"; font-weight: 600; src: local("Godfrey Regular"), local("Godfrey-Regular"), local("Godfrey"); }
+  @font-face { font-family: "TK Godfrey"; font-weight: 700; src: local("Godfrey Black"), local("Godfrey-Black"), local("GodfreyBlack"); }
+  @font-face { font-family: "TK Godfrey"; font-weight: 800; src: local("Godfrey Black"), local("Godfrey-Black"), local("GodfreyBlack"); }
+  @font-face { font-family: "TK Godfrey"; font-weight: 900; src: local("Godfrey Black"), local("Godfrey-Black"), local("GodfreyBlack"); }
+  body { --r-tile: 6px; --r-ctl: 4px; --r-chip: 3px; --gap: 8px;
+    --bg-analog: #ECECEC; --key: #FAFAFA; --key-line: #E1E1E1;
+    --key-sh: 0 1px 0 rgba(255,255,255,.9) inset, 0 -1px 0 rgba(0,0,0,.04) inset, 0 1px 2px rgba(0,0,0,.08), 0 3px 8px rgba(0,0,0,.05);
+    --tile-sh: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); }
+  html, body { background: var(--bg-analog) !important; }
+  body, button, input, select, textarea { font-family: "TK Godfrey", "Godfrey", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important; }
+  body { text-transform: uppercase; letter-spacing: .03em; }
+  input, textarea, select, button { text-transform: uppercase; letter-spacing: .03em; }
+  input::placeholder, textarea::placeholder { text-transform: uppercase; letter-spacing: .05em; color: #A3A3A3 !important; font-weight: 300; }
+  #main h1, .home-head h1 { font-weight: 900 !important; letter-spacing: .01em !important; font-size: 26px !important; line-height: 1.1; }
+  #main .sub, .kw-meta, .ht-head span, .proj-sub, .file-sub, .home-date { font-weight: 300; }
+  /* Kacheln: weiß auf grau, kein Doppelrahmen */
+  #main .card, #main .pref-card, #main .kv-card, .htile, .stile, #main .ph-row > .detail-head, #main .ph-row > .loose-head, #main .add-row, #main .empty:not(.card .empty), #main .file-list .card.file-row, #main .kw-fold, #main .sec-box,
+  #main:not(.ios-set) > *:not(h1):not(h2):not(h3):not(p):not(.sec):not(.sub):not(.back):not(.kw-meta):not(.quick-row):not(.kw-l):not(.list):not(.card):not(.pref-card):not(.kv-card):not(.empty):not(.add-row):not(.cf-card):not(.cf-rec):not(.topbar):not(.nav-round):not(.nav-pop):not(.pill):not(.ph-row):not(.file-list):not(.set-grid):not(.home-head):not(.home-grid):not(.cust-top):not(.calc-top-bar):not(.sheet-row):not(.seg):not(.sec-col):not(.pm-btn) {
+    background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; }
+  #main .card .card, #main .card .empty, #main .pref-card .card, #main .calc-panel .card { box-shadow: none !important; border: 0 !important; background: #F4F4F4 !important; }
+  /* Abstände kleiner */
+  #main .list, .home-grid, .set-grid, #main .file-list { gap: var(--gap) !important; }
+  #main .list > *, #main > .card, #main > .pref-card, #main > .add-row, #main > div { margin-bottom: var(--gap) !important; }
+  #main .list > * { margin-bottom: 0 !important; }
+  #main .sec { margin: 14px 0 6px !important; }
+  #main .sec h2 { font-size: 11px !important; font-weight: 400 !important; letter-spacing: .12em !important; color: #8A8A8A !important; }
+  #main .card.proj { padding: 10px 12px !important; gap: 10px !important; }
+  #main .proj-icon { width: 40px !important; height: 40px !important; border-radius: var(--r-ctl) !important; }
+  .home-grid { gap: var(--gap) !important; }
+  .htile { padding: 12px !important; }
+  /* Tasten (Bild 2): weiß, leicht erhaben */
+  .pm-btn, .topbar .icon-btn, .topbar button:not(.s-btn), .key-btn, #main .seg-btn:not(.on), #main .quick-chip:not(.on), #main .qchip:not(.on), #main .chip-btn:not(.ok), #main .cust-edit-btn, #main .lang-cur, #main .theme-sw, #main .upload, #main .plus-btn, .ht-ico, .sheet-btn:not(.ok):not(.danger), .ui-dlg-btn:not(.ok):not(.ui-dlg-danger), .conn-btns .conn-btn:not(.conn-btn-ok), #main .sec-chip, .more-tile .more-ico, .sd-card-b {
+    background: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; color: #2A2B2E !important; }
+  .pm-btn:active, .key-btn:active, #main .seg-btn:active, .sheet-btn:active { box-shadow: 0 1px 1px rgba(0,0,0,.06) inset !important; transform: translateY(1px); }
+  .key-btn { width: 44px !important; height: 44px !important; min-width: 44px !important; padding: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; border-radius: var(--r-ctl) !important; font-size: 0 !important; flex: 0 0 auto !important; }
+  .key-btn svg { display: block; }
+  .cust-acts, .m-actions { display: flex !important; gap: 8px !important; align-items: center; }
+  #main .cust-top { flex-wrap: nowrap; }
+  #modalOverlay .m-foot { justify-content: space-between; align-items: center; gap: 8px; }
+  /* Mittlere Taste unten: roter Aufnahme-Punkt wie Bild 2 */
+  .mbar2 .mb-main, .mb-main { background: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; color: #2A2B2E !important; border-radius: var(--r-ctl) !important; }
+  .mbar2 .mb-main.start, .mbar2 .mb-main.resume, .mb-main.start, .mb-main.resume { background: var(--key) !important; }
+  .mb-main.start svg, .mb-main.resume svg { display: none !important; }
+  .mb-main.start::before, .mb-main.resume::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #F0605A, #D7322B 70%); box-shadow: 0 1px 2px rgba(160,20,20,.35); }
+  .mb-main.pause, .mbar2 .mb-main.pause, .mb-main.save, .mbar2 .mb-main.save { background: var(--key) !important; color: #2A2B2E !important; }
+  .mbar.mbar2 { background: #F7F7F7 !important; border: 1px solid #E0E0E0 !important; border-radius: var(--r-tile) !important; box-shadow: 0 6px 18px rgba(0,0,0,.08) !important; }
+  .mbar2 .mb-it.on { background: #fff !important; box-shadow: var(--key-sh) !important; color: #2A2B2E !important; }
+  /* Eingabefelder wie die Tasten in Bild 2: nur der Inhalt, keine Feldtitel */
+  label.lbl-off, .field > label.lbl-off, .kp-box > label.lbl-off { display: none !important; }
+  #main .text-input, #main input[type=text], #main input[type=number], #main input[type=search], #main input[type=date], #main input[type=email], #main input[type=tel], #main input[type=url], #main input:not([type]), #main select, #main textarea,
+  .modal input:not([type=file]):not([type=checkbox]), .modal select, .modal textarea, .sheet input:not([type=file]):not([type=checkbox]), .sheet textarea, .sheet select, .conn-box input {
+    background: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-ctl) !important; font-size: 15px !important; font-weight: 400 !important; color: #2A2B2E !important; }
+  #main textarea.title-in { background: transparent !important; border: 0 !important; box-shadow: none !important; font-weight: 900 !important; font-size: 24px !important; }
+  /* Lineal-Feld als Taste, halbe Spalte */
+  .qty-wheel-wrap, .draft-host .qty-wheel-wrap, .kp-box .qty-wheel-wrap { background: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-ctl) !important; height: 48px !important; }
+  .qr-lb { background: #F1F1F1 !important; font-size: 11px !important; letter-spacing: .08em; font-weight: 400 !important; padding: 0 9px !important; border-right: 1px solid var(--key-line) !important; max-width: 46%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; }
+  .qr-val { width: 52px !important; font-size: 17px !important; background: transparent !important; border-left: 1px solid var(--key-line) !important; }
+  .qty-wheel, .draft-host .qty-wheel, .kp-box .qty-wheel { right: 52px !important; padding: 0 calc(50% - 37px) !important; }
+  .qty-wheel-wrap .qty-lens { left: calc((100% - 52px) / 2 - 2px) !important; top: 8px !important; bottom: 8px !important; }
+  .qty-wheel-wrap #qtyInput.qty-edit, .qty-wheel-wrap .pw-input { width: 52px !important; }
+  /* Einstellungen als Kacheln wie auf der Startseite */
+  .set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+  @media (min-width: 900px) { .set-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stile { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 96px; padding: 12px !important; cursor: pointer; font: inherit; color: #2A2B2E; }
+  .stile .ht-ico { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-ctl) !important; }
+  .stile b { font-weight: 700; font-size: 13px; margin-top: auto; padding-right: 0; }
+  .stile span:last-child { font-size: 11px; color: #8A8A8A; font-weight: 300; margin-top: 2px; }
+  .htile .ht-ico svg, .stile .ht-ico svg { color: #2A2B2E; }
+  /* Pop-ups ohne inneres Scrollen: Bearbeiten-Fenster am Handy als ganze Seite */
+  @media (max-width: 899px) {
+    .modal-overlay, #modalOverlay { align-items: stretch !important; padding: 0 !important; }
+    #modalOverlay .modal { max-width: none !important; width: 100% !important; max-height: none !important; min-height: 100%; border-radius: 0 !important; overflow: visible !important; }
+    #modalOverlay { overflow-y: auto !important; }
+  }
+  @media (min-width: 900px) {
+    #modalOverlay { overflow-y: auto !important; align-items: flex-start !important; padding: 32px 0 !important; }
+    #modalOverlay .modal { max-height: none !important; overflow: visible !important; }
+  }
+  .sheet, .ui-dlg { max-height: none !important; overflow: visible !important; }
+  /* Startseiten-Kacheln ohne zweiten Rahmen um Listen */
+  .ht-recent .hr-row, .htile .hr-row { border-radius: var(--r-ctl) !important; }
+  #main h1, #main h2, #main h3, #main .sec h2, .sheet-title, .modal h2, .sd-sec, .home-head h1 { text-transform: uppercase !important; }
+  #main .pref-row { gap: 10px; }
+  #main .pref-row > span { flex: 1 1 auto; min-width: 0; }
+  #main .pref-row .cost-in-wrap { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; }
+  #main .pref-row .cost-in, #main .pref-row select.cost-in { width: 104px !important; min-width: 0 !important; flex: 0 0 104px !important; }
+  #main .theme-sw { font-size: 12px !important; padding: 8px 8px !important; gap: 6px; }
+  #main .upload { font-size: 11px !important; letter-spacing: .04em; white-space: nowrap; }
+  #main:not(.ios-set) > * .empty, #main .calc-lines > .empty { background: #F4F4F4 !important; border: 0 !important; box-shadow: none !important; border-radius: var(--r-ctl) !important; }
+  html body:not(.dark) #main .card input[type=text], html body:not(.dark) #main .card input[type=number], html body:not(.dark) #main .card input[type=search], html body:not(.dark) #main .card input[type=date], html body:not(.dark) #main .card input[type=tel], html body:not(.dark) #main .card input[type=email], html body:not(.dark) #main .card input[type=url], html body:not(.dark) #main .card input:not([type]), html body:not(.dark) #main .card textarea:not(.title-in), html body:not(.dark) #main .card select, html body:not(.dark) #main .card .proc-btn, html body:not(.dark) .draft-host .proc-btn, html body:not(.dark) .draft-host .field input:not([type=file]):not([hidden]), html body:not(.dark) .draft-host textarea:not(.title-in) {
+    background-color: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-ctl) !important; }
+  html body .key-btn.key-ok, html body .key-btn.key-back, html body .key-btn.key-del, html body .m-actions .save.key-btn, html body .cust-acts .chip-btn.ok.key-btn { background: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; }
+  #modalOverlay .m-body { align-content: start !important; }
+  .plus-btn.pm-like, .modal .plus-btn { border-radius: var(--r-ctl) !important; }
+  .modal .upload { background: var(--key) !important; border: 1px solid var(--key-line) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-ctl) !important; color: #2A2B2E !important; font-size: 11px !important; white-space: nowrap; }
+  .topbar, body.has-mbar .topbar { background: var(--bg-analog) !important; }
+  .htile.ht-short { justify-content: flex-start !important; }
+  .htile.ht-short .ht-ico { left: auto !important; right: 14px !important; top: 14px !important; width: 38px !important; height: 38px !important; border-radius: var(--r-ctl) !important; }
+  .htile.ht-short .ht-head { padding-right: 34px !important; }
+  html body #main .calc-lines > .empty, html body #main:not(.ios-set) > div > .empty { background: #F4F4F4 !important; border: 0 !important; box-shadow: none !important; border-radius: var(--r-ctl) !important; }
 </style>
 </head>
 <body>
@@ -2705,7 +2801,7 @@ function appStart() {
       act = ' data-act="settings-open"';
       cls = on ? "" : " ht-warn";
     } else if (w.go) {
-      body = '<span class="ht-ico">' + areaIco(w.go) + '</span><b class="ht-label">' + w.name + "</b>";
+      body = head(w.name, "") + '<span class="ht-ico">' + areaIco(w.go) + "</span>";
       act = ' data-act="nav" data-view="' + w.go + '"';
       cls = " ht-short";
     }
@@ -3346,7 +3442,7 @@ function appStart() {
   }
   function projCard(p) {
     var c = colorFor(p.name), m = PMETA[p.name] || {};
-    var when = p.last ? "Zuletzt: " + fmtWhen(p.last) : "Noch keine Zeit erfasst";
+    var when = p.last ? "Zuletzt: " + fmtWhen(p.last) : "";
     var badges = (m.pin ? '<span class="badge">Angepinnt</span>' : "") + (m.fav ? '<span class="badge">Favorit</span>' : "") + (m.status ? statusChip(m.status) : "");
     var cust = customerNameOfProject(p.name);
     return '<button class="card proj" data-dk="' + esc(p.name) + '" data-act="open-project" data-id="' + esc(p.name) + '">' +
@@ -3355,7 +3451,7 @@ function appStart() {
       (cust ? '<div class="proj-sub proj-cust">Kunde: ' + esc(cust) + "</div>" : "") +
       '<div class="proj-sub mono">' +
       hms(p.total) + " · " + countLabel(p.count, "Arbeitsschritt", "Arbeitsschritte") + "</div>" +
-      '<div class="proj-sub">' + when + badges + "</div></div>" +
+      (when || badges ? '<div class="proj-sub">' + when + badges + "</div>" : "") + "</div>" +
       '<span class="chev">' + ICO_R + "</span></button>";
   }
 
@@ -6504,12 +6600,58 @@ function appStart() {
       if (!val) {
         val = document.createElement("span"); val.className = "qr-val"; val.setAttribute("data-act", "qr-edit");
         wrap.appendChild(val);
-        if (w.id === "qtyWheel") { var lb = document.createElement("span"); lb.className = "qr-lb"; lb.textContent = "Stk."; wrap.appendChild(lb); w.classList.add("has-lb"); }
+        var kpl = wrap.parentNode && wrap.parentNode.classList.contains("kp-box") ? wrap.parentNode.querySelector("label") : null;
+        var lbt = w.id === "qtyWheel" ? "Stk." : kpl ? kpl.textContent.trim() : "";
+        if (lbt) { var lb = document.createElement("span"); lb.className = "qr-lb"; lb.textContent = lbt; wrap.appendChild(lb); w.classList.add("has-lb"); if (kpl) kpl.classList.add("lbl-off"); }
       }
       var on = w.querySelector(".qi.on"), tx = on ? on.textContent : "";
       if (val.textContent !== tx) { val.textContent = tx; val.classList.toggle("long", tx.length > 4); }
     });
   }
+  // Feldtitel entfallen: der Titel wird zum Platzhalter im Feld (nur der Feldinhalt bleibt sichtbar)
+  function fieldLabels(root) {
+    (root || document).querySelectorAll("#main label, .modal label, #sheet label").forEach(function (lb) {
+      if (lb.classList.contains("lbl-off") || lb.classList.contains("switch") || lb.querySelector("input")) return;
+      var ctl = lb.htmlFor ? document.getElementById(lb.htmlFor) : null;
+      if (!ctl) { var n = lb.nextElementSibling; while (n && n.tagName === "P") n = n.nextElementSibling; ctl = n; }
+      if (!ctl) return;
+      var tag = ctl.tagName, isIn = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      var inner = !isIn && ctl.querySelector && ctl.querySelector("input:not([type=file]):not([hidden]), textarea, select, .qty-wheel, button");
+      if (!isIn && !inner && !(ctl.classList && (ctl.classList.contains("qty-wheel-wrap") || ctl.classList.contains("upload")))) return;
+      var t = lb.textContent.trim();
+      var target = isIn ? ctl : (inner && (inner.tagName === "INPUT" || inner.tagName === "TEXTAREA") ? inner : null);
+      if (target && !target.getAttribute("placeholder") && t) target.setAttribute("placeholder", t);
+      if (target && !target.title && t) target.title = t;
+      lb.classList.add("lbl-off");
+    });
+  }
+  var KEY_ICO = {
+    back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    ok: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E9E55" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    del: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+  // Abbrechen, Übernehmen und Löschen als quadratische Tasten (roter Pfeil, grüner Haken, rotes X)
+  function keyify() {
+    var sets = [
+      [".cust-acts [data-act=cust-cancel-edit], .cust-acts [data-act=cust-back], .m-foot .cancel, .m-actions .cancel", "back"],
+      [".cust-acts .chip-btn.ok, .m-actions .save, .m-foot .save", "ok"],
+      [".cust-acts [data-act=cust-del-ask], .m-foot .del", "del"]
+    ];
+    sets.forEach(function (x) {
+      document.querySelectorAll(x[0]).forEach(function (b) {
+        if (b.getAttribute("data-key") === x[1] && b.querySelector("svg")) return;
+        var t = b.textContent.trim() || b.getAttribute("aria-label") || "";
+        b.setAttribute("data-key", x[1]); b.classList.add("key-btn", "key-" + x[1]);
+        if (t) { b.title = t; b.setAttribute("aria-label", t); }
+        b.innerHTML = KEY_ICO[x[1]];
+      });
+    });
+  }
+  var uiRaf = null;
+  function uiSoon() { if (uiRaf) return; uiRaf = requestAnimationFrame(function () { uiRaf = null; try { fieldLabels(); keyify(); } catch (e) {} }); }
+  new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { uiSoon(); return; }
+  }).observe(document.body, { childList: true, subtree: true });
   var rulerRaf = null;
   function rulerSoon() { if (rulerRaf) return; rulerRaf = requestAnimationFrame(function () { requestAnimationFrame(function () { rulerRaf = null; rulerDecorate(); }); }); }
   document.addEventListener("scroll", function (e) { if (e.target && e.target.classList && e.target.classList.contains("qty-wheel")) rulerSoon(); }, true);
@@ -7282,24 +7424,31 @@ function appStart() {
       '<div id="helpList">' + helpListHtml() + "</div>";
   }
 
+  var SET_ICO = {
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+    grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+    bar: '<rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M8 17h.01M12 17h.01M16 17h.01"/>',
+    folder: '<path d="M3 7a1.5 1.5 0 0 1 1.5-1.5h4.2l2 2h8.8A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/>',
+    box: '<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
+    calc: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+    cloud: '<path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5z"/>',
+    disk: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+  };
+  function setTiles(title, items) {
+    return '<div class="sec"><h2>' + title + '</h2></div><div class="set-grid">' + items.map(function (x) {
+      return '<button class="stile" data-act="settings-pick" data-id="' + x[0] + '"><span class="ht-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + SET_ICO[x[3]] + '</svg></span><b>' + x[1] + "</b><span>" + x[2] + "</span></button>";
+    }).join("") + "</div>";
+  }
   function settingsHtml() {
     if (!st.settingsPanel) {
       return '<button class="back" data-act="settings-back">' + ICO_L + " Zeiterfassung</button>" +
         "<h1>Einstellungen</h1><p class=\"sub\">Was auf den Seiten angezeigt wird</p>" +
-        '<div class="sec"><h2>Allgemein</h2></div><div class="list">' +
-          '<button class="card proj" data-act="settings-pick" data-id="general"><div class="proj-main"><div class="proj-name">Allgemein</div><div class="proj-sub">Sprache und Farbdarstellung</div></div><span class="chev">' + ICO_R + "</span></button>" +
-        '<button class="card proj" data-act="settings-pick" data-id="home"><div class="proj-main"><div class="proj-name">Startseite</div><div class="proj-sub">Kacheln anordnen, hinzufügen und entfernen</div></div><span class="chev">' + ICO_R + "</span></button>" +
-        '<button class="card proj" data-act="settings-pick" data-id="mbar"><div class="proj-main"><div class="proj-name">Hauptleiste</div><div class="proj-sub">Symbole in der Leiste unten am Handy</div></div><span class="chev">' + ICO_R + "</span></button>" +
-        '</div><div class="sec"><h2>Eingabe</h2></div><div class="list">' +
-          '<button class="card proj" data-act="settings-pick" data-id="files"><div class="proj-main"><div class="proj-name">Projekte</div><div class="proj-sub">Suche und Sortierung</div></div><span class="chev">' + ICO_R + "</span></button>" +
-          '<button class="card proj" data-act="settings-pick" data-id="consumables"><div class="proj-main"><div class="proj-name">Verbrauchsgegenstände</div><div class="proj-sub">Zusätzliche Einträge wie Kohle/Koks</div></div><span class="chev">' + ICO_R + "</span></button>" +
-        '</div><div class="sec"><h2>Berechnen</h2></div><div class="list">' +
-          '<button class="card proj" data-act="settings-pick" data-id="calc"><div class="proj-main"><div class="proj-name">Kalkulation</div><div class="proj-sub">Fixkosten und variable Kosten</div></div><span class="chev">' + ICO_R + "</span></button>" +
-          '<button class="card proj" data-act="settings-pick" data-id="report"><div class="proj-main"><div class="proj-name">Auswertung</div><div class="proj-sub">Stunden je Projekt und Kunde, CSV-Export</div></div><span class="chev">' + ICO_R + "</span></button>" +
-        '</div><div class="sec"><h2>Daten</h2></div><div class="list">' +
-          '<button class="card proj" data-act="settings-pick" data-id="backup"><div class="proj-main"><div class="proj-name">Sicherung und Geräte</div><div class="proj-sub">Export, Konflikte, Wiederherstellen</div></div><span class="chev">' + ICO_R + "</span></button>" +
-          '<button class="card proj" data-act="settings-pick" data-id="storage"><div class="proj-main"><div class="proj-name">Speicher</div><div class="proj-sub">Belegter und verfügbarer Platz</div></div><span class="chev">' + ICO_R + "</span></button>" +
-        "</div><div id=\"deskInstallSlot\"></div>";
+        setTiles("Allgemein", [["general", "Allgemein", "Sprache und Farbe", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
+        setTiles("Eingabe", [["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
+        setTiles("Berechnen", [["calc", "Kalkulation", "Fixe und variable Kosten", "calc"], ["report", "Auswertung", "Stunden, CSV-Export", "chart"]]) +
+        setTiles("Daten", [["backup", "Sicherung", "Export, Geräte, Konflikte", "cloud"], ["storage", "Speicher", "Belegter Platz", "disk"]]) +
+        "<div id=\"deskInstallSlot\"></div>";
     }
     var panel = st.settingsPanel;
     if (panel === "time") panel = "consumables";
