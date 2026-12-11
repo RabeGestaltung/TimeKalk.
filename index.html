@@ -1613,6 +1613,115 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
 
   #main h1.pm-host { display: block; position: relative; padding-right: 50px; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
   #main h1.pm-host .pm-btn { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
+  /* ===== Runde 5: Farbpalette (Kobalt, Sky, Mist, Ivory, Charcoal), kein Grün, Ausrichtung ===== */
+  body { --cobalt: #2457D6; --sky: #6C9EF0; --mist: #C9CED6; --ivory: #EEEBE3; --charcoal: #2A2B2E;
+    --tile-line: #E4E6EA; --fill: #F1F2F5; --blue: var(--accent, #2457D6); --green: var(--accent, #2457D6); }
+  /* Grundkacheln: weiß, feine Linie, kleiner Radius */
+  #main:not(.ios-set) > *:not(h1):not(h2):not(h3):not(p):not(.sec):not(.sub):not(.back):not(.kw-meta):not(.quick-row):not(.kw-l):not(.list):not(.card):not(.pref-card):not(.kv-card):not(.empty):not(.add-row):not(.cf-card):not(.cf-rec):not(.topbar):not(.nav-round):not(.nav-pop):not(.pill) { border-radius: 10px !important; border-color: var(--tile-line) !important; }
+  #main .card, #main .pref-card, #main .detail-head, #main .loose-head, #main .add-row, #main .kw-fold, #main .sec-box, #main .help-item, #main .empty, #main .sheet-btn:not(.half) { border-radius: 10px; border-color: var(--tile-line); }
+  #main .text-input, #main input[type=text], #main input[type=number], #main input[type=search], #main input[type=date], #main input:not([type]), #main select, #main textarea { border-radius: 7px !important; }
+  #main textarea.calc-text { background: var(--fill) !important; border: 1px solid transparent !important; }
+  /* Primärfarbe überall */
+  .sheet-btn.ok, .chip-btn.ok, .calc-actions .ok, #main .save, .m-actions .save, .switch.on, .seg-btn.on, .qchip.on, .quick-chip.on { background: var(--accent) !important; border-color: var(--accent) !important; color: var(--accent-on, #fff) !important; }
+  .back, a.add-row, .add-row, .add-row span { color: var(--link); }
+  .sheet-btn.ok, #main .save { border-radius: 8px !important; font-weight: 600; }
+  /* Startknopf ohne Grün: Kobalt; Pause Charcoal */
+  .mb-main.start, .mb-main.resume, .mbar2 .mb-main.start, .mbar2 .mb-main.resume, .mbar2 .mb-main.save, .mb-main.save { background: linear-gradient(180deg, #3A6CE6, #2457D6) !important; color: #fff !important; }
+  .mb-main.pause, .mbar2 .mb-main.pause { background: linear-gradient(180deg, #3A3B3F, #2A2B2E) !important; color: #fff !important; }
+  .ctl.start, .ctl.resume, .actions .ctl.start, .actions .ctl.resume { background: var(--cobalt) !important; }
+  .conn-status.ok { color: var(--cobalt); background: rgba(36,87,214,.10); }
+  /* Status-Chips ohne Grün */
+  .st-offen { color: #5B6170; background: #EEF0F3; }
+  .st-arbeit { color: #3A67C9; background: #E9F0FD; }
+  .st-fertig { color: #2457D6; background: #DFE8FB; }
+  .st-geliefert, #main .seg-btn.st-btn.on.st-geliefert { color: #fff !important; background: var(--charcoal) !important; }
+  /* Chips / Segmente: grau gefüllt statt Rahmen */
+  #main .seg-btn:not(.on), #main .qchip:not(.on), #main .quick-chip:not(.on), #main .chip-btn:not(.ok):not(.cancel):not(.cancel-red), #main .sec-chip {
+    background: var(--fill) !important; border: 1px solid transparent !important; color: var(--charcoal) !important; border-radius: 7px !important; font-weight: 600; box-shadow: none !important; }
+  #main .seg-btn, #main .quick-chip, #main .qchip { min-height: 34px; padding: 7px 12px; }
+  #main .seg-btn.calc-chip-del { color: #D93A3A !important; }
+  #main .seg-btn.calc-chip-save { color: var(--accent-on, #fff) !important; background: var(--accent) !important; }
+  #main .recent-pick { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px !important; }
+  #main .recent-pick .quick-chip { flex: 1 1 auto; }
+  /* runder blauer Zusatzknopf im Titel -> eckig, ruhig */
+  #main .plus-btn { border-radius: 8px !important; background: var(--accent-soft) !important; color: var(--accent) !important; box-shadow: none !important; width: 40px; height: 40px; }
+  #main .plus-btn svg { stroke: currentColor; }
+  /* Hinzufügen-Knöpfe innerhalb einer Kachel: getönt statt umrandet */
+  #main .card .add-row, #main .pref-card .add-row, #main .draft-host .add-row, #main :not(#main) > .add-row:not(:first-child),
+  #main .img-add, #main .add-img, #main label.img-btn, #main .img-col .add-row, #main [data-act=img-add], #main [data-act=add-photos] {
+    background: var(--accent-soft) !important; border: 1px solid transparent !important; color: var(--accent) !important; border-radius: 7px !important; box-shadow: none !important; font-weight: 600; }
+  /* Kopf von Projekt / Baugruppe / Einzelarbeitsschritte */
+  #main .detail-head, #main .loose-head { display: flex !important; align-items: center !important; gap: 14px !important; text-align: left; }
+  #main .detail-head .dh-text, #main .loose-head .dh-text { flex: 1 1 auto; min-width: 0; text-align: left; }
+  #main .detail-head .dh-text h1, #main .loose-head .dh-text h1 { padding-right: 0 !important; margin: 0 0 2px; line-height: 1.15; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+  #main .detail-head .pm-btn, #main .loose-head .pm-btn { position: static !important; transform: none !important; flex: 0 0 auto; align-self: flex-start; margin: 0 !important; }
+  .title-in { text-transform: none !important; letter-spacing: -.01em !important; }
+  #main .detail-head .total-big, #main .detail-head .sub { text-align: left !important; margin: 0 !important; font-size: 14px; color: #8E8E93; }
+  #main .proj-icon { border-radius: 9px !important; }
+  /* Listen in einer Kachel: Zeilen mit Trennlinie statt Kasten im Kasten */
+  #main .file-list { padding: 2px 14px !important; }
+  #main .file-list .swipe, #main .file-list .swipe-main { border-radius: 0 !important; }
+  #main .file-list .card.file-row { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; padding: 12px 2px !important; margin: 0 !important; }
+  #main .file-list .swipe + .swipe .card.file-row, #main .file-list > .card.file-row + .card.file-row { border-top: 1px solid #EEF0F3 !important; }
+  #main .file-list .swipe { margin: 0 !important; }
+  #main .file-ico { width: 34px; height: 34px; border-radius: 8px; background: var(--fill); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  #main .chev { background: transparent !important; border: 0 !important; color: #B0B4BC; }
+  #main .proj-chips span { font-family: inherit; font-variant-numeric: tabular-nums; }
+  /* Leere Hinweise in einer Kachel */
+  #main .card .empty, #main .calc-lines .empty, #main .calc-list .empty, #main .file-list .empty { background: var(--fill) !important; border: 0 !important; border-radius: 8px !important; box-shadow: none !important; }
+  /* Hilfe: eine Kachel je Bereich, Einträge als Zeilen */
+  #main .help-group .help-item { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; margin: 0 !important; border-top: 1px solid #EEF0F3 !important; }
+  #main .help-group .help-item:first-child { border-top: 0 !important; }
+  .help-item summary { padding: 13px 4px !important; }
+  .help-item summary::after, .kw-fold-ico { content: "" !important; float: right; width: 8px; height: 8px; margin-top: 6px; border-right: 2px solid #B0B4BC; border-bottom: 2px solid #B0B4BC; transform: rotate(-45deg); }
+  .help-item[open] summary::after, .kw-fold.on .kw-fold-ico { transform: rotate(45deg); }
+  .kw-fold-ico { display: inline-block; font-size: 0 !important; margin: 0 4px 0 0; float: none; }
+  #main .kw-fold { border-radius: 10px !important; }
+  #main .kw-fold.on { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  /* Kunde: Kopfzeile ohne Rahmen, Bearbeiten als getönter Knopf */
+  #main:not(.ios-set) > .cust-top, #main:not(.ios-set) > .calc-top-bar, #main:not(.ios-set) > .sheet-row, #main:not(.ios-set) > .seg, #main:not(.ios-set) > .sec-col {
+    background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  #main .cust-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  #main .cust-edit-btn { background: var(--accent-soft) !important; color: var(--accent) !important; border: 0 !important; border-radius: 7px !important; padding: 8px 12px; font-weight: 600; font-size: 14px; }
+  #main a.add-row.cust-link { justify-content: center; font-weight: 600; }
+  /* Kalkulation */
+  #main .calc-top-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  #main .calc-assign:not(:has(.calc-assign-col:not(:empty))) { display: none !important; }
+  #main .sheet-row { display: flex; gap: 8px; }
+  #main .sheet-row .sheet-btn { flex: 1 1 0; border-radius: 8px !important; background: #fff; border: 1px solid var(--tile-line); min-height: 44px; }
+  #main .sheet-row .sheet-btn.ok { border-color: var(--accent) !important; }
+  #main > .sheet-btn { border-radius: 10px !important; color: var(--link); font-weight: 600; }
+  #main .calc-panel .calc-panel-list, #main .calc-panel-list { padding: 14px !important; }
+  /* Auswertung: Namen dunkel, Zeiten rechtsbündig */
+  #main .kv-card .kv > span { color: var(--charcoal) !important; }
+  #main .kv-card .kv > b { color: var(--charcoal) !important; font-weight: 600; }
+  /* Einstellungen */
+  #main .lang-cur { background: var(--fill) !important; border: 0 !important; border-radius: 7px !important; padding: 7px 12px; font: inherit; font-weight: 600; color: var(--charcoal); }
+  #main .theme-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  #main .theme-sw { border-radius: 8px !important; justify-content: flex-start; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #main .theme-sw.on { border-color: var(--accent) !important; background: #fff !important; }
+  #main .sec-box { padding: 10px !important; display: flex; flex-direction: column; gap: 6px; }
+  #main .sec-chip { text-align: left; padding: 11px 14px !important; }
+  /* Startseite: Titel nicht unter dem Symbol */
+  .htile .ht-head { padding-right: 42px; min-width: 0; }
+  .htile .ht-head b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ht-bars i.on u { background: var(--accent) !important; }
+  /* Dialoge: Knöpfe einzeilig, gleich hoch */
+  .ui-dlg-btn, .sheet .sheet-btn { min-height: 46px; white-space: nowrap; border-radius: 9px !important; font-weight: 600; }
+  .ui-dlg-btn.ok { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+  /* Restaurierung: Titel wie auf allen Seiten */
+  #main[data-view=restore] > .sec:first-child h2, #main > .sec:first-child:not(:has(+ .card)) h2 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--ink, #1C1C1E); text-transform: none; margin: 6px 0 4px; }
+  #main .detail-head .dh-text h1, #main .loose-head .dh-text h1 { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+  #main .upload { background: var(--accent-soft) !important; border: 1px solid transparent !important; color: var(--accent) !important; border-radius: 7px !important; font-weight: 600; box-shadow: none !important; }
+  #main:not(.ios-set) .calc-top-bar .seg-btn:not(.calc-chip-save) { background: var(--fill) !important; border: 1px solid transparent !important; border-radius: 7px !important; color: var(--charcoal) !important; }
+  #main:not(.ios-set) .calc-top-bar .seg-btn.calc-chip-del { color: #D93A3A !important; }
+  #main:not(.ios-set) .calc-lines > .empty, #main:not(.ios-set) .card > .empty, #main:not(.ios-set) .calc-list > .empty { background: var(--fill) !important; border: 0 !important; border-radius: 8px !important; box-shadow: none !important; }
+  #main:not(.ios-set) > div:has(> .card) { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+  #main:not(.ios-set) > .seg > .seg-btn:not(.on), #main:not(.ios-set) > .calc-top-bar > .seg-btn:not(.calc-chip-save), #main:not(.ios-set) > .quick-row .quick-chip:not(.on) { background: #fff !important; border: 1px solid var(--tile-line) !important; }
+  .htile .ht-head { padding-right: 34px; }
+  .htile .ht-head b { font-size: 14px; letter-spacing: -.01em; }
+  #main:not(.ios-set) .calc-top-bar .seg-btn.calc-chip-save { background: var(--accent) !important; color: var(--accent-on, #fff) !important; border: 1px solid var(--accent) !important; border-radius: 7px !important; }
+  #main .detail-head .dh-text textarea.title-in.title-wrap { field-sizing: content; height: auto !important; min-height: 1.2em; max-height: 2.6em; }
 </style>
 </head>
 <body>
@@ -1928,11 +2037,11 @@ function appStart() {
   // Farbpalette für Projekte und Baugruppen: heller Hintergrund (bg) und kräftiger Punkt (dot)
   var PAL = [
     { bg: "#E6F0FF", dot: "#2F6FD6" },
-    { bg: "#E6F6EC", dot: "#2E8B57" },
+    { bg: "#F3F0E8", dot: "#8A7D5E" },
     { bg: "#FFF1E0", dot: "#D9822B" },
     { bg: "#F3E8FF", dot: "#8A4FD1" },
     { bg: "#FFE8EC", dot: "#D0485E" },
-    { bg: "#E2F5F5", dot: "#1F8A8A" },
+    { bg: "#EAF1FD", dot: "#4F86E8" },
     { bg: "#FFF8D9", dot: "#B89200" },
     { bg: "#EDEEF2", dot: "#5B6170" }
   ];
@@ -2343,7 +2452,7 @@ function appStart() {
     { view: "help", label: "Hilfe", short: "Hilfe" },
     { view: "settings", label: "Einstellungen", short: "Einstell." }
   ];
-  var THEMES = [["grau", "Grau-Weiß", "#1C1C1E"], ["violett", "Violett", "#6C5CE7"], ["blau", "Blau", "#0A84FF"], ["gruen", "Grün", "#2E9E55"], ["orange", "Orange", "#E8890C"], ["rot", "Rot", "#D93A3A"]];
+  var THEMES = [["kobalt", "Kobalt", "#2457D6"], ["blau", "Sky", "#4F86E8"], ["grau", "Charcoal", "#2A2B2E"], ["violett", "Violett", "#6C5CE7"], ["orange", "Orange", "#E8890C"], ["rot", "Rot", "#D93A3A"]];
   function themeNow() { var t = THEMES.filter(function (x) { return x[0] === prefs.theme; })[0]; return t || THEMES[0]; }
   function applyAccent() {
     var t = themeNow(), b = document.body, dark = b.classList.contains("dark"), grey = t[0] === "grau";
@@ -2354,7 +2463,7 @@ function appStart() {
     b.style.setProperty("--accent", acc);
     b.style.setProperty("--accent-on", grey && dark ? "#1C1C1E" : "#fff");
     b.style.setProperty("--accent-soft", "rgba(" + r + "," + g + "," + bl + "," + (grey ? ".10" : ".14") + ")");
-    b.style.setProperty("--link", grey ? (dark ? "#64A8FF" : "#0A84FF") : (dark ? acc : acc));
+    b.style.setProperty("--link", grey ? "#2457D6" : acc);
   }
   function themeSetHtml() {
     var cur = themeNow()[0];
@@ -2459,7 +2568,7 @@ function appStart() {
   }
   function homeTile(t, i, S) {
     var w = HW[t.id], body = "", act = "", cls = "";
-    var head = function (title, sub) { return '<div class="ht-head"><b>' + title + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>"; };
+    var head = function (title, sub) { return '<div class="ht-head"><b>' + String(title).replace(/\.$/, "") + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>"; };
     if (false) {
     } else if (t.id === "timer") {
       var r = st.running;
@@ -2659,6 +2768,8 @@ function appStart() {
     btn.className = "pm-btn"; btn.setAttribute("data-act", "pm-open"); btn.setAttribute("aria-label", "Optionen"); btn.title = "Anzeigen, sortieren, hinzufügen, bearbeiten";
     btn.innerHTML = MENU_ICO;
     if (dots) { dots.parentNode.replaceChild(btn, dots); btn.classList.add("pm-in-head"); return; }
+    var hh = main.querySelector(".detail-head h1, .loose-head h1");
+    if (hh) { hh.closest(".detail-head, .loose-head").appendChild(btn); btn.classList.add("pm-in-head"); return; }
     var hd = main.querySelector(".home-tools") || main.querySelector("h1");
     if (hd) { hd.classList.add("pm-host"); hd.appendChild(btn); return; }
     main.insertBefore(btn, main.firstChild);
@@ -3754,7 +3865,7 @@ function appStart() {
     });
     pmClose(); pageMenus(); renderSide();
     // Zeit und Anzahl in Ordnerkarten als kleine Chips wie auf der Startseite
-    document.querySelectorAll("#main .card .proj-sub.mono").forEach(function (el) {
+    document.querySelectorAll("#main .card .proj-sub.mono, #main .card .file-sub.mono").forEach(function (el) {
       var parts = el.textContent.split(" · ");
       if (parts.length < 2) return;
       el.className = "proj-chips";
