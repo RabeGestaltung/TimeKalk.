@@ -1,0 +1,50 @@
+# TimeKalk – Entwicklungsnotizen
+
+Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline“, damit jede neue Sitzung sie wiederfindet.
+
+## Wo der Code liegt
+
+- **Quelle (hier wird gearbeitet):** GitHub-Repository `RabeGestaltung/TimeCalc.`, Zweig `main`, Datei `index.html`.
+- **Spiegel in Claude:** Artifact „zeiterfassung-offline“ (Slug `48cb862b-317a-4631-8ceb-18a4cb3c12c7`, https://claude.ai/artifact/9zN8MxVeMznRFcXE8q6zQe). Hier läuft die App im Claude-Viewer und als Claude-Desktop-App.
+- **Nicht mehr pflegen:** Artifact „zeiterfassung-desktop“ (`94e88db2-4560-45cc-82a5-1552a8ea67f9`). Am 11.12.2026 war es identisch mit dem Spiegel.
+- `desktop.html` im Repository ist nur noch eine Weiterleitung auf `index.html`.
+
+## Arbeitsablauf
+
+1. Repository klonen und `index.html` bearbeiten.
+2. Mit Playwright in zwei Größen testen: Handy (390×844) und Desktop (1440×900).
+3. Commit auf `main` und pushen. Das Hosting liest `_headers`, also aktualisiert ein Push vermutlich die Web-App.
+4. **Artifact mitziehen:** `index.html` mit `publish_files` als `index.html` ins Artifact laden, `ENTWICKLUNG.md` ebenfalls. Vorher `list_files` aufrufen. Der Artifact-Server setzt beim Speichern eine Hülle um die Datei (`<!doctype html><html><head><meta charset=utf8>…<body>` vorne, `</body></html>` hinten). Liest man die Datei aus dem Artifact zurück, muss man diese Hülle vor dem Commit wieder entfernen.
+5. Die Änderung unten im Änderungsprotokoll eintragen.
+
+## Aufbau der App
+
+- **Eine Codebasis für Handy und Desktop.** Die Mobil-Ansicht ist der Standard. Ab 900 px Breite schaltet `@media (min-width: 900px)` (ca. Zeile 689) auf eine Desktop-Ansicht mit Menüleiste oben um. Der Knopf „Mehr“ (`#dtopMore`) öffnet dort dasselbe Seitenmenü wie auf dem Handy, darüber erreicht man Verbrauchsgegenstände, Aufmaß, Papierkorb und Hilfe. Weitere Anpassungen stehen in `@media (max-width: 640px/899px)`.
+- **Bereiche (Variable `view`):** timer (Zeiterfassung), projects, customers, calendar, photos, params (Keywords), consumables, aufmass, settings, trash, restore, help; dazu Kalkulation und Restaurierung.
+- **Speicherung:** lokal im Browser
+  - IndexedDB-Datenbank `zeitprotokoll` (Version 1)
+  - localStorage-Schlüssel: `zeit_mt`, `zeitsync_conf`, `zeitsync_dev`, `zeitsync_img`, `zeitsync_noimg`, `zeitsync_notice`, `zeitsync_probe`
+- **Cloud-Sync:** optional, über einen Cloudflare Worker (`https://timecalc.<name>.workers.dev`) mit R2-Speicher und Bearer-Schlüssel. Er wird in den Einstellungen eingetragen. Ohne Sync läuft die App vollständig offline.
+- **Als App installierbar:** `apple-mobile-web-app-capable`, Titel „TimeKalk“, Icons sind eingebettet.
+
+## Eigenheiten des Claude-Viewers (wichtig)
+
+- Der Viewer sperrt **Browserfenster**: `alert`, `confirm`, `prompt` und `window.print` tun dort nichts, `confirm` gibt sofort „Nein“ zurück. Deshalb **immer** `uiAlert(text)`, `uiConfirm(text, knopf, rot)` und `uiPrompt(text, wert)` verwenden. Alle drei liefern ein Promise.
+- **Downloads** nie selbst per `<a download>` auslösen, sondern immer über `saveFile(dateiname, blob)`. Das nutzt im Viewer die Freigabe `downloads` und sonst einen normalen Link. Erlaubte Endungen sind u. a. json, csv, html, pdf, txt.
+- **Drucken** läuft über `printOffer()`: In der installierten Desktop-App öffnet es den Druckdialog. Im Viewer wird das Angebot als HTML-Datei gespeichert, die man dann öffnet und druckt.
+- **Popups/neue Fenster** (`target="_blank"`, `window.open`) sind im Viewer gesperrt. Davon betroffen ist der Knopf „In Google Maps suchen“ beim Kunden. In der installierten Desktop-App öffnen Links, die man selbst anklickt.
+- **Freigaben (Capabilities):** `downloads`, `desktop`. Neue Freigaben zuerst mit `declare_capabilities` setzen, dann den Code veröffentlichen, der sie nutzt.
+- **Desktop-App:** In den Einstellungen unter „Daten“ erscheint in der Claude-Desktop-App der Punkt „Als Desktop-App installieren“ bzw. „Desktop-App öffnen“. Im installierten Fenster setzt die App das TimeKalk-Symbol (aus `apple-touch-icon`).
+
+## Regeln
+
+- Mobil zuerst: Jede Änderung muss auf dem Handy funktionieren. Danach auf dem Desktop prüfen.
+- Eingabefelder mindestens 16 px groß, sonst zoomt iOS beim Antippen.
+- Dunkelmodus (`body.dark`) bei neuen Elementen mitdenken.
+- Bedienoberfläche auf Deutsch.
+
+## Änderungsprotokoll
+
+- 2026-12-11: Arbeitsgrundlage eingerichtet. Hauptversion festgelegt, diese Notizen angelegt. Am Code wurde nichts geändert.
+- 2026-12-11: Desktop zuverlässig gemacht. Neuer Knopf „Mehr“ in der oberen Leiste, weil Aufmaß, Papierkorb und Hilfe dort sonst nicht erreichbar waren. Eigene Hinweis-, Rückfrage- und Eingabefenster ersetzen die im Viewer gesperrten Browserfenster (14 Hinweise, Kunde löschen, Adresse hinzufügen, Werteingabe). Downloads (Sicherung, Tagessicherung, Auswertung) laufen jetzt über die Freigabe. Drucken des Angebots funktioniert in der Desktop-App, im Viewer wird es als Datei gespeichert. Neuer Punkt „Als Desktop-App installieren“ in den Einstellungen.
+- 2026-12-11: GitHub-Repository aufgeräumt und auf den Stand des Artifacts gebracht. `README.md` enthielt nur eine alte, fremde HTML-Seite und ist jetzt eine kurze Beschreibung. `desktop.html` war eine Kopie und leitet jetzt nur noch weiter. Diese Notizen sind dazugekommen. Ab jetzt ist das Repository die Quelle.
