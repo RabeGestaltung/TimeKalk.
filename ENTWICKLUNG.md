@@ -81,3 +81,21 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Knöpfe in Kacheln:** Chips, Segmente und Hinzufügen-Knöpfe sind grau oder getönt statt umrandet. Kundenkopf, Kalkulationsleiste, Sprachauswahl, Farbkonzept und Reihenfolge-Chips sind vereinheitlicht.
   - **Startseite:** Kachel-Titel ohne Punkt, damit „Zeiterfassung“ nicht mit dem Symbol kollidiert.
   - Alle Regeln stehen im CSS-Block „Runde 5“ am Ende von `<style>`.
+- 2026-12-11: Radien überall kleiner. Neue Variablen: `--r-tile` 8px für Kacheln, Dialoge und Leisten, `--r-ctl` 6px für Felder und Knöpfe, `--r-chip` 4px für Chips. Die Regeln stehen im CSS-Block „Runde 6“.
+  - **Datei-Kacheln:** Arbeitsschritte sind wieder einzelne weiße Kacheln wie auf der Startseite.
+  - **Optionen-Knopf:** Auf Projekt-, Baugruppen- und Einzelarbeitsschritt-Seiten steht der Knopf neben der Titelkachel. `pageMenus()` verpackt beides dafür in `.ph-row`. Auf der Zeitseite steht der Knopf „Felder ein-/ausblenden“ im gleichen Stil neben dem Titel (`qtPlace()`/`qtHome()`). Im Bearbeiten-Fenster bleibt er an seinem Platz.
+  - **Zeiterfassung nur am Handy:**
+    - `renderMain()` leitet `view "timer"` am Desktop auf Home um.
+    - Die Seitenleiste hat keinen Punkt „Zeiterfassung“ mehr. Ihre Statuskarte zeigt nur noch an, dass am Handy erfasst wird.
+    - Die Kachel Zeiterfassung und der Start-Knopf unten sind am Desktop ausgeblendet.
+    - „Arbeitsschritt hinzufügen“ meldet am Desktop, dass am Handy erfasst wird.
+  - **Lineal-Feld für Stückzahl und Parameter** (nach den Bildern des Inhabers):
+    - Teilstriche mit einem Teilstrich je Wert (`QW` = 22 px), die Mittelmarke, links „Stk.“ und rechts der Wert (`.qr-val`; antippen erlaubt die Eingabe).
+    - Wischen, mit der Maus ziehen und an eine Stelle tippen ändern den Wert.
+    - `rulerDecorate()` ergänzt Beschriftung und Wert automatisch, ausgelöst durch einen MutationObserver und das Scroll-Ereignis.
+    - Die Stückzahl kann 0 sein; vorher wurde beim Speichern auf mindestens 1 gesetzt. Standard bleibt 1.
+    - Die Stückzahl steht jetzt in voller Breite über den Bildern.
+  - **Fortschrittsleiste beim Verbinden und Synchronisieren:**
+    - Die Schritte sind Zugang, Verbindung, Abgleich, Bilder, Fertig.
+    - Sie stehen in `syncSteps()`/`syncWithSteps()`; `syncNow()` meldet den Fortschritt über `syncProg()`.
+    - Erscheint im Verbindungsfenster und unter Einstellungen › Sicherung und Geräte. Fehler werden rot am betroffenen Schritt angezeigt.
