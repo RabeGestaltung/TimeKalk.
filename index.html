@@ -1205,7 +1205,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .sheet { border-radius: 28px 28px 0 0; }
   .ui-dlg, .modal { border-radius: 24px !important; }
   /* Eingabefelder: grau gefüllt wie bei iOS */
-  body:not(.dark) #main .card input[type=text], body:not(.dark) #main .card input[type=number], body:not(.dark) #main .card input[type=search], body:not(.dark) #main .card input:not([type]), body:not(.dark) #main .card textarea, body:not(.dark) #main .card select, body:not(.dark) #main .card .proc-btn, body:not(.dark) .draft-host .proc-btn { background-color: #F2F2F7 !important; border-color: transparent !important; border-radius: 12px !important; }
+  body:not(.dark) #main .card input[type=text], body:not(.dark) #main .card input[type=number], body:not(.dark) #main .card input[type=search], body:not(.dark) #main .card input[type=date], body:not(.dark) #main .card input:not([type]), body:not(.dark) #main .card textarea, body:not(.dark) #main .card select, body:not(.dark) #main .card .proc-btn, body:not(.dark) .draft-host .proc-btn { background-color: #F2F2F7 !important; border-color: transparent !important; border-radius: 12px !important; }
   body:not(.dark) #main .card input:focus, body:not(.dark) #main .card textarea:focus, body:not(.dark) #main .card select:focus { background-color: #fff !important; border-color: #0A84FF !important; box-shadow: 0 0 0 3px rgba(10,132,255,.18) !important; outline: none; }
   /* Topbar: Glas-Effekt, Zahnrad links, Suche rechts */
   .topbar { background: rgba(242,242,247,.78) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
@@ -1367,6 +1367,117 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   body.dark .htile, body.dark .home-btn { background: #3a3a38; }
   body.dark .ht-chips span, body.dark .ht-goal, body.dark .ht-row, body.dark .ht-ico { background: #4a4a48; }
   body.dark .ht-running { background: #F2F2F7; }
+  /* ===== Runde 3: Leiste wie Bild 3, Farbkonzept, Lineal, Status, Ordner ===== */
+  body { --accent: #1C1C1E; --accent-on: #fff; --accent-soft: rgba(28,28,30,.10); --link: #0A84FF; }
+  #main .back, #main .add-row, #main .inline-link, #main .link-btn { color: var(--link) !important; }
+  /* Handy-Leiste: dunkle Kapsel, aktiver Bereich als weiße Pille mit Text */
+  .mbar.mbar2 { height: 70px; padding: 0 7px; gap: 2px; border-radius: 35px; background: #1C1C1E; border: 0; box-shadow: 0 14px 34px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.08); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mbar2 .mb-it { flex: 0 0 auto; width: 52px; height: 56px; flex-direction: row; gap: 8px; color: rgba(255,255,255,.78); border-radius: 28px; transition: background .25s, width .25s, color .2s; }
+  .mbar2 .mb-it .mb-ico { width: auto; height: auto; background: none !important; }
+  .mbar2 .mb-it .mb-lb { display: none; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  .mbar2 .mb-it.on { flex: 1 1 auto; width: auto; padding: 0 16px 0 14px; background: #fff; color: #1C1C1E; }
+  .mbar2 .mb-it.on .mb-lb { display: inline; }
+  .mbar2 .mb-it.on .mb-ico { color: var(--accent); }
+  .theme-grau .mbar2 .mb-it.on .mb-ico { color: #1C1C1E; }
+  .mbar2 .mb-it:not(.on) { flex: 1 1 0; }
+  .mbar2 .mb-c { flex: 0 0 auto; margin: 0 4px; position: relative; }
+  .mbar2 .mb-c .mb-lb { display: none; }
+  .mbar2 .mb-c #barTime { display: block; position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: #fff; color: #1C1C1E; font-size: 14px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+  .mbar2 .mb-c #barTime::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -5px; border: 5px solid transparent; border-top-color: #fff; }
+  .mbar2 .mb-main { width: 56px; height: 56px; box-shadow: none; background: var(--accent); color: var(--accent-on); }
+  .theme-grau .mbar2 .mb-main.go { background: #fff; color: #1C1C1E; }
+  .mbar2 .mb-main svg { width: 26px; height: 26px; }
+  .mbar2 .mb-main.go.run { animation: mbPulse2 1.8s ease-out infinite; }
+  @keyframes mbPulse2 { 0% { box-shadow: 0 0 0 0 rgba(225,6,0,.6); } 100% { box-shadow: 0 0 0 12px rgba(225,6,0,0); } }
+  body.dark .mbar.mbar2 { background: #F2F2F7 !important; }
+  body.dark .mbar2 .mb-it { color: rgba(28,28,30,.7); }
+  body.dark .mbar2 .mb-it.on { background: #1C1C1E; color: #fff; }
+  body.dark.theme-grau .mbar2 .mb-it.on .mb-ico { color: #fff; }
+  body.dark.theme-grau .mbar2 .mb-main.go { background: #1C1C1E; color: #fff; }
+  .mbar-prev .mbar2 .mb-main { width: 56px; height: 56px; }
+  /* Desktop: obere Leiste als dunkle Kapsel wie Bild 3 */
+  @media (min-width: 900px) {
+    .dtop { background: #1C1C1E !important; padding: 5px !important; gap: 2px !important; overflow: visible !important; }
+    .dtop-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 11px !important; border-radius: 999px; color: rgba(255,255,255,.78) !important; font-size: 14px !important; transition: background .2s, color .2s; }
+    .dtop-btn .dt-ico { display: flex; } .dtop-btn .dt-ico svg { width: 21px; height: 21px; }
+    .dtop-btn .dt-lb { display: none; }
+    .dtop-btn:hover { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+    .dtop-btn.on { background: #fff !important; color: #1C1C1E !important; padding: 0 16px 0 13px !important; box-shadow: none !important; font-weight: 600; }
+    .dtop-btn.on .dt-lb { display: inline; }
+    .dtop-btn.on .dt-ico { color: var(--accent); }
+    .theme-grau .dtop-btn.on .dt-ico { color: #1C1C1E; }
+    .dtop-gear, .topbar .sbox .s-btn { background: #1C1C1E !important; color: #fff !important; width: 50px !important; height: 50px !important; box-shadow: 0 6px 16px rgba(0,0,0,.18) !important; }
+    .topbar .sbox { height: 50px !important; border-radius: 25px !important; }
+    .topbar .sbox.open { background: #1C1C1E !important; } .topbar .sbox.open input { color: #fff; }
+    body.dark .dtop { background: #F2F2F7 !important; }
+    body.dark .dtop-btn { color: rgba(28,28,30,.7) !important; }
+    body.dark .dtop-btn:hover { background: rgba(0,0,0,.08) !important; color: #1C1C1E !important; }
+    body.dark .dtop-btn.on { background: #1C1C1E !important; color: #fff !important; }
+    body.dark .dtop-gear, body.dark .topbar .sbox .s-btn { background: #F2F2F7 !important; color: #1C1C1E !important; }
+  }
+  /* Farbkonzept-Auswahl */
+  .theme-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .theme-sw { display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 14px; border: 2px solid transparent; background: #F2F2F7; font: inherit; font-size: 14px; font-weight: 600; color: inherit; cursor: pointer; }
+  .theme-sw.on { border-color: var(--accent); background: #fff; }
+  .theme-dot { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+  body.dark .theme-sw { background: #3a3a38; } body.dark .theme-sw.on { background: #4a4a48; }
+  @media (min-width: 900px) { .theme-row { grid-template-columns: repeat(6, 1fr); } }
+  /* Akzentfarbe an Startseite und Auswahl */
+  .ht-bars i.on u { background: var(--accent); }
+  .home-btn.dark { background: var(--accent); color: var(--accent-on); }
+  .more-sheet .more-tile.on .more-ico { background: var(--accent); color: var(--accent-on); }
+  .ht-running { background: var(--accent); color: var(--accent-on); }
+  .ht-running .ht-head span { color: inherit; opacity: .8; }
+  .ht-running .ht-ico { background: rgba(255,255,255,.18); color: inherit; }
+  .ht-ico.run { animation: mbPulse2 1.8s ease-out infinite; }
+  body:not(.dark) #main .card input:focus, body:not(.dark) #main .card textarea:focus, body:not(.dark) #main .card select:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft) !important; }
+  .theme-sw:focus-visible, .mb-it:focus-visible, .dtop-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  /* Stückzahl als Lineal (Bild 1) */
+  .qty-wheel-wrap, .draft-host .qty-wheel-wrap, .kp-box .qty-wheel-wrap, .draft-host .m-body > .field[data-f="images"] .qty-wheel-wrap, .draft-host .img-col-r .qty-wheel-wrap { height: 62px !important; }
+  .qty-wheel, .draft-host .qty-wheel, .kp-box .qty-wheel, .draft-host .m-body > .field[data-f="images"] .qty-wheel, .draft-host .img-col-r .qty-wheel { height: 62px !important; border: 0 !important; background: transparent !important; border-radius: 0 !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  .qty-wheel .qi, .draft-host .qty-wheel .qi, .kp-box .qty-wheel .qi, .draft-host .m-body > .field[data-f="images"] .qty-wheel .qi, .draft-host .img-col-r .qty-wheel .qi { height: 62px !important; line-height: 1 !important; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 4px; box-sizing: border-box; border: 0 !important; background: transparent !important; font-family: inherit !important; font-size: 13px !important; font-weight: 600; color: #AEAEB2 !important; font-variant-numeric: tabular-nums; }
+  .qty-wheel .qi::after { content: ""; display: block; width: 2px; height: 18px; margin-top: auto; margin-bottom: 4px; border-radius: 2px; background: var(--accent); opacity: .28; }
+  .qty-wheel .qi.on { color: var(--ink) !important; font-size: 18px !important; font-weight: 700; padding-top: 1px; }
+  .qty-wheel .qi.on::after { width: 4px; height: 26px; opacity: 1; }
+  .qty-lens, .draft-host .qty-lens, .kp-box .qty-lens, .draft-host .m-body > .field[data-f="images"] .qty-lens, .draft-host .img-col-r .qty-lens { height: 62px !important; background: transparent !important; border: 0 !important; display: flex; flex-direction: column; align-items: center; }
+  .qty-wheel-wrap .qty-lens::after { content: ""; position: absolute; top: 25px; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top: 6px solid var(--accent); }
+  /* Status-Chips (Bild 2) */
+  .st-chip { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; padding: 3px 9px 3px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; vertical-align: middle; }
+  .st-chip svg, .st-btn svg { flex-shrink: 0; }
+  .st-offen { color: #636366; background: #EDEDF0; } .st-arbeit { color: #C46A00; background: #FDEBD3; }
+  .st-fertig { color: #2559C7; background: #E0E9FB; } .st-geliefert { color: #1F8A47; background: #DDF3E4; }
+  #main .seg-btn.st-btn { display: inline-flex !important; align-items: center; gap: 6px; border: 0 !important; background: #F2F2F7 !important; color: #3A3A3C !important; }
+  #main .seg-btn.st-btn.on.st-offen { background: #EDEDF0 !important; color: #3A3A3C !important; box-shadow: inset 0 0 0 1.5px #8E8E93; }
+  #main .seg-btn.st-btn.on.st-arbeit { background: #FDEBD3 !important; color: #C46A00 !important; }
+  #main .seg-btn.st-btn.on.st-fertig { background: #E0E9FB !important; color: #2559C7 !important; }
+  #main .seg-btn.st-btn.on.st-geliefert { background: #DDF3E4 !important; color: #1F8A47 !important; }
+  body.dark .st-chip, body.dark #main .seg-btn.st-btn { filter: brightness(.9); }
+  /* Ordner und Karten wie die Kacheln der Startseite */
+  #main .card.proj { border-radius: 24px !important; padding: 14px 16px !important; gap: 14px; }
+  #main .card.proj .proj-icon { width: 54px; height: 54px; border-radius: 17px; flex-shrink: 0; }
+  #main .card.proj .proj-name { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+  .proj-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 2px; }
+  .proj-chips span { font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; background: #F2F2F7; color: #3A3A3C; font-variant-numeric: tabular-nums; }
+  body.dark .proj-chips span { background: #3a3a38; color: #fff; }
+  #main .card.proj .chev { width: 30px; height: 30px; border-radius: 50%; background: #F2F2F7; display: flex; align-items: center; justify-content: center; color: #8E8E93; flex-shrink: 0; }
+  body.dark #main .card.proj .chev { background: #3a3a38; }
+  #main.ios-set .card.proj .chev { background: transparent; }
+  .swipe .swipe-main, .swipe .swipe-del { border-radius: 24px !important; }
+  .swipe { border-radius: 24px; overflow: hidden; }
+  #main .add-row:not(.card .add-row), #main .empty:not(.card .empty) { border: 0 !important; border-radius: 20px !important; background: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.045) !important; }
+  body.dark #main > .add-row { background: #30302e !important; box-shadow: none !important; }
+  #main .sort-btn, #main [data-act="sort-open"], #main .icon-round { border: 0 !important; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.06) !important; }
+
+  .mbar2 .mb-main.start, .mbar2 .mb-main.resume { background: linear-gradient(180deg, #3DD068, #28A745); color: #fff; }
+  .mbar2 .mb-main.pause { background: linear-gradient(180deg, #FFC23D, #F2A516); color: #1C1C1E; }
+  .mbar2 .mb-main.save { background: linear-gradient(180deg, #3D95F5, #1E6FD0); color: #fff; }
+  .htile:has(> .ht-ico) .ht-head { padding-right: 46px; } .htile.ht-short .ht-head { padding-right: 0; }
+  .htile .ht-mid.mono { padding-right: 0 !important; white-space: nowrap; }
+  .mbar2 .mb-c #barTime { white-space: nowrap; }
+  .htile.w1 .ht-head b { font-size: 14px; }
+
+  #main .card .empty { border: 0 !important; background: #F2F2F7 !important; border-radius: 16px !important; }
+  #main .empty { border-radius: 20px !important; }
 </style>
 </head>
 <body>
@@ -2096,6 +2207,25 @@ function appStart() {
     { view: "help", label: "Hilfe", short: "Hilfe" },
     { view: "settings", label: "Einstellungen", short: "Einstell." }
   ];
+  var THEMES = [["grau", "Grau-Weiß", "#1C1C1E"], ["violett", "Violett", "#6C5CE7"], ["blau", "Blau", "#0A84FF"], ["gruen", "Grün", "#2E9E55"], ["orange", "Orange", "#E8890C"], ["rot", "Rot", "#D93A3A"]];
+  function themeNow() { var t = THEMES.filter(function (x) { return x[0] === prefs.theme; })[0]; return t || THEMES[0]; }
+  function applyAccent() {
+    var t = themeNow(), b = document.body, dark = b.classList.contains("dark"), grey = t[0] === "grau";
+    THEMES.forEach(function (x) { b.classList.remove("theme-" + x[0]); });
+    b.classList.add("theme-" + t[0]);
+    var acc = grey && dark ? "#F2F2F7" : t[2];
+    var r = parseInt(acc.slice(1, 3), 16), g = parseInt(acc.slice(3, 5), 16), bl = parseInt(acc.slice(5, 7), 16);
+    b.style.setProperty("--accent", acc);
+    b.style.setProperty("--accent-on", grey && dark ? "#1C1C1E" : "#fff");
+    b.style.setProperty("--accent-soft", "rgba(" + r + "," + g + "," + bl + "," + (grey ? ".10" : ".14") + ")");
+    b.style.setProperty("--link", grey ? (dark ? "#64A8FF" : "#0A84FF") : (dark ? acc : acc));
+  }
+  function themeSetHtml() {
+    var cur = themeNow()[0];
+    return '<div class="sec"><h2>Farbkonzept</h2></div><div class="card pref-card theme-card"><div class="theme-row">' + THEMES.map(function (t) {
+      return '<button class="theme-sw' + (t[0] === cur ? " on" : "") + '" data-act="set-theme" data-val="' + t[0] + '"><span class="theme-dot" style="background:' + t[2] + '"></span><span>' + t[1] + "</span></button>";
+    }).join("") + '</div><p class="kw-meta">Die Farbe gilt für Knöpfe, Auswahl, Lineal und Diagramme.</p></div>';
+  }
   var MBAR_DEFAULT = ["home", "projects", "customers"];
   function areaOf(v) { return AREAS.filter(function (a) { return a.view === v; })[0] || AREAS[0]; }
   function areaIco(v) {
@@ -2118,7 +2248,7 @@ function appStart() {
     var sl = mbarSlots();
     var main = ["timer", sl[0], sl[1], sl[2], "settings"];
     var moreOn = main.indexOf(st.view) < 0;
-    return '<div class="mbar">' + mbarItem(sl[0]) + mbarItem(sl[1]) +
+    return '<div class="mbar mbar2">' + mbarItem(sl[0]) + mbarItem(sl[1]) +
       '<div class="mb-c" id="mbC"></div>' + mbarItem(sl[2]) +
       '<button class="mb-it' + (moreOn ? " on" : "") + '" data-act="mb-more" aria-label="Alle Bereiche"><span class="mb-ico">' + MORE_ICO + '</span><span class="mb-lb">Mehr</span></button></div>';
   }
@@ -2159,9 +2289,8 @@ function appStart() {
 
   // ---------- Startseite (Home) mit Kacheln ----------
   // Kacheln liegen in prefs.home als [{id, w}] (w: 1 = klein, 2 = breit). Bearbeiten: lange drücken oder „Bearbeiten“.
-  var HOME_DEFAULT = [{ id: "today", w: 2 }, { id: "timer", w: 1 }, { id: "week", w: 1 }, { id: "recent", w: 2 }, { id: "projects", w: 1 }, { id: "customers", w: 1 }];
+  var HOME_DEFAULT = [{ id: "timer", w: 1 }, { id: "week", w: 1 }, { id: "recent", w: 2 }, { id: "projects", w: 1 }, { id: "customers", w: 1 }];
   var HW = {
-    today: { name: "Heute", sizes: [2] },
     timer: { name: "Zeiterfassung", sizes: [1, 2] },
     week: { name: "Diese Woche", sizes: [1, 2] },
     recent: { name: "Zuletzt erfasst", sizes: [2] },
@@ -2195,19 +2324,13 @@ function appStart() {
   function homeTile(t, i, S) {
     var w = HW[t.id], body = "", act = "", cls = "";
     var head = function (title, sub) { return '<div class="ht-head"><b>' + title + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>"; };
-    if (t.id === "today") {
-      var goal = 8 * 3600, pct = Math.min(100, Math.round(S.today / goal * 100));
-      body = head("Heute.", new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })) +
-        '<div class="ht-big">' + hm(S.today) + '<small>Std.</small></div>' +
-        '<div class="ht-chips"><span>' + S.todayN + " Arbeitsschritte</span><span>" + S.todayP + " Projekte</span></div>" +
-        '<div class="ht-goal"><div class="ht-goal-fill" style="width:' + Math.max(pct, 4) + '%"><b>Tagesziel</b><span>' + pct + ' %</span></div><em>8 Std.</em></div>';
-      act = ' data-act="nav" data-view="calendar"';
+    if (false) {
     } else if (t.id === "timer") {
       var r = st.running;
       body = head("Zeiterfassung.", r ? (r.pauseStart ? "Pausiert" : "Läuft") : "Bereit") +
         (r ? '<div class="ht-mid mono" id="homeRun">' + hms(elapsedOf(r)) + "</div>" : '<div class="ht-mid">' + (st.startPrj ? esc(st.startPrj) : "Neuer Arbeitsschritt") + "</div>") +
-        '<span class="ht-play' + (r ? " run" : "") + '">' + (r ? WATCH_ICO : PLAY_BTN) + "</span>";
-      act = r ? ' data-act="nav" data-view="timer"' : ' data-act="home-start"';
+        '<span class="ht-ico' + (r ? " run" : "") + '">' + WATCH_ICO + "</span>";
+      act = ' data-act="nav" data-view="timer"';
       cls = r ? " ht-running" : "";
     } else if (t.id === "week") {
       var mx = Math.max.apply(null, S.week.concat([3600]));
@@ -2260,7 +2383,7 @@ function appStart() {
     var free = Object.keys(HW).filter(function (k) { return have.indexOf(k) < 0; });
     $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Kachel hinzufügen</div>' +
       (free.length ? '<div class="more-grid">' + free.map(function (k) {
-        var v = HW[k].go || (k === "calc" ? "calendar" : k === "today" || k === "week" || k === "recent" ? "projects" : k === "sync" ? "restore" : k);
+        var v = HW[k].go || (k === "calc" ? "calendar" : k === "week" || k === "recent" ? "projects" : k === "sync" ? "restore" : k);
         return '<button class="more-tile" data-act="home-add-one" data-id="' + k + '"><span class="more-ico">' + areaIco(v) + "</span><span>" + HW[k].name + "</span></button>";
       }).join("") + "</div>" : '<p class="kw-meta">Alle Kacheln sind schon auf der Startseite.</p>') +
       '<button class="sheet-btn" data-act="sheet-close">Schließen</button>';
@@ -2674,7 +2797,7 @@ function appStart() {
   function projCard(p) {
     var c = colorFor(p.name), m = PMETA[p.name] || {};
     var when = p.last ? "Zuletzt: " + fmtWhen(p.last) : "Noch keine Zeit erfasst";
-    var badges = (m.pin ? '<span class="badge">Angepinnt</span>' : "") + (m.fav ? '<span class="badge">Favorit</span>' : "") + (m.status ? '<span class="badge">' + esc(statusLabel(m.status)) + "</span>" : "");
+    var badges = (m.pin ? '<span class="badge">Angepinnt</span>' : "") + (m.fav ? '<span class="badge">Favorit</span>' : "") + (m.status ? statusChip(m.status) : "");
     var cust = customerNameOfProject(p.name);
     return '<button class="card proj" data-dk="' + esc(p.name) + '" data-act="open-project" data-id="' + esc(p.name) + '">' +
       iconBox("p", p.name, c.bg, c.dot, 26) +
@@ -2811,11 +2934,18 @@ function appStart() {
   // ---------- Projektstatus, Liefertermin, Materialliste, Kontakt-Schnellzugriff ----------
   var PSTATUS = [["offen", "Offen"], ["arbeit", "In Arbeit"], ["fertig", "Fertig"], ["geliefert", "Geliefert"]];
   function pmSet(name, patch) { PMETA[name] = Object.assign({}, PMETA[name] || {}, patch); save(K_PMETA, PMETA); }
+  var STATUS_ICO = {
+    offen: '<svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.4 2"/></svg>',
+    arbeit: '<svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor"/></svg>',
+    fertig: '<svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.6V8h4.4A4.4 4.4 0 1 1 8 3.6z" fill="currentColor"/></svg>',
+    geliefert: '<svg viewBox="0 0 16 16" width="14" height="14"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  function statusChip(v) { return '<span class="st-chip st-' + v + '">' + (STATUS_ICO[v] || "") + esc(statusLabel(v)) + "</span>"; }
   function statusLabel(v) { var f = PSTATUS.filter(function (x) { return x[0] === v; })[0]; return f ? f[1] : ""; }
   function projStatusHtml(name) {
     var m = PMETA[name] || {}, cur = m.status || "";
     var chips = PSTATUS.map(function (x) {
-      return '<button class="seg-btn' + (cur === x[0] ? " on" : "") + '" data-act="pm-status" data-id="' + esc(name) + '" data-val="' + x[0] + '">' + x[1] + "</button>";
+      return '<button class="seg-btn st-btn st-' + x[0] + (cur === x[0] ? " on" : "") + '" data-act="pm-status" data-id="' + esc(name) + '" data-val="' + x[0] + '">' + STATUS_ICO[x[0]] + x[1] + "</button>";
     }).join("");
     return '<div class="sec"><h2>Status und Liefertermin</h2></div>' +
       '<div class="card pref-card"><div class="seg chip-row">' + chips + "</div>" +
@@ -3311,6 +3441,20 @@ function appStart() {
       return '<button class="nav-opt' + (n.view === st.view ? " on" : "") + '" data-act="nav" data-view="' + n.view + '"><span class="nav-ico">' + n.icon + "</span><span>" + n.label + "</span></button>";
     }).join("") + "</div>" : "";
     $("bottombar").innerHTML = (isMob() ? mbarHtml() : "") + '<div class="pill actions" id="actions"></div>';
+    applyAccent();
+    document.querySelectorAll(".dtop-btn").forEach(function (b) {
+      if (b.getAttribute("data-ico")) return;
+      var v = b.getAttribute("data-view"), lb = b.textContent.trim();
+      b.setAttribute("data-ico", "1"); b.title = lb;
+      b.innerHTML = '<span class="dt-ico">' + areaIco(v) + '</span><span class="dt-lb">' + lb + "</span>";
+    });
+    // Zeit und Anzahl in Ordnerkarten als kleine Chips wie auf der Startseite
+    document.querySelectorAll("#main .card .proj-sub.mono").forEach(function (el) {
+      var parts = el.textContent.split(" · ");
+      if (parts.length < 2) return;
+      el.className = "proj-chips";
+      el.innerHTML = parts.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("");
+    });
     document.body.classList.toggle("has-mbar", isMob());
     document.querySelectorAll(".dtop-btn, .drawer-item").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-view") === st.view); });
     renderCtrl();
@@ -4098,7 +4242,6 @@ function appStart() {
     "home-reset": function () { delete prefs.home; save(K_PREFS, prefs); renderMain(); },
     "hs-up": function (t) { var l = homeList(), i = +t.getAttribute("data-i"); if (i > 0) { var x = l[i]; l[i] = l[i - 1]; l[i - 1] = x; homeSave(l); } renderMain(); },
     "hs-down": function (t) { var l = homeList(), i = +t.getAttribute("data-i"); if (i < l.length - 1) { var x = l[i]; l[i] = l[i + 1]; l[i + 1] = x; homeSave(l); } renderMain(); },
-    "home-start": function () { st.view = "timer"; st.detail = null; st.group = null; renderMain(); startTimer(); },
     "mbar-reset": function () { delete prefs.mbar; save(K_PREFS, prefs); renderMain(); },
     "drawer-close": function () { setDrawer(false); },
     "help-go": function (t) {
@@ -4572,6 +4715,7 @@ function appStart() {
       save("zeit_costs", c);
       renderMain();
     },
+    "set-theme": function (t) { prefs.theme = t.getAttribute("data-val"); save(K_PREFS, prefs); renderMain(); },
     "set-lang": function (t) { prefs.lang = t.getAttribute("data-val"); st.langOpen = false; save(K_PREFS, prefs); renderMain(); },
     "settings-back": function () {
       if (st.settingsPanel) { st.settingsPanel = null; }
@@ -6348,6 +6492,7 @@ function appStart() {
         '<div class="pref-row pref-stack"><span>' + (en ? "Language" : "Sprache") + "</span>" +
           '<button class="lang-cur" data-act="lang-open">' + names[lang] + ' <span class="lang-caret">' + (st.langOpen ? "▴" : "▾") + "</span></button>" + dd + "</div>" +
       "</div>" +
+      themeSetHtml() +
       '<div class="sec"><h2>Standardwerte</h2></div>' +
       '<div class="card pref-card"><div class="pref-row cost-preset"><span>MwSt Standard</span><div class="cost-in-wrap"><input type="text" inputmode="decimal" id="vatIn" class="text-input cost-in" value="' + esc(String(prefVat()).replace(".", ",")) + '"><small>%</small></div></div></div>' +
       '<button class="add-row" data-act="vat-save">MwSt speichern</button>' +
@@ -6373,10 +6518,10 @@ function appStart() {
       body: ["TimeKalk erfasst Arbeitszeiten, Bilder und Material in der Werkstatt. Alles liegt auf dem Gerät und funktioniert ohne Internet."],
       see: ["sync"], open: null },
     { id: "menu", area: "Erste Schritte", title: "Menü und Navigation", kw: "menü leiste hauptleiste mehr bereiche navigation zahnrad",
-      body: ["Am Handy führt die Leiste unten zu den Bereichen. In der Mitte liegt die Zeiterfassung: Auf der Zeitseite startet der Knopf die Zeit, sonst bringt er dich dorthin. „Mehr“ zeigt alle Bereiche. Welche Symbole in der Leiste stehen, stellst du unter Einstellungen › Hauptleiste ein.", "Am Computer stehen alle Bereiche oben in der Leiste. Das Zahnrad oben links öffnet die Einstellungen."],
+      body: ["Am Handy führt die Leiste unten zu den Bereichen. In der Mitte liegt der runde Zeit-Knopf: Auf der Zeitseite startet er die Zeit (Play), sonst bringt er dich dorthin. Der aktive Bereich steht als weiße Fläche mit Namen in der Leiste. „Mehr“ zeigt alle Bereiche. Welche Symbole in der Leiste stehen, stellst du unter Einstellungen › Hauptleiste ein.", "Am Computer stehen alle Bereiche als Symbole oben in der dunklen Leiste, der aktive mit Namen. Das Zahnrad oben links öffnet die Einstellungen. Das Farbkonzept stellst du unter Einstellungen › Allgemein ein."],
       see: ["settings"], open: null },
     { id: "home", area: "Erste Schritte", title: "Startseite (Home)", kw: "home start startseite kacheln widget verschieben bearbeiten",
-      body: ["Die Startseite zeigt Kacheln: heutige Zeit mit Tagesziel, Zeiterfassung mit Start-Knopf, die Woche, zuletzt erfasste Arbeitsschritte und mehr. Ein Tipp auf eine Kachel öffnet den Bereich.", "Lange auf eine Kachel drücken oder „Bearbeiten“ tippen: Die Kacheln wackeln. Dann ziehen zum Verschieben, „−“ zum Entfernen, das Rechteck ändert die Größe und „+ Kachel“ fügt neue hinzu. „Fertig“ beendet das Bearbeiten. Dasselbe geht unter Einstellungen › Startseite."],
+      body: ["Die Startseite zeigt Kacheln: Zeiterfassung (zeigt, ob gerade eine Zeit läuft), die Woche, zuletzt erfasste Arbeitsschritte und mehr. Ein Tipp auf eine Kachel öffnet den Bereich.", "Lange auf eine Kachel drücken oder „Bearbeiten“ tippen: Die Kacheln wackeln. Dann ziehen zum Verschieben, „−“ zum Entfernen, das Rechteck ändert die Größe und „+ Kachel“ fügt neue hinzu. „Fertig“ beendet das Bearbeiten. Dasselbe geht unter Einstellungen › Startseite."],
       see: ["menu"], open: null },
     { id: "search", area: "Erste Schritte", title: "Suche", kw: "suche lupe finden tippfehler",
       body: ["Die Lupe oben findet auf jeder Seite Projekte, Kunden, Arbeitsschritte, Funktionen und Hilfe. Tippfehler stören dabei nicht."],
