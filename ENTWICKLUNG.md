@@ -4,7 +4,7 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 
 ## Wo der Code liegt
 
-- **Quelle (hier wird gearbeitet):** GitHub-Repository `RabeGestaltung/TimeCalc.`, Zweig `main`, Datei `index.html`.
+- **Quelle (hier wird gearbeitet):** GitHub-Repository `RabeGestaltung/TimeKalk.` (früher `TimeCalc.`), Zweig `main`, Datei `index.html`.
 - **Spiegel in Claude:** Artifact „zeiterfassung-offline“ (Slug `48cb862b-317a-4631-8ceb-18a4cb3c12c7`, https://claude.ai/artifact/9zN8MxVeMznRFcXE8q6zQe). Hier läuft die App im Claude-Viewer und als Claude-Desktop-App.
 - **Nicht mehr pflegen:** Artifact „zeiterfassung-desktop“ (`94e88db2-4560-45cc-82a5-1552a8ea67f9`). Am 11.12.2026 war es identisch mit dem Spiegel.
 - `desktop.html` im Repository ist nur noch eine Weiterleitung auf `index.html`.
@@ -48,3 +48,4 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 - 2026-12-11: Arbeitsgrundlage eingerichtet. Hauptversion festgelegt, diese Notizen angelegt. Am Code wurde nichts geändert.
 - 2026-12-11: Desktop zuverlässig gemacht. Neuer Knopf „Mehr“ in der oberen Leiste, weil Aufmaß, Papierkorb und Hilfe dort sonst nicht erreichbar waren. Eigene Hinweis-, Rückfrage- und Eingabefenster ersetzen die im Viewer gesperrten Browserfenster (14 Hinweise, Kunde löschen, Adresse hinzufügen, Werteingabe). Downloads (Sicherung, Tagessicherung, Auswertung) laufen jetzt über die Freigabe. Drucken des Angebots funktioniert in der Desktop-App, im Viewer wird es als Datei gespeichert. Neuer Punkt „Als Desktop-App installieren“ in den Einstellungen.
 - 2026-12-11: GitHub-Repository aufgeräumt und auf den Stand des Artifacts gebracht. `README.md` enthielt nur eine alte, fremde HTML-Seite und ist jetzt eine kurze Beschreibung. `desktop.html` war eine Kopie und leitet jetzt nur noch weiter. Diese Notizen sind dazugekommen. Ab jetzt ist das Repository die Quelle.
+- 2026-12-11: Repository von `TimeCalc.` in `TimeKalk.` umbenannt. Das alte `TimeKalk.Tool` (Vercel-Prototyp) wurde gelöscht. Veröffentlicht wird über GitHub Pages.
