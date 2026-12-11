@@ -1918,6 +1918,65 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .htile.ht-short .ht-ico { left: auto !important; right: 14px !important; top: 14px !important; width: 38px !important; height: 38px !important; border-radius: var(--r-ctl) !important; }
   .htile.ht-short .ht-head { padding-right: 34px !important; }
   html body #main .calc-lines > .empty, html body #main:not(.ios-set) > div > .empty { background: #F4F4F4 !important; border: 0 !important; box-shadow: none !important; border-radius: var(--r-ctl) !important; }
+  /* ===== Runde 8: Zeitseite wie Startseiten-Kacheln, Bildrahmen, helle Scrollleisten ===== */
+  /* helle, schmale Scrollleisten (Seitenleiste, Listen, Fenster) */
+  * { scrollbar-width: thin; scrollbar-color: #CFCFCF transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; background: transparent; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb { background: #D4D4D4; border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+  *::-webkit-scrollbar-thumb:hover { background: #BDBDBD; background-clip: padding-box; }
+  *::-webkit-scrollbar-corner { background: transparent; }
+  /* Bildrahmen in Dateikarten im Verhältnis zu den Kachelecken */
+  .thumbs img, .thumbs .more { border-radius: var(--r-ctl) !important; width: 44px !important; height: 44px !important; margin-left: -10px !important; border: 2px solid #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .proj-icon.has-img, .proj-icon.has-img img, #main .ent-cover, .ent-meta .ent-cover { border-radius: var(--r-ctl) !important; }
+  #main .ent-photo, .photo-grid figure { border-radius: var(--r-tile) !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; overflow: hidden; }
+  #main .ent-photo img { border-radius: 0 !important; }
+  .img-row img, #imgGrid img, #kpImgs img { border-radius: var(--r-ctl) !important; }
+  .img-row { border-radius: var(--r-tile) !important; }
+  /* Zeitseite: kein Hintergrundrahmen, Felder als Kacheln im Raster der Startseite */
+  #main:not(.ios-set) > .draft-host, #main:not(.ios-set) > .recent-pick { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  #main .recent-pick { gap: var(--gap) !important; margin-bottom: var(--gap) !important; }
+  #main .recent-pick .quick-chip { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; min-height: 44px; }
+  #main .draft-host .m-body { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--gap) !important; grid-auto-flow: row dense; padding: 0 !important; }
+  #main .draft-host .m-body > * { grid-column: 1 / -1 !important; width: auto !important; max-width: none !important; margin: 0 !important; min-width: 0; }
+  #main .draft-host .m-body > .row-pg { display: contents !important; }
+  #main .draft-host .row-pg > .field, #main .draft-host .m-body > .field[data-f="qty"], #main .draft-host .m-body > .field[data-f="images"] { grid-column: span 1 !important; width: auto !important; margin: 0 !important; min-width: 0; }
+  #main .draft-host .m-body > .field[data-f="images"] { display: block !important; }
+  #main .draft-host .img-col-l { gap: var(--gap) !important; }
+  #main .draft-host .row-top { display: flex; gap: var(--gap); align-items: stretch; }
+  #main .draft-host .row-top > .field { flex: 1 1 auto; min-width: 0; }
+  /* Eingabefelder = weiße Kacheln */
+  html body:not(.dark) #main .draft-host input:not([type=file]):not([hidden]):not(.qty-edit), html body:not(.dark) #main .draft-host textarea:not(.title-in):not(.img-desc), html body:not(.dark) #main .draft-host select, html body:not(.dark) #main .draft-host .proc-btn, #main .draft-host .pick-btn, #main .draft-host .field > button:not(.upload), #main .draft-host .row-pg .field > *:not(label) {
+    background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; min-height: 50px; box-sizing: border-box; }
+  #main .draft-host .qty-wheel-wrap { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; height: 50px !important; }
+  #main .draft-host .upload { width: 100% !important; height: 50px !important; background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; color: #2A2B2E !important; }
+  #main .draft-host .field[data-f="dims"] > div { display: flex; align-items: center; gap: 6px; }
+  #main .draft-host .field[data-f="dims"] input { flex: 1 1 0; min-width: 0; text-align: center; }
+  #main .draft-host .m-foot { display: none; }
+  /* Pop-ups und Vollbild-Fenster am Handy */
+  .more-sheet .more-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 12px 6px !important; }
+  .more-sheet .more-tile { min-width: 0; font-size: 9.5px !important; letter-spacing: .02em !important; }
+  .more-sheet .more-tile > span:last-child, .more-sheet .more-tile .more-lb { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .more-sheet .more-ico { width: 48px !important; height: 48px !important; }
+  #kwPanel { background: var(--bg-analog) !important; }
+  #kwPanel .kp-head { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  #kwPanel .kp-head b { font-size: 13px !important; font-weight: 700; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #kwPanel .kp-head .back { white-space: nowrap; }
+  #kwPanel .kp-head .plus-btn { width: 38px !important; height: 38px !important; }
+  #kwPanel .kp-box { background: #fff; border: 1px solid #E4E4E4; box-shadow: var(--tile-sh); border-radius: var(--r-tile); padding: 10px 12px; }
+  #kwPanel .kp-box > label:not(.lbl-off) { font-size: 11px; letter-spacing: .08em; color: #8A8A8A; }
+  #kwPanel .kp-check.key-btn { position: fixed !important; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 52px !important; height: 52px !important; border-radius: var(--r-ctl) !important; z-index: 5; }
+  .sheet .sheet-title, .sheet h3 { font-size: 12px !important; letter-spacing: .1em !important; }
+  #main .ph-row h1, #main .detail-head h1, #main .loose-head h1 { font-size: 16px !important; letter-spacing: 0 !important; -webkit-hyphens: manual !important; hyphens: manual !important; overflow-wrap: anywhere; }
+  .sheet .sheet-btn { min-height: 42px !important; margin-bottom: 6px !important; }
+  #main .new-row { display: flex !important; flex-wrap: nowrap !important; gap: 8px; align-items: center; }
+  #main .new-row > input { flex: 1 1 auto; min-width: 0; }
+  .home-head { display: flex !important; align-items: center !important; justify-content: space-between; margin-bottom: var(--gap) !important; }
+  .home-head .home-date { margin: 0 !important; }
+  #main .draft-host textarea#nameInput, #main .draft-host .row-top textarea { padding-top: 14px !important; }
+  .htile .ht-head b { font-size: 12px !important; letter-spacing: .01em !important; }
+  .htile .ht-head { padding-right: 38px !important; }
+  html body #main .ph-row textarea.title-in, html body #main .detail-head textarea.title-in { font-size: 16px !important; letter-spacing: 0 !important; min-height: 0 !important; height: 1.3em !important; line-height: 1.3 !important; margin-bottom: 2px !important; }
 </style>
 </head>
 <body>
@@ -2807,7 +2866,7 @@ function appStart() {
     }
     var edit = st.homeEdit;
     var badges = edit ? '<button class="ht-del" data-act="home-del" data-i="' + i + '" aria-label="Entfernen">&minus;</button>' +
-      (w.sizes.length > 1 ? '<button class="ht-size" data-act="home-size" data-i="' + i + '" aria-label="Größe ändern">' + (t.w === 2 ? "▭" : "▢") + "</button>" : "") : "";
+      "" : "";
     return '<div class="htile w' + t.w + " ht-" + t.id.replace(":", "-") + cls + '" data-i="' + i + '"' + (edit ? "" : act) + ' style="--d:' + (i % 3) + '">' + badges + body + "</div>";
   }
   function homeHtml() {
@@ -2817,10 +2876,10 @@ function appStart() {
     var tools = st.homeEdit
       ? '<div class="home-tools"><button class="home-btn" data-act="home-add">+ Kachel</button><button class="home-btn dark" data-act="home-done">Fertig</button></div>'
       : '<div class="home-tools"><button class="home-btn" data-act="home-edit">Bearbeiten</button></div>';
-    return '<div class="home-head"><div><p class="home-date">' + new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) + "</p><h1>" + greet + "</h1></div>" + tools + "</div>" +
+    return '<div class="home-head"><div><p class="home-date">' + new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) + "</p></div>" + tools + "</div>" +
       '<div class="home-grid' + (st.homeEdit ? " editing" : "") + '" id="homeGrid">' + list.map(function (t, i) { return homeTile(t, i, S); }).join("") +
       (list.length ? "" : '<div class="ht-empty full">Keine Kacheln. Tippe auf „+ Kachel“.</div>') + "</div>" +
-      (st.homeEdit ? '<p class="kw-meta sec-note">Kacheln ziehen zum Verschieben, „−“ entfernt eine Kachel, das Rechteck ändert die Größe.</p>' : "");
+      (st.homeEdit ? '<p class="kw-meta sec-note">Kacheln ziehen zum Verschieben, „−“ entfernt eine Kachel.</p>' : "");
   }
   function openHomeAdd() {
     var have = homeList().map(function (x) { return x.id; });
@@ -2874,11 +2933,25 @@ function appStart() {
       if (!drag.moved) { drag.moved = true; drag.el.classList.add("dragging"); }
       drag.el.style.transform = "translate(" + (ev.clientX - drag.x) + "px," + (ev.clientY - drag.y) + "px) scale(1.04)";
       drag.el.style.pointerEvents = "none";
-      var over = tileAt(ev.clientX, ev.clientY);
       drag.el.style.pointerEvents = "";
-      if (over && over !== drag.el) {
+      var over = null, best = Infinity, now = Date.now();
+      if (drag.t && now - drag.t < 90) return;
+      [].slice.call($("homeGrid").querySelectorAll(".htile")).forEach(function (k) {
+        if (k === drag.el) return;
+        var r = k.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
+        var d = inside ? -1 : Math.hypot(ev.clientX - cx, (ev.clientY - cy) * 1.4);
+        if (d < best) { best = d; over = k; }
+      });
+      if (over && best > 220) over = null;
+      if (over && over !== drag.el && over !== drag.last) {
+        drag.t = now; drag.last = over; setTimeout(function () { if (drag && drag.last === over) drag.last = null; }, 260);
         var g = $("homeGrid"), kids = [].slice.call(g.children);
-        var before = kids.indexOf(over) < kids.indexOf(drag.el);
+        var ro = over.getBoundingClientRect();
+        var sameRow = ev.clientY >= ro.top && ev.clientY <= ro.bottom;
+        var before = sameRow ? ev.clientX < ro.left + ro.width / 2 : ev.clientY < ro.top + ro.height / 2;
+        var cur = kids.indexOf(drag.el), tgt = kids.indexOf(over);
+        if ((before && cur === tgt - 1) || (!before && cur === tgt + 1)) return;
         var r0 = drag.el.getBoundingClientRect();
         // FLIP: Nachbarn gleiten an ihren neuen Platz
         var pos = kids.map(function (k) { return k.getBoundingClientRect(); });
@@ -2888,7 +2961,7 @@ function appStart() {
           var p1 = k.getBoundingClientRect(), dx = pos[n].left - p1.left, dy = pos[n].top - p1.top;
           if (!dx && !dy) return;
           k.style.transition = "none"; k.style.transform = "translate(" + dx + "px," + dy + "px)";
-          requestAnimationFrame(function () { k.style.transition = "transform .22s ease"; k.style.transform = ""; });
+          requestAnimationFrame(function () { k.style.transition = "transform .3s cubic-bezier(.2,.8,.2,1)"; k.style.transform = ""; });
         });
         var r1 = drag.el.getBoundingClientRect();
         drag.x += r1.left - r0.left; drag.y += r1.top - r0.top;
@@ -2900,10 +2973,12 @@ function appStart() {
       if (!drag) return;
       var d = drag; drag = null;
       if (!d.moved) return;
-      d.el.classList.remove("dragging"); d.el.style.transform = "";
+      d.el.classList.remove("dragging");
+      d.el.style.transition = "transform .22s cubic-bezier(.2,.8,.2,1)"; d.el.style.transform = "";
       var list = homeList();
       var order = [].slice.call($("homeGrid").querySelectorAll(".htile")).map(function (k) { return list[+k.getAttribute("data-i")]; });
-      homeSave(order); suppress = true; setTimeout(function () { suppress = false; }, 450); renderMain();
+      homeSave(order); suppress = true; setTimeout(function () { suppress = false; }, 450);
+      setTimeout(renderMain, 230);
     }
     document.addEventListener("pointerup", end);
     document.addEventListener("pointercancel", end);
@@ -6633,10 +6708,12 @@ function appStart() {
   // Abbrechen, Übernehmen und Löschen als quadratische Tasten (roter Pfeil, grüner Haken, rotes X)
   function keyify() {
     var sets = [
-      [".cust-acts [data-act=cust-cancel-edit], .cust-acts [data-act=cust-back], .m-foot .cancel, .m-actions .cancel", "back"],
-      [".cust-acts .chip-btn.ok, .m-actions .save, .m-foot .save", "ok"],
-      [".cust-acts [data-act=cust-del-ask], .m-foot .del", "del"]
+      [".cust-acts [data-act=cust-cancel-edit], .cust-acts [data-act=cust-back], .m-foot .cancel, .m-actions .cancel, [data-act=np-cancel], [data-act=ng-cancel]", "back"],
+      [".cust-acts .chip-btn.ok, .m-actions .save, .m-foot .save, [data-act=np-ok], [data-act=ng-ok]", "ok"],
+      [".cust-acts [data-act=cust-del-ask], .m-foot .del", "del"],
+      ["#kwPanel .kp-check", "ok"]
     ];
+    document.querySelectorAll("#kwPanel .kp-head .plus-btn:not(.pm-like)").forEach(function (b) { b.classList.add("pm-like"); b.innerHTML = MENU_ICO; });
     sets.forEach(function (x) {
       document.querySelectorAll(x[0]).forEach(function (b) {
         if (b.getAttribute("data-key") === x[1] && b.querySelector("svg")) return;

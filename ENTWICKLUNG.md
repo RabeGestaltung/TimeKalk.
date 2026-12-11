@@ -112,3 +112,12 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
     - Die Stückzahl hat wieder eine halbe Spalte.
     - Kurzwahl-Kacheln (z. B. Papierkorb) sind wie die anderen Kacheln aufgebaut.
     - „Noch keine Zeit erfasst“ in den Projektkarten entfällt.
+- 2026-12-11: Startseite ohne Begrüßung. Im Bearbeiten-Modus gibt es keinen Größen-Knopf mehr; die Größe stellt man in den Einstellungen ein.
+  - **Verschieben:** Die Kachel springt an den nächstgelegenen Platz, vor oder hinter die Zielkachel je nach Zeigerposition, und die übrigen Kacheln gleiten nach (FLIP mit 0,3 s). Beim Loslassen gleitet die Kachel an ihren Platz.
+  - **Zeitseite ohne Hintergrundrahmen:** Die Felder sind weiße Kacheln im Zwei-Spalten-Raster der Startseite (CSS-Block „Runde 8“).
+  - **Helle, schmale Scrollleisten** überall, auch in der Seitenleiste am Desktop.
+  - **Bildrahmen:** Dateikarten-Bilder und Titelbilder haben Ecken passend zu den Kacheln.
+  - **Pop-ups am Handy geprüft:**
+    - „Mehr“-Raster: Die Beschriftungen laufen nicht mehr über den Rand.
+    - Vollbild „Verbrauchsgegenstände“: Der Kopf ist neu geordnet, der Übernehmen-Knopf ist eine Taste mit grünem Haken.
+    - „Neues Projekt“ und „Neue Baugruppe“ haben Tasten für Abbrechen und Anlegen.
