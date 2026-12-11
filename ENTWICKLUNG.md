@@ -39,6 +39,11 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 - **Freigaben (Capabilities):** `downloads`, `desktop`. Neue Freigaben zuerst mit `declare_capabilities` setzen, dann den Code veröffentlichen, der sie nutzt.
 - **Desktop-App:** In den Einstellungen unter „Daten“ erscheint in der Claude-Desktop-App der Punkt „Als Desktop-App installieren“ bzw. „Desktop-App öffnen“. Im installierten Fenster setzt die App das TimeKalk-Symbol (aus `apple-touch-icon`).
 
+## Navigation und Startseite
+- **Handy (< 900 px):** `mbarHtml()` baut die Leiste unten, `renderCtrlMob()` füllt den Mittelknopf (`#mbC`) und die Zeit-Kapsel (`#actions`). Die `data-act`-Namen der Knöpfe (start, pause, stop, save, draft-delete, manual-cancel) sind dieselben wie am Desktop.
+- **Desktop (≥ 900 px):** obere Leiste `.dtop` mit allen Bereichen, Start-Knopf unten rechts wie bisher (`renderCtrl()`).
+- **Startseite:** `homeHtml()`, Kachel-Katalog `HW`, Speicherung in `prefs.home` als `[{id, w}]`. Neue Kachelarten in `HW` und `homeTile()` ergänzen.
+
 ## Regeln
 
 - Mobil zuerst: Jede Änderung muss auf dem Handy funktionieren. Danach auf dem Desktop prüfen.
@@ -63,3 +68,4 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 - 2026-12-11: GitHub-Repository aufgeräumt und auf den Stand des Artifacts gebracht. `README.md` enthielt nur eine alte, fremde HTML-Seite und ist jetzt eine kurze Beschreibung. `desktop.html` war eine Kopie und leitet jetzt nur noch weiter. Diese Notizen sind dazugekommen. Ab jetzt ist das Repository die Quelle.
 - 2026-12-11: Repository von `TimeCalc.` in `TimeKalk.` umbenannt. Das alte `TimeKalk.Tool` (Vercel-Prototyp) wurde gelöscht. Veröffentlicht wird über GitHub Pages.
 - 2026-12-11: Zweig `entwicklung` eingeführt und `netlify.toml` angelegt. Netlify baut nur noch `main`, damit Credits nur beim gewollten Livegang verbraucht werden.
+- 2026-12-11: Neues Design im Apple-Stil (grau-weiß, Glas-Leisten, runde Karten, graue Eingabefelder). Drei-Striche-Menü entfernt. Handy: Hauptleiste unten mit Zeiterfassung/Start in der Mitte, drei frei wählbare Plätze (Einstellungen › Hauptleiste, `prefs.mbar`) und „Mehr“ mit allen Bereichen. Desktop: alle Bereiche oben in der Leiste, Zahnrad links. Neue Startseite „Home“ (Standardansicht) mit Kacheln (`prefs.home`), Bearbeiten per langem Drücken wie beim iPhone (wackeln, ziehen, entfernen, Größe) oder unter Einstellungen › Startseite.

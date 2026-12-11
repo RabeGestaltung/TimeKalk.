@@ -1194,22 +1194,196 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .ui-dlg-btn { min-width: 110px; padding: 10px 18px; font-size: 16px; font-weight: 600; }
   .ui-dlg .chip-btn.ui-dlg-btn.ui-dlg-danger { background: #E10600 !important; border-color: #E10600 !important; color: #fff !important; }
   body.dark .ui-dlg { background: #30302e; color: #fff; }
+  /* ===== Design 2026-12: Apple-Stil, grau-weiß, Hauptleiste unten ===== */
+  body:not(.dark) { --bg: #F2F2F7; --line: #E5E5EA; --soft: #F2F2F7; }
+  html, body { background: var(--bg); }
+  #main h1 { font-weight: 800; letter-spacing: -.03em; }
+  #main p.sub, #main > .sub { color: #8E8E93; }
+  #main .card { border-color: transparent; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.045); }
+  body.dark #main .card { box-shadow: none; }
+  #main .sec h2 { text-transform: none; letter-spacing: -.01em; }
+  .sheet { border-radius: 28px 28px 0 0; }
+  .ui-dlg, .modal { border-radius: 24px !important; }
+  /* Eingabefelder: grau gefüllt wie bei iOS */
+  body:not(.dark) #main .card input[type=text], body:not(.dark) #main .card input[type=number], body:not(.dark) #main .card input[type=search], body:not(.dark) #main .card input:not([type]), body:not(.dark) #main .card textarea, body:not(.dark) #main .card select, body:not(.dark) #main .card .proc-btn, body:not(.dark) .draft-host .proc-btn { background-color: #F2F2F7 !important; border-color: transparent !important; border-radius: 12px !important; }
+  body:not(.dark) #main .card input:focus, body:not(.dark) #main .card textarea:focus, body:not(.dark) #main .card select:focus { background-color: #fff !important; border-color: #0A84FF !important; box-shadow: 0 0 0 3px rgba(10,132,255,.18) !important; outline: none; }
+  /* Topbar: Glas-Effekt, Zahnrad links, Suche rechts */
+  .topbar { background: rgba(242,242,247,.78) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  body.dark .topbar { background: rgba(38,38,36,.8) !important; }
+  .icon-btn[data-act="menu"] { display: none !important; }
+  .dtop-gear { display: flex; order: -1; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: none; background: #fff; color: #1C1C1E; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.06); }
+  body.dark .dtop-gear { background: #3a3a38; color: #fff; }
+  .topbar .sbox { margin-left: auto; }
+  /* Hauptleiste unten am Handy */
+  body.has-mbar .bottombar { left: 0 !important; right: 0 !important; transform: none !important; width: auto !important; bottom: 0 !important; padding: 0 14px calc(10px + env(safe-area-inset-bottom, 0px)) !important; display: flex !important; flex-direction: column; align-items: stretch !important; justify-content: flex-end; gap: 12px; pointer-events: none; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .mbar { order: 2; pointer-events: auto; display: flex; align-items: center; height: 68px; padding: 0 6px; border-radius: 34px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); border: 0.5px solid rgba(0,0,0,.06); box-shadow: 0 12px 32px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.04); }
+  .mb-it { flex: 1 1 0; min-width: 0; height: 60px; border: none; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #8E8E93; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mb-it .mb-ico { display: flex; align-items: center; justify-content: center; width: 50px; height: 32px; border-radius: 16px; transition: background .2s, color .2s; }
+  .mb-it .mb-ico svg { width: 23px; height: 23px; }
+  .mb-lb { font-size: 10.5px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .mb-it.on { color: #1C1C1E; }
+  .mb-it.on .mb-ico { background: #E9E9EE; }
+  .mb-it:active .mb-ico { transform: scale(.92); }
+  .mb-c { flex: 0 0 80px; display: flex; flex-direction: column; align-items: center; gap: 3px; margin-top: -30px; }
+  .mb-c .mb-lb { color: #1C1C1E; }
+  .mb-main { width: 66px; height: 66px; border-radius: 50%; border: none; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; background: #1C1C1E; box-shadow: 0 0 0 5px var(--bg), 0 10px 24px rgba(0,0,0,.28); transition: transform .15s; -webkit-tap-highlight-color: transparent; }
+  .mb-main:active { transform: scale(.94); }
+  .mb-main svg { width: 28px; height: 28px; }
+  .mb-main.start, .mb-main.resume { background: linear-gradient(180deg, #3DD068, #28A745); }
+  .mb-main.start svg, .mb-main.resume svg { margin-left: 3px; }
+  .mb-main.pause { background: linear-gradient(180deg, #FFC23D, #F2A516); }
+  .mb-main.save { background: linear-gradient(180deg, #3D95F5, #1E6FD0); }
+  .mb-main:disabled { opacity: .4; cursor: default; }
+  .mb-main.go.run { animation: mbPulse 1.8s ease-out infinite; }
+  @keyframes mbPulse { 0% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 5px rgba(225,6,0,.55); } 100% { box-shadow: 0 0 0 5px var(--bg), 0 0 0 16px rgba(225,6,0,0); } }
+  body.has-mbar #actions { order: 1; align-self: center; pointer-events: auto; width: auto !important; min-height: 0 !important; height: auto !important; padding: 6px !important; border-radius: 999px !important; background: rgba(255,255,255,.88) !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 0.5px solid rgba(0,0,0,.06) !important; box-shadow: 0 8px 24px rgba(0,0,0,.10) !important; }
+  body.has-mbar #actions .act-col, body.has-mbar #actions .act-row { width: auto; }
+  body.has-mbar #actions .act-row { gap: 6px; align-items: center; }
+  body.has-mbar #actions .act-time { height: 44px; min-width: 124px; padding: 0 16px; border: none; border-radius: 999px; background: #F2F2F7; font-size: 20px; font-weight: 700; letter-spacing: .01em; }
+  body.has-mbar #actions .ctl { width: auto !important; min-width: 0 !important; height: 44px; padding: 0 18px; }
+  body.has-mbar #main { padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important; }
+  body.has-mbar .ctrlbar { display: none; }
+  body.dark .mbar, body.dark.has-mbar #actions { background: rgba(28,28,30,.88) !important; border-color: rgba(255,255,255,.08) !important; }
+  body.dark .mb-it.on, body.dark .mb-c .mb-lb { color: #fff; }
+  body.dark .mb-it.on .mb-ico { background: #3A3A3C; }
+  body.dark .mb-main.go { background: #F2F2F7; color: #1C1C1E; }
+  body.dark.has-mbar #actions .act-time { background: #2C2C2E; color: #fff; }
+  /* „Mehr“: alle Bereiche */
+  .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 14px; }
+  .more-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px; padding: 10px 6px; border: none; border-radius: 18px; background: #F2F2F7; color: #1C1C1E; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; }
+  .more-ico { width: 44px; height: 44px; border-radius: 13px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .more-tile.on { background: #1C1C1E; color: #fff; }
+  .more-tile.on .more-ico { background: #3A3A3C; color: #fff; box-shadow: none; }
+  body.dark .more-tile { background: #3a3a38; color: #fff; }
+  body.dark .more-ico { background: #4a4a48; color: #fff; }
+  /* Vorschau in den Einstellungen */
+  .mbar-prev { margin: 34px 0 14px; pointer-events: none; }
+  .mbar-prev .mbar { box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+  .mbar-prev .mb-main { width: 58px; height: 58px; }
+  @media (min-width: 900px) {
+    .dtop { flex: 0 1 auto; margin: 0 auto; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(118,118,128,.12); }
+    .dtop::-webkit-scrollbar { display: none; }
+    .dtop-btn { font-size: 14px; padding: 7px 9px; color: #1C1C1E; font-weight: 500; }
+    .topbar { gap: 10px !important; }
+    @media (max-width: 1240px) { .dtop-btn { font-size: 13px; padding: 6px 7px; } }
+    @media (max-width: 1080px) { .dtop-btn { padding: 6px 5px; } }
+    .dtop-btn:hover { background: rgba(0,0,0,.05); }
+    .dtop-btn.on { background: #fff; color: #000; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04); font-weight: 600; }
+    body.dark .dtop { background: rgba(118,118,128,.24); }
+    body.dark .dtop-btn { color: #fff; }
+    body.dark .dtop-btn.on { background: #636366; color: #fff; box-shadow: none; }
+    .topbar { border-bottom: 0.5px solid rgba(0,0,0,.08) !important; }
+    .topbar .sbox { margin-left: 0; }
+  }
+
+  /* ===== Startseite (Home) ===== */
+  .home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 6px 0 16px; }
+  .home-head h1 { margin: 0 !important; font-size: 34px; }
+  .home-date { margin: 0 0 2px; color: #8E8E93; font-size: 14px; font-weight: 500; }
+  .home-tools { display: flex; gap: 8px; flex-shrink: 0; padding-bottom: 4px; }
+  .home-btn { border: none; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; background: #fff; color: #1C1C1E; box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.05); cursor: pointer; }
+  .home-btn.dark { background: #1C1C1E; color: #fff; }
+  .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; grid-auto-flow: dense; }
+  .htile { position: relative; min-height: 150px; box-sizing: border-box; padding: 16px; border-radius: 26px; background: #fff; color: #1C1C1E; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); cursor: pointer; overflow: visible; display: flex; flex-direction: column; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; transition: transform .15s; }
+  .htile:active { transform: scale(.98); }
+  .htile.w2 { grid-column: span 2; }
+  .ht-head b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .ht-head span { display: block; font-size: 13px; color: #8E8E93; margin-top: 1px; }
+  .ht-big { font-size: 68px; font-weight: 300; letter-spacing: -.05em; line-height: 1; margin: 18px 0 10px; font-variant-numeric: tabular-nums; }
+  .ht-big small, .ht-num small { font-size: 17px; font-weight: 500; letter-spacing: 0; margin-left: 6px; color: #8E8E93; }
+  .ht-num { margin-top: auto; font-size: 40px; font-weight: 300; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ht-mid { margin-top: auto; font-size: 17px; font-weight: 600; letter-spacing: -.01em; padding-right: 56px; overflow: hidden; text-overflow: ellipsis; }
+  .ht-mid.mono { font-size: 26px; font-weight: 500; }
+  .ht-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .ht-chips span { font-size: 12px; font-weight: 500; padding: 4px 9px; border-radius: 999px; background: #F2F2F7; color: #3A3A3C; }
+  .ht-goal { position: relative; height: 64px; border-radius: 16px; background: #F2F2F7; overflow: hidden; }
+  .ht-goal-fill { height: 100%; background: #F7D96A; border-radius: 16px; padding: 10px 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; min-width: 92px; }
+  .ht-goal-fill b { font-size: 12px; font-weight: 600; } .ht-goal-fill span { font-size: 20px; font-weight: 500; letter-spacing: -.02em; white-space: nowrap; }
+  .ht-goal em { position: absolute; right: 10px; top: 8px; font-style: normal; font-size: 11px; color: #8E8E93; background: #fff; border-radius: 999px; padding: 2px 8px; }
+  .ht-play { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(180deg, #3DD068, #28A745); box-shadow: 0 6px 14px rgba(40,167,69,.35); }
+  .ht-play svg { width: 22px; height: 22px; margin-left: 2px; }
+  .ht-play.run { background: #1C1C1E; box-shadow: none; animation: mbPulse 1.8s ease-out infinite; } .ht-play.run svg { margin: 0; }
+  .ht-running { background: #1C1C1E; color: #fff; } .ht-running .ht-head span { color: #F7D96A; }
+  .ht-running .ht-play.run { background: #fff; color: #1C1C1E; }
+  .ht-bars { display: flex; align-items: flex-end; gap: 5px; height: 58px; margin-top: 10px; }
+  .ht-bars i { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+  .ht-bars u { display: block; width: 100%; border-radius: 6px; background: #E5E5EA; }
+  .ht-bars i.on u { background: #1C1C1E; }
+  .ht-bars s { text-decoration: none; font-size: 10px; color: #8E8E93; font-weight: 600; }
+  .ht-list { margin-top: 10px; display: flex; flex-direction: column; gap: 2px; }
+  .ht-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 14px; background: #F2F2F7; }
+  .ht-row b { display: block; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ht-row em { display: block; font-style: normal; font-size: 12px; color: #8E8E93; }
+  .ht-row > span:first-child { min-width: 0; } .ht-row .mono { font-size: 14px; font-weight: 600; }
+  .ht-ico { position: absolute; right: 14px; top: 14px; width: 38px; height: 38px; border-radius: 12px; background: #F2F2F7; display: flex; align-items: center; justify-content: center; }
+  .ht-ico svg { width: 21px; height: 21px; }
+  .ht-short { min-height: 0; aspect-ratio: auto; justify-content: flex-end; min-height: 110px; }
+  .ht-short .ht-ico { left: 14px; right: auto; width: 44px; height: 44px; border-radius: 50%; background: #1C1C1E; color: #fff; }
+  .ht-label { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+  .ht-warn .ht-head span { color: #E10600; }
+  .ht-empty { color: #8E8E93; font-size: 14px; margin-top: 12px; } .ht-empty.full { grid-column: 1 / -1; text-align: center; padding: 30px 0; }
+  /* Bearbeiten wie beim iPhone: wackeln, Minus-Knopf, Größe */
+  .home-grid.editing .htile { animation: htJiggle .28s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -.09s); touch-action: none; cursor: grab; }
+  .home-grid.editing .htile:active { transform: none; }
+  .home-grid.editing .htile.dragging { animation: none; z-index: 50; opacity: .92; box-shadow: 0 20px 40px rgba(0,0,0,.22); transition: none; cursor: grabbing; }
+  @keyframes htJiggle { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+  .ht-del, .ht-size { position: absolute; z-index: 3; width: 28px; height: 28px; border-radius: 50%; border: none; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .ht-del { left: -8px; top: -8px; background: #8E8E93; color: #fff; }
+  .ht-size { right: -8px; bottom: -8px; background: #fff; color: #1C1C1E; font-size: 15px; }
+  .home-set-row .hs-btns { display: flex; gap: 6px; }
+  .hs-btn { width: 34px; height: 34px; border-radius: 50%; border: none; background: #F2F2F7; color: #1C1C1E; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .hs-btn:disabled { opacity: .3; } .hs-btn.del { background: #FFE5E4; color: #E10600; }
+  body.dark .htile, body.dark .home-btn { background: #30302e; color: #fff; box-shadow: none; }
+  body.dark .home-btn.dark { background: #fff; color: #1C1C1E; }
+  body.dark .ht-chips span, body.dark .ht-goal, body.dark .ht-row, body.dark .ht-ico, body.dark .hs-btn { background: #3a3a38; color: #fff; }
+  body.dark .ht-bars u { background: #4a4a48; } body.dark .ht-bars i.on u { background: #fff; }
+  body.dark .ht-goal-fill { color: #1C1C1E; } body.dark .ht-goal em { background: #30302e; }
+  body.dark .ht-short .ht-ico { background: #fff; color: #1C1C1E; }
+  body.dark .ht-running { background: #F2F2F7; color: #1C1C1E; } body.dark .ht-running .ht-head span { color: #B8860B; }
+  /* Mehr-Blatt wie das Kontrollzentrum */
+  .more-sheet .more-grid { grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
+  .more-sheet .more-tile { background: transparent; min-height: 0; padding: 4px 0; font-size: 11.5px; font-weight: 500; gap: 7px; }
+  .more-sheet .more-ico { width: 58px; height: 58px; border-radius: 50%; background: #F2F2F7; box-shadow: none; }
+  .more-sheet .more-tile.on { background: transparent; color: inherit; }
+  .more-sheet .more-tile.on .more-ico { background: #1C1C1E; color: #fff; }
+  body.dark .more-sheet .more-tile { background: transparent; } body.dark .more-sheet .more-ico { background: #4a4a48; }
+  body.dark .more-sheet .more-tile.on .more-ico { background: #fff; color: #1C1C1E; }
+  @media (min-width: 900px) {
+    .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .htile { min-height: 180px; padding: 20px; }
+    .ht-short { min-height: 140px; }
+    .home-head h1 { font-size: 44px; }
+  }
+
+  #main:not(.ios-set) > .home-head, #main:not(.ios-set) > .home-grid { background: transparent !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  .home-head { flex-wrap: wrap; }
+  .htile.w1 .ht-num { font-size: 34px; } .htile.w1 .ht-num small { font-size: 14px; margin-left: 4px; }
+  .htile.w1 .ht-mid { font-size: 15px; } .htile.w1 .ht-mid.mono { font-size: 22px; }
+  .htile.w1 .ht-mid:not(.mono) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+
+  .ht-running .ht-mid.mono { font-size: 20px; letter-spacing: -.02em; padding-right: 52px; }
+  @media (min-width: 900px) { .htile.w1 .ht-mid.mono, .ht-running .ht-mid.mono { font-size: 26px; } }
+
+  body.dark .htile, body.dark .home-btn { background: #3a3a38; }
+  body.dark .ht-chips span, body.dark .ht-goal, body.dark .ht-row, body.dark .ht-ico { background: #4a4a48; }
+  body.dark .ht-running { background: #F2F2F7; }
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <button class="icon-btn" data-act="menu" aria-label="Menü">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    </button>
     <nav class="dtop" id="dtop">
+      <button class="dtop-btn" data-act="nav" data-view="home">Home</button>
       <button class="dtop-btn" data-act="nav" data-view="timer">Zeiterfassung</button>
-      <button class="dtop-btn" data-act="nav" data-view="projects">Projekte und Arbeitszeiten</button>
+      <button class="dtop-btn" data-act="nav" data-view="projects">Projekte</button>
       <button class="dtop-btn" data-act="nav" data-view="params">Keywords</button>
       <button class="dtop-btn" data-act="nav" data-view="customers">Kunden</button>
+      <button class="dtop-btn" data-act="nav" data-view="consumables">Verbrauch</button>
+      <button class="dtop-btn" data-act="nav" data-view="aufmass">Aufmaß</button>
       <button class="dtop-btn" data-act="nav" data-view="calendar">Kalkulation</button>
       <button class="dtop-btn" data-act="nav" data-view="restore">Restaurierung</button>
-      <button class="dtop-btn dtop-more" id="dtopMore" data-act="menu" aria-label="Weitere Bereiche">Mehr <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <button class="dtop-btn" data-act="nav" data-view="trash">Papierkorb</button>
+      <button class="dtop-btn" data-act="nav" data-view="help">Hilfe</button>
     </nav>
     <button class="dtop-gear" data-act="settings-open" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     <div class="sbox" id="sbox">
@@ -1229,25 +1403,6 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
 <input type="file" id="camInput" accept="image/*" capture="environment" />
 <input type="file" id="libInput" accept="image/*" />
 <div class="viewer" id="viewer" data-act="viewer-close"><img id="viewerImg" alt=""></div>
-<div class="overlay" id="drawerOverlay" data-act="drawer-close"></div>
-<aside class="drawer" id="drawer">
-  <div class="drawer-head">
-    <b>Menü</b>
-    <button class="close-x" data-act="drawer-close" aria-label="Schließen">&times;</button>
-  </div>
-  <button class="drawer-item" data-act="nav" data-view="timer">Zeiterfassung</button>
-  <button class="drawer-item" data-act="nav" data-view="projects">Projekte und Arbeitszeiten</button>
-  <button class="drawer-item" data-act="nav" data-view="params">Keywords</button>
-  <button class="drawer-item" data-act="nav" data-view="customers">Kunden</button>
-  <button class="drawer-item" data-act="nav" data-view="consumables">Verbrauchsgegenstände</button>
-  <button class="drawer-item" data-act="nav" data-view="aufmass">Aufmaß</button>
-  <button class="drawer-item" data-act="nav" data-view="calendar">Kalkulation</button>
-  <button class="drawer-item" data-act="nav" data-view="restore">Restaurierung</button>
-  <button class="drawer-item" data-act="nav" data-view="trash">Papierkorb</button>
-  <button class="drawer-item" data-act="nav" data-view="help">Hilfe</button>
-  <div class="drawer-foot">Daten bleiben lokal auf diesem Gerät</div>
-  <button class="gear-btn" data-act="settings-open" aria-label="Einstellungen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-</aside>
 
 <div id="kwPanel"></div>
 <div class="sheet-overlay" id="sheetOverlay" data-act="sheet-close"></div>
@@ -1915,6 +2070,280 @@ function appStart() {
     { view: "params", label: "Keywords", icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.6"/><path d="M8.5 8.2h7M8.5 12h7M8.5 15.8h5"/></svg>' }
   ];
 
+  // ---------- Hauptleiste unten (Handy) ----------
+  var SV = 'width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var VIEW_ICO = {
+    home: '<svg ' + SV + '><path d="M3.5 10.5L12 3.8l8.5 6.7"/><path d="M5.5 9v10.2c0 .5.4.8.8.8H10v-5.5h4V20h3.7c.4 0 .8-.3.8-.8V9"/></svg>',
+    consumables: '<svg ' + SV + '><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+    restore: '<svg ' + SV + '><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg>',
+    trash: '<svg ' + SV + '><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>',
+    help: '<svg ' + SV + '><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>',
+    settings: '<svg ' + SV + '><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.18V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 7.18 19.8l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.17 14H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.2 7.18l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 10 3.17V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.82 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 20.83 10H21a2 2 0 1 1 0 4h-.09A1.65 1.65 0 0 0 19.4 15z"/></svg>'
+  };
+  var MORE_ICO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>';
+  var WATCH_ICO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.6"/><path d="M10 2.8h4"/><path d="M18.4 6.6l1.3-1.3"/></svg>';
+  var AREAS = [
+    { view: "home", label: "Home", short: "Home" },
+    { view: "timer", label: "Zeiterfassung", short: "Zeit" },
+    { view: "projects", label: "Projekte und Arbeitszeiten", short: "Projekte" },
+    { view: "params", label: "Keywords", short: "Keywords" },
+    { view: "customers", label: "Kunden", short: "Kunden" },
+    { view: "consumables", label: "Verbrauchsgegenstände", short: "Verbrauch" },
+    { view: "aufmass", label: "Aufmaß", short: "Aufmaß" },
+    { view: "calendar", label: "Kalkulation", short: "Kalk." },
+    { view: "restore", label: "Restaurierung", short: "Restaur." },
+    { view: "trash", label: "Papierkorb", short: "Papierkorb" },
+    { view: "help", label: "Hilfe", short: "Hilfe" },
+    { view: "settings", label: "Einstellungen", short: "Einstell." }
+  ];
+  var MBAR_DEFAULT = ["home", "projects", "customers"];
+  function areaOf(v) { return AREAS.filter(function (a) { return a.view === v; })[0] || AREAS[0]; }
+  function areaIco(v) {
+    if (VIEW_ICO[v]) return VIEW_ICO[v];
+    var n = NAV.filter(function (x) { return x.view === v; })[0];
+    return n ? n.icon : WATCH_ICO;
+  }
+  function mbarSlots() {
+    var m = Array.isArray(prefs.mbar) ? prefs.mbar.slice(0, 3) : [];
+    var ok = AREAS.map(function (a) { return a.view; });
+    return MBAR_DEFAULT.map(function (d, i) { return ok.indexOf(m[i]) >= 0 ? m[i] : d; });
+  }
+  function isMob() { return !window.matchMedia("(min-width: 900px)").matches; }
+  function mbarItem(v) {
+    var a = areaOf(v);
+    return '<button class="mb-it' + (st.view === v ? " on" : "") + '" data-act="nav" data-view="' + v + '" aria-label="' + a.label + '">' +
+      '<span class="mb-ico">' + areaIco(v) + '</span><span class="mb-lb">' + a.short + "</span></button>";
+  }
+  function mbarHtml() {
+    var sl = mbarSlots();
+    var main = ["timer", sl[0], sl[1], sl[2], "settings"];
+    var moreOn = main.indexOf(st.view) < 0;
+    return '<div class="mbar">' + mbarItem(sl[0]) + mbarItem(sl[1]) +
+      '<div class="mb-c" id="mbC"></div>' + mbarItem(sl[2]) +
+      '<button class="mb-it' + (moreOn ? " on" : "") + '" data-act="mb-more" aria-label="Alle Bereiche"><span class="mb-ico">' + MORE_ICO + '</span><span class="mb-lb">Mehr</span></button></div>';
+  }
+  function openMoreSheet() {
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Alle Bereiche</div><div class="more-grid">' +
+      AREAS.map(function (a) {
+        return '<button class="more-tile' + (st.view === a.view ? " on" : "") + '" data-act="mb-go" data-view="' + a.view + '"><span class="more-ico">' + areaIco(a.view) + "</span><span>" + a.short.replace("Restaur.", "Restaurierung").replace("Einstell.", "Einstellungen").replace("Kalk.", "Kalkulation") + "</span></button>";
+      }).join("") + '</div><button class="sheet-btn" data-act="sheet-close">Schließen</button>';
+    $("sheet").classList.add("more-sheet");
+    $("sheetOverlay").classList.add("open");
+    $("sheet").classList.add("open");
+  }
+  function mbarSetHtml() {
+    var sl = mbarSlots();
+    var names = ["Links außen", "Links innen", "Rechts innen"];
+    var rows = sl.map(function (v, i) {
+      return '<div class="pref-row cost-preset"><span>' + names[i] + '</span><select class="text-input cost-in mbar-sel" data-slot="' + i + '">' +
+        AREAS.map(function (a) { return '<option value="' + a.view + '"' + (a.view === v ? " selected" : "") + ">" + a.label + "</option>"; }).join("") +
+        "</select></div>";
+    }).join("");
+    return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
+      '<h1>Hauptleiste</h1><p class="sub">Die Leiste unten am Handy</p>' +
+      '<div class="mbar-prev">' + mbarHtml().replace('id="mbC"></div>', '><span class="mb-main start">' + PLAY_BTN + "</span></div>").replace(/data-act="[^"]*"/g, "") + "</div>" +
+      '<div class="card pref-card">' + rows + "</div>" +
+      '<p class="kw-meta sec-note">In der Mitte liegt immer die Zeiterfassung: Auf der Zeitseite startet der Knopf die Zeit, auf allen anderen Seiten bringt er dich dorthin. Rechts außen steht immer „Mehr“ mit allen Bereichen. Am Computer stehen alle Bereiche oben in der Leiste.</p>' +
+      '<button class="add-row" data-act="mbar-reset">Standard wiederherstellen</button>';
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (!t || !t.classList || !t.classList.contains("mbar-sel")) return;
+    var sl = mbarSlots(), i = +t.getAttribute("data-slot"), v = t.value, j = sl.indexOf(v);
+    if (j >= 0 && j !== i) sl[j] = sl[i]; // doppelt gewählt: die beiden Plätze tauschen
+    sl[i] = v;
+    prefs.mbar = sl; save(K_PREFS, prefs); renderMain();
+  });
+  window.matchMedia("(min-width: 900px)").addEventListener("change", function () { renderMain(); });
+
+
+  // ---------- Startseite (Home) mit Kacheln ----------
+  // Kacheln liegen in prefs.home als [{id, w}] (w: 1 = klein, 2 = breit). Bearbeiten: lange drücken oder „Bearbeiten“.
+  var HOME_DEFAULT = [{ id: "today", w: 2 }, { id: "timer", w: 1 }, { id: "week", w: 1 }, { id: "recent", w: 2 }, { id: "projects", w: 1 }, { id: "customers", w: 1 }];
+  var HW = {
+    today: { name: "Heute", sizes: [2] },
+    timer: { name: "Zeiterfassung", sizes: [1, 2] },
+    week: { name: "Diese Woche", sizes: [1, 2] },
+    recent: { name: "Zuletzt erfasst", sizes: [2] },
+    projects: { name: "Projekte", sizes: [1, 2] },
+    customers: { name: "Kunden", sizes: [1, 2] },
+    calc: { name: "Kalkulationen", sizes: [1, 2] },
+    sync: { name: "Cloud-Sync", sizes: [1, 2] }
+  };
+  AREAS.forEach(function (a) { if (a.view !== "home" && a.view !== "timer") HW["go:" + a.view] = { name: a.label, sizes: [1], go: a.view }; });
+  function homeList() {
+    var h = Array.isArray(prefs.home) ? prefs.home : HOME_DEFAULT;
+    return h.filter(function (x) { return x && HW[x.id]; }).map(function (x) { return { id: x.id, w: HW[x.id].sizes.indexOf(x.w) >= 0 ? x.w : HW[x.id].sizes[0] }; });
+  }
+  function homeSave(list) { prefs.home = list; save(K_PREFS, prefs); }
+  function dayKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function hm(sec) { var m = Math.round((sec || 0) / 60); return Math.floor(m / 60) + ":" + pad(m % 60); }
+  function homeStats() {
+    var now = new Date(), tk = dayKey(now);
+    var mon = new Date(now); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    var week = [0, 0, 0, 0, 0, 0, 0], today = 0, todayN = 0, todayP = {};
+    (st.entries || []).forEach(function (e) {
+      if (!e || !e.start) return;
+      var d = new Date(e.start), dur = e.duration || 0;
+      if (dayKey(d) === tk) { today += dur; todayN++; if (e.project) todayP[e.project] = 1; }
+      var diff = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - mon) / 864e5);
+      if (diff >= 0 && diff < 7) week[diff] += dur;
+    });
+    if (st.running) { var re = elapsedOf(st.running); today += re; week[(now.getDay() + 6) % 7] += re; }
+    return { today: today, todayN: todayN, todayP: Object.keys(todayP).length, week: week, wd: (now.getDay() + 6) % 7 };
+  }
+  function homeTile(t, i, S) {
+    var w = HW[t.id], body = "", act = "", cls = "";
+    var head = function (title, sub) { return '<div class="ht-head"><b>' + title + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>"; };
+    if (t.id === "today") {
+      var goal = 8 * 3600, pct = Math.min(100, Math.round(S.today / goal * 100));
+      body = head("Heute.", new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })) +
+        '<div class="ht-big">' + hm(S.today) + '<small>Std.</small></div>' +
+        '<div class="ht-chips"><span>' + S.todayN + " Arbeitsschritte</span><span>" + S.todayP + " Projekte</span></div>" +
+        '<div class="ht-goal"><div class="ht-goal-fill" style="width:' + Math.max(pct, 4) + '%"><b>Tagesziel</b><span>' + pct + ' %</span></div><em>8 Std.</em></div>';
+      act = ' data-act="nav" data-view="calendar"';
+    } else if (t.id === "timer") {
+      var r = st.running;
+      body = head("Zeiterfassung.", r ? (r.pauseStart ? "Pausiert" : "Läuft") : "Bereit") +
+        (r ? '<div class="ht-mid mono" id="homeRun">' + hms(elapsedOf(r)) + "</div>" : '<div class="ht-mid">' + (st.startPrj ? esc(st.startPrj) : "Neuer Arbeitsschritt") + "</div>") +
+        '<span class="ht-play' + (r ? " run" : "") + '">' + (r ? WATCH_ICO : PLAY_BTN) + "</span>";
+      act = r ? ' data-act="nav" data-view="timer"' : ' data-act="home-start"';
+      cls = r ? " ht-running" : "";
+    } else if (t.id === "week") {
+      var mx = Math.max.apply(null, S.week.concat([3600]));
+      var tot = S.week.reduce(function (a, b) { return a + b; }, 0);
+      body = head("Diese Woche.", "Arbeitszeit") + '<div class="ht-num">' + hm(tot) + "<small>Std.</small></div>" +
+        '<div class="ht-bars">' + S.week.map(function (v, k) {
+          return '<i class="' + (k === S.wd ? "on" : "") + '"><u style="height:' + Math.max(6, Math.round(v / mx * 100)) + '%"></u><s>' + "MDMDFSS"[k] + "</s></i>";
+        }).join("") + "</div>";
+      act = ' data-act="nav" data-view="projects"';
+    } else if (t.id === "recent") {
+      var rec = (st.entries || []).slice().sort(byNewest).slice(0, 3);
+      body = head("Zuletzt erfasst.", "") + (rec.length ? '<div class="ht-list">' + rec.map(function (e) {
+        return '<div class="ht-row"><span><b>' + esc(e.name || "Ohne Titel") + "</b><em>" + esc(e.project || "Kein Projekt") + '</em></span><span class="mono">' + hm(e.duration) + "</span></div>";
+      }).join("") + "</div>" : '<div class="ht-empty">Noch keine Arbeitsschritte.</div>');
+      act = ' data-act="nav" data-view="projects"';
+    } else if (t.id === "projects" || t.id === "customers" || t.id === "calc") {
+      var n = t.id === "projects" ? (st.projects || []).length : t.id === "customers" ? (load(K_CUST, []) || []).length : (load("zeit_calcs", []) || []).length;
+      var v = t.id === "calc" ? "calendar" : t.id;
+      body = head(w.name + ".", "") + '<span class="ht-ico">' + areaIco(v) + '</span><div class="ht-num">' + n + "</div>";
+      act = ' data-act="nav" data-view="' + v + '"';
+    } else if (t.id === "sync") {
+      var on = !!syncConf();
+      body = head("Cloud.", on ? "Verbunden" : "Nicht verbunden") + '<span class="ht-ico">' + VIEW_ICO.restore + '</span><div class="ht-mid">' + (on ? "Synchronisiert" : "Offline") + "</div>";
+      act = ' data-act="settings-open"';
+      cls = on ? "" : " ht-warn";
+    } else if (w.go) {
+      body = '<span class="ht-ico">' + areaIco(w.go) + '</span><b class="ht-label">' + w.name + "</b>";
+      act = ' data-act="nav" data-view="' + w.go + '"';
+      cls = " ht-short";
+    }
+    var edit = st.homeEdit;
+    var badges = edit ? '<button class="ht-del" data-act="home-del" data-i="' + i + '" aria-label="Entfernen">&minus;</button>' +
+      (w.sizes.length > 1 ? '<button class="ht-size" data-act="home-size" data-i="' + i + '" aria-label="Größe ändern">' + (t.w === 2 ? "▭" : "▢") + "</button>" : "") : "";
+    return '<div class="htile w' + t.w + " ht-" + t.id.replace(":", "-") + cls + '" data-i="' + i + '"' + (edit ? "" : act) + ' style="--d:' + (i % 3) + '">' + badges + body + "</div>";
+  }
+  function homeHtml() {
+    var h = new Date().getHours();
+    var greet = h < 11 ? "Guten Morgen." : h < 18 ? "Guten Tag." : "Guten Abend.";
+    var S = homeStats(), list = homeList();
+    var tools = st.homeEdit
+      ? '<div class="home-tools"><button class="home-btn" data-act="home-add">+ Kachel</button><button class="home-btn dark" data-act="home-done">Fertig</button></div>'
+      : '<div class="home-tools"><button class="home-btn" data-act="home-edit">Bearbeiten</button></div>';
+    return '<div class="home-head"><div><p class="home-date">' + new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }) + "</p><h1>" + greet + "</h1></div>" + tools + "</div>" +
+      '<div class="home-grid' + (st.homeEdit ? " editing" : "") + '" id="homeGrid">' + list.map(function (t, i) { return homeTile(t, i, S); }).join("") +
+      (list.length ? "" : '<div class="ht-empty full">Keine Kacheln. Tippe auf „+ Kachel“.</div>') + "</div>" +
+      (st.homeEdit ? '<p class="kw-meta sec-note">Kacheln ziehen zum Verschieben, „−“ entfernt eine Kachel, das Rechteck ändert die Größe.</p>' : "");
+  }
+  function openHomeAdd() {
+    var have = homeList().map(function (x) { return x.id; });
+    var free = Object.keys(HW).filter(function (k) { return have.indexOf(k) < 0; });
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Kachel hinzufügen</div>' +
+      (free.length ? '<div class="more-grid">' + free.map(function (k) {
+        var v = HW[k].go || (k === "calc" ? "calendar" : k === "today" || k === "week" || k === "recent" ? "projects" : k === "sync" ? "restore" : k);
+        return '<button class="more-tile" data-act="home-add-one" data-id="' + k + '"><span class="more-ico">' + areaIco(v) + "</span><span>" + HW[k].name + "</span></button>";
+      }).join("") + "</div>" : '<p class="kw-meta">Alle Kacheln sind schon auf der Startseite.</p>') +
+      '<button class="sheet-btn" data-act="sheet-close">Schließen</button>';
+    $("sheet").classList.add("more-sheet");
+    $("sheetOverlay").classList.add("open");
+    $("sheet").classList.add("open");
+  }
+  function homeSetHtml() {
+    var list = homeList();
+    var rows = list.map(function (t, i) {
+      return '<div class="pref-row home-set-row"><span>' + HW[t.id].name + (t.w === 2 ? ' <em class="kw-meta">breit</em>' : "") + '</span><span class="hs-btns">' +
+        '<button class="hs-btn" data-act="hs-up" data-i="' + i + '"' + (i ? "" : " disabled") + ' aria-label="Nach oben">↑</button>' +
+        '<button class="hs-btn" data-act="hs-down" data-i="' + i + '"' + (i < list.length - 1 ? "" : " disabled") + ' aria-label="Nach unten">↓</button>' +
+        '<button class="hs-btn del" data-act="home-del" data-i="' + i + '" aria-label="Entfernen">−</button></span></div>';
+    }).join("");
+    return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
+      '<h1>Startseite</h1><p class="sub">Kacheln auf der Seite „Home“</p>' +
+      '<div class="card pref-card">' + (rows || '<div class="pref-row"><span>Keine Kacheln</span></div>') + "</div>" +
+      '<button class="add-row" data-act="home-add">+ Kachel hinzufügen</button>' +
+      '<button class="add-row" data-act="home-reset">Standard wiederherstellen</button>' +
+      '<p class="kw-meta sec-note">Tipp: Auf der Startseite lange auf eine Kachel drücken. Dann wackeln die Kacheln und lassen sich verschieben, entfernen und in der Größe ändern – wie beim iPhone.</p>';
+  }
+  // Lange drücken startet den Bearbeiten-Modus; im Modus Kacheln per Ziehen verschieben
+  (function () {
+    var lp = null, drag = null, suppress = false;
+    function tileAt(x, y) { var el = document.elementFromPoint(x, y); return el && el.closest ? el.closest("#homeGrid .htile") : null; }
+    document.addEventListener("pointerdown", function (ev) {
+      var t = ev.target.closest ? ev.target.closest("#homeGrid .htile") : null;
+      if (!t || ev.target.closest(".ht-del, .ht-size")) return;
+      if (st.homeEdit) {
+        drag = { el: t, x: ev.clientX, y: ev.clientY, moved: false, id: ev.pointerId };
+        return;
+      }
+      lp = { x: ev.clientX, y: ev.clientY, timer: setTimeout(function () {
+        lp = null; suppress = true; setTimeout(function () { suppress = false; }, 450); st.homeEdit = true;
+        if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+        renderMain();
+      }, 520) };
+    });
+    document.addEventListener("pointermove", function (ev) {
+      if (lp && (Math.abs(ev.clientX - lp.x) > 8 || Math.abs(ev.clientY - lp.y) > 8)) { clearTimeout(lp.timer); lp = null; }
+      if (!drag) return;
+      if (!drag.moved && Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) < 6) return;
+      if (!drag.moved) { drag.moved = true; drag.el.classList.add("dragging"); }
+      drag.el.style.transform = "translate(" + (ev.clientX - drag.x) + "px," + (ev.clientY - drag.y) + "px) scale(1.04)";
+      drag.el.style.pointerEvents = "none";
+      var over = tileAt(ev.clientX, ev.clientY);
+      drag.el.style.pointerEvents = "";
+      if (over && over !== drag.el) {
+        var g = $("homeGrid"), kids = [].slice.call(g.children);
+        var before = kids.indexOf(over) < kids.indexOf(drag.el);
+        var r0 = drag.el.getBoundingClientRect();
+        // FLIP: Nachbarn gleiten an ihren neuen Platz
+        var pos = kids.map(function (k) { return k.getBoundingClientRect(); });
+        g.insertBefore(drag.el, before ? over : over.nextSibling);
+        kids.forEach(function (k, n) {
+          if (k === drag.el) return;
+          var p1 = k.getBoundingClientRect(), dx = pos[n].left - p1.left, dy = pos[n].top - p1.top;
+          if (!dx && !dy) return;
+          k.style.transition = "none"; k.style.transform = "translate(" + dx + "px," + dy + "px)";
+          requestAnimationFrame(function () { k.style.transition = "transform .22s ease"; k.style.transform = ""; });
+        });
+        var r1 = drag.el.getBoundingClientRect();
+        drag.x += r1.left - r0.left; drag.y += r1.top - r0.top;
+        drag.el.style.transform = "translate(" + (ev.clientX - drag.x) + "px," + (ev.clientY - drag.y) + "px) scale(1.04)";
+      }
+    });
+    function end() {
+      if (lp) { clearTimeout(lp.timer); lp = null; }
+      if (!drag) return;
+      var d = drag; drag = null;
+      if (!d.moved) return;
+      d.el.classList.remove("dragging"); d.el.style.transform = "";
+      var list = homeList();
+      var order = [].slice.call($("homeGrid").querySelectorAll(".htile")).map(function (k) { return list[+k.getAttribute("data-i")]; });
+      homeSave(order); suppress = true; setTimeout(function () { suppress = false; }, 450); renderMain();
+    }
+    document.addEventListener("pointerup", end);
+    document.addEventListener("pointercancel", end);
+    document.addEventListener("click", function (ev) { if (suppress) { suppress = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
+    document.addEventListener("contextmenu", function (ev) { if (ev.target.closest && ev.target.closest("#homeGrid")) ev.preventDefault(); });
+  })();
+
   function $(id) { return document.getElementById(id); }
   function pad(n) { return String(n).padStart(2, "0"); }
   function hms(t) {
@@ -1986,7 +2415,7 @@ function appStart() {
 
   // ---------- state ----------
   var st = {
-    view: "timer",
+    view: "home",
     detail: null,
     group: null,
     showNew: false,
@@ -2838,6 +3267,7 @@ function appStart() {
     var html;
     if (st.searchOpen && st.query.trim()) html = searchHtml();
     else if (st.entryId && st.view === st.entryView) html = entryHtml(st.entryId);
+    else if (st.view === "home") html = homeHtml();
     else if (st.view === "params") html = paramsHtml(true);
     else if (st.view === "customers") html = st.custEdit !== null ? custFormHtml() : customersHtml();
     else if (st.view === "restore") html = restoreHtml();
@@ -2880,12 +3310,9 @@ function appStart() {
     var pop = st.navOpen ? '<div class="nav-pop">' + opts.map(function (n) {
       return '<button class="nav-opt' + (n.view === st.view ? " on" : "") + '" data-act="nav" data-view="' + n.view + '"><span class="nav-ico">' + n.icon + "</span><span>" + n.label + "</span></button>";
     }).join("") + "</div>" : "";
-    $("bottombar").innerHTML = '<div class="navwrap">' + pop +
-      '<button class="nav-round" data-act="nav-toggle" aria-label="Auswahl">' + cur.icon + "</button></div>" +
-      '<div class="pill actions" id="actions"></div>';
+    $("bottombar").innerHTML = (isMob() ? mbarHtml() : "") + '<div class="pill actions" id="actions"></div>';
+    document.body.classList.toggle("has-mbar", isMob());
     document.querySelectorAll(".dtop-btn, .drawer-item").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-view") === st.view); });
-    var dMore = document.getElementById("dtopMore");
-    if (dMore) dMore.classList.toggle("on", ["consumables", "aufmass", "trash", "help"].indexOf(st.view) >= 0);
     renderCtrl();
     syncTopbar();
     if (st.showNew) { var i = $("npIn"); if (i) i.focus(); }
@@ -3254,6 +3681,7 @@ function appStart() {
   function closeSheet() {
     $("sheet").classList.remove("kw-wide");
     $("sheet").classList.remove("cons-sheet");
+    $("sheet").classList.remove("more-sheet");
     $("sheetOverlay").classList.remove("open");
     $("sheet").classList.remove("open");
     st.sheetGroup = null;
@@ -3269,6 +3697,8 @@ function appStart() {
     tickId = setInterval(function () {
       var d = $("timerDisplay");
       if (d && st.running) d.textContent = hms(elapsedOf(st.running));
+      var ht = $("homeRun");
+      if (ht && st.running) ht.textContent = hms(elapsedOf(st.running));
       var bt = $("barTime");
       if (bt && st.running) bt.textContent = hms(elapsedOf(st.running));
       var di = $("durationInput");
@@ -3318,7 +3748,43 @@ function appStart() {
     if (diS) diS.value = hms(d.dur);
     renderMain();
   }
+  function renderCtrlMob() {
+    var c = $("mbC"), act = $("actions");
+    $("ctrlbar").innerHTML = "";
+    if (!c) return;
+    var r = st.running;
+    var elapsed = r ? elapsedOf(r) : (st.draft ? (st.draft.dur || 0) : 0);
+    var main = function (cls, act2, ico, label, dis) {
+      return '<button class="mb-main ' + cls + '" data-act="' + act2 + '" aria-label="' + label + '"' + (dis ? " disabled" : "") + ">" + ico + "</button>";
+    };
+    if (st.view !== "timer") {
+      act.innerHTML = "";
+      document.body.classList.remove("manual-time");
+      c.innerHTML = main("go" + (r ? " run" : ""), "nav", WATCH_ICO, "Zeiterfassung").replace('data-act="nav"', 'data-act="nav" data-view="timer"') +
+        (r ? '<span class="mb-lb mono" id="barTime">' + hms(elapsed) + "</span>" : '<span class="mb-lb">Zeit</span>');
+      return;
+    }
+    var manualOn = !r && !!st.draft && !st.draft.start && pref("dur");
+    document.body.classList.toggle("manual-time", manualOn);
+    var cap = "", lb;
+    if (manualOn) {
+      c.innerHTML = main("save", "save", SAVE_ICO, "Speichern", !(elapsed > 0)); lb = "Speichern";
+      cap = '<button class="ctl cancel" data-act="manual-cancel" aria-label="Abbrechen">' + TRASH_ICO + " Abbrechen</button>";
+    } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
+      c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
+      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del" data-act="draft-delete" aria-label="Löschen">' + TRASH_ICO + " Löschen</button>";
+    } else if (!r) {
+      c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
+    } else {
+      var paused = !!r.pauseStart;
+      c.innerHTML = main(paused ? "resume" : "pause", "pause", paused ? PLAY_BTN : PAUSE_BTN, paused ? "Weiter" : "Pause"); lb = paused ? "Weiter" : "Pause";
+      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl stop" data-act="stop" aria-label="Stop">' + STOP + " Stop</button>";
+    }
+    c.innerHTML += '<span class="mb-lb">' + lb + "</span>";
+    act.innerHTML = cap ? '<div class="act-col"><div class="act-row">' + cap + "</div></div>" : "";
+  }
   function renderCtrl() {
+    if (isMob() && $("mbC")) { renderCtrlMob(); return; }
     var bar = $("ctrlbar"), act = $("actions");
     if (st.view !== "timer") { bar.innerHTML = ""; if (act) act.innerHTML = ""; return; }
     var r = st.running;
@@ -3605,14 +4071,35 @@ function appStart() {
   }
 
   function setDrawer(open) {
-    $("drawer").classList.toggle("open", open);
-    $("drawerOverlay").classList.toggle("open", open);
+    // Das Seitenmenü (drei Striche) gibt es nicht mehr; „Mehr“ in der Hauptleiste zeigt alle Bereiche
+    if (open) openMoreSheet();
   }
 
   // ---------- Aktionen (data-act) ----------
   var H = {
     "menu": function () { setDrawer(true); },
     "nav-toggle": function () { st.navOpen = !st.navOpen; renderMain(); },
+    "mb-more": function () { openMoreSheet(); },
+    "mb-go": function (t) {
+      closeSheet();
+      if (t.getAttribute("data-view") === "settings") { H["settings-open"](); return; }
+      H.nav(t);
+    },
+    "home-edit": function () { st.homeEdit = true; renderMain(); },
+    "home-done": function () { st.homeEdit = false; renderMain(); },
+    "home-add": function () { openHomeAdd(); },
+    "home-add-one": function (t) {
+      var id = t.getAttribute("data-id"), list = homeList();
+      list.push({ id: id, w: HW[id].sizes[0] });
+      homeSave(list); closeSheet(); renderMain();
+    },
+    "home-del": function (t) { var list = homeList(); list.splice(+t.getAttribute("data-i"), 1); homeSave(list); renderMain(); },
+    "home-size": function (t) { var list = homeList(), i = +t.getAttribute("data-i"); list[i].w = list[i].w === 2 ? 1 : 2; homeSave(list); renderMain(); },
+    "home-reset": function () { delete prefs.home; save(K_PREFS, prefs); renderMain(); },
+    "hs-up": function (t) { var l = homeList(), i = +t.getAttribute("data-i"); if (i > 0) { var x = l[i]; l[i] = l[i - 1]; l[i - 1] = x; homeSave(l); } renderMain(); },
+    "hs-down": function (t) { var l = homeList(), i = +t.getAttribute("data-i"); if (i < l.length - 1) { var x = l[i]; l[i] = l[i + 1]; l[i + 1] = x; homeSave(l); } renderMain(); },
+    "home-start": function () { st.view = "timer"; st.detail = null; st.group = null; renderMain(); startTimer(); },
+    "mbar-reset": function () { delete prefs.mbar; save(K_PREFS, prefs); renderMain(); },
     "drawer-close": function () { setDrawer(false); },
     "help-go": function (t) {
       st.helpOpen = t.getAttribute("data-id"); st.view = "help"; st.searchOpen = false; st.query = "";
@@ -3620,6 +4107,8 @@ function appStart() {
       setTimeout(function () { var el = document.getElementById("h-" + st.helpOpen); if (el) { el.open = true; el.scrollIntoView({ block: "start" }); } }, 60);
     },
     "nav": function (t) {
+      st.homeEdit = false;
+      if (t.getAttribute("data-view") === "settings") { H["settings-open"](); return; }
       st.view = t.getAttribute("data-view");
       st.kohleOpen = false;
       st.quickOpen = false;
@@ -4794,7 +5283,7 @@ function appStart() {
     }
     function blocked(t) {
       if (!t || !t.closest) return true;
-      if (t.closest("input, textarea, select, [contenteditable], .qty-wheel-wrap, .qty-wheel, .pw, .pw-wrap, .modal, .dtop, .sbox, .drawer, .swipe")) return true;
+      if (t.closest("input, textarea, select, [contenteditable], .qty-wheel-wrap, .qty-wheel, .pw, .pw-wrap, .modal, .dtop, .sbox, .drawer, .swipe, .home-grid.editing")) return true;
       var a = document.activeElement;
       if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA" || a.tagName === "SELECT")) return true;
       // Kunde im Bearbeitungsmodus oder neuer Kunde: ungespeicherte Eingaben nicht verwerfen
@@ -5883,9 +6372,12 @@ function appStart() {
     { id: "app", area: "Erste Schritte", title: "Was ist TimeKalk?", kw: "app offline werkstatt zeit kalkulation",
       body: ["TimeKalk erfasst Arbeitszeiten, Bilder und Material in der Werkstatt. Alles liegt auf dem Gerät und funktioniert ohne Internet."],
       see: ["sync"], open: null },
-    { id: "menu", area: "Erste Schritte", title: "Menü und Navigation", kw: "menü drei striche bereiche navigation",
-      body: ["Die drei Striche oben links öffnen alle Bereiche. Das Zahnrad oben öffnet die Einstellungen."],
+    { id: "menu", area: "Erste Schritte", title: "Menü und Navigation", kw: "menü leiste hauptleiste mehr bereiche navigation zahnrad",
+      body: ["Am Handy führt die Leiste unten zu den Bereichen. In der Mitte liegt die Zeiterfassung: Auf der Zeitseite startet der Knopf die Zeit, sonst bringt er dich dorthin. „Mehr“ zeigt alle Bereiche. Welche Symbole in der Leiste stehen, stellst du unter Einstellungen › Hauptleiste ein.", "Am Computer stehen alle Bereiche oben in der Leiste. Das Zahnrad oben links öffnet die Einstellungen."],
       see: ["settings"], open: null },
+    { id: "home", area: "Erste Schritte", title: "Startseite (Home)", kw: "home start startseite kacheln widget verschieben bearbeiten",
+      body: ["Die Startseite zeigt Kacheln: heutige Zeit mit Tagesziel, Zeiterfassung mit Start-Knopf, die Woche, zuletzt erfasste Arbeitsschritte und mehr. Ein Tipp auf eine Kachel öffnet den Bereich.", "Lange auf eine Kachel drücken oder „Bearbeiten“ tippen: Die Kacheln wackeln. Dann ziehen zum Verschieben, „−“ zum Entfernen, das Rechteck ändert die Größe und „+ Kachel“ fügt neue hinzu. „Fertig“ beendet das Bearbeiten. Dasselbe geht unter Einstellungen › Startseite."],
+      see: ["menu"], open: null },
     { id: "search", area: "Erste Schritte", title: "Suche", kw: "suche lupe finden tippfehler",
       body: ["Die Lupe oben findet auf jeder Seite Projekte, Kunden, Arbeitsschritte, Funktionen und Hilfe. Tippfehler stören dabei nicht."],
       see: [], open: null },
@@ -6024,6 +6516,8 @@ function appStart() {
         "<h1>Einstellungen</h1><p class=\"sub\">Was auf den Seiten angezeigt wird</p>" +
         '<div class="sec"><h2>Allgemein</h2></div><div class="list">' +
           '<button class="card proj" data-act="settings-pick" data-id="general"><div class="proj-main"><div class="proj-name">Allgemein</div><div class="proj-sub">Sprache und Farbdarstellung</div></div><span class="chev">' + ICO_R + "</span></button>" +
+        '<button class="card proj" data-act="settings-pick" data-id="home"><div class="proj-main"><div class="proj-name">Startseite</div><div class="proj-sub">Kacheln anordnen, hinzufügen und entfernen</div></div><span class="chev">' + ICO_R + "</span></button>" +
+        '<button class="card proj" data-act="settings-pick" data-id="mbar"><div class="proj-main"><div class="proj-name">Hauptleiste</div><div class="proj-sub">Symbole in der Leiste unten am Handy</div></div><span class="chev">' + ICO_R + "</span></button>" +
         '</div><div class="sec"><h2>Eingabe</h2></div><div class="list">' +
           '<button class="card proj" data-act="settings-pick" data-id="files"><div class="proj-main"><div class="proj-name">Projekte</div><div class="proj-sub">Suche und Sortierung</div></div><span class="chev">' + ICO_R + "</span></button>" +
           '<button class="card proj" data-act="settings-pick" data-id="consumables"><div class="proj-main"><div class="proj-name">Verbrauchsgegenstände</div><div class="proj-sub">Zusätzliche Einträge wie Kohle/Koks</div></div><span class="chev">' + ICO_R + "</span></button>" +
@@ -6038,6 +6532,8 @@ function appStart() {
     var panel = st.settingsPanel;
     if (panel === "time") panel = "consumables";
     if (panel === "general") return generalHtml();
+    if (panel === "mbar") return mbarSetHtml();
+    if (panel === "home") return homeSetHtml();
     if (panel === "calc") return calcSettingsHtml();
     if (panel === "params") return paramsHtml(true);
     if (panel === "storage") return storageHtml();
