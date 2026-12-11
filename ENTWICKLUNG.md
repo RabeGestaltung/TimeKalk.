@@ -13,7 +13,10 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 
 1. Repository klonen und `index.html` bearbeiten.
 2. Mit Playwright in zwei Größen testen: Handy (390×844) und Desktop (1440×900).
-3. Commit auf `main` und pushen. Das Hosting liest `_headers`, also aktualisiert ein Push vermutlich die Web-App.
+3. Commit auf den Zweig **`entwicklung`** und pushen. Dieser Zweig wird von Netlify nicht gebaut (siehe `netlify.toml`, Regel `ignore`) und kostet keine Credits.
+   - **Live stellen nur auf Wunsch des Inhabers:** `entwicklung` in `main` mergen und pushen. Nur ein Push auf `main` löst einen Netlify-Deploy aus.
+   - Reine Notiz-Änderungen direkt auf `main` bekommen `[skip netlify]` in die Commit-Nachricht, damit Netlify sie nicht veröffentlicht.
+   - GitHub Pages veröffentlicht `main` ebenfalls, das ist kostenlos.
 4. **Artifact mitziehen:** `index.html` mit `publish_files` als `index.html` ins Artifact laden, `ENTWICKLUNG.md` ebenfalls. Vorher `list_files` aufrufen. Der Artifact-Server setzt beim Speichern eine Hülle um die Datei (`<!doctype html><html><head><meta charset=utf8>…<body>` vorne, `</body></html>` hinten). Liest man die Datei aus dem Artifact zurück, muss man diese Hülle vor dem Commit wieder entfernen.
 5. Die Änderung unten im Änderungsprotokoll eintragen.
 
@@ -48,8 +51,8 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - Mapbox ist geplant, funktioniert aber nur in der gehosteten Web-Version. Im Viewer blockiert die Sicherheitsrichtlinie fremde Kacheln.
   - Dafür ist nur ein öffentlicher `pk.`-Token nötig, beschränkt auf die Web-Adresse der App. Niemals einen `sk.`-Token annehmen.
   - Im Viewer soll stattdessen der Knopf „In Karten öffnen“ ein echter `<a href>`-Link werden. Solche Links öffnet der Viewer, `window.open` dagegen nicht. Das ist noch nicht umgesetzt.
-- **Hosting:** Die App läuft über GitHub Pages, vermutlich unter https://rabegestaltung.github.io/TimeKalk./ (nicht geprüft).
-  - Der Inhaber überlegt, auf Netlify zu wechseln, weil die gewerbliche Nutzung im Gratisplan erlaubt ist. Dafür reicht eine `netlify.toml` mit `[build] publish="." command=""`; danach Netlify mit diesem Repository verknüpfen.
+- **Hosting:** Netlify ist mit dem Repository verbunden und veröffentlicht nur `main`. GitHub Pages veröffentlicht `main` zusätzlich, vermutlich unter https://rabegestaltung.github.io/TimeKalk./ (nicht geprüft).
+  - Am 11.12.2026 hatte das Netlify-Konto keine Credits mehr. Deshalb wird nur noch auf Wunsch live gestellt (Zweig `entwicklung`).
   - Das alte Vercel-Projekt (Stoppuhr-Prototyp aus dem gelöschten `TimeKalk.Tool`) sollte im Vercel-Dashboard gelöscht werden.
 - **Zweig `neue-version`:** Er ist veraltet, und alles daraus steckt in `main`. Er muss von Hand auf GitHub gelöscht werden, weil der Git-Proxy der Claude-Sitzung das Löschen von Zweigen verweigert.
 
@@ -59,3 +62,4 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 - 2026-12-11: Desktop zuverlässig gemacht. Neuer Knopf „Mehr“ in der oberen Leiste, weil Aufmaß, Papierkorb und Hilfe dort sonst nicht erreichbar waren. Eigene Hinweis-, Rückfrage- und Eingabefenster ersetzen die im Viewer gesperrten Browserfenster (14 Hinweise, Kunde löschen, Adresse hinzufügen, Werteingabe). Downloads (Sicherung, Tagessicherung, Auswertung) laufen jetzt über die Freigabe. Drucken des Angebots funktioniert in der Desktop-App, im Viewer wird es als Datei gespeichert. Neuer Punkt „Als Desktop-App installieren“ in den Einstellungen.
 - 2026-12-11: GitHub-Repository aufgeräumt und auf den Stand des Artifacts gebracht. `README.md` enthielt nur eine alte, fremde HTML-Seite und ist jetzt eine kurze Beschreibung. `desktop.html` war eine Kopie und leitet jetzt nur noch weiter. Diese Notizen sind dazugekommen. Ab jetzt ist das Repository die Quelle.
 - 2026-12-11: Repository von `TimeCalc.` in `TimeKalk.` umbenannt. Das alte `TimeKalk.Tool` (Vercel-Prototyp) wurde gelöscht. Veröffentlicht wird über GitHub Pages.
+- 2026-12-11: Zweig `entwicklung` eingeführt und `netlify.toml` angelegt. Netlify baut nur noch `main`, damit Credits nur beim gewollten Livegang verbraucht werden.

@@ -1,0 +1,8 @@
+# TimeKalk: eine HTML-Datei, kein Build.
+[build]
+  publish = "."
+  command = ""
+  # Nur der Zweig main wird auf Netlify veröffentlicht.
+  # Alle anderen Zweige (z. B. "entwicklung") werden übersprungen und kosten keine Credits.
+  # Exit-Code 0 = Build überspringen.
+  ignore = "test \"$BRANCH\" != \"main\""
