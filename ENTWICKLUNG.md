@@ -159,3 +159,15 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Sync-Punkt:** `syncState()` / `paintSyncDot()`. Ein Punkt am Zahnrad (Handy) bzw. an „Einstellungen“ (Seitenleiste): grau = keine Cloud, grün = alles gesichert, orange = Änderungen nur auf dem Gerät oder offline, blau = lädt, rot = Fehler. Zusätzlich eine Zeile auf der Sync-Seite und ein Text in der Cloud-Kachel. Bei `online` wird gleich hochgeladen.
   - **Fehler behoben:** Beim Bearbeiten eines gespeicherten Arbeitsschritts gingen Parameter, Abmessung und Verbrauch verloren (`openEdit` hat sie nicht mitgegeben).
   - Hilfe-Einträge für alle neuen Funktionen ergänzt.
+- 2026-12-13: Runde 15 (Löschen mit Halten, großer Aufnahmeknopf, Durchsicht aller Fenster).
+  - **Aufnahme löschen:** Das X nach dem Stopp löscht erst nach 1,5 Sekunden Halten (`draft-hold`, Pointer-Ereignisse, rote Füllung als Fortschritt). Kurzes Antippen zeigt nur einen Hinweis (`hintToast`). „Rückgängig“ holt die ganze Aufnahme zurück auf die Zeitseite: Titel, Projekt, Baugruppe, Parameter, Material, Abmessung, Stückzahl, Bilder und Zeit (`draftSnapshot` / `draftRestore`, `undoToast(text, id, onUndo)`). Der Papierkorb-Eintrag wird dabei entfernt.
+  - **Aufnahmeknopf:** Auf der Zeitseite (`body.v-timer`) ist der mittlere Knopf 76 px groß und ragt über die Leiste. Hinweise erscheinen dort über der Aktionsleiste.
+  - **Regler:** Ein schlichter 2-px-Strich statt des dicken T. Die Teilstriche sind feiner, die Tippfläche bleibt 24 px breit.
+  - **Bearbeiten-Fenster:** Sieht aus wie die Zeitseite. `cloneDraftCss()` übernimmt beim Start alle `#main .draft-host`-Regeln für `#modalOverlay`. Grauer Grund, die Zeit bleibt änderbar. `applyFieldPrefs()` läuft auch beim Öffnen.
+  - **Auswahlfelder (select):** Überall gleich: weiß, dünner Rand, eigener Pfeil, nicht mehr abgeschnitten. Zahlenfelder haben keine Drehpfeile mehr.
+  - **Kalkulation:** „Neue Kalkulation anlegen“ ist eine ganze Kachel. „Bereits kalkuliert“ steht als Abschnitt mit weißer Suche. Die Einträge sind Karten wie bei Projekten (Kunde, Datum). Die Kopfzeile besteht aus 2 × 2 Tasten ohne Abschneiden. Das Textfeld ist weiß, Positionen und „Noch keine Positionen“ haben keinen Rahmen im Rahmen mehr.
+  - **Kunde (Ansicht):** Die Daten stehen in einer weißen Kachel, Anrufen/Route als Tasten unter dem Namen, Projekte und Kalkulationen als eigene Kacheln. Auf der Projektseite ist die Kundenkachel ebenfalls weiß (`.cust-read`).
+  - **Papierkorb:** Die Einträge sind sauber links ausgerichtet ohne Browser-Rahmen. „Papierkorb leeren“ ist eine Taste mit roter Schrift (vorher war sie eine leere weiße Fläche).
+  - **Startseiten-Einstellung:** Die Pfeil- und Entfernen-Tasten sind Tasten und stehen bündig rechts.
+  - **Speicher/Sync:** Die Bildgröße steht in höchstens 3 Knöpfen pro Zeile. Die Beispielbilder sind antippbar, die Auswahl erscheint in der Akzentfarbe. Statuszeile ohne Pille, Hauptknopf ohne Verlauf.
+  - Lange Seitentitel brechen um.

@@ -2136,6 +2136,93 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   body.big-ui #main .upload { font-size: 14px !important; white-space: normal !important; }
   body.big-ui #matArea .mat-in { grid-template-columns: 1fr 96px 54px; }
   body.big-ui #matArea .mat-plus { height: 54px; }
+  /* ===== Runde 15: Halten zum Löschen, großer Aufnahmeknopf, feiner Regler, letzte Altlasten ===== */
+  /* Regler: feiner, schlichter Strich statt dickem T */
+  .qty-wheel-wrap .qty-lens { width: 24px !important; left: calc((100% - 52px) / 2 - 12px) !important; background: transparent !important; top: 10px !important; bottom: 10px !important; }
+  .qty-wheel-wrap .qty-lens::before { content: "" !important; position: absolute !important; left: 11px !important; top: 0 !important; bottom: 0 !important; width: 2px !important; height: auto !important; border-radius: 1px !important; background: var(--charcoal, #2A2B2E) !important; }
+  .qty-wheel-wrap .qty-lens::after { display: none !important; }
+  .qty-wheel .qi::after, .qty-wheel .qi.on::after { width: 1px !important; height: 10px !important; background: #CDD0D5 !important; }
+  .qty-wheel .qi:nth-child(5n+1)::after { height: 16px !important; background: #9A9EA6 !important; }
+  /* Aufnahmeknopf auf der Zeitseite größer und mittig über der Leiste */
+  body.v-timer #mbC .mb-main { width: 76px !important; height: 76px !important; margin-top: -30px !important; border-radius: 18px !important; box-shadow: 0 0 0 5px var(--bg-analog, #ECECEC), 0 10px 22px rgba(0,0,0,.18) !important; }
+  body.v-timer #mbC .mb-main svg { width: 32px !important; height: 32px !important; }
+  body.v-timer #mbC .mb-main.start::before, body.v-timer #mbC .mb-main.resume::before { width: 32px !important; height: 32px !important; }
+  /* X halten: rote Füllung zeigt den Fortschritt */
+  .del-x { position: relative; overflow: hidden; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+  .del-x::before { content: ""; position: absolute; inset: 0; background: rgba(217,58,58,.22); transform: scaleY(0); transform-origin: bottom; pointer-events: none; }
+  .del-x.holding::before { transform: scaleY(1); transition: transform 1.5s linear; }
+  .del-x svg { position: relative; }
+  .hint-toast { justify-content: center; text-align: center; pointer-events: none; padding: 10px 14px !important; }
+  .undo-toast { max-width: calc(100vw - 32px); box-sizing: border-box; white-space: normal; width: max-content; }
+  body.v-timer .undo-toast { bottom: calc(168px + env(safe-area-inset-bottom, 0px)); }
+  /* Auswahlfelder (select) überall gleich: weiß, dünner Rand, eigener Pfeil */
+  #main select, .sheet select, #main select.text-input, .sheet select.text-input { -webkit-appearance: none !important; appearance: none !important; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7079' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center !important; border: 1px solid var(--key-line, #E1E1E1) !important; border-radius: var(--r-ctl, 4px) !important; min-height: 44px !important; padding: 0 30px 0 12px !important; font-size: 13px !important; color: var(--charcoal, #1C1C1E) !important; box-shadow: none !important; text-overflow: ellipsis; }
+  #main .pref-row select, #main .cost-preset select { min-width: 132px; max-width: 58%; }
+  body.dark #main select, body.dark .sheet select { background-color: #2c2c2e !important; color: #fff !important; border-color: #4a4a48 !important; }
+  /* Zahlenfelder ohne Pfeil-Drehknöpfe */
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+  /* Auswahlreihen mit vielen Knöpfen: höchstens drei pro Zeile */
+  #main .seg:has(> .seg-btn:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  /* Kalkulation: Kopfzeile als 2 × 2 Tasten, Text darf umbrechen */
+  #main#main .calc-top-bar { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: var(--gap, 8px) !important; }
+  #main#main .calc-top-bar > .seg-btn { white-space: normal !important; line-height: 1.2 !important; min-height: 48px !important; padding: 6px 10px !important; text-overflow: clip !important; }
+  #main .calc-text-field textarea, #main .calc-text { background: #fff !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: none !important; border-radius: var(--r-ctl, 4px) !important; }
+  #main#main .calc-lines .empty, #main#main .card .empty, #main#main .pref-card .empty { border: 0 !important; box-shadow: none !important; background: transparent !important; margin: 0 !important; padding: 18px 8px !important; }
+  #main#main button.calc-panel-new { display: block !important; width: 100%; text-align: left !important; cursor: pointer; }
+  #main .calc-panel-new .calc-panel-title { display: block; color: var(--accent, #2457D6); }
+  #main .calc-panel-new .calc-panel-sub { display: block; margin-top: 4px; }
+  #main#main .calc-page, #main#main .calc-panel-list { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
+  #main .calc-search-wrap { margin: 0 0 var(--gap, 8px); }
+  #main .calc-search { background: #fff !important; border: 0 !important; box-shadow: var(--tile-sh, 0 1px 3px rgba(0,0,0,.08)) !important; border-radius: var(--r-tile, 6px) !important; min-height: 46px; }
+  #main .calc-list { display: grid; gap: var(--gap, 8px); }
+  #main .calc-list .card.calc-item { margin: 0 !important; }
+  #main .proj-icon.calc-ico { background: #EEF2FB !important; color: var(--accent, #2457D6); display: flex; align-items: center; justify-content: center; }
+  #main .proj-icon.calc-ico svg { width: 22px; height: 22px; }
+  /* Startseiten-Einstellung: Pfeil- und Entfernen-Tasten bündig rechts, als Tasten */
+  #main#main .home-set-row { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; align-items: center; }
+  #main#main .hs-btns { margin: 0 !important; justify-self: end; }
+  #main#main .hs-btn { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh, 0 1px 0 rgba(0,0,0,.06)) !important; color: var(--charcoal, #1C1C1E) !important; font-weight: 600 !important; }
+  #main#main .hs-btn.del { color: #D93A3A !important; font-size: 20px !important; }
+  #main#main .hs-btn:disabled { opacity: .35; box-shadow: none !important; }
+  /* Bildgröße: Beispiele antippbar, Auswahl in der Akzentfarbe */
+  .img-sample { cursor: pointer; border-radius: var(--r-tile, 6px) !important; border-color: var(--key-line, #E1E1E1) !important; background: #fff !important; }
+  .img-sample.on { border-color: var(--accent, #2457D6) !important; box-shadow: 0 0 0 1px var(--accent, #2457D6); }
+  .img-sample.on figcaption b { color: var(--accent, #2457D6); }
+  .img-sample img { border-radius: 3px !important; }
+  /* Status-Zeile und Haupttaste der Synchronisation ohne Pille/Verlauf */
+  #main .conn-status { background: transparent !important; padding: 2px 0 !important; text-align: left !important; font-size: 13px !important; border-radius: 0 !important; }
+  #main .sheet-btn.ok, .sheet .sheet-btn.ok { background-image: none !important; }
+  /* Lange Seitentitel umbrechen statt abschneiden */
+  #main h1 { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: anywhere; }
+  /* Bearbeiten-Fenster: grauer Grund wie die Zeitseite, Felder als Kacheln */
+  #modalOverlay .modal.draft-host { background: var(--bg-analog, #ECECEC) !important; }
+  #modalOverlay .modal .m-head { background: var(--bg-analog, #ECECEC) !important; border-bottom: 0 !important; }
+  #modalOverlay#modalOverlay .modal .m-body { padding: 8px 16px 16px !important; box-sizing: border-box; }
+  #modalOverlay .modal .m-foot { background: var(--bg-analog, #ECECEC) !important; border-top: 0 !important; }
+  #modalOverlay .draft-host .field[data-f="dur"] input { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile, 6px) !important; min-height: 50px; width: 100%; box-sizing: border-box; padding: 0 14px; font-size: 16px; }
+  /* Kunde (Ansicht) als weiße Kachel */
+  html body:not(.dark) #main#main .cust-read { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile, 6px) !important; padding: 4px 14px !important; }
+  #main .cust-read .kv { padding: 11px 0 !important; }
+  #main .cust-read .kv + .kv { border-top: 1px solid #EFEFEF; }
+  #main .cust-edit-btn { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-ctl, 4px) !important; padding: 8px 12px !important; font-size: 11px !important; font-weight: 600; color: var(--charcoal, #1C1C1E) !important; }
+  /* Kalkulationsliste: Karte wie bei Projekten */
+  #main#main .card.proj.calc-item { display: flex !important; flex-direction: row !important; align-items: center !important; gap: 12px; text-align: left; }
+  #main .card.proj.calc-item .proj-main { flex: 1 1 auto; min-width: 0; }
+  /* Kalkulation: Positionen ohne Rahmen im Rahmen */
+  #main#main .calc-line { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 4px 0 12px !important; margin: 0 0 10px !important; border-bottom: 1px solid #EFEFEF !important; border-radius: 0 !important; }
+  #main#main .calc-line:last-child { border-bottom: 0 !important; margin-bottom: 0 !important; }
+  #main#main .calc-line .cl-row { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #main#main .calc-line input { width: 100% !important; min-width: 0 !important; box-sizing: border-box; }
+  #main#main .calc-line .cl-del { border-radius: var(--r-ctl, 4px) !important; border: 1px solid var(--key-line, #E1E1E1) !important; background: var(--key, #FAFAFA) !important; color: #D93A3A !important; }
+  /* Papierkorb */
+  #main#main .trash-row { display: flex !important; align-items: center; gap: 10px; padding: 12px 14px !important; }
+  #main#main .trash-open { -webkit-appearance: none; appearance: none; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; flex: 1 1 auto; min-width: 0; display: flex !important; align-items: center; gap: 8px; text-align: left !important; cursor: pointer; font: inherit; color: inherit; }
+  #main .trash-open .file-main { flex: 1 1 auto; min-width: 0; text-align: left; }
+  #main .trash-open .file-name { text-align: left !important; font-weight: 600; }
+  #main#main .cust-del-bar { background: var(--key, #FAFAFA) !important; color: #D93A3A !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-tile, 6px) !important; font-size: 14px !important; text-transform: uppercase; letter-spacing: .03em; margin-top: var(--gap, 8px) !important; }
+  #main .trash-chk { width: 22px; height: 22px; accent-color: var(--accent, #2457D6); flex: 0 0 auto; }
+  #main#main .cust-proj-item { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 12px 0 !important; border-top: 1px solid #EFEFEF !important; }
 </style>
 </head>
 <body>
@@ -3939,7 +4026,7 @@ function appStart() {
     var noneEntries = p.entries.filter(function (e) { return !e.groupId; });
     var cu = customerOfProject(name);
     var custCard = cu
-      ? '<div class="card pref-card cust-form"><div class="kv"><span>Name</span><b>' + esc(cu.name || "") + "</b></div>" +
+      ? '<div class="card pref-card cust-read"><div class="kv"><span>Name</span><b>' + esc(cu.name || "") + "</b></div>" +
         (cu.address ? '<div class="kv"><span>Anschrift</span><b>' + esc(cu.address) + "</b></div>" : "") +
         (cu.phone ? '<div class="kv"><span>Telefon</span><b>' + esc(cu.phone) + "</b></div>" : "") +
         (cu.email ? '<div class="kv"><span>E-Mail</span><b>' + esc(cu.email) + "</b></div>" : "") +
@@ -4345,6 +4432,7 @@ function appStart() {
   }
   function renderMain() {
     document.body.classList.toggle("big-ui", !!prefs.bigUi && isMob());
+    document.body.classList.toggle("v-timer", st.view === "timer");
     setTimeout(paintSyncDot, 0);
     // Zeiterfassung gibt es nur am Handy; am Desktop werden die Daten nur angesehen und bearbeitet
     if (!isMob() && st.view === "timer" && !st.searchOpen) st.view = "home";
@@ -4670,7 +4758,54 @@ function appStart() {
   }
   var lastTrashId = null;
   // Löschen ohne Rückfrage: unten erscheint kurz „Rückgängig“ (der Eintrag liegt im Papierkorb)
-  function undoToast(text, tid) {
+  // Ungespeicherte Aufnahme komplett merken (Titel, Felder, Bilder, Zeit), damit „Rückgängig“ alles zurückholt
+  function draftSnapshot() {
+    var m = st.modal;
+    if (!m || m.isNew !== true) return null;
+    var d = JSON.parse(JSON.stringify(m));
+    if ($("nameInput")) d.name = $("nameInput").value;
+    if ($("dimsInput")) d.dims = $("dimsInput").value;
+    if ($("qtyInput")) { var q = parseInt($("qtyInput").value, 10); if (!isNaN(q)) d.qty = q; }
+    return { d: d, imgs: (st.imgs || []).slice(), info: $("infoText") ? $("infoText").value : null };
+  }
+  function draftRestore(snap, tid) {
+    if (tid && tid !== "draft") save(K_TRASH, trashList().filter(function (x) { return x.id !== tid; }));
+    if (st.running) return;
+    st.view = "timer"; st.detail = null; st.group = null; st.entryId = null;
+    var d = snap.d; d.isNew = true;
+    st.draft = d;
+    fillForm(d, snap.imgs);
+    if (snap.info != null && $("infoText")) $("infoText").value = snap.info;
+    renderMain();
+  }
+  // Kurzer Hinweis unten (ohne Knopf)
+  function hintToast(text) {
+    var old = document.querySelector(".undo-toast"); if (old) old.parentNode.removeChild(old);
+    var el = document.createElement("div");
+    el.className = "undo-toast hint-toast";
+    el.innerHTML = "<span>" + esc(text) + "</span>";
+    document.body.appendChild(el);
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2200);
+  }
+  // X gedrückt halten: nach 1,5 Sekunden wird die Aufnahme gelöscht
+  var HOLD = null, HOLD_FIRED = 0;
+  document.addEventListener("pointerdown", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest(".del-x") : null;
+    if (!b) return;
+    holdEnd();
+    b.classList.add("holding");
+    HOLD = { b: b, t: setTimeout(function () {
+      b.classList.remove("holding");
+      HOLD = null; HOLD_FIRED = Date.now();
+      try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+      H["draft-delete"]();
+    }, 1500) };
+  }, true);
+  function holdEnd() { if (!HOLD) return; clearTimeout(HOLD.t); HOLD.b.classList.remove("holding"); HOLD = null; }
+  ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, holdEnd, true); });
+  document.addEventListener("pointerout", function (ev) { if (HOLD && ev.target === HOLD.b && !HOLD.b.contains(ev.relatedTarget)) holdEnd(); }, true);
+  document.addEventListener("contextmenu", function (ev) { if (ev.target && ev.target.closest && ev.target.closest(".del-x")) ev.preventDefault(); }, true);
+  function undoToast(text, tid, onUndo) {
     var old = document.querySelector(".undo-toast"); if (old) old.parentNode.removeChild(old);
     if (!tid) return;
     var el = document.createElement("div");
@@ -4681,6 +4816,7 @@ function appStart() {
     el.querySelector("button").addEventListener("click", function (ev) {
       ev.stopPropagation(); clearTimeout(tm);
       if (el.parentNode) el.parentNode.removeChild(el);
+      if (onUndo) { onUndo(); return; }
       trashRestore(tid); renderMain();
     });
   }
@@ -4911,7 +5047,7 @@ function appStart() {
       cap = '<button class="ctl cancel" data-act="manual-cancel" aria-label="Abbrechen">' + TRASH_ICO + " Abbrechen</button>";
     } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-delete" aria-label="Aufnahme löschen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (1,5 Sekunden halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     } else if (!r) {
       c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
     } else {
@@ -4941,7 +5077,7 @@ function appStart() {
     var showTime = !!r || !!(st.draft && st.draft.start && st.draft.dur > 0);
     var btns;
     if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
-      btns = '<button class="ctl del del-x" data-act="draft-delete" aria-label="Aufnahme löschen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      btns = '<button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (1,5 Sekunden halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '<button class="ctl save" data-act="save" aria-label="Speichern">' + SAVE_ICO + " Speichern</button>";
     } else if (!r) {
       btns = '<button class="ctl start" data-act="start" aria-label="Start">' + PLAY_BTN + " Start</button>";
@@ -4998,6 +5134,7 @@ function appStart() {
     }
     parkDraft();
     fillForm(e, imgs);
+    try { applyFieldPrefs(); } catch (er) {}
     $("modalOverlay").classList.add("open");
   }
   function closeModal() {
@@ -5494,7 +5631,14 @@ function appStart() {
         .catch(function () { setStatus(out, "Fehler: Worker nicht erreichbar."); testSteps(out, false); });
     },
     "am-focus": function () { var i = $("amProj"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } },
-    "draft-delete": function () { lastTrashId = null; H["dd-ok"](); undoToast("Aufnahme gelöscht", lastTrashId); },
+    "draft-delete": function () {
+      var snap = draftSnapshot();
+      lastTrashId = null; H["dd-ok"]();
+      var tid = lastTrashId;
+      if (!snap) { undoToast("Aufnahme gelöscht", tid); return; }
+      undoToast("Aufnahme gelöscht", tid || "draft", function () { draftRestore(snap, tid); });
+    },
+    "draft-hold": function () { if (Date.now() - HOLD_FIRED < 800) return; hintToast("Zum Löschen das X 1,5 Sekunden gedrückt halten"); },
     "dd-cancel": function () { closeSheet(); },
     "dd-ok": function () {
       closeSheet();
@@ -5683,7 +5827,7 @@ function appStart() {
     "sync-img": function (t) {
       var v = t.getAttribute("data-val");
       try { localStorage.setItem("zeitsync_img", v); } catch (e) {}
-      Array.prototype.forEach.call(document.querySelectorAll(".sync-img-seg .seg-btn"), function (b) { b.classList.toggle("on", b === t); });
+      Array.prototype.forEach.call(document.querySelectorAll(".sync-img-seg .seg-btn"), function (b) { b.classList.toggle("on", b.getAttribute("data-val") === v); });
       fillImgSamples();
     },
     "sync-eye": function (t) {
@@ -7136,6 +7280,23 @@ function appStart() {
 
 
   var M_EL = $("modalOverlay").querySelector(".modal");
+  // Das Bearbeiten-Fenster sieht aus wie die Zeiterfassungsseite: deren Regeln (#main .draft-host …) einmal für #modalOverlay übernehmen
+  (function cloneDraftCss() {
+    try {
+      var out = [];
+      Array.prototype.forEach.call(document.styleSheets, function (ss) {
+        var rules; try { rules = ss.cssRules; } catch (e) { return; }
+        Array.prototype.forEach.call(rules, function (r) {
+          if (!r.selectorText || r.selectorText.indexOf(".draft-host") < 0 || /m-foot/.test(r.selectorText)) return;
+          var sels = r.selectorText.split(",").filter(function (x) { return /#main[^,]*\.draft-host/.test(x); })
+            .map(function (x) { return x.replace(/#main(#main)?(:not\([^)]*\))?/, "#modalOverlay"); });
+          if (sels.length) out.push(sels.join(", ") + " { " + r.style.cssText + " }");
+        });
+      });
+      var el = document.createElement("style"); el.id = "modalDraftCss"; el.textContent = out.join("\n");
+      document.head.appendChild(el);
+    } catch (e) {}
+  })();
   var M_BODY = $("modalOverlay").querySelector(".m-body");
   var M_FOOT = $("modalOverlay").querySelector(".m-foot");
   // Fenster „Zeit erfassen“ wandert in die Zeitseite (nur bei neuen Einträgen)
@@ -7158,6 +7319,8 @@ function appStart() {
     var inDraft = M_BODY.parentNode !== M_EL;
     var duEl = M_BODY.querySelector('[data-f="dur"]');
     if (duEl && inDraft) duEl.style.display = "none";
+    // Im Bearbeiten-Fenster muss die Zeit änderbar bleiben
+    if (duEl && !inDraft) duEl.style.display = "";
     var tord = tsecOrder();
     M_BODY.querySelectorAll("[data-f]").forEach(function (el) {
       var i = tord.indexOf(el.getAttribute("data-f"));
@@ -7369,7 +7532,7 @@ function appStart() {
     var draw = function (list) {
       box.innerHTML = list.map(function (o) {
         var kb = Math.round((o.out.length - o.out.indexOf(",") - 1) * 0.75 / 1024);
-        return '<figure class="img-sample' + (o.k === cur ? " on" : "") + '"><img src="' + o.out + '" alt="Beispiel ' + names[o.k] + '">' +
+        return '<figure class="img-sample' + (o.k === cur ? " on" : "") + '" data-act="sync-img" data-val="' + o.k + '"><img src="' + o.out + '" alt="Beispiel ' + names[o.k] + '">' +
           "<figcaption><b>" + names[o.k] + "</b><br>" + IMG_PRESETS[o.k][0] + " px<br>ca. " + kb + " KB</figcaption></figure>";
       }).join("");
     };
@@ -8331,11 +8494,10 @@ function appStart() {
     var mapsBtn = c.maps ? '<a class="add-row cust-link" href="' + esc(c.maps) + '" target="_blank" rel="noopener">' + (c.address ? esc(c.address) : "Standort auf Karte öffnen") + "</a>" : "";
     return '<div class="cust-top"><button class="back" data-act="cust-back">' + ICO_L + ' Kunden</button>' +
       '<button class="cust-edit-btn" data-act="cust-edit">Kundenkontakt bearbeiten</button></div>' +
-      '<h1>' + esc(c.name || "") + "</h1>" +
-      '<div class="card pref-card cust-form">' +
+      '<h1>' + esc(c.name || "") + "</h1>" + custQuick(c) +
+      '<div class="card pref-card cust-read">' +
         row("Name", c.name) + row("Anschrift", c.address) + row("Telefon", c.phone) + row("E-Mail", c.email) + row("Website", c.website) + row("Info", c.info) +
-        custProjectsHtml(c) + custCalcsHtml(c) +
-      "</div>" + mapsBtn + custQuick(c);
+      "</div>" + custProjectsHtml(c) + custCalcsHtml(c) + mapsBtn;
   }
   function custFormHtml() {
     var isNew = st.custEdit === "new";
@@ -8816,19 +8978,23 @@ function appStart() {
       ? sortItems(list.map(function (c) { return { name: c.project || c.name || "", time: c.updated || c.created || 0, created: c.created || 0, obj: c }; }), "calcs").map(function (v) {
           var c = v.obj;
           var title = c.project || c.name;
-          return swipeWrap('<button class="card calc-item" data-act="calc-open" data-id="' + esc(c.id) + '"><b>' + esc(title) + "</b></button>", "calc-del", c.id);
+          var ccu = c.customerId ? (st.customers || []).filter(function (x) { return x.id === c.customerId; })[0] : null;
+          var when = c.updated || c.created;
+          return swipeWrap('<button class="card proj calc-item" data-act="calc-open" data-id="' + esc(c.id) + '">' + '<div class="proj-icon calc-ico">' + areaIco("calendar") + "</div>" +
+            '<div class="proj-main"><div class="proj-name">' + esc(title || "Ohne Titel") + "</div>" +
+            '<div class="proj-sub">' + (ccu ? "Kunde: " + esc(ccu.name) : "Kein Kunde") + (when ? " · " + fmtWhen(when) : "") + "</div></div>" +
+            '<span class="chev">' + ICO_R + "</span></button>", "calc-del", c.id);
         }).join("")
       : '<div class="empty">Noch keine Kalkulation.</div>';
     return "<h1>Kalkulation</h1>" +
-      '<div class="card calc-panel calc-panel-new">' +
-        '<div class="calc-panel-title">Neue Kalkulation anlegen</div>' +
-        '<p class="sub calc-panel-sub">Lege eine Kalkulation an und ordne ihr danach Kunde und Projekt zu.</p>' +
-        '<button class="add-row calc-new-btn" data-act="calc-new">+ Neue Kalkulation anlegen</button>' +
-      "</div>" +
+      '<button class="card calc-panel calc-panel-new" data-act="calc-new">' +
+        '<span class="calc-panel-title">+ Neue Kalkulation anlegen</span>' +
+        '<span class="sub calc-panel-sub">Lege eine Kalkulation an und ordne ihr danach Kunde und Projekt zu.</span>' +
+      "</button>" +
       sortBarHtml("calcs") +
+      '<div class="sec"><h2>Bereits kalkuliert</h2></div>' +
       '<div class="calc-page">' +
-        '<div class="card calc-panel calc-panel-list">' +
-          '<div class="calc-panel-title">Bereits Kalkuliert</div>' +
+        '<div class="calc-panel-list">' +
           '<div class="calc-search-wrap">' +
             '<input type="search" id="calcSearch" class="text-input full calc-search" placeholder="Projekt- oder Kalkulationstitel suchen" autocomplete="off">' +
             '<div id="calcSuggest" class="calc-dd calc-suggest" hidden></div>' +
