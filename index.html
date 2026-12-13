@@ -2296,7 +2296,9 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   /* Untere Leiste (Handy): bündig am Bildschirmrand, ohne Seiten- und Unterrand */
   @media (max-width: 899px) {
     nav#bottombar.bottombar { padding: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; }
-    nav#bottombar .mbar.mbar2 { box-sizing: border-box !important; width: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid #E0E0E0 !important; box-shadow: 0 -4px 14px rgba(0,0,0,.05) !important; height: calc(64px + env(safe-area-inset-bottom, 0px)) !important; padding: 0 7px env(safe-area-inset-bottom, 0px) !important; }
+    nav#bottombar .mbar.mbar2 { box-sizing: border-box !important; width: 100% !important; max-width: none !important; margin: 0 !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid #E0E0E0 !important; box-shadow: 0 -4px 14px rgba(0,0,0,.05) !important; height: calc(64px + max(env(safe-area-inset-bottom, 0px), 20px)) !important; padding: 0 7px max(env(safe-area-inset-bottom, 0px), 20px) !important; }
+    .undo-toast { bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important; }
+    body.v-timer .undo-toast { bottom: calc(188px + env(safe-area-inset-bottom, 0px)) !important; }
   }
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
@@ -2324,7 +2326,11 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body .ui-dlg button, html body .ui-dlg .chip-btn.ui-dlg-btn, html body .ui-dlg .chip-btn.ui-dlg-btn.ui-dlg-danger, html body .ui-dlg .chip-btn.ui-dlg-btn.ok { border-radius: var(--r-ctl) !important; }
   html body .ui-dlg .chip-btn.ui-dlg-btn:focus { outline: none !important; }
   #main .draft-host .proc-btn.grp-btn { padding-top: 4px !important; padding-bottom: 4px !important; }
+  /* Gleiches Raster: jede Kachel 50 px hoch, 8 px Abstand */
+  #main #draftHost .field[data-f="name"] textarea.title-area { display: block !important; }
+  #main #draftHost .field[data-f="project"] .proc-btn, #main #draftHost .field[data-f="group"] .proc-btn { box-sizing: border-box !important; height: 48px !important; min-height: 48px !important; }
   #main .draft-host .proc-btn.grp-btn .grp-v { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.manual-time #main #draftHost .m-body > .field[data-f="dur"], body.manual-time #main #draftHost .m-body > .dur-day-f { height: 50px !important; min-height: 0 !important; overflow: visible; }
   body.manual-time #main #draftHost .m-body > .dur-day-f { order: 98 !important; grid-column: 2 / 3 !important; margin: 0 !important; min-width: 0; }
 
   .tw-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; font-size: 12px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }

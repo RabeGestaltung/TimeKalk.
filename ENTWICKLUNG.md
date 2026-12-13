@@ -231,3 +231,7 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Baugruppen-Kachel:** Gleiche Höhe wie die Projekt-Kachel: kleine Beschriftung „Baugruppe“, darunter einzeilig der Name (mit … gekürzt) oder „Einzelschritt“.
   - Rückfrage-Fenster: Die Knöpfe haben den eckigen Radius, kein Fokusring.
   - Geprüft: 0 Befunde bei 375/390/430 px (auch gestoppt, im Dialog und im Nachtrag-Modus) und am Desktop, Tests angepasst und grün.
+- 2026-12-13: Runde 26 (untere Leiste höher, gleiches Raster auf der Zeitseite).
+  - Untere Leiste (Handy): unten mindestens 20 px Luft (`max(env(safe-area-inset-bottom), 20px)`), damit die Symbole so hoch sitzen wie in der Claude-App (Mitte etwa 52 px über dem Bildschirmrand). Hinweis-Leisten („Rückgängig“) entsprechend 20 px höher.
+  - Zeitseite im 50/8-Raster: Titelfeld 50 statt 54 px (Textfeld als Block), Projekt- und Baugruppen-Kachel 50 statt 52 px (doppelter Rahmen ausgeglichen), Dauer/Tag 50 statt 53 px. Alle Kacheln haben jetzt 8 px Abstand.
+  - Geprüft: 0 Befunde bei 375/390/430 px und am Desktop, Tests grün.
