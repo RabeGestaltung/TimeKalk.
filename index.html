@@ -2301,29 +2301,32 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
     body.v-timer .undo-toast { bottom: calc(188px + env(safe-area-inset-bottom, 0px)) !important; }
   }
   /* Mapbox: Vorschläge, Karten, Übersicht */
-  #main .mb-sug { display: flex; flex-direction: column; margin: 4px 0 8px; border: 1px solid var(--tile-line, #E4E6EA); border-radius: var(--r-ctl, 4px); background: var(--card, #fff); overflow: hidden; }
-  #main .mb-sug[hidden] { display: none; }
-  #main .mb-sug .kw-meta { margin: 0; padding: 12px; }
-  #main .mb-opt { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 0; border-top: 1px solid var(--tile-line, #E4E6EA); background: none; text-align: left; font: inherit; font-size: 15px; color: inherit; cursor: pointer; width: 100%; box-sizing: border-box; }
-  #main .mb-opt:first-child { border-top: 0; }
-  #main .mb-opt svg { flex: none; color: var(--link, #0A84FF); }
-  #main .mb-opt span { min-width: 0; overflow-wrap: anywhere; }
-  #main .mb-geo .kw-meta { margin: 4px 0 8px; }
-  #main .mb-geo .mb-ok { color: var(--green, #3FA35E); }
-  #main .mb-map, #main .mb-over { position: relative; display: block; margin: 8px 0; border-radius: var(--r-ctl, 4px); overflow: hidden; background: var(--fill, #F1F2F5); text-decoration: none; color: inherit; }
-  #main .mb-map { aspect-ratio: 600 / 240; }
-  #main .mb-over { aspect-ratio: 640 / 320; padding: 0; }
-  #main .mb-map img, #main .mb-over img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  #main .mb-cap { position: absolute; right: 8px; bottom: 8px; padding: 6px 10px; border-radius: var(--r-ctl, 4px); background: rgba(255,255,255,.94); font-size: 13px; font-weight: 600; color: var(--link, #0A84FF); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
-  #main .mb-fail { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 13px; color: var(--muted, #6B6F76); }
-  #main .mb-off img { display: none; }
-  #main .mb-off .mb-fail { display: flex; }
-  #main .mb-off.mb-map { aspect-ratio: auto; min-height: 92px; }
-  #main .mb-off.mb-over { aspect-ratio: auto; min-height: 72px; }
-  #main .mb-off .mb-cap { position: static; display: block; margin: 0 8px 8px auto; width: max-content; }
-  #main .mb-off.mb-map .mb-fail { position: static; display: block; padding: 12px 12px 4px; }
-  #main .mb-map.in-card { margin: 8px 0 4px; }
-  #main .mb-no { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-right: 6px; padding: 0 5px; border-radius: var(--r-ctl, 4px); background: #2457D6; color: #fff; font-size: 12px; font-weight: 600; vertical-align: 1px; box-sizing: border-box; }
+  body .mb-sug { display: flex; flex-direction: column; margin: 4px 0 8px; border: 1px solid var(--tile-line, #E4E6EA); border-radius: var(--r-ctl, 4px); background: var(--card, #fff); overflow: hidden; }
+  body .mb-sug[hidden] { display: none; }
+  body .mb-sug .kw-meta { margin: 0; padding: 12px; }
+  body .mb-opt { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 0; border-top: 1px solid var(--tile-line, #E4E6EA); background: none; text-align: left; font: inherit; font-size: 15px; color: inherit; cursor: pointer; width: 100%; box-sizing: border-box; }
+  body .mb-opt:first-child { border-top: 0; }
+  body .mb-opt svg { flex: none; color: var(--link, #0A84FF); }
+  body .mb-opt span { min-width: 0; overflow-wrap: anywhere; }
+  body .mb-geo .kw-meta { margin: 4px 0 8px; }
+  body .mb-geo .mb-ok { color: var(--green, #3FA35E); }
+  body .mb-map, body .mb-over { position: relative; display: block; margin: 8px 0; border-radius: var(--r-ctl, 4px); overflow: hidden; background: var(--fill, #F1F2F5); text-decoration: none; color: inherit; }
+  body .mb-map { aspect-ratio: 600 / 240; }
+  body .mb-over { aspect-ratio: 640 / 320; padding: 0; }
+  body .mb-map img, body .mb-over img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  body .mb-cap { position: absolute; right: 8px; bottom: 8px; padding: 6px 10px; border-radius: var(--r-ctl, 4px); background: rgba(255,255,255,.94); font-size: 13px; font-weight: 600; color: var(--link, #0A84FF); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  body .mb-fail { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 13px; color: var(--muted, #6B6F76); }
+  body .mb-off img { display: none; }
+  body .mb-off .mb-fail { display: flex; }
+  body .mb-off.mb-map { aspect-ratio: auto; min-height: 92px; }
+  body .mb-off.mb-over { aspect-ratio: auto; min-height: 72px; }
+  body .mb-off .mb-cap { position: static; display: block; margin: 0 8px 8px auto; width: max-content; }
+  body .mb-off.mb-map .mb-fail { position: static; display: block; padding: 12px 12px 4px; }
+  body .mb-map.in-card { margin: 8px 0 4px; }
+  body .mb-no { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-right: 6px; padding: 0 5px; border-radius: var(--r-ctl, 4px); background: #2457D6; color: #fff; font-size: 12px; font-weight: 600; vertical-align: 1px; box-sizing: border-box; }
+  body .mb-home { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; text-decoration: none; }
+  #main .sup-txt { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+  #main .cons-route { margin-left: 8px; }
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
@@ -2380,7 +2383,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
       <button class="dtop-btn" data-act="nav" data-view="projects">Projekte</button>
       <button class="dtop-btn" data-act="nav" data-view="params">Keywords</button>
       <button class="dtop-btn" data-act="nav" data-view="customers">Kunden</button>
-      <button class="dtop-btn" data-act="nav" data-view="consumables">Verbrauch</button>
+      <button class="dtop-btn" data-act="nav" data-view="consumables">Lager</button>
       <button class="dtop-btn" data-act="nav" data-view="aufmass">Aufmaß</button>
       <button class="dtop-btn" data-act="nav" data-view="calendar">Kalkulation</button>
       <button class="dtop-btn" data-act="nav" data-view="restore">Restaurierung</button>
@@ -3128,7 +3131,7 @@ function appStart() {
     { view: "projects", label: "Projekte und Arbeitszeiten", short: "Projekte" },
     { view: "params", label: "Keywords", short: "Keywords" },
     { view: "customers", label: "Kunden", short: "Kunden" },
-    { view: "consumables", label: "Verbrauchsgegenstände", short: "Verbrauch" },
+    { view: "consumables", label: "Lager", short: "Lager" },
     { view: "aufmass", label: "Aufmaß", short: "Aufmaß" },
     { view: "calendar", label: "Kalkulation", short: "Kalk." },
     { view: "restore", label: "Restaurierung", short: "Restaur." },
@@ -4187,6 +4190,8 @@ function appStart() {
     var pins = pts.map(function (c, i) {
       return "pin-" + (pts.length > 1 ? "s-" + (i + 1) : "l") + "+2457d6(" + geoTxt(c.lng) + "," + geoTxt(c.lat) + ")";
     }).join(",");
+    var fg = pts.length > 1 ? firmGeo() : null;
+    if (fg) pins += ",pin-s-industry+d93a3a(" + geoTxt(fg.lng) + "," + geoTxt(fg.lat) + ")";
     var view = pts.length > 1 ? "auto" : geoTxt(pts[0].lng) + "," + geoTxt(pts[0].lat) + ",15";
     return "https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/" + pins + "/" + view + "/" + w + "x" + h + "@2x?" +
       (pts.length > 1 ? "padding=40&" : "") + "access_token=" + encodeURIComponent(mbTok());
@@ -4299,25 +4304,61 @@ function appStart() {
       return '<button class="seg-btn' + (consSup === v ? " on" : "") + '" data-act="cons-sup" data-val="' + esc(v) + '">' + (v || "Alle") + "</button>";
     }).join("") + "</div>" : "";
     CONS_CATS.forEach(function (c) {
-      if (c === "Sonstiges") return;
-      var items = sortItems(list.filter(function (x) { return x.category === c; }).map(function (x) { return { name: x.name || "", time: x.updated || x.created || 0, created: x.created || 0, obj: x }; }), "cons").map(function (v) { return v.obj; });
+      var items = sortItems(list.filter(function (x) { return x.category === c || (c === "Sonstiges" && CONS_CATS.indexOf(x.category) < 0); }).map(function (x) { return { name: x.name || "", time: x.updated || x.created || 0, created: x.created || 0, obj: x }; }), "cons").map(function (v) { return v.obj; });
       if (!items.length) return;
       rows += '<div class="pick-head">' + esc(c) + "</div>" + items.map(function (x) {
-        return '<div class="pref-row"><button class="kw-tap" data-act="cons-edit" data-id="' + esc(x.id) + '"><b>' + esc(x.name) + '</b> <span class="kw-meta">' +
+        return '<div class="pref-row"><button class="kw-tap" data-act="cons-edit" data-id="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><br><span class="kw-meta">' +
           esc(x.unit) + (x.supplier ? " · " + esc(x.supplier) : "") + (consPriceText(x) ? "<br>" + esc(consPriceText(x)) : "") + (x.note ? " · " + esc(x.note) : "") +
           (x.place ? "<br>Lagerort: " + esc(x.place) : "") +
           (consRateText(x) ? "<br>" + esc(consRateText(x)) : "") +
           (x.stock !== undefined && x.stock !== "" ? "<br>Bestand: " + esc(String(x.stock)) + " " + esc(x.unit) + (consLow(x) ? ' <b class="cons-low">· Nachbestellen</b>' : "") : "") + "</span></button>" +
-          (x.link ? '<a class="cons-shop" data-id="' + esc(x.id) + '" href="' + esc(x.link) + '" target="_blank" rel="noopener">Shop ↗</a>' : "") + "</div>";
+          (x.link ? '<a class="cons-shop" data-id="' + esc(x.id) + '" href="' + esc(x.link) + '" target="_blank" rel="noopener">Shop ↗</a>' : "") +
+          (supGeo(x.supplier) && (hasGeo(supGeo(x.supplier)) || supGeo(x.supplier).address) ? '<a class="cons-shop cons-route" href="' + esc(navUrl(supGeo(x.supplier))) + '" target="_blank" rel="noopener">Route</a>' : "") + "</div>";
       }).join("");
     });
     var kohleRow = pref("kohle") ? '<div class="card pref-card"><button class="kw-tap" data-act="kohle-open"><b>Kohle/Koks-Verbrauch</b> <span class="kw-meta">Durchschnitt je Stunde je Feuer</span></button></div>' : "";
     var fireSec = '<div class="pick-head">Feuer (Kohle/Koks)</div><div class="card pref-card">' + fires().map(function (n) {
       return '<div class="pref-row"><span><b>' + esc(n) + '</b></span><button class="sheet-btn cancel-red" style="width:auto;padding:6px 10px" data-act="fire-del" data-id="' + esc(n) + '">Löschen</button></div>';
     }).join("") + '<div class="pref-row"><input id="fireNew" class="text-input" placeholder="Neues Feuer, z. B. Esse 1" autocomplete="off" style="flex:1;min-width:0"><button class="sheet-btn ok" style="width:auto;padding:6px 12px" data-act="fire-add">Anlegen</button></div></div>';
-    return "<h1>Verbrauchsgegenstände</h1><p class=\"sub\">Produkte und Verbrauchsmaterial, z. B. Lack, Brünierung, Bohrer, Kohle, Schleifmittel</p>" +
+    return '<button class="back" data-act="lager-sub" data-id="">' + ICO_L + " Lager</button>" +
+      "<h1>Verbrauchsgegenstände</h1><p class=\"sub\">Produkte und Verbrauchsmaterial, z. B. Lack, Brünierung, Bohrer, Kohle, Schleifmittel</p>" +
       sortBarHtml("cons", '<button class="add-row" data-act="cons-new"><span style="font-size:20px;line-height:1">+</span> Gegenstand hinzufügen</button>') + chips +
       kohleRow + (rows ? '<div class="card pref-card">' + rows + "</div>" : '<div class="empty">Noch keine Verbrauchsgegenstände.<button class="empty-add" data-act="cons-new">+ Gegenstand anlegen</button></div>');
+  }
+  // ---------- Lager: Übersicht mit Unterseiten ----------
+  function supList() {
+    var all = supAll(), out = {};
+    consList().forEach(function (x) { if (x.supplier) { var k = x.supplier.toLowerCase(); out[k] = out[k] || { name: x.supplier, n: 0 }; out[k].n++; } });
+    Object.keys(all).forEach(function (k) { out[k] = Object.assign({ n: 0 }, out[k] || {}, all[k]); });
+    return Object.keys(out).map(function (k) { return out[k]; }).sort(function (a, b) { return a.name.localeCompare(b.name, "de", { sensitivity: "base" }); });
+  }
+  function lagerTile(id, title, sub) {
+    return '<button class="card proj" data-act="lager-sub" data-id="' + id + '"><div class="proj-main"><div class="proj-name">' + title +
+      '</div><div class="proj-sub">' + sub + '</div></div><span class="chev">' + ICO_R + "</span></button>";
+  }
+  function lagerHtml() {
+    if (st.lagerSub === "cons") return consHtml();
+    if (st.lagerSub === "sup") return supHtml();
+    var cl = consList(), low = cl.filter(consLow).length, sl = supList();
+    return "<h1>Lager</h1><p class=\"sub\">Verbrauchsmaterial, Bestand und Händler</p>" +
+      '<div class="list">' +
+        lagerTile("cons", "Verbrauchsgegenstände", cl.length + (cl.length === 1 ? " Gegenstand" : " Gegenstände") + (low ? " · " + low + " nachbestellen" : "")) +
+        lagerTile("sup", "Zulieferer / Händler", sl.length + " Händler" + (sl.filter(hasGeo).length ? " · " + sl.filter(hasGeo).length + " mit Standort" : "")) +
+      "</div>" + homeNavHtml();
+  }
+  function supHtml() {
+    var sl = supList(), geo = sl.filter(hasGeo).slice(0, 40);
+    var src = mbStatic(geo, 640, 320);
+    var over = geo.length ? '<div class="mb-over card' + (src ? "" : " mb-off") + '">' + (src ? '<img class="mb-img" alt="Händlerkarte" loading="lazy" src="' + esc(src) + '">' : "") +
+      '<span class="mb-fail">' + (src ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span></div>" : "";
+    var rows = sl.length ? '<div class="card pref-card">' + sl.map(function (x) {
+      var no = geo.length > 1 ? geo.indexOf(x) + 1 : 0;
+      return '<div class="pref-row"><span class="sup-txt"><b>' + (no ? '<span class="mb-no">' + no + "</span>" : "") + esc(x.name) + '</b><br><span class="kw-meta">' +
+        (x.address ? esc(x.address) : "Noch kein Standort, im Gegenstand eintragen") + (x.n ? " · " + x.n + (x.n === 1 ? " Gegenstand" : " Gegenstände") : "") + "</span></span>" +
+        (x.address || hasGeo(x) ? '<a class="cons-shop cons-route" href="' + esc(navUrl(x)) + '" target="_blank" rel="noopener">Route</a>' : "") + "</div>";
+    }).join("") + "</div>" : '<div class="empty">Noch keine Händler. Trage beim Verbrauchsgegenstand einen Zulieferer / Händler ein.</div>';
+    return '<button class="back" data-act="lager-sub" data-id="">' + ICO_L + " Lager</button>" +
+      "<h1>Zulieferer / Händler</h1><p class=\"sub\">Standorte aus den Verbrauchsgegenständen. „Route“ öffnet Apple Karten.</p>" + over + rows + homeNavHtml();
   }
   // ---------- Kohle/Koks-Verbrauch je Feuer ----------
   var kohleMigrated = false;
@@ -4454,7 +4495,9 @@ function appStart() {
         (d.priceHist && d.priceHist.length ? '<div class="cn-full kw-meta">Preisverlauf: ' + d.priceHist.slice().reverse().map(function (h) {
           return esc(fmtWhen(h.until).split(",")[0]) + " bis: " + esc(String(h.net).replace(".", ",")) + " € netto";
         }).join(" · ") + "</div>" : "") +
-        '<div><label class="kw-l">Lieferant / Shop</label><input id="consSupplier" class="text-input full" value="' + esc(d.supplier || "") + '" placeholder="z. B. Würth" autocomplete="off"></div>' +
+        '<div class="cn-full"><label class="kw-l">Zulieferer / Händler</label><input id="consSupplier" class="text-input full" value="' + esc(d.supplier || "") + '" placeholder="z. B. Würth" autocomplete="off"></div>' +
+        '<div class="cn-full"><label class="kw-l">Standort des Händlers</label><input id="consSupAddr" class="text-input full" value="' + esc((supGeo(d.supplier) || {}).address || "") + '" placeholder="Adresse suchen …" autocomplete="off">' +
+          '<div id="csSug" class="mb-sug" hidden></div><div id="csGeo" class="mb-geo">' + cfGeoHtml(supGeo(d.supplier) && hasGeo(supGeo(d.supplier)) ? supGeo(d.supplier) : null) + "</div></div>" +
         '<div class="cn-full"><label class="kw-l">Notiz</label><input id="consNote" class="text-input full" value="' + esc(d.note) + '" placeholder="z. B. Hersteller, Größe" autocomplete="off"></div>' +
         '<div class="cn-full"><label class="kw-l">Link zum Produkt</label><input id="consLink" class="text-input full" value="' + esc(d.link || "") + '" placeholder="https://…" autocomplete="off"></div>' +
         '<div class="cn-full"><button class="sheet-btn" data-act="cons-search">Im Web suchen (Google öffnen)</button></div>' +
@@ -4634,7 +4677,7 @@ function appStart() {
     else if (st.view === "params") html = paramsHtml(true);
     else if (st.view === "customers") html = st.custEdit !== null ? custFormHtml() : customersHtml();
     else if (st.view === "restore") html = restoreHtml();
-    else if (st.view === "consumables") html = st.kohleOpen ? kohleHtml() : consHtml();
+    else if (st.view === "consumables") html = st.kohleOpen ? kohleHtml() : lagerHtml();
     else if (st.view === "aufmass") html = aufmassHtml();
     else if (st.view === "trash") html = trashHtml();
     else if (st.view === "help") html = helpHtml();
@@ -5631,6 +5674,7 @@ function appStart() {
       if (t.getAttribute("data-view") === "settings") { H["settings-open"](); return; }
       st.view = t.getAttribute("data-view");
       st.kohleOpen = false;
+      st.lagerSub = null;
       st.quickOpen = false;
       st.calcId = null;
       st.navOpen = false;
@@ -6366,7 +6410,7 @@ function appStart() {
       var g = st.custGeo && st.custGeo.addr === c.address ? st.custGeo : (oldC && hasGeo(oldC) && oldC.address === c.address ? oldC : null);
       if (g) { c.lat = g.lat; c.lng = g.lng; }
       if (oldC && oldC.cover) c.cover = oldC.cover;
-      st.custGeo = null;
+      st.custGeo = null; geoPick.cf_addr = null;
       st.customers = isNew ? st.customers.concat([c]) : st.customers.map(function (x) { return x.id === c.id ? c : x; });
       save(K_CUST, st.customers);
       if (st.projects.indexOf(pn) >= 0) {
@@ -6528,6 +6572,7 @@ function appStart() {
     },
     "kw-pick-proc": function () { captureWord(); procMenu(); },
     "cons-new": function () { consForm(null); },
+    "lager-sub": function (t, id) { st.lagerSub = id || null; st.kohleOpen = false; renderMain(); window.scrollTo(0, 0); },
     "kohle-open": function () { st.kohleOpen = true; st.kohleSel = null; renderMain(); },
     "kohle-add-fire": function () {
       var inp = $("kohleNewFire"), v = inp ? inp.value.trim() : "";
@@ -6622,6 +6667,15 @@ function appStart() {
         rec.priceHist.push({ until: Date.now(), net: prev.priceNet });
       }
       save(K_CONS, id ? list.map(function (x) { return x.id === id ? rec : x; }) : list.concat([rec]));
+      var sa = $("consSupAddr") ? $("consSupAddr").value.trim() : "", gp = geoPick.consSupAddr;
+      if (rec.supplier && sa) {
+        var sall = supAll(), key = rec.supplier.toLowerCase(), had = sall[key];
+        if (gp && gp.addr === sa) sall[key] = { name: rec.supplier, address: sa, lat: gp.lat, lng: gp.lng };
+        else if (!had || had.address !== sa) sall[key] = { name: rec.supplier, address: sa };
+        save(K_SUP, sall);
+      }
+      geoPick.consSupAddr = null;
+      st.lagerSub = "cons";
       closeSheet(); renderMain();
     },
     "cons-sup": function (t) { consSup = t.getAttribute("data-val") || ""; renderMain(); },
@@ -8067,11 +8121,20 @@ function appStart() {
     $("sheetOverlay").classList.add("open");
     $("sheet").classList.add("open");
   }
-  function firmaNow() { var f = load(K_FIRMA, {}) || {}; return { name: f.name || "", addr: f.addr || "", tel: f.tel || "", mail: f.mail || "", ust: f.ust || "" }; }
+  function firmaNow() { var f = load(K_FIRMA, {}) || {}; var r = { name: f.name || "", addr: f.addr || "", tel: f.tel || "", mail: f.mail || "", ust: f.ust || "" }; if (hasGeo(f)) { r.lat = f.lat; r.lng = f.lng; } return r; }
   function firmaRead() {
     var g = function (id) { var el = $(id); return el ? el.value.trim() : ""; };
-    return { name: g("firmaName"), addr: g("firmaAddr"), tel: g("firmaTel"), mail: g("firmaMail"), ust: g("firmaUst") };
+    var r = { name: g("firmaName"), addr: g("firmaAddr"), tel: g("firmaTel"), mail: g("firmaMail"), ust: g("firmaUst") };
+    var gp = geoPick.firmaAddr, old = load(K_FIRMA, {}) || {};
+    if (gp && gp.addr === r.addr) { r.lat = gp.lat; r.lng = gp.lng; }
+    else if (hasGeo(old) && old.addr === r.addr) { r.lat = old.lat; r.lng = old.lng; }
+    return r;
   }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target; if (!t || t.id !== "consSupplier") return;
+    var g = supGeo(t.value), a = $("consSupAddr");
+    if (a && g) { a.value = g.address || ""; geoPick.consSupAddr = null; geoBoxPaint("consSupAddr", a.value.trim()); }
+  });
   // Allgemein: alles speichert sich beim Ändern selbst (keine eigenen Speichern-Knöpfe)
   document.addEventListener("change", function (ev) {
     var t = ev.target; if (!t || !t.id) return;
@@ -8141,7 +8204,8 @@ function appStart() {
       '<p class="kw-meta sec-note">Änderungen werden sofort gespeichert.</p>' +
       '<div class="sec"><h2>Firmenkopf</h2></div>' +
       '<div class="card pref-card set-card firma-form">' + firmaField("firmaName", "Firmenname", f.name, "z. B. Musterfirma Metallbau") +
-        firmaField("firmaAddr", "Anschrift", f.addr, "Straße, PLZ Ort") + firmaField("firmaTel", "Telefon", f.tel, "") +
+        firmaField("firmaAddr", "Anschrift (Betriebsstandort)", f.addr, "Straße, PLZ Ort") + '<div id="fmSug" class="mb-sug" hidden></div>' +
+        '<div id="fmGeo" class="mb-geo">' + cfGeoHtml(hasGeo(f) ? { address: f.addr, lat: f.lat, lng: f.lng } : null) + "</div>" + firmaField("firmaTel", "Telefon", f.tel, "") +
         firmaField("firmaMail", "E-Mail", f.mail, "") + firmaField("firmaUst", "USt-IdNr. / Steuernummer", f.ust, "") + "</div>" +
       '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(f) + "</div>" +
       '<div class="sec"><h2>Karten (Mapbox)</h2></div>' +
@@ -8247,8 +8311,13 @@ function appStart() {
       body: ["Lege Kunden mit Name und Kontaktdaten an. Eine Karte öffnet die Daten. Löschen geht per Wischen wie bei Projekten.",
         "Bei der Anschrift erscheinen beim Tippen Vorschläge von Mapbox. Wählst du einen, wird der Standort gespeichert: Der Kunde zeigt dann eine kleine Karte, die Kundenliste eine Übersichtskarte mit Nummern, und „Route“ öffnet Apple Karten mit den genauen Koordinaten. Das klappt nur in der veröffentlichten App mit Internet."],
       see: ["swipe"], open: "customers" },
+    { id: "lager", area: "Kunden und Material", title: "Lager, Händler und Route zur Werkstatt", kw: "lager händler zulieferer lieferant standort route navigation werkstatt betrieb firma adresse apple karten",
+      body: ["Die Seite Lager enthält die Verbrauchsgegenstände und die Liste der Zulieferer / Händler.",
+        "Beim Gegenstand trägst du den Händler ein und suchst darunter seinen Standort über Mapbox. In der Händlerliste und beim Gegenstand öffnet „Route“ dann Apple Karten.",
+        "Unter Einstellungen › Allgemein › Firmenkopf suchst du die Anschrift deines Betriebs. Dann gibt es auf den Seiten Kunden und Lager den Knopf „Route zur Werkstatt“, und die Übersichtskarten zeigen den Betrieb als roten Pin."],
+      see: ["customers", "consumables"], open: "consumables" },
     { id: "consumables", area: "Kunden und Material", title: "Verbrauchsgegenstände", kw: "verbrauch material lack brünierung bohrer kohle schleifmittel kosten",
-      body: ["Hier stehen Lack, Brünierung, Bohrer, Kohle oder Schleifmittel mit dem Verbrauch je Einheit, z. B. 2,5 kg je Stunde. „Gegenstand hinzufügen“ legt einen an. Gegenstände ordnest du Projekten zu, indem du die Chips antippst."],
+      body: ["Zu finden unter Lager › Verbrauchsgegenstände. Hier stehen Lack, Brünierung, Bohrer, Kohle oder Schleifmittel mit dem Verbrauch je Einheit, z. B. 2,5 kg je Stunde. „Gegenstand hinzufügen“ legt einen an. Gegenstände ordnest du Projekten zu, indem du die Chips antippst."],
       see: ["kohle", "trash"], open: "consumables" },
     { id: "kohle", area: "Kunden und Material", title: "Kohle/Koks-Verbrauch", kw: "kohle koks feuer statistik stunde verbrauch",
       body: ["Einschalten unter Einstellungen → Verbrauchsgegenstände. Feuer legst du hier an. Die Statistik zeigt je Feuer den Durchschnitt pro Stunde aus allen Schmiede-Arbeitsschritten."],
@@ -8345,7 +8414,7 @@ function appStart() {
     if (!st.settingsPanel) {
       return '<button class="back" data-act="settings-back">' + ICO_L + (isMob() ? " Zeiterfassung" : " Startseite") + "</button>" +
         "<h1>Einstellungen</h1><p class=\"sub\">Was auf den Seiten angezeigt wird</p>" +
-        setTiles("Allgemein", [["general", "Allgemein", "Sprache, Vorgaben, Firmenkopf", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
+        setTiles("Allgemein", [["general", "Allgemein", "Sprache, Firmenkopf, Standort", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
         setTiles("Eingabe", [["tset", "Zeiterfassung", "Felder und Reihenfolge", "clock"], ["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
         setTiles("Berechnen", [["calc", "Kalkulation", "Fixe und variable Kosten", "calc"], ["report", "Auswertung", "Stunden, CSV-Export", "chart"]]) +
         setTiles("Daten", [["backup", "Sicherung", "Export, Geräte, Konflikte", "cloud"], ["storage", "Speicher", "Belegter Platz", "disk"]]) +
@@ -8797,7 +8866,7 @@ function appStart() {
     var list = sortItems(st.customers.map(function (c) {
       return { name: c.name || "", time: st.entries.filter(function (e) { return e.project === c.projectName; }).reduce(function (a, e) { return a + (e.duration || 0); }, 0), created: c.created || 0, obj: c };
     }), "customers").map(function (v) { return v.obj; });
-    var geoIdx = function (c) { var i = list.filter(hasGeo).slice(0, 40).indexOf(c); return i < 0 ? 0 : i + 1; };
+    var geoIdx = function (c) { var gl = list.filter(hasGeo).slice(0, 40), i = gl.indexOf(c); return i < 0 || gl.length < 2 ? 0 : i + 1; };
     var rows = list.length ? list.map(function (c) {
       var ini = (c.name || "?").split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
       var av = c.cover ? '<img class="cust-av" src="' + c.cover + '" alt="">' : '<span class="cust-av cust-av-ph">' + esc(ini) + "</span>";
@@ -8811,22 +8880,44 @@ function appStart() {
       '<span class="mb-fail">' + (oSrc ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span></div>" : "";
     return "<h1>Kunden</h1><p class=\"sub\">Kontakt und Standort. Jeder Kunde kann mit Projekten verknüpft werden.</p>" + over +
       sortBarHtml("customers", '<button class="add-row" data-act="cust-new"><span style="font-size:20px;line-height:1">+</span> Kunde anlegen</button>') +
-      '<div class="list">' + rows + "</div>";
+      '<div class="list">' + rows + "</div>" + homeNavHtml();
   }
+  // Händler-Standorte, nach Name (klein geschrieben)
+  var K_SUP = "zeit_suppliers";
+  function supAll() { return load(K_SUP, {}) || {}; }
+  function supGeo(name) { name = String(name || "").trim().toLowerCase(); return name ? (supAll()[name] || null) : null; }
+  function firmGeo() { var f = firmaNow(); return hasGeo(f) ? { name: f.name || "Werkstatt", address: f.addr, lat: f.lat, lng: f.lng } : null; }
+  function homeNavHtml() {
+    var f = firmGeo(); if (!f) return "";
+    return '<a class="add-row mb-home" href="' + esc(navUrl(f)) + '" target="_blank" rel="noopener">' + NAV_ICO + " Route zur Werkstatt</a>";
+  }
+  var NAV_ICO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
   function cfGeoHtml(g) {
     if (!g) return '<p class="kw-meta">Anschrift tippen und einen Vorschlag wählen, dann wird der Standort für Karte und Route gespeichert.</p>';
     return '<p class="kw-meta mb-ok">Standort gespeichert</p>' + mbMapHtml(g, "in-form");
   }
-  // Adresssuche: Vorschläge beim Tippen in der Anschrift
-  var mbT = null, mbSeq = 0;
-  function mbSugClose() { var b = $("cfSug"); if (b) { b.hidden = true; b.innerHTML = ""; } }
-  function mbSearch(q) {
-    var box = $("cfSug"); if (!box) return;
-    var seq = ++mbSeq;
+  // Adresssuche: Vorschläge beim Tippen (Kunde, Betrieb, Händler)
+  var GEO_F = {
+    cf_addr: { sug: "cfSug", box: "cfGeo", orig: function () {
+      var oc = st.customers.filter(function (x) { return x.id === st.custEdit; })[0]; return oc && hasGeo(oc) ? oc : null; } },
+    firmaAddr: { sug: "fmSug", box: "fmGeo", orig: function () { var f = firmaNow(); return hasGeo(f) ? { address: f.addr, lat: f.lat, lng: f.lng } : null; } },
+    consSupAddr: { sug: "csSug", box: "csGeo", orig: function () { var g = supGeo($("consSupplier") ? $("consSupplier").value : ""); return g && hasGeo(g) ? g : null; } }
+  };
+  var geoPick = {};
+  var mbT = null, mbSeq = 0, mbFor = "";
+  function mbSugClose() { Object.keys(GEO_F).forEach(function (k) { var b = $(GEO_F[k].sug); if (b) { b.hidden = true; b.innerHTML = ""; } }); }
+  function geoBoxPaint(id, v) {
+    var cf = GEO_F[id], gb = cf && $(cf.box); if (!gb) return;
+    var o = cf.orig();
+    gb.innerHTML = cfGeoHtml(geoPick[id] && geoPick[id].addr === v ? geoPick[id] : (o && o.address === v ? o : null));
+  }
+  function mbSearch(id, q) {
+    var box = $(GEO_F[id].sug); if (!box) return;
+    var seq = ++mbSeq; mbFor = id;
     if (!mbTok()) { box.innerHTML = '<p class="kw-meta mb-err">' + MB_NOKEY + "</p>"; box.hidden = false; return; }
     var url = "https://api.mapbox.com/search/geocode/v6/forward?q=" + encodeURIComponent(q) +
       "&language=de&country=de,at,ch&limit=5&autocomplete=true&access_token=" + encodeURIComponent(mbTok());
-    var fail = function (msg) { if (seq !== mbSeq || !$("cfSug")) return; box.innerHTML = '<p class="kw-meta mb-err">' + msg + "</p>"; box.hidden = false; };
+    var fail = function (msg) { if (seq !== mbSeq || !box.isConnected) return; box.innerHTML = '<p class="kw-meta mb-err">' + msg + "</p>"; box.hidden = false; };
     var pr;
     try { pr = fetch(url); } catch (e) { fail("Adresssuche geht nur in der veröffentlichten App mit Internet."); return; }
     pr.then(function (r) {
@@ -8834,7 +8925,7 @@ function appStart() {
       if (!r.ok) throw new Error("net");
       return r.json();
     }).then(function (d) {
-      if (seq !== mbSeq || !$("cfSug")) return;
+      if (seq !== mbSeq || !box.isConnected) return;
       var fs = (d && d.features) || [];
       mbSearch.last = fs.map(function (f) {
         var pp = f.properties || {}, co = (f.geometry && f.geometry.coordinates) || [];
@@ -8851,28 +8942,27 @@ function appStart() {
   }
   document.addEventListener("input", function (ev) {
     var t = ev.target;
-    if (!t || t.id !== "cf_addr") return;
-    var v = t.value.trim();
-    if (st.custGeo && st.custGeo.addr !== v) st.custGeo = null;
-    var gb = $("cfGeo");
-    if (gb && !st.custGeo) {
-      var oc = st.customers.filter(function (x) { return x.id === st.custEdit; })[0];
-      gb.innerHTML = cfGeoHtml(oc && hasGeo(oc) && oc.address === v ? oc : null);
-    }
+    if (!t || !GEO_F[t.id]) return;
+    var id = t.id, v = t.value.trim();
+    if (geoPick[id] && geoPick[id].addr !== v) geoPick[id] = null;
+    if (id === "cf_addr") st.custGeo = geoPick[id] || null;
+    geoBoxPaint(id, v);
     clearTimeout(mbT);
     if (v.length < 3) { mbSeq++; mbSugClose(); return; }
-    mbT = setTimeout(function () { mbSearch(v); }, 300);
+    mbT = setTimeout(function () { mbSearch(id, v); }, 300);
   });
   document.addEventListener("click", function (ev) {
     var o = ev.target && ev.target.closest && ev.target.closest(".mb-opt");
-    if (!o) { if (!(ev.target && ev.target.closest && ev.target.closest("#cfSug, #cf_addr"))) mbSugClose(); return; }
-    ev.preventDefault();
-    var x = (mbSearch.last || [])[+o.getAttribute("data-i")];
-    if (!x) return;
-    st.custGeo = { addr: x.addr, lat: x.lat, lng: x.lng };
-    var inp = $("cf_addr"); if (inp) inp.value = x.addr;
+    if (!o) { if (!(ev.target && ev.target.closest && ev.target.closest(".mb-sug, #cf_addr, #firmaAddr, #consSupAddr"))) mbSugClose(); return; }
+    ev.preventDefault(); ev.stopPropagation();
+    var x = (mbSearch.last || [])[+o.getAttribute("data-i")], id = mbFor;
+    if (!x || !GEO_F[id]) return;
+    geoPick[id] = { addr: x.addr, address: x.addr, lat: x.lat, lng: x.lng };
+    if (id === "cf_addr") st.custGeo = geoPick[id];
+    var inp = $(id); if (inp) inp.value = x.addr;
     mbSeq++; mbSugClose();
-    var gb = $("cfGeo"); if (gb) gb.innerHTML = cfGeoHtml(st.custGeo);
+    geoBoxPaint(id, x.addr);
+    if (id === "firmaAddr") { var pv = $("firmaPreview"); if (pv) pv.innerHTML = firmaPreviewHtml(firmaRead()); save(K_FIRMA, firmaRead()); hintToast("Betriebsstandort gespeichert"); }
   }, true);
   // Kartenbild nicht ladbar (Claude-Ansicht, offline): Hinweis zeigen
   document.addEventListener("error", function (ev) {

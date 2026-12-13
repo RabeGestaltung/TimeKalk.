@@ -251,3 +251,14 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Route:** Öffnet immer Apple Karten (`maps.apple.com/?daddr=lat,lng&dirflg=d`), und zwar als echter Link. Gibt es keinen Standort, wird stattdessen die Anschrift verwendet.
   - **Ohne Internet / im Claude-Viewer:** Die Sicherheitsrichtlinie blockiert Mapbox. Statt der Karte erscheint dann ein Hinweis, bei der Suche eine Meldung. Ein falscher Token führt zur eigenen Meldung.
   - Geprüft mit nachgebildeter Mapbox-Antwort: 0 Befunde bei 375/390/430 px und am Desktop. Alte Tests sind grün.
+- 2026-12-13: Runde 29 (Betriebsstandort, Händler-Standorte, Seite „Lager“).
+  - **Betriebsstandort:** In Einstellungen › Allgemein › Firmenkopf läuft die Anschrift über die Mapbox-Suche. Gespeichert wird `lat`/`lng` in `zeit_firma`. Es gibt keine eigene Seite „Benutzerkonto“, deshalb liegt der Standort hier.
+    - „Route zur Werkstatt“ (Apple Karten) steht auf den Seiten Kunden, Lager und Händler.
+    - Übersichtskarten zeigen den Betrieb als roten Pin (`pin-s-industry`).
+  - **Adresssuche:** Für alle Felder gibt es eine gemeinsame Suche (`GEO_F`: `cf_addr`, `firmaAddr`, `consSupAddr`; gewählte Treffer in `geoPick`).
+  - **Händler:** Beim Gegenstand heißt das Feld jetzt „Zulieferer / Händler“, darunter steht „Standort des Händlers“ mit Mapbox-Suche.
+    - Der Standort gilt je Händlername und wird in `zeit_suppliers` gespeichert (Schlüssel: Name klein geschrieben). So haben alle Gegenstände desselben Händlers denselben Standort.
+    - Eine Zeile „Route“ steht beim Gegenstand und in der Händlerliste.
+  - **Lager:** Die Seite „Verbrauchsgegenstände“ heißt jetzt „Lager“ (`view` bleibt `consumables`). Sie hat Kacheln für „Verbrauchsgegenstände“ (die bisherige Liste) und „Zulieferer / Händler“ (Karte mit Nummern, Liste, Route). Der Zustand steht in `st.lagerSub`.
+  - **Fehler behoben:** Gegenstände der Kategorie „Sonstiges“ (Vorgabe beim Anlegen) tauchten in der Liste nicht auf. Name und Angaben stehen jetzt untereinander, damit sie sich nicht mehr überlappen.
+  - Geprüft: 0 Befunde bei 375/390/430 px und am Desktop. Neue Abläufe sind mit nachgebildeter Mapbox-Antwort getestet. Alte Tests sind grün.
