@@ -2013,7 +2013,8 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   @media (min-width: 900px) { html body #main:not(.ios-set) > .calc-page { display: flex !important; flex-direction: column; } }
   html body #main:not(.ios-set) > .card.kw-pad:has(#amProj), html body #main:has(#pmNote) > .card, html body #main:has(#pmNote) > .list { max-width: none !important; width: auto !important; }
   html body:not(.dark) #main #calcSearch { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; min-height: 50px; }
-  #main h1.pm-host { min-height: 38px; margin-bottom: var(--gap) !important; }
+  #main h1.pm-host { min-height: 38px; margin-bottom: 0 !important; }
+  #main h1.pm-host + :not(.sub) { margin-top: 12px !important; }
   html body:not(.dark) #main .card.pref-card:has(> #pmNote) { padding: 0 !important; }
   html body:not(.dark) #main #pmNote { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 14px !important; min-height: 50px; }
   /* ===== Runde 11: Reste alter Versionen an die Kachelform angepasst ===== */
@@ -2044,6 +2045,30 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main .draft-host #procArea > .kwfield, #main .draft-host #paramArea > * { grid-column: 1 / -1 !important; margin: 0 !important; }
   #main .draft-host #procArea > .kwfield .proc-btn { min-height: 50px; }
   .empty .empty-add, #main .empty .empty-add { display: block; margin: 14px auto 0; background: var(--key, #FAFAFA); border: 1px solid var(--key-line, #E1E1E1); box-shadow: var(--key-sh); border-radius: var(--r-tile); padding: 12px 18px; font: inherit; font-weight: 700; color: var(--accent); letter-spacing: .06em; cursor: pointer; }
+  /* ===== Runde 13: Einstellungen und Projektseite aufgeräumt ===== */
+  body.set-view, body.set-view .topbar, body.set-view .app { background: var(--bg-analog, #ECECEC) !important; }
+  html body:not(.dark) #main .card:not(.draft-host) .text-input, html body:not(.dark) #main .card:not(.draft-host) select { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: none !important; border-radius: var(--r-ctl) !important; min-height: 44px; box-sizing: border-box; }
+  #main .seg, #main.ios-set .seg { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--gap) !important; background: transparent !important; padding: 0 !important; border: 0 !important; }
+  #main .seg:has(> .st-btn) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .card .seg { padding: 0 !important; margin: 0 0 4px !important; }
+  #main .seg > .seg-btn { width: 100% !important; margin: 0 !important; min-height: 44px; border-radius: var(--r-tile) !important; justify-content: center; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #main .seg > .seg-btn.on:not(.st-btn) { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+  #main .card .sheet-btn.bk-row { display: block; width: calc(100% - 24px) !important; margin: 0 12px var(--gap) !important; border-radius: var(--r-tile) !important; background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; text-align: center; }
+  #main .theme-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) !important; }
+  #main .theme-sw { min-width: 0 !important; width: 100% !important; margin: 0 !important; font-size: 11px !important; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px !important; gap: 6px !important; border-radius: var(--r-tile) !important; }
+  #main .theme-sw .theme-dot { flex: 0 0 auto; width: 16px !important; height: 16px !important; }
+  #main .home-set-row { display: flex !important; align-items: center; gap: 10px; }
+  #main .home-set-row > span:first-child { flex: 1 1 auto; min-width: 0; }
+  #main .hs-btns { margin-left: auto !important; display: flex !important; gap: 6px; flex: 0 0 auto; }
+  #main .hs-btn { width: 40px !important; height: 40px !important; border-radius: var(--r-ctl) !important; }
+  #main .card .add-row { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-tile) !important; color: var(--accent) !important; min-height: 44px; }
+  .sheet .sheet-btn { white-space: normal; }
+  .sheet .sheet-note { text-align: center; font-size: 12px; letter-spacing: .06em; color: #8A8A8A; margin: 4px 0 8px; }
+  #main .theme-sw { min-height: 42px !important; height: auto !important; display: flex !important; align-items: center; }
+  #main .seg > .seg-btn { font-size: 12px !important; letter-spacing: .03em !important; padding: 0 6px !important; }
+  html body #main#main .card .add-row, html body:not(.dark) #main#main .card .add-row { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; color: var(--accent) !important; }
+  .pmenu { min-width: 270px !important; max-width: calc(100vw - 24px); }
+  .pmenu .pm-it, .pmenu .pm-it * { white-space: normal !important; text-overflow: clip !important; }
 </style>
 </head>
 <body>
@@ -2974,7 +2999,7 @@ function appStart() {
       '<div class="card pref-card">' + (rows || '<div class="pref-row"><span>Keine Kacheln</span></div>') + "</div>" +
       '<button class="add-row" data-act="home-add">+ Kachel hinzufügen</button>' +
       '<button class="add-row" data-act="home-reset">Standard wiederherstellen</button>' +
-      '<p class="kw-meta sec-note">Tipp: Auf der Startseite lange auf eine Kachel drücken. Dann wackeln die Kacheln und lassen sich verschieben, entfernen und in der Größe ändern – wie beim iPhone.</p>';
+      '<p class="kw-meta sec-note">Tipp: Auf der Startseite lange auf eine Kachel drücken. Dann wackeln die Kacheln und lassen sich verschieben und entfernen – wie beim iPhone.</p>';
   }
   // Lange drücken startet den Bearbeiten-Modus; im Modus Kacheln per Ziehen verschieben
   (function () {
@@ -4625,7 +4650,7 @@ function appStart() {
       '<button class="sheet-btn" data-act="g-cover" data-id="' + id + '">Titelbild ändern</button>' +
       '<button class="sheet-btn" data-act="g-color" data-id="' + id + '">Farbe ändern</button>' +
       '<button class="sheet-btn' + (isList ? " on" : "") + '" data-act="g-view" data-view="list" data-id="' + id + '">Ansicht: Liste</button>' +
-      '<button class="sheet-btn' + (!isList ? " on" : "") + '" data-act="g-view" data-view="photos" data-id="' + id + '">Ansicht: Nur Bilder (chronologisch)</button>' +
+      '<button class="sheet-btn' + (!isList ? " on" : "") + '" data-act="g-view" data-view="photos" data-id="' + id + '">Ansicht: Nur Bilder</button>' +
       '<button class="sheet-btn danger" data-act="del-group" data-id="' + id + '">Baugruppe löschen</button>' +
       '<button class="sheet-btn cancel-red" data-act="sheet-close">Abbrechen</button>';
     $("sheetOverlay").classList.add("open");
@@ -4826,7 +4851,7 @@ function appStart() {
   function recentCombos() {
     var out = [], seen = {};
     st.entries.slice().sort(byNewest).forEach(function (e) {
-      if (out.length >= 3 || !e.project || st.projects.indexOf(e.project) < 0) return;
+      if (out.length >= 2 || !e.project || st.projects.indexOf(e.project) < 0) return;
       var gg = e.groupId ? st.groups.filter(function (x) { return x.id === e.groupId; })[0] : null;
       var g = gg ? gg.id : null;
       var key = e.project + "\u001f" + (g || "");
@@ -4853,9 +4878,9 @@ function appStart() {
     $("projectFieldArea").innerHTML = '<button class="proc-btn" data-act="proj-pick">' + (cur ? esc(cur) : "Projekt") + " ›</button>";
   }
   function projRecent(n) {
-    var rec = [], seen = {};
-    for (var i = st.entries.length - 1; i >= 0 && rec.length < n; i--) {
-      var pn = st.entries[i].project;
+    var rec = [], seen = {}, srt = st.entries.slice().sort(byNewest);
+    for (var i = 0; i < srt.length && rec.length < n; i++) {
+      var pn = srt[i].project;
       if (!pn || pn === "Ohne Projekt" || seen[pn] || st.projects.indexOf(pn) < 0) continue;
       seen[pn] = 1; rec.push(pn);
     }
@@ -4866,6 +4891,14 @@ function appStart() {
     var projs = st.projects.filter(function (p) { return p !== "Ohne Projekt"; });
     var qn = nrm((q || "").trim());
     if (!qn) {
+      // Ohne Suche nur die zwei zuletzt benutzten Projekte; alle anderen findet die Suche
+      var two = projRecent(2);
+      projs.forEach(function (p) { if (two.length < 2 && two.indexOf(p) < 0) two.push(p); });
+      if (cur && cur !== "Ohne Projekt" && two.indexOf(cur) < 0) two = [cur].concat(two).slice(0, 2);
+      var more = projs.length > two.length ? '<p class="sheet-note">Weitere ' + (projs.length - two.length) + " Projekte über die Suche.</p>" : "";
+      return two.map(function (p) {
+        return '<button class="sheet-btn' + (p === cur ? " on" : "") + '" data-act="proj-set" data-val="' + esc(p) + '">' + esc(p) + "</button>";
+      }).join("") + more;
       return projs.map(function (p) {
         return '<button class="sheet-btn' + (p === cur ? " on" : "") + '" data-act="proj-set" data-val="' + esc(p) + '">' + esc(p) + "</button>";
       }).join("");

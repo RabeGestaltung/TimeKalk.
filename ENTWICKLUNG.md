@@ -143,3 +143,9 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Keyword-Vorschläge** finden auch das Verfahren: „schweißen“ schlägt WIG, MAG, MIG und mehr vor. Das Keyword wird angehängt, der Titel bleibt stehen. Die Liste schließt, sobald das Titelfeld verlassen wird.
   - **Kürzere Kacheltexte:** „Projekt“ statt „Projekt wählen …“, „Einzelarbeitsschritt“ darf umbrechen. Die Verfahrenskachel geht über die volle Breite.
   - **Leere Seiten mit Knopf:** Projekte, Baugruppen, Kunden, Verbrauch, Keywords und Aufmaß zeigen „+ Anlegen“ direkt in der leeren Kachel (`.empty-add`, wird von `pageMenus()` nicht ausgeblendet).
+- 2026-12-13: Runde 13 (Aufräumen nach Handy-Fotos).
+  - **Einstellungen:** Gleicher grauer Hintergrund wie überall, kein Balken oben (`body.set-view`). Felder in Karten sind weiße Felder mit dünnem Rand. Auswahlknöpfe (`.seg`) stehen in gleich breiten Spalten, der Status auf der Projektseite als 2×2-Raster. Die Farbkacheln sind ein Drei-Spalten-Raster ohne Überlauf. Die Pfeiltasten der Startseiten-Liste stehen bündig rechts. Die Sicherungsknöpfe sitzen als Tasten in der Karte.
+  - **Projektseite:** „Material hinzufügen“ ist eine Taste statt einer hellblauen Fläche.
+  - **Menüs:** Lange Einträge brechen um statt abgeschnitten zu werden. „Ansicht: Nur Bilder“ ist kürzer.
+  - **Keywords:** Der Abstand zwischen Titel und Untertitel ist wieder normal.
+  - **Zeitseite:** Die Schnellwahl zeigt nur noch die zwei zuletzt benutzten Projekte (`recentCombos`). Die Projektauswahl zeigt ohne Suche ebenfalls nur die zwei neuesten (`projRecent` sortiert jetzt nach Datum), alle anderen findet die Suche.
