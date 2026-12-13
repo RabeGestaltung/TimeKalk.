@@ -718,6 +718,8 @@
   #offerPanel .offer-sum { width: 60%; margin-left: auto; }
   #offerPanel .offer-h2 { font-size: 16px; margin-top: 22px; }
   #offerPanel .offer-text { white-space: pre-wrap; font: inherit; font-size: 14px; }
+  #offerPanel .offer-bar button { border-radius: 6px; }
+  @media (max-width: 520px) { #offerPanel .offer-sheet { padding: 20px 14px; } #offerPanel .offer-tbl { font-size: 11.5px; letter-spacing: 0; } #offerPanel .offer-tbl th, #offerPanel .offer-tbl td { padding: 6px 3px; } #offerPanel .offer-sum { width: 75%; } }
   @media print { body > *:not(#offerPanel) { display: none !important; } #offerPanel { position: static; display: block !important; } #offerPanel .offer-bar { display: none; } #offerPanel .offer-sheet { padding: 0; } }
   .cl-pass { display: block; margin: 4px 2px 10px; }
   #main .proj-name, #main .dh-text h1, #main .dh-text .title-in { white-space: nowrap; overflow: hidden; text-overflow: clip; }
@@ -2203,6 +2205,10 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body :is(#main, #sheet) .tform .tl-st > select { flex: 0 0 auto !important; height: 20px !important; text-align: left !important; }
   html body :is(#main, #sheet) .tform .tf-row { display: flex !important; gap: 8px !important; }
   html body :is(#main, #sheet) .tform .tf-row > .tf { flex: 1 1 auto !important; min-width: 0 !important; }
+  html body :is(#main, #sheet) .tform .pw-eye { position: static !important; transform: none !important; }
+  html body :is(#main, #sheet) .tform .pw-eye.on { background: #EEF3FF !important; }
+  html body #main .cf-card { border-radius: 6px !important; border: 1px solid #E4E4E4 !important; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04) !important; padding: 12px !important; margin: 0 0 8px !important; }
+  html body #main .cf-recs { border-radius: 6px !important; }
   html body :is(#main, #sheet) .tform .tf-ico { flex: 0 0 50px !important; width: 50px !important; display: flex !important; align-items: center !important; justify-content: center !important; color: #2457D6 !important; padding: 0 !important; cursor: pointer !important; }
   html body :is(#main, #sheet) .tform .mb-geo:empty, html body :is(#main, #sheet) .tform .mb-sug[hidden] { display: none !important; }
   html body :is(#main, #sheet) .tform .mb-geo .kw-meta { margin: -2px 0 0 !important; font-size: 12px !important; }
@@ -2223,6 +2229,33 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body input[type=search]::-webkit-search-decoration, html body input[type=search]::-webkit-search-cancel-button { -webkit-appearance: none; }
   html body .empty, html body #sheet .empty, html body .htile, html body .conn-ico { border-radius: 6px !important; }
   html body #kwSuggest.kw-suggest { border-radius: var(--r-ctl, 6px) !important; border: 1px solid #E4E4E4 !important; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.06) !important; overflow: hidden; }
+  /* Projekt- und Baugruppen-Kachel: nur ein Rahmen (der Knopf), keine Hülle */
+  html body #main #projectFieldArea, html body #main #groupFieldArea { border: 0 !important; box-shadow: none !important; background: transparent !important; padding: 0 !important; height: auto !important; }
+  html body #main #projectFieldArea > .proc-btn, html body #main #groupFieldArea > .proc-btn { height: 50px !important; margin: 0 !important; }
+  /* Hauptleiste unten: keine Kante, weicher Übergang nach oben wie bei der Kopfleiste */
+  html body nav#bottombar .mbar.mbar2 { border-top: 0 !important; box-shadow: none !important; position: relative; overflow: visible !important; }
+  html body nav#bottombar .mbar.mbar2::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; background: linear-gradient(to top, #F7F7F7, rgba(247,247,247,0)); pointer-events: none; }
+  /* Kachel-Tasten, Anzeige-Kacheln und Zeilen-Kacheln (Einstellungen) */
+  html body :is(#main, #sheet) .tform .tb, html body :is(#main, #sheet) .tform .ts, html body :is(#main, #sheet) .tform .tr { box-sizing: border-box !important; min-height: 50px !important; width: 100% !important; background: #fff !important; border: 1px solid #E4E4E4 !important; border-radius: 6px !important; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04) !important; font-family: inherit !important; color: #2A2B2E !important; margin: 0 !important; }
+  html body :is(#main, #sheet) .tform .tb { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 8px !important; cursor: pointer; text-align: center; }
+  html body :is(#main, #sheet) .tform .tb b { font-size: 14px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+  html body :is(#main, #sheet) .tform .tb small { font-size: 11px; color: #8A8A8A; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; }
+  html body :is(#main, #sheet) .tform .tb.on { border-color: #2457D6 !important; box-shadow: inset 0 0 0 1px #2457D6, 0 1px 2px rgba(0,0,0,.05) !important; }
+  html body :is(#main, #sheet) .tform .tb.on b { color: #2457D6; }
+  html body :is(#main, #sheet) .tform .tb.tb-blue { background: #2457D6 !important; border-color: #2457D6 !important; }
+  html body :is(#main, #sheet) .tform .tb.tb-blue b { color: #fff; }
+  html body :is(#main, #sheet) .tform .ts { display: flex !important; flex-direction: column; justify-content: center; padding: 6px 10px !important; }
+  html body :is(#main, #sheet) .tform .ts small { font-size: 10px; color: #8A8A8A; letter-spacing: .08em; text-transform: uppercase; }
+  html body :is(#main, #sheet) .tform .ts b { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body :is(#main, #sheet) .tform .tr { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px !important; font-size: 14px; text-transform: uppercase; letter-spacing: .03em; }
+  html body :is(#main, #sheet) .tform .tr > span { min-width: 0; overflow-wrap: anywhere; }
+  html body :is(#main, #sheet) .tform .tr > b, html body :is(#main, #sheet) .tform .tr > .link-btn { flex: 0 0 auto; white-space: nowrap; }
+  html body :is(#main, #sheet) .tform .tl.tl-sw { justify-content: space-between; }
+  html body :is(#main, #sheet) .tform .tl.tl-sw > span { font-size: 12px; }
+  html body :is(#main, #sheet) .tform .tl-st > select { font-size: 15px; }
+  html body :is(#main, #sheet) .tform > .conn-status, html body :is(#main, #sheet) .tform > .kw-meta, html body :is(#main, #sheet) .tform > .cf-link { grid-column: span 6 !important; margin: 0 !important; }
+  html body #main .tform .cf-link { text-decoration: none; color: #2457D6; }
+  html body #main > .sync-line { margin: 0 0 8px !important; }
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
@@ -2256,7 +2289,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main .draft-host .proc-btn.grp-btn { padding-top: 4px !important; padding-bottom: 4px !important; }
   /* Gleiches Raster: jede Kachel 50 px hoch, 8 px Abstand */
   #main #draftHost .field[data-f="name"] textarea.title-area { display: block !important; }
-  #main #draftHost .field[data-f="project"] .proc-btn, #main #draftHost .field[data-f="group"] .proc-btn { box-sizing: border-box !important; height: 48px !important; min-height: 48px !important; }
+  #main #draftHost .field[data-f="project"] .proc-btn, #main #draftHost .field[data-f="group"] .proc-btn { box-sizing: border-box !important; height: 50px !important; min-height: 50px !important; }
   #main .draft-host .proc-btn.grp-btn .grp-v { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.manual-time #main #draftHost .m-body > .field[data-f="dur"], body.manual-time #main #draftHost .m-body > .dur-day-f { height: 50px !important; min-height: 0 !important; overflow: visible; }
   body.manual-time #main #draftHost .m-body > .dur-day-f { order: 98 !important; grid-column: 2 / 3 !important; margin: 0 !important; min-width: 0; }
@@ -2598,7 +2631,7 @@ function appStart() {
   // Bildgröße in der Cloud: maximale Kante in Pixel und JPEG-Qualität (Originale bleiben auf dem Gerät)
   var IMG_PRESETS = { hoch: [2048, 0.85], standard: [1600, 0.75], sparsam: [1024, 0.6], minimal: [512, 0.5], original: [0, 1] };
   function imgPreset() {
-    try { var v = localStorage.getItem("zeitsync_img"); return IMG_PRESETS[v] ? v : "sparsam"; } catch (e) { return "sparsam"; }
+    try { var v = localStorage.getItem("zeitsync_img"); if (v === "hoch") v = "standard"; if (v === "minimal") v = "sparsam"; return IMG_PRESETS[v] ? v : "sparsam"; } catch (e) { return "sparsam"; }
   }
   // Bilder nur auf diesem Gerät: nichts wird in die Cloud hochgeladen (vorhandene Cloud-Kopien bleiben)
   function imgCloudOff() {
@@ -3489,7 +3522,7 @@ function appStart() {
   window.addEventListener("scroll", pmClose, { passive: true });
 
   // ---------- Seitenleiste am Desktop ----------
-  var SD_SET = [["general", "Allgemein"], ["home", "Startseite"], ["tset", "Zeiterfassung"], ["files", "Projekte"], ["consumables", "Verbrauchsgegenstände"], ["calc", "Kalkulation"], ["report", "Auswertung"], ["backup", "Sicherung und Geräte"], ["storage", "Speicher"]];
+  var SD_SET = [["general", "Allgemein"], ["tset", "Zeiterfassung"], ["files", "Projekte"], ["consumables", "Verbrauchsgegenstände"], ["calc", "Kalkulation"], ["report", "Auswertung"], ["storage", "Speicher"]];
   function sideKids(v) {
     if (v === "projects") {
       var ps = (st.projects || []).slice().sort(function (a, b) { return a.localeCompare(b, "de"); });
@@ -3686,7 +3719,6 @@ function appStart() {
   var K_PSEC = "zeit_projsecs";
   var PSEC_DEF = ["notiz", "folders", "kunde", "status", "mat", "verb"];
   var PSEC_PREF = { notiz: "pjNotiz", kunde: "pjKunde", status: "pjStatus", mat: "pjMat", verb: "pjVerb" };
-  var PSEC_LABEL = { notiz: "Notiz", folders: "Ordner", kunde: "Kunde", status: "Status und Liefertermin", mat: "Materialliste", verb: "Verbrauchsmaterial" };
   function psecOrder() {
     var v = load(K_PSEC, null), out = [];
     if (Array.isArray(v)) v.forEach(function (k) { if (PSEC_DEF.indexOf(k) >= 0 && out.indexOf(k) < 0) out.push(k); });
@@ -4401,9 +4433,6 @@ function appStart() {
   }
   function consForm(item) {
     var d = item || { id: "", name: "", category: "Sonstiges", unit: "Stk", note: "" };
-    var sel = function (id, opts, val) {
-      return '<select id="' + id + '" class="text-input full">' + opts.map(function (o) { return '<option' + (o === val ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select>";
-    };
     $("sheet").classList.add("cons-sheet");
     var num = function (v) { return v === undefined || v === "" || v === null ? "" : String(v).replace(".", ","); };
     var sgeo = supGeo(d.supplier);
@@ -5953,8 +5982,7 @@ function appStart() {
     "sync-img": function (t) {
       var v = t.getAttribute("data-val");
       try { localStorage.setItem("zeitsync_img", v); } catch (e) {}
-      Array.prototype.forEach.call(document.querySelectorAll(".sync-img-seg .seg-btn"), function (b) { b.classList.toggle("on", b.getAttribute("data-val") === v); });
-      fillImgSamples();
+      Array.prototype.forEach.call(document.querySelectorAll('[data-act="sync-img"]'), function (b) { b.classList.toggle("on", b.getAttribute("data-val") === v); });
     },
     "sync-eye": function (t) {
       var inp = $("syncToken");
@@ -6035,6 +6063,7 @@ function appStart() {
       save("zeit_costs", c);
       renderMain();
     },
+    "firma-preview": function () { save(K_FIRMA, firmaRead()); offerSample(); },
     "set-lang": function (t) { prefs.lang = t.getAttribute("data-val"); st.langOpen = false; save(K_PREFS, prefs); renderMain(); },
     "set-theme": function () {},
     "settings-back": function () {
@@ -7526,10 +7555,6 @@ function appStart() {
       recs += '<div class="cf-rec"><div><b>Papierkorb prüfen</b><span class="kw-meta">Gelöschte Dinge bleiben 30 Tage im Speicher. Endgültig Gelöschtes wird aus der Cloud entfernt.</span></div>' +
         '<button class="sheet-btn half" data-act="nav" data-view="trash">Öffnen</button></div>';
     }
-    if (!recs) recs = '<div class="kw-meta kw-pad">Keine Empfehlungen. Der Speicher ist gut ausgelastet.</div>';
-    var list = Object.keys(b.groups).sort(function (a, c) { return b.groups[c] - b.groups[a]; }).map(function (g) {
-      return '<div class="kv"><span>' + esc(g) + "</span><b>" + fmtMB(b.groups[g]) + "</b></div>";
-    }).join("");
     return '<div class="card cf-card">' +
       '<div class="cf-head"><b>Cloud-Speicher</b><span class="kw-meta">' + fmtMB(b.used) + " von 10 GB verwendet</span></div>" +
       '<div class="cf-bar">' +
@@ -7542,10 +7567,7 @@ function appStart() {
         '<span><i style="background:#9ca3af"></i>Papierkorb ' + fmtMB(b.trash) + "</span>" +
         '<span><i style="background:#e5e7eb"></i>Frei ' + fmtMB(Math.max(0, CF_FREE - b.used)) + "</span></div>" +
     "</div>" +
-    '<div class="sec"><h2>Empfehlungen</h2></div>' +
-    '<div class="card pref-card">' + recs + "</div>" +
-    '<div class="sec"><h2>Nach Art</h2></div>' +
-    '<div class="card pref-card kv-card">' + (list || '<div class="kw-meta kw-pad">Noch keine Daten in der Cloud.</div>') + "</div>";
+    (recs ? '<div class="card pref-card cf-recs">' + recs + "</div>" : "");
   }
   function prefVat() { var v = parseNum(prefs.vat); return v === "" ? 19 : v; }
   function cfWarnHtml() {
@@ -7585,76 +7607,6 @@ function appStart() {
     document.body.appendChild(box);
   }
   window.__cfNotice = showCfNotice;
-  // Beispielbilder für die Bildgröße: ein Testbild mit feinen Linien und Text, je Stufe verkleinert
-  var imgSampleSrc = null;
-  function makeSampleSource() {
-    if (imgSampleSrc) return imgSampleSrc;
-    var W = 2048, H = 1536;
-    var cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    var cx = cv.getContext("2d");
-    cx.fillStyle = "#e6e6e6"; cx.fillRect(0, 0, W, H);
-    // Taschenrechner in Schwarz-Weiß, mittig
-    var bx = 474, by = 90, bw = 1100, bh = 1356;
-    cx.fillStyle = "#2b2b2b"; roundRect(cx, bx, by, bw, bh, 56); cx.fill();
-    cx.fillStyle = "#d8d8d8"; cx.fillRect(bx + 60, by + 60, bw - 120, 250);
-    cx.strokeStyle = "#6e6e6e"; cx.lineWidth = 6; cx.strokeRect(bx + 60, by + 60, bw - 120, 250);
-    cx.fillStyle = "#101010"; cx.textAlign = "right";
-    cx.font = "bold 130px monospace"; cx.fillText("1.234,56", bx + bw - 100, by + 240);
-    cx.font = "36px monospace"; cx.fillStyle = "#303030"; cx.textAlign = "left";
-    cx.fillText("M+   MR   M-   CE", bx + 90, by + 110);
-    var keys = [["7","8","9","/"],["4","5","6","*"],["1","2","3","-"],["0",".","=","+"]];
-    var kw = (bw - 120 - 3 * 30) / 4, kh = 150;
-    keys.forEach(function (row, r) {
-      row.forEach(function (k, c) {
-        var x = bx + 60 + c * (kw + 30), y = by + 370 + r * (kh + 30);
-        cx.fillStyle = (c === 3 || k === "=") ? "#8a8a8a" : "#e9e9e9";
-        roundRect(cx, x, y, kw, kh, 26); cx.fill();
-        cx.fillStyle = "#111"; cx.font = "bold 72px sans-serif"; cx.textAlign = "center";
-        cx.fillText(k, x + kw / 2, y + kh / 2 + 26);
-      });
-    });
-    cx.textAlign = "left";
-    cx.fillStyle = "#cfcfcf"; cx.font = "bold 44px sans-serif";
-    cx.fillText("TASCHENRECHNER", bx + 60, by + bh - 60);
-    // Feiner Text auf dem Rechner, damit Verpixelung gut sichtbar wird
-    cx.font = "22px sans-serif"; cx.fillStyle = "#bdbdbd";
-    cx.fillText("Netto 19 % · Brutto · Rabatt · Wurzel", bx + 60, by + bh - 110);
-    imgSampleSrc = cv.toDataURL("image/png");
-    return imgSampleSrc;
-  }
-  function roundRect(cx, x, y, w, h, r) {
-    cx.beginPath();
-    cx.moveTo(x + r, y); cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r);
-    cx.lineTo(x + w, y + h - r); cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    cx.lineTo(x + r, y + h); cx.quadraticCurveTo(x, y + h, x, y + h - r);
-    cx.lineTo(x, y + r); cx.quadraticCurveTo(x, y, x + r, y); cx.closePath();
-  }
-  var SAMPLE_OUT = null, SAMPLE_BUSY = false;
-  function fillImgSamples() {
-    var box = $("imgSamples");
-    if (!box) return;
-    var names = { hoch: "Hoch", standard: "Standard", sparsam: "Sparsam", minimal: "Minimal", original: "Original" };
-    var cur = imgPreset();
-    var draw = function (list) {
-      box.innerHTML = list.map(function (o) {
-        var kb = Math.round((o.out.length - o.out.indexOf(",") - 1) * 0.75 / 1024);
-        return '<figure class="img-sample' + (o.k === cur ? " on" : "") + '" data-act="sync-img" data-val="' + o.k + '"><img src="' + o.out + '" alt="Beispiel ' + names[o.k] + '">' +
-          "<figcaption><b>" + names[o.k] + "</b><br>" + IMG_PRESETS[o.k][0] + " px<br>ca. " + kb + " KB</figcaption></figure>";
-      }).join("");
-    };
-    // Die Beispiele werden nur einmal erzeugt und danach aus dem Speicher gezeichnet
-    if (SAMPLE_OUT) return draw(SAMPLE_OUT);
-    if (SAMPLE_BUSY) return;
-    SAMPLE_BUSY = true;
-    var src = makeSampleSource();
-    Promise.all(["hoch", "standard", "sparsam", "minimal"].map(function (k) {
-      return shrinkImage(src, IMG_PRESETS[k][0], IMG_PRESETS[k][1]).then(function (out) { return { k: k, out: out }; });
-    })).then(function (list) {
-      SAMPLE_OUT = list; SAMPLE_BUSY = false;
-      draw(list);
-    });
-  }
   var STORE_CACHE = { ver: -1, val: 0 };
   // ---------- Auswertung: Stunden je Projekt und Kunde ----------
   function reportRange() {
@@ -7677,19 +7629,18 @@ function appStart() {
       byCust[cn] = (byCust[cn] || 0) + d;
     });
     var rowsOf = function (obj) {
-      return Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; }).map(function (k) {
-        return '<div class="kv"><span>' + esc(k) + "</span><b class=\"mono\">" + hms(obj[k]) + "</b></div>";
-      }).join("") || '<p class="kw-meta">Keine Arbeitszeit in diesem Zeitraum.</p>';
+      var ks = Object.keys(obj).sort(function (a, b) { return obj[b] - obj[a]; });
+      return ks.length ? ks.map(function (k) { return tRow(esc(k || "Ohne Projekt"), '<b class="mono">' + hms(obj[k]) + "</b>"); }).join("")
+        : '<p class="kw-meta">Keine Arbeitszeit in diesem Zeitraum.</p>';
     };
-    var seg = [["week", "Letzte 7 Tage"], ["month", "Dieser Monat"], ["all", "Alles"]].map(function (o) {
-      return '<button type="button" class="seg-btn' + (rg.key === o[0] ? " on" : "") + '" data-act="report-range" data-val="' + o[0] + '">' + o[1] + "</button>";
-    }).join("");
     return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
-      "<h1>Auswertung</h1><p class=\"sub\">Gesamt " + hms(total) + " · " + list.length + " Arbeitsschritte</p>" +
-      '<div class="seg">' + seg + "</div>" +
-      '<div class="sec"><h2>Je Projekt</h2></div><div class="card pref-card kv-card">' + rowsOf(byProj) + "</div>" +
-      '<div class="sec"><h2>Je Kunde</h2></div><div class="card pref-card kv-card">' + rowsOf(byCust) + "</div>" +
-      '<div class="sheet-row"><button class="sheet-btn half" data-act="wz-open">Wochenzettel</button><button class="sheet-btn half ok" data-act="report-csv">CSV herunterladen</button></div>';
+      "<h1>Auswertung</h1>" +
+      '<div class="tform">' + [["week", "7 Tage"], ["month", "Monat"], ["all", "Alles"]].map(function (o) { return tbBtn("report-range", o[0], o[1], rg.key === o[0], "c2"); }).join("") +
+        tsTile("Gesamt", hms(total), "c3 mono") + tsTile("Arbeitsschritte", String(list.length), "c3") +
+      "</div>" +
+      '<div class="sec"><h2>Je Projekt</h2></div><div class="tform">' + rowsOf(byProj) + "</div>" +
+      '<div class="sec"><h2>Je Kunde</h2></div><div class="tform">' + rowsOf(byCust) + "</div>" +
+      '<div class="tform">' + tbBtn("wz-open", null, "Wochenzettel", false, "c3") + tbBtn("report-csv", null, "CSV laden", false, "c3 tb-blue") + "</div>";
   }
   function reportCsv() {
     var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
@@ -7727,46 +7678,10 @@ function appStart() {
   }
   function dayBkHtml() {
     var mode = autoBkMode(), list = load(K_DAYBK, []) || [];
-    var chips = [["daily", "Täglich"], ["weekly", "Wöchentlich"], ["off", "Aus"]].map(function (x) {
-      return '<button class="seg-btn' + (mode === x[0] ? " on" : "") + '" data-act="autobk-set" data-val="' + x[0] + '">' + x[1] + "</button>";
-    }).join("");
-    var rows = list.length ? list.map(function (b) {
-      return '<div class="kv"><span>' + fmtWhen(b.at) + '</span><button class="link-btn" data-act="daybk-dl" data-id="' + esc(b.id) + '">Herunterladen</button></div>';
-    }).join("") : '<p class="kw-meta kw-pad">Noch keine Tagessicherung. Sie entsteht beim nächsten Öffnen der App.</p>';
-    return '<div class="sec"><h2>Tägliche Sicherung</h2><span>' + list.length + "</span></div>" +
-      '<div class="card pref-card"><p class="kw-meta kw-pad">Automatische Kopie aller Daten auf diesem Gerät, ohne Bilder. Die letzten 7 bleiben erhalten.</p>' +
-      '<div class="seg chip-row">' + chips + "</div>" + rows + "</div>";
-  }
-  function backupPanelHtml() {
-    var conf = (load(K_CONF, []) || []), bk = (load(K_BACKUP, []) || []), devs = load("zeit_devices", {}) || {};
-    var me = devId();
-    var back = '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>";
-    var conflicts = conf.length ? conf.map(function (c) {
-      return '<div class="card pref-card"><div class="proj-name">' + esc(labelOfKey(c.key)) + '</div>' +
-        '<p class="kw-meta">Auf diesem Gerät und in der Cloud wurde geändert. Entscheide, welche Version gilt. Die andere wird vorher gesichert.</p>' +
-        '<div class="sheet-row"><button class="sheet-btn half" data-act="conf-keep" data-id="' + esc(c.id) + '">Meine Version behalten</button>' +
-        '<button class="sheet-btn half" data-act="conf-take" data-id="' + esc(c.id) + '">Andere übernehmen</button></div></div>';
-    }).join("") : '<p class="kw-meta">Keine Konflikte.</p>';
-    var backups = bk.length ? '<div class="list">' + bk.map(function (b) {
-      return '<div class="card pref-card kv-card"><div class="kv"><span>' + esc(labelOfKey(b.key)) + "</span><b>" + fmtWhen(b.at) +
-        '</b></div><button class="sheet-btn" data-act="backup-restore" data-id="' + esc(b.id) + '">Diese Version wiederherstellen</button></div>';
-    }).join("") + "</div>" : '<p class="kw-meta">Noch keine automatischen Sicherungen.</p>';
-    var devices = Object.keys(devs).map(function (k) { return { id: k, d: devs[k] }; }).sort(function (a, b) { return b.d.at - a.d.at; });
-    var devHtml = devices.length ? '<div class="card pref-card kv-card">' + devices.map(function (x) {
-      return '<div class="kv"><span>' + esc(x.d.name) + (x.id === me ? " (dieses Gerät)" : "") + "</span><b>" + fmtWhen(x.d.at) + "</b></div>";
-    }).join("") + "</div>" : '<p class="kw-meta">Noch keine Geräte bekannt. Die Cloud-Synchronisierung muss eingerichtet sein.</p>';
-    return back + "<h1>Sicherung und Geräte</h1>" +
-      '<div class="sec"><h2>Sicherungsdatei</h2></div>' +
-      '<div class="card pref-card"><p class="kw-meta kw-pad">Lädt alle Daten als Datei herunter, z. B. vor einem Gerätewechsel. Einspielen ersetzt die aktuellen Daten, vorher wird automatisch gesichert.</p>' +
-      '<button class="sheet-btn bk-row" data-act="backup-export">Sicherung herunterladen</button>' +
-      '<button class="sheet-btn bk-row" data-act="backup-import-pick">Sicherung einspielen</button></div>' +
-      dayBkHtml() +
-      '<div class="sec"><h2>Konflikte</h2><span>' + conf.length + "</span></div>" +
-        (conf.length ? conflicts : '<div class="card pref-card"><p class="kw-meta kw-pad">Keine Konflikte.</p></div>') +
-      '<div class="sec"><h2>Automatische Sicherungen</h2><span>' + bk.length + "</span></div>" +
-        (bk.length ? backups : '<div class="card pref-card"><p class="kw-meta kw-pad">Noch keine automatischen Sicherungen.</p></div>') +
-      '<div class="sec"><h2>Geräte</h2><span>' + devices.length + "</span></div>" +
-        (devices.length ? devHtml : '<div class="card pref-card"><p class="kw-meta kw-pad">Noch keine Geräte bekannt. Die Cloud-Synchronisierung muss eingerichtet sein.</p></div>');
+    return '<div class="sec"><h2>Automatische Sicherung</h2><span>' + list.length + "</span></div>" +
+      '<div class="tform">' + [["daily", "Täglich"], ["weekly", "Wöchentlich"], ["off", "Aus"]].map(function (x) { return tbBtn("autobk-set", x[0], x[1], mode === x[0], "c2"); }).join("") +
+      list.map(function (b) { return tRow(fmtWhen(b.at), '<button class="link-btn" data-act="daybk-dl" data-id="' + esc(b.id) + '">Laden</button>'); }).join("") +
+      "</div>";
   }
   function storageHtml() {
     var used = 0;
@@ -7776,63 +7691,50 @@ function appStart() {
       STORE_CACHE = { ver: MEM_VER, val: tot };
     }
     used = STORE_CACHE.val;
+    var putU = function (u, q) { var a = $("stUsage"), b = $("stQuota"); if (a) a.textContent = u; if (b) b.textContent = q; };
     if (navigator.storage && navigator.storage.estimate) {
-      navigator.storage.estimate().then(function (e) {
-        var u = $("stUsage"), q = $("stQuota");
-        if (u) u.textContent = fmtMB(e.usage || 0);
-        if (q) q.textContent = e.quota ? fmtMB(e.quota) : "unbekannt";
-      }).catch(function () {
-        var u = $("stUsage"), q = $("stQuota");
-        if (u) u.textContent = "nicht ermittelbar";
-        if (q) q.textContent = "nicht ermittelbar";
-      });
-    } else {
-      setTimeout(function () {
-        var u = $("stUsage"), q = $("stQuota");
-        if (u) u.textContent = "nicht verfügbar";
-        if (q) q.textContent = "nicht verfügbar";
-      }, 0);
-    }
-    setTimeout(fillImgSamples, 0);
+      navigator.storage.estimate().then(function (e) { putU(fmtMB(e.usage || 0), e.quota ? fmtMB(e.quota) : "–"); }).catch(function () { putU("–", "–"); });
+    } else setTimeout(function () { putU("–", "–"); }, 0);
+    var conf = (load(K_CONF, []) || []), bk = (load(K_BACKUP, []) || []), devs = load("zeit_devices", {}) || {}, me = devId();
+    var devices = Object.keys(devs).map(function (k) { return { id: k, d: devs[k] }; }).sort(function (a, b) { return b.d.at - a.d.at; });
+    var sc = syncConf() || {};
+    var imgOpts = [["original", "Original", "volle Größe", "3–5 MB"], ["standard", "Standard", "1600 px", "300 KB"], ["sparsam", "Sparsam", "1024 px", "100 KB"]];
     return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
-      "<h1>Speicher</h1><p class=\"sub\">Platz für Zeiten, Bilder und Keywords</p>" +
-      '<div class="card pref-card kv-card">' +
-        '<div class="kv"><span>Eigene Daten (diese App)</span><b>' + fmtMB(used) + "</b></div>" +
-        '<div class="kv"><span>Belegt auf diesem Gerät</span><b id="stUsage">wird ermittelt …</b></div>' +
-        '<div class="kv"><span>Verfügbar für diese Seite</span><b id="stQuota">wird ermittelt …</b></div>' +
-      "</div>" +
-      '<div class="sec"><h2>Cloud-Speicher (Cloudflare, kostenlos)</h2></div>' +
-      '<div class="card pref-card kv-card"><div class="kv"><span>Verbindung</span><b>' + (syncConf() ? "Verbunden" : "Nicht verbunden") + "</b></div></div>" +
-      cfBarHtml() +
-      cfWarnHtml() +
-      '<a class="add-row cf-link" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare-Konto öffnen (Abo erweitern)</a>' +
-      '<p class="kw-meta">Die Größe ist eine Schätzung aus den Daten der App. Den genauen Verbrauch zeigt Cloudflare in deinem Konto.</p>' +
-      '<p class="kw-meta">Die Größe hängt von Safari und vom freien Speicher des Geräts ab.</p>' +
-      '<div class="sec"><h2>Synchronisation</h2></div>' +
+      "<h1>Speicher</h1>" +
+      '<div class="tform">' + tsTile("Daten", fmtMB(used), "c2") + tsTile("Gerät", "…", "c2", "stUsage") + tsTile("Frei", "…", "c2", "stQuota") + "</div>" +
+      '<div class="sec"><h2>Sicherungsdatei</h2></div>' +
+      '<div class="tform">' + tbBtn("backup-export", null, "Herunterladen", false, "c3") + tbBtn("backup-import-pick", null, "Einspielen", false, "c3") + "</div>" +
+      dayBkHtml() +
+      (conf.length ? '<div class="sec"><h2>Konflikte</h2><span>' + conf.length + "</span></div>" + conf.map(function (c) {
+        return '<div class="tform">' + tRow(esc(labelOfKey(c.key)), "") + tbBtn("conf-keep", null, "Meine behalten", false, "c3").replace('data-act="conf-keep"', 'data-act="conf-keep" data-id="' + esc(c.id) + '"') +
+          tbBtn("conf-take", null, "Andere nehmen", false, "c3").replace('data-act="conf-take"', 'data-act="conf-take" data-id="' + esc(c.id) + '"') + "</div>";
+      }).join("") : "") +
+      (bk.length ? '<div class="sec"><h2>Frühere Versionen</h2><span>' + bk.length + "</span></div>" + '<div class="tform">' + bk.map(function (b) {
+        return tRow(esc(labelOfKey(b.key)) + " · " + fmtWhen(b.at), '<button class="link-btn" data-act="backup-restore" data-id="' + esc(b.id) + '">Zurückholen</button>');
+      }).join("") + "</div>" : "") +
+      (devices.length ? '<div class="sec"><h2>Geräte</h2><span>' + devices.length + "</span></div>" + '<div class="tform">' + devices.map(function (x) {
+        return tRow(esc(x.d.name) + (x.id === me ? " (dieses)" : ""), "<b>" + fmtWhen(x.d.at) + "</b>");
+      }).join("") + "</div>" : "") +
+      '<div class="sec"><h2>Cloud (Cloudflare)</h2></div>' +
       '<p class="sync-line" id="syncStateLine"><i class="sync-dot inl" data-s="' + syncState() + '"></i><span>' + SYNC_TXT[syncState()] + "</span></p>" +
+      cfBarHtml() + cfWarnHtml() +
       // Als Formular, damit der iCloud-Schlüsselbund (Safari) Adresse und Schlüssel erkennt und sichert
       '<iframe name="zeitSyncSink" title="Speicherhilfe" hidden style="display:none"></iframe>' +
-      '<form id="syncForm" class="card pref-card sync-card" method="post" action="about:blank" target="zeitSyncSink">' +
-        '<label class="kw-l" for="syncUrl">Adresse des Cloud-Workers</label>' +
-        '<input type="text" id="syncUrl" name="zeit-sync-benutzer" class="text-input full" inputmode="url" placeholder="https://timecalc.<name>.workers.dev" value="' + esc((syncConf() || {}).url || "") + '" autocomplete="username">' +
-        '<label class="kw-l" for="syncToken">Zugangsschlüssel</label>' +
-        '<div class="pw-field"><input type="password" id="syncToken" name="zeit-sync-schluessel" class="text-input full" placeholder="Schlüssel" value="' + esc((syncConf() || {}).token || "") + '" autocomplete="current-password">' +
-        '<button type="button" class="pw-eye" data-act="sync-eye" aria-label="Schlüssel anzeigen" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+      '<form id="syncForm" class="tform sync-form" method="post" action="about:blank" target="zeitSyncSink">' +
+        '<input type="text" id="syncUrl" name="zeit-sync-benutzer" class="tf" inputmode="url" placeholder="Adresse des Cloud-Workers" value="' + esc(sc.url || "") + '" autocomplete="username">' +
+        '<div class="tf-row"><input type="password" id="syncToken" name="zeit-sync-schluessel" class="tf" placeholder="Zugangsschlüssel" value="' + esc(sc.token || "") + '" autocomplete="current-password">' +
+        '<button type="button" class="tf-ico pw-eye" data-act="sync-eye" aria-label="Schlüssel anzeigen" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
         '<p class="conn-status' + (syncConf() ? " ok" : "") + '" id="syncStatus">' + (syncConf() ? "Verbunden." : "Nicht verbunden.") + "</p>" +
-        '<div class="sheet-row"><button type="submit" class="sheet-btn half" data-act="sync-save">Verbindung speichern</button>' +
-        '<button type="button" class="sheet-btn half" data-act="sync-test">Verbindung testen</button></div>' +
-        '<button type="button" class="sheet-btn ok" data-act="sync-now">Jetzt synchronisieren</button>' +
-        '<label class="kw-l">Bilder in der Cloud</label>' +
-        '<div class="seg seg-full">' + [["1", "Hochladen"], ["0", "Nur auf diesem Gerät"]].map(function (o) {
-          return '<button type="button" class="seg-btn' + ((o[0] === "0") === imgCloudOff() ? " on" : "") + '" data-act="img-cloud" data-val="' + o[0] + '">' + o[1] + "</button>";
-        }).join("") + "</div>" +
-        '<label class="kw-l">Bildgröße</label>' +
-        '<div class="seg seg-full sync-img-seg">' + [["hoch", "Hoch"], ["standard", "Standard"], ["sparsam", "Sparsam"], ["minimal", "Minimal"], ["original", "Original"]].map(function (o) {
-          return '<button type="button" class="seg-btn' + (imgPreset() === o[0] ? " on" : "") + '" data-act="sync-img" data-val="' + o[0] + '">' + o[1] + "</button>";
-        }).join("") + "</div>" +
-        '<p class="kw-meta">Hoch 2048 px · Standard 1600 px · Sparsam 1024 px · Minimal 512 px. Original wird unverkleinert hochgeladen und braucht viel Speicher (oft 3 bis 5 MB je Foto). Voreinstellung ist Sparsam.</p>' +
-        '<div id="imgSamples" class="img-samples"></div>' +
-      "</form>";
+        '<button type="submit" class="tb c2" data-act="sync-save"><b>Speichern</b></button>' + tbBtn("sync-test", null, "Testen", false, "c2") + tbBtn("sync-now", null, "Sync", false, "c2 tb-blue") +
+        '<a class="kw-meta cf-link" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare-Konto öffnen ›</a>' +
+      "</form>" +
+      '<div class="sec"><h2>Bilder</h2></div>' +
+      '<div class="tform">' + tbBtn("img-cloud", "1", "In die Cloud", !imgCloudOff(), "c3") + tbBtn("img-cloud", "0", "Nur Gerät", imgCloudOff(), "c3") +
+        imgOpts.map(function (o) { return tbBtn("sync-img", o[0], o[1], imgPreset() === o[0], "c2", o[2] + "<br>" + o[3] + " / Bild"); }).join("") +
+      "</div>" +
+      '<div class="sec"><h2>Karten (Mapbox)</h2></div>' +
+      '<div class="tform"><input id="mapboxTok" class="tf" autocomplete="off" spellcheck="false" placeholder="Öffentlicher Schlüssel pk.…" value="' + esc(prefs.mapboxToken || "") + '">' +
+        '<p class="conn-status" id="mbStatus"></p></div>' + mbCheckSoon();
   }
   // ---------- Sprache und Farbdarstellung ----------
   var EN = {"Zeiterfassung": "Time tracking", "Projekte": "Projects", "Keywords": "Keywords", "Kunden": "Customers", "Restaurierung": "Restore", "Kalk.": "Calc", "Kalkulation": "Calculation", "Einstellungen": "Settings", "Allgemein": "General", "Zurück": "Back", "Speichern": "Save", "Abbrechen": "Cancel", "Löschen": "Delete", "Bearbeiten": "Edit", "Fertig": "Done", "Start": "Start", "Pause": "Pause", "Stop": "Stop", "Weiter": "Continue", "Neues Projekt": "New project", "Neue Baugruppe": "New group", "Neuer Kunde": "New customer", "Arbeitsschritte": "Work steps", "Arbeitsschritt": "Work step", "Baugruppen": "Groups", "Baugruppe": "Group", "Projekt": "Project", "Bilder": "Images", "Bilder hinzufügen": "Add images", "+ Bilder hinzufügen": "+ Add images", "Stückzahl": "Quantity", "Dauer": "Duration", "Details": "Details", "Keine Bilder": "No images", "Keine Arbeitsschritte in diesem Ordner.": "No work steps in this folder.", "Titel/Beschreibung des Arbeitsschrittes": "Title / description of work step", "Titel eingeben": "Enter title", "Menü": "Menu", "Sprache": "Language", "Farbdarstellung": "Color mode", "Hell": "Light", "Dunkel": "Dark", "System": "System", "Dateien": "Files", "Speicher": "Storage", "Eintrag bearbeiten": "Edit entry", "Zeit erfassen": "Track time", "Eintrag löschen?": "Delete entry?", "Dauerhaft löschen": "Delete permanently", "Ohne Baugruppe": "No group", "Projekt wählen …": "Choose project …", "Umbenennen": "Rename", "Titelbild ändern": "Change cover image", "Name ändern": "Change name", "Titelbild": "Cover image", "Foto aufnehmen": "Take photo", "Aus Mediathek wählen": "Choose from library", "Bild entfernen": "Remove image", "Neues Verfahren": "New process", "Verfahren wählen": "Choose process", "Parameter hinzufügen": "Add parameter", "Deine Projekte auf einen Blick": "Your projects at a glance", "Arbeitszeit mit Bildern erfassen": "Track work time with images", "Wähle, was angezeigt wird": "Choose what is shown", "Was auf den Seiten angezeigt wird": "What is shown on the pages", "Daten bleiben lokal auf diesem Gerät": "Data stays on this device", "Suchen": "Search", "Anwendungen suchen": "Search", "Sortieren nach": "Sort by", "Noch keine Zeit erfasst": "No time recorded yet", "Keine Zeit erfasst": "No time recorded", "Ohne Beschreibung": "No description", "Ohne Projekt": "No project", "Unbenannter Eintrag": "Unnamed entry", "Kunde": "Customer", "Name": "Name", "Telefon": "Phone", "E-Mail": "Email", "Website": "Website", "Anschrift": "Address", "Info": "Info", "Gesamtzeit": "Total time", "Abbrechen ": "Cancel ", "Bestätigen": "Confirm", "Zeitprotokoll": "Time log"};
@@ -7971,9 +7873,6 @@ function appStart() {
     clearTimeout(FIRMA_T);
     FIRMA_T = setTimeout(function () { save(K_FIRMA, firmaRead()); }, 600);
   });
-  function firmaField(id, label, val, ph) {
-    return '<div class="firma-field"><label class="kw-l" for="' + id + '">' + label + '</label><input id="' + id + '" class="text-input full" value="' + esc(val || "") + '" placeholder="' + esc(ph || "") + '" autocomplete="off"></div>';
-  }
   function firmaHeadHtml(f) {
     var lines = [];
     if (f.addr) lines.push(esc(f.addr));
@@ -7991,40 +7890,30 @@ function appStart() {
     return { proj: d.proj || "", qty: Math.max(1, parseInt(d.qty, 10) || 1) };
   }
   function generalHtml() {
-    var lang = langNow();
-    var en = lang === "en";
-    var langSeg = '<div class="seg seg-mini">' + [["de", "Deutsch"], ["en", "English"]].map(function (o) {
-      return '<button type="button" class="seg-btn' + (o[0] === lang ? " on" : "") + '" data-act="set-lang" data-val="' + o[0] + '">' + o[1] + "</button>";
-    }).join("") + "</div>";
+    var lang = langNow(), en = lang === "en";
     var f = firmaNow(), d = defaults();
+    var projSel = '<label class="tl tl-st"><span>Standardprojekt</span><select id="defProj"><option value=""></option>' + (st.projects || []).map(function (pn) {
+      return '<option value="' + esc(pn) + '"' + (d.proj === pn ? " selected" : "") + ">" + esc(pn) + "</option>";
+    }).join("") + "</select></label>";
     return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
       "<h1>" + (en ? "General" : "Allgemein") + "</h1>" +
-      '<div class="card pref-card set-card">' +
-        '<div class="set-row"><span class="set-lb">' + (en ? "Language" : "Sprache") + "</span>" + langSeg + "</div>" +
-        '<div class="set-row"><span class="set-lb">Werkstattmodus<small>Größere Tasten und Schrift am Handy</small></span><button class="switch' + (prefs.bigUi ? " on" : "") +
-          '" role="switch" aria-checked="' + !!prefs.bigUi + '" data-act="big-toggle"></button></div>' +
+      '<div class="sec"><h2>' + (en ? "Language" : "Sprache") + "</h2></div>" +
+      '<div class="tform">' + tbBtn("set-lang", "de", "Deutsch", lang === "de", "c3") + tbBtn("set-lang", "en", "English", lang === "en", "c3") +
+        '<div class="tl tl-sw"><span>Werkstattmodus · große Tasten</span><button class="switch' + (prefs.bigUi ? " on" : "") + '" role="switch" aria-checked="' + !!prefs.bigUi + '" data-act="big-toggle"></button></div>' +
       "</div>" +
       '<div class="sec"><h2>Vorgaben</h2></div>' +
-      '<div class="card pref-card set-card">' +
-        '<div class="set-row"><span class="set-lb">MwSt</span><span class="set-ctl"><input type="text" inputmode="decimal" id="vatIn" class="text-input set-in" value="' + esc(String(prefVat()).replace(".", ",")) + '"><em>%</em></span></div>' +
-        '<div class="set-row"><span class="set-lb">Standardprojekt</span><span class="set-ctl"><select id="defProj" class="text-input set-sel">' +
-          '<option value="">Keines</option>' + (st.projects || []).map(function (pn) {
-            return '<option value="' + esc(pn) + '"' + (d.proj === pn ? " selected" : "") + ">" + esc(pn) + "</option>";
-          }).join("") + '</select><em></em></span></div>' +
-        '<div class="set-row"><span class="set-lb">Standardstückzahl</span><span class="set-ctl"><input type="text" inputmode="numeric" id="defQty" class="text-input set-in" value="' + d.qty + '"><em>Stk.</em></span></div>' +
+      '<div class="tform">' + projSel +
+        tfLab("vatIn", "MwSt %", String(prefVat()).replace(".", ","), "c3") + tfLab("defQty", "Stückzahl", d.qty, "c3") +
       "</div>" +
-      '<p class="kw-meta sec-note">Änderungen werden sofort gespeichert.</p>' +
       '<div class="sec"><h2>Firmenkopf</h2></div>' +
-      '<div class="card pref-card set-card firma-form">' + firmaField("firmaName", "Firmenname", f.name, "z. B. Musterfirma Metallbau") +
-        firmaField("firmaAddr", "Anschrift (Betriebsstandort, Mapbox-Suche)", f.addr, "Adresse suchen …") + '<div id="fmSug" class="mb-sug" hidden></div>' +
-        '<div id="fmGeo" class="mb-geo">' + cfGeoHtml(hasGeo(f) ? { address: f.addr, lat: f.lat, lng: f.lng } : null) + "</div>" + firmaField("firmaTel", "Telefon", f.tel, "") +
-        firmaField("firmaMail", "E-Mail", f.mail, "") + firmaField("firmaUst", "USt-IdNr. / Steuernummer", f.ust, "") + "</div>" +
-      '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(f) + "</div>" +
-      '<div class="sec"><h2>Karten (Mapbox)</h2></div>' +
-      '<div class="card pref-card set-card firma-form"><label class="kw-l" for="mapboxTok">Öffentlicher Mapbox-Schlüssel (pk.…)</label>' +
-        '<input id="mapboxTok" class="text-input full" autocomplete="off" spellcheck="false" placeholder="pk.eyJ…" value="' + esc(prefs.mapboxToken || "") + '">' +
-        '<p class="conn-status" id="mbStatus"></p>' +
-        '<p class="kw-meta">Nur öffentliche Schlüssel, die mit pk. beginnen. Niemals einen geheimen sk.-Schlüssel eintragen.</p></div>' + mbCheckSoon();
+      '<div class="tform">' + tfIn("firmaName", "Firmenname", f.name) +
+        tfIn("firmaAddr", "Anschrift suchen", f.addr) + '<div id="fmSug" class="mb-sug" hidden></div>' +
+        '<div id="fmGeo" class="mb-geo">' + cfGeoHtml(hasGeo(f) ? { address: f.addr, lat: f.lat, lng: f.lng } : null) + "</div>" +
+        tfIn("firmaTel", "Telefon", f.tel, "tel", "c3") + tfIn("firmaMail", "E-Mail", f.mail, "email", "c3") +
+        tfIn("firmaUst", "USt-IdNr. / Steuernr.", f.ust) +
+        tbBtn("firma-preview", null, "Vorschau auf einem Angebot", false, "tb-blue") +
+      "</div>" +
+      '<p class="kw-meta sec-note">Änderungen werden sofort gespeichert.</p>';
   }
   // ---------- Hilfe ----------
   // Pflege: Bei jeder neuen oder geänderten Funktion den Eintrag hier anpassen (gehört zum selben Commit).
@@ -8227,14 +8116,16 @@ function appStart() {
     if (!st.settingsPanel) {
       return '<button class="back" data-act="settings-back">' + ICO_L + (isMob() ? " Zeiterfassung" : " Startseite") + "</button>" +
         "<h1>Einstellungen</h1><p class=\"sub\">Was auf den Seiten angezeigt wird</p>" +
-        setTiles("Allgemein", [["general", "Allgemein", "Sprache, Firmenkopf, Standort", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
+        setTiles("Allgemein", [["general", "Allgemein", "Sprache, Vorgaben, Firmenkopf", "gear"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
         setTiles("Eingabe", [["tset", "Zeiterfassung", "Felder und Reihenfolge", "clock"], ["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
         setTiles("Berechnen", [["calc", "Kalkulation", "Fixe und variable Kosten", "calc"], ["report", "Auswertung", "Stunden, CSV-Export", "chart"]]) +
-        setTiles("Daten", [["backup", "Sicherung", "Export, Geräte, Konflikte", "cloud"], ["storage", "Speicher", "Belegter Platz", "disk"]]) +
+        setTiles("Daten", [["storage", "Speicher", "Sicherung, Cloud, Bilder, Karten", "disk"]]) +
         "<div id=\"deskInstallSlot\"></div>";
     }
     var panel = st.settingsPanel;
     if (panel === "time") panel = "consumables";
+    if (panel === "backup") panel = st.settingsPanel = "storage";
+    if (panel === "home") { st.settingsPanel = null; st.view = "home"; st.homeEdit = true; setTimeout(renderMain, 0); return ""; }
     if (panel === "general") return generalHtml();
     if (panel === "tset") return timerSetHtml();
     if (panel === "mbar") return mbarSetHtml();
@@ -8242,22 +8133,17 @@ function appStart() {
     if (panel === "calc") return calcSettingsHtml();
     if (panel === "params") return paramsHtml(true);
     if (panel === "storage") return storageHtml();
-    if (panel === "backup") return backupPanelHtml();
     if (panel === "report") return reportHtml();
     var title = panel === "consumables" ? "Verbrauchsgegenstände" : "Projekte";
-    var ordHtml = panel === "files" ? '<div class="sec"><h2>Reihenfolge auf der Projektseite</h2></div>' +
-      '<div class="sec-col"><div class="sec-box" data-dl="projsecs">' + psecOrder().filter(psecVisible).map(function (k) {
-        return '<div class="sec-chip" data-dk="' + k + '">' + PSEC_LABEL[k] + "</div>";
-      }).join("") + '</div></div><p class="kw-meta sec-note">Chip gedrückt halten und an die gewünschte Stelle ziehen. Die Änderung wird sofort gespeichert.</p>' : "";
     var rows = PREF_ROWS[panel].map(function (r) {
       return '<div class="pref-row"><span>' + r[1] + '</span><button class="switch' + (pref(r[0]) ? " on" : "") +
         '" role="switch" aria-checked="' + pref(r[0]) + '" data-act="pref-toggle" data-key="' + r[0] +
         '" data-id="' + panel + '"></button></div>';
     }).join("");
-    var explain = panel === "consumables" ? '<div class="sec"><h2>Hilfe</h2></div><div class="card pref-card"><button class="kw-tap" data-act="cons-explain"><b>Was sind Verbrauchsgegenstände?</b></button></div>' : "";
+    var explain = panel === "consumables" ? '<div class="pm-src" hidden><button class="add-row" data-act="cons-new">Gegenstand hinzufügen</button></div>' : "";
     return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
       "<h1>" + title + '</h1><p class="sub">Wähle, was angezeigt wird</p>' +
-      '<div class="card pref-card">' + rows + "</div>" + ordHtml + explain;
+      '<div class="card pref-card">' + rows + "</div>" + explain;
   }
 
   // ---------- Kalender: Zeiten nach Tagen ----------
@@ -8774,12 +8660,18 @@ function appStart() {
     return '<label class="tl tl-st' + (cls ? " " + cls : "") + '"><span>' + lab + '</span><select id="' + id + '">' +
       opts.map(function (o) { return "<option" + (o === val ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") + "</select></label>";
   }
-  var TF_SEARCH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
-  function custField(id, label, val, type) {
-    var srch = type === "search";
-    return '<label class="kw-l">' + label + '</label><input id="' + id + '" type="' + (srch ? "text" : (type || "text")) + '" class="text-input full" value="' + esc(val || "") + '"' +
-      (srch ? ' placeholder="Adresse suchen …" enterkeyhint="search"' : "") + ' autocomplete="off">';
+  // Kachel-Taste (Auswahl) und Anzeige-Kachel (Name klein oben, Wert darunter)
+  function tbBtn(act, val, label, on, cls, sub) {
+    return '<button type="button" class="tb' + (on ? " on" : "") + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (val != null ? ' data-val="' + esc(val) + '"' : "") + ">" +
+      "<b>" + label + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</button>";
   }
+  function tsTile(lab, val, cls, id) {
+    return '<div class="ts' + (cls ? " " + cls : "") + '"><small>' + lab + "</small><b" + (id ? ' id="' + id + '"' : "") + ">" + val + "</b></div>";
+  }
+  function tRow(left, right, cls) {
+    return '<div class="tr' + (cls ? " " + cls : "") + '"><span>' + left + "</span>" + right + "</div>";
+  }
+  var TF_SEARCH = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   function custProjectsHtml(c) {
     // Projekte des Kunden: direkt verknüpfte Projekte und Projekte aus seinen Kalkulationen
     var names = [];
@@ -9422,7 +9314,15 @@ function appStart() {
   function offerOpen(id) {
     var c = load("zeit_calcs", []).filter(function (x) { return x.id === id; })[0];
     if (!c) return;
-    var cu = c.customerId ? st.customers.filter(function (x) { return x.id === c.customerId; })[0] : null;
+    offerRender(c, c.customerId ? st.customers.filter(function (x) { return x.id === c.customerId; })[0] : null);
+  }
+  // Musterangebot, um den Firmenkopf zu prüfen
+  function offerSample() {
+    offerRender({ project: "Muster: Geländer Eingang", text: "Dies ist ein Musterangebot. Es zeigt, wie dein Firmenkopf auf Angeboten aussieht.",
+      lines: [{ name: "Geländer Flachstahl 40 × 8, feuerverzinkt", qty: "6", unit: "m", price: "85" }, { name: "Montage vor Ort", qty: "4", unit: "h", price: "58" }, { name: "Anfahrt", qty: "1", unit: "pausch.", price: "35" }] },
+      { name: "Max Mustermann", address: "Musterstraße 1, 12345 Musterstadt" });
+  }
+  function offerRender(c, cu) {
     var margeRate = parseFloat(String((loadCosts().preset || {}).marge_durchlauf || "0").replace(",", ".")) || 0;
     var vat = prefVat();
     var eur = function (n) { return Number(n).toFixed(2).replace(".", ",") + " €"; };
