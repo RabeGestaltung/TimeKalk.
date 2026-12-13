@@ -2266,6 +2266,29 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main#main .seg > .seg-btn { white-space: normal !important; text-overflow: clip !important; line-height: 1.15 !important; padding-top: 4px !important; padding-bottom: 4px !important; -webkit-hyphens: auto; hyphens: auto; }
   #main .tsec-list span, #main .chip-list span, #main .pref-card .tchip span { white-space: normal !important; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; text-overflow: clip !important; }
   #main .pref-row > span:first-child { min-width: 0; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
+  /* ===== Runde 17: Lineal-Strich mittig im sichtbaren Feld (zwischen Beschriftung und Wert) ===== */
+  .qty-wheel-wrap { --lbw: 0px; }
+  .qty-wheel, .draft-host .qty-wheel, .kp-box .qty-wheel { left: var(--lbw) !important; right: 52px !important; padding: 0 calc(50% - var(--lbw) / 2 - 37px) !important; }
+  .qty-wheel.has-lb { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%) !important; mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 78%, transparent 100%) !important; }
+  .qty-wheel-wrap .qty-lens { left: calc(50% + var(--lbw) / 2 - 38px) !important; }
+  .qty-wheel-wrap .qty-lens::before { width: 3px !important; left: 10.5px !important; border-radius: 2px !important; }
+  /* Feldauswahl oben unter dem Seitentitel */
+  #quickTop:empty { display: none; }
+  /* Eintrags-Detailseite: eckige Tasten und Chips wie im Rest der App */
+  #main .ent-head .ent-edit-big { border-radius: var(--r-ctl) !important; background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; color: var(--charcoal, #2A2B2E) !important; min-height: 46px; }
+  #main .ent-head .ent-chip { border-radius: var(--r-ctl) !important; background: #F1F1F1 !important; border: 1px solid var(--key-line, #E1E1E1) !important; font-family: inherit !important; font-size: 12px !important; letter-spacing: .06em; padding: 7px 10px !important; font-variant-numeric: tabular-nums; }
+  #main .ent-head .proj-icon.big { border-radius: var(--r-ctl) !important; }
+  #main .inline-link, #main .kv .inline-link { text-decoration: none !important; color: var(--accent) !important; }
+  /* Verlauf unter der Kopfleiste nur beim Scrollen: oben liegt keine Taste halb im Verlauf */
+  .topbar::after { opacity: 0; transition: opacity .18s ease; }
+  body.scrolled .topbar::after { opacity: 1; }
+  @media (min-width: 900px) { body.has-side:not(.scrolled) .topbar { background: var(--bg-analog, #ECECEC) !important; } }
+  /* Restliche Pillen-Formen eckig */
+  .help-link, .seg-btn, .chip-btn, .qchip, .quick-chip { border-radius: var(--r-ctl) !important; }
+  /* Sync-Punkt sitzt in der Mitte des Zahnrads (ersetzt den Innenkreis) */
+  .has-sdot > svg circle { display: none; }
+  .has-sdot > .sync-dot, .sd-foot .sd-ic.has-sdot > .sync-dot { top: 50% !important; left: 50% !important; right: auto !important; width: 8px !important; height: 8px !important; margin: -4px 0 0 -4px; box-shadow: none !important; }
+  #main #quickTop .quick-panel { margin: 0 0 var(--gap) !important; }
 </style>
 </head>
 <body>
@@ -2741,7 +2764,7 @@ function appStart() {
     document.querySelectorAll('.dtop-gear, .sd-foot [data-view="settings"]:not(.sd-ch), .sd-foot [data-act="settings-open"]:not(.sd-ch)').forEach(function (b) {
       var host = b.querySelector(".sd-ic") || b;
       var d = host.querySelector(".sync-dot");
-      if (!d) { d = document.createElement("i"); d.className = "sync-dot"; host.appendChild(d); }
+      if (!d) { d = document.createElement("i"); d.className = "sync-dot"; host.appendChild(d); host.classList.add("has-sdot"); }
       if (d.getAttribute("data-s") !== s) d.setAttribute("data-s", s);
       b.title = SYNC_TXT[s];
     });
@@ -2749,6 +2772,10 @@ function appStart() {
     if (st2) { st2.firstChild.setAttribute("data-s", s); st2.lastChild.textContent = SYNC_TXT[s]; }
   }
   setInterval(paintSyncDot, 3000);
+  // Kopfleisten-Verlauf erst zeigen, wenn Inhalt darunter durchläuft
+  function markScrolled() { var y = window.scrollY || document.documentElement.scrollTop || 0; document.body.classList.toggle("scrolled", y > 4); }
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
   window.addEventListener("online", function () { paintSyncDot(); if (syncConf()) scheduleSync(); });
   window.addEventListener("offline", paintSyncDot);
   function scheduleSync() {
@@ -3821,7 +3848,14 @@ function appStart() {
       h.classList.add("qt-host"); h.appendChild(QT.btn);
     } else qtHome();
   }
-  function paintQuick() { var q = $("quickSlot"); if (q) q.innerHTML = st.quickOpen ? quickPanelHtml() : ""; }
+  // Feldauswahl: auf der Zeitseite oben unter dem Seitentitel, im Bearbeiten-Fenster im Formular
+  function paintQuick() {
+    var top = $("quickTop"), inModal = M_BODY.parentNode === M_EL;
+    var q = !inModal && top ? top : M_BODY.querySelector("#quickSlot") || $("quickSlot");
+    if (top && top !== q) top.innerHTML = "";
+    var ms = M_BODY.querySelector("#quickSlot"); if (ms && ms !== q) ms.innerHTML = "";
+    if (q) q.innerHTML = st.quickOpen ? quickPanelHtml() : "";
+  }
   function quickPanelHtml() {
     var chips = PREF_ROWS.time.filter(function (r) { return r[0] !== "dur" || M_BODY.parentNode === M_EL; }).map(function (r) {
       var on = pref(r[0]);
@@ -3860,7 +3894,7 @@ function appStart() {
     var rp = recentCombos();
     lastRecent = rp;
     var rowHtml = rp.length ? '<div class="recent-pick" id="recentPick">' + recentPickHtml(rp) + "</div>" : "";
-    return head + rowHtml + '<div class="card draft-host" id="draftHost"></div>';
+    return head + '<div id="quickTop"></div>' + rowHtml + '<div class="card draft-host" id="draftHost"></div>';
   }
 
   // Name des Kunden, mit dem das Projekt verknüpft ist (direkt oder über eine Kalkulation)
@@ -7214,6 +7248,9 @@ function appStart() {
         if (kl) { kl.classList.remove("lbl-off"); kl.classList.add("kp-top-lb"); box.classList.add("kp-top"); }
         qlb.parentNode.removeChild(qlb); w.classList.remove("has-lb"); w.classList.add("lb-gone");
       }
+      // Strich mittig im sichtbaren Feld zwischen Beschriftung und Wert
+      var qlb2 = wrap.querySelector(".qr-lb"), lbw = qlb2 ? qlb2.offsetWidth : 0;
+      if (wrap._lbw !== lbw) { wrap._lbw = lbw; wrap.style.setProperty("--lbw", lbw + "px"); }
       var on = w.querySelector(".qi.on"), tx = on ? on.textContent : "";
       if (val.textContent !== tx) { val.textContent = tx; val.classList.toggle("long", tx.length > 4); }
     });
@@ -9056,7 +9093,7 @@ function appStart() {
       '<div class="calc-page">' +
         '<div class="calc-panel-list">' +
           '<div class="calc-search-wrap">' +
-            '<input type="search" id="calcSearch" class="text-input full calc-search" placeholder="Projekt- oder Kalkulationstitel suchen" autocomplete="off">' +
+            '<input type="search" id="calcSearch" class="text-input full calc-search" placeholder="Kalkulation suchen" autocomplete="off">' +
             '<div id="calcSuggest" class="calc-dd calc-suggest" hidden></div>' +
           "</div>" +
           '<div class="calc-list">' + items + "</div>" +

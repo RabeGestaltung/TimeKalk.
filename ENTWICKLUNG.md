@@ -183,3 +183,13 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
     - Platzhalter zeigen nur noch ein Beispiel. Auf der Zeitseite bleiben die Beschriftungen wie bisher im Feld.
   - **Umbrechen statt Abschneiden:** Auswahlknöpfe (`.seg-btn`), Kacheln im Mehr-Menü und in „Kachel hinzufügen“, die zuletzt genutzten Projekte und die Startseiten-Kachel „Neuer Arbeitsschritt“.
   - **Layout-Prüfung (Testwerkzeug, nicht in der App):** Ein Playwright-Skript öffnet bei 375, 390 und 430 px Breite alle Seiten, Menüs, Menüpunkte, Detailseiten, Fenster und Einstellungen. Es meldet abgeschnittenen Text, zu lange Platzhalter, Elemente über dem Rand und überlappende Elemente. Vor jedem Veröffentlichen laufen lassen; das Ziel ist 0 Befunde.
+- 2026-12-13: Runde 17 (Feinschliff Zeitseite, Kopfleiste, alte Formen; Mapbox bewusst noch nicht).
+  - **Lineal:** Der schwarze Strich steht jetzt mittig im sichtbaren Feld zwischen Beschriftung („Stk.“) und Wert. `rulerDecorate()` misst die Breite der Beschriftung und setzt sie als `--lbw` an `.qty-wheel-wrap`. Das Rad beginnt erst nach der Beschriftung, sein Innenabstand und der Strich rechnen mit `--lbw`, so liegt der gewählte Wert immer genau unter dem Strich. Der Strich ist 3 px breit.
+  - **Feldauswahl (≡-Taste auf der Zeitseite):** Öffnet sich jetzt oben direkt unter dem Seitentitel (`#quickTop`), über „Zuletzt verwendet“ und dem Arbeitsschritt. Im Bearbeiten-Fenster bleibt sie im Formular (`#quickSlot`). `paintQuick()` wählt den Platz.
+  - **Sync-Punkt:** Sitzt in der Mitte des Zahnrads und ersetzt dessen Innenkreis (oben im Handy und in der Seitenleiste). `paintSyncDot()` setzt dafür `has-sdot`.
+  - **Verlauf unter der Kopfleiste:** Erscheint erst, wenn die Seite gescrollt ist (`body.scrolled`). Im Ruhezustand liegt keine Taste mehr halb im Verlauf (z. B. ≡-Tasten, Zurück, Speichern/Verwerfen im Kundenformular). Am Desktop ist die Kopfleiste ungescrollt einfarbig.
+  - **Alte Formen entfernt:** Auf der Eintrags-Detailseite sind „Bearbeiten“ und der Gesamtzeit-Chip eckig, das Ordnersymbol eckig, „Einzelarbeitsschritt ›“ ohne Unterstrich. Hilfe-Links, Auswahlknöpfe und Chips haben überall den kleinen Eckradius (`--r-ctl`).
+  - „Zuletzt verwendet“ zeigt zwei getrennte Kacheln mit Abstand (war im alten Zwischenspeicher noch verbunden).
+  - Platzhalter der Kalkulationssuche gekürzt („Kalkulation suchen“), er war am Desktop abgeschnitten.
+  - **Layout-Prüfung erweitert:** meldet jetzt auch runde Altformen (Radius ≥ 12 px bei Tasten/Chips) und Bedienelemente im Kopfleisten-Verlauf. Ergebnis: 0 Befunde bei 375, 390 und 430 px (je 67 Zustände) und am Desktop (1280 px, alle Seiten).
+  - Mapbox ist weiter offen (siehe offene Punkte), auf Wunsch des Inhabers später.
