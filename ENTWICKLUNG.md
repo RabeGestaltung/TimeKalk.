@@ -225,3 +225,9 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Baugruppen-Kachel:** Zeigt oben klein „Baugruppe“, darunter die Baugruppe oder „Einzelarbeitsschritt“.
   - Geprüft: 0 Befunde bei 375/390/430 px, Tests grün.
 - 2026-12-13: Runde 24: Untere Leiste am Handy schließt bündig an den Bildschirmrand an (kein Seiten- und Unterrand, keine runden Ecken, nur eine feine Linie oben und ein leichter Schatten nach oben). Unten bekommt sie den Platz für den iPhone-Balken (`env(safe-area-inset-bottom)`). Geprüft: 0 Befunde bei 375/390/430 px, Tests grün.
+- 2026-12-13: Runde 25 (Zeitseite: X oben, Zeit-Kachel unten, Baugruppen-Kachel).
+  - **Löschen:** Das rote X sitzt oben im Titel links neben der Feldauswahl (`.draft-del`, `paintDraftDel()`), sobald eine gestoppte Aufnahme oder ein Nachtrag da ist. Kein Halten mehr: Antippen fragt „Aufnahme/Eingabe wirklich löschen?“ (`draft-del-ask` mit `uiConfirm`), danach gibt es weiter Rückgängig. Über dem Aufnahme-Knopf steht nur noch „Stop“, während eine Aufnahme läuft.
+  - **Zeit-Kachel:** Die Zeit ist eine feste Kachel (`.time-tile`, enthält `#barTime`) in der Zeile direkt über Bilder und Stückzahl (order 98). Diese beiden Zeilen bilden immer den Abschluss. Im Nachtrag-Modus stehen dort Dauer und Tag. `paintTimeTile()` zeigt 00:00:00, die laufende oder die gestoppte Zeit und entfernt die Kachel außerhalb der Zeitseite.
+  - **Baugruppen-Kachel:** Gleiche Höhe wie die Projekt-Kachel: kleine Beschriftung „Baugruppe“, darunter einzeilig der Name (mit … gekürzt) oder „Einzelschritt“.
+  - Rückfrage-Fenster: Die Knöpfe haben den eckigen Radius, kein Fokusring.
+  - Geprüft: 0 Befunde bei 375/390/430 px (auch gestoppt, im Dialog und im Nachtrag-Modus) und am Desktop, Tests angepasst und grün.

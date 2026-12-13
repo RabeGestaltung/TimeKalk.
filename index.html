@@ -2301,7 +2301,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
-  body.manual-time #main #draftHost .m-body > .field[data-f="dur"] { order: 1 !important; grid-column: 1 / 2 !important; width: auto !important; flex: 1 1 0 !important; margin: 0 !important; justify-self: stretch !important; align-self: stretch; }
+  body.manual-time #main #draftHost .m-body > .field[data-f="dur"] { order: 98 !important; grid-column: 1 / 2 !important; width: auto !important; flex: 1 1 0 !important; margin: 0 !important; justify-self: stretch !important; align-self: stretch; }
   body.manual-time #main #draftHost .m-body > .field[data-f="dur"] > label:not(.man-f) { display: none !important; }
   body.manual-time #actions, body.manual-time.has-mbar #actions { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   #actions .act-ghost { visibility: hidden !important; }
@@ -2314,7 +2314,18 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main #draftHost .man-f > input::-webkit-calendar-picker-indicator { display: none; }
   #main .proc-btn.grp-btn, .modal .proc-btn.grp-btn { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; text-align: left; }
   #main .proc-btn.grp-btn small { display: block; font-size: 10px; letter-spacing: .08em; color: #8A8A8A; font-weight: 400; margin-bottom: 2px; text-transform: uppercase; }
-  body.manual-time #main #draftHost .m-body > .dur-day-f { order: 1 !important; grid-column: 2 / 3 !important; margin: 0 !important; min-width: 0; }
+  #main #draftHost .m-body > .time-tile { order: 98 !important; grid-column: 1 / -1 !important; margin: 0 !important; }
+  #main #draftHost .time-tile .man-f { cursor: default; }
+  #main #draftHost .time-tile b { font-size: 20px; font-weight: 700; color: var(--charcoal, #2A2B2E); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  #main h1.qt-host .draft-del { margin-left: auto !important; }
+  #main h1.qt-host .draft-del + .plus-btn { margin-left: 8px !important; }
+  #main h1.qt-host .draft-del svg { width: 18px !important; height: 18px !important; stroke: #D93A3A !important; }
+  #main h1.qt-host .draft-del svg path { stroke: #D93A3A !important; }
+  html body .ui-dlg button, html body .ui-dlg .chip-btn.ui-dlg-btn, html body .ui-dlg .chip-btn.ui-dlg-btn.ui-dlg-danger, html body .ui-dlg .chip-btn.ui-dlg-btn.ok { border-radius: var(--r-ctl) !important; }
+  html body .ui-dlg .chip-btn.ui-dlg-btn:focus { outline: none !important; }
+  #main .draft-host .proc-btn.grp-btn { padding-top: 4px !important; padding-bottom: 4px !important; }
+  #main .draft-host .proc-btn.grp-btn .grp-v { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body.manual-time #main #draftHost .m-body > .dur-day-f { order: 98 !important; grid-column: 2 / 3 !important; margin: 0 !important; min-width: 0; }
 
   .tw-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; font-size: 12px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
   .tw-day input { width: 170px !important; flex: 0 0 auto; }
@@ -3880,6 +3891,7 @@ function appStart() {
     var main = $("main"), h = main && main.querySelector("h1");
     if (st.view === "timer" && h && main.querySelector(".draft-host") && !h.querySelector(".pm-btn")) {
       h.classList.add("qt-host"); h.appendChild(QT.btn);
+      paintDraftDel();
     } else qtHome();
   }
   // Feldauswahl: auf der Zeitseite oben unter dem Seitentitel, im Bearbeiten-Fenster im Formular
@@ -5153,6 +5165,7 @@ function appStart() {
       document.body.classList.remove("manual-time");
       c.innerHTML = main("go" + (r ? " run" : ""), "nav", WATCH_ICO, "Zeiterfassung").replace('data-act="nav"', 'data-act="nav" data-view="timer"') +
         (r ? '<span class="mb-lb mono" id="barTime">' + hms(elapsed) + "</span>" : '<span class="mb-lb">Zeit</span>');
+      paintTimeTile();
       return;
     }
     var manualOn = manualActive();
@@ -5160,19 +5173,20 @@ function appStart() {
     var cap = "", lb;
     if (manualOn) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time act-ghost" aria-hidden="true">00:00:00</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Eingabe löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      cap = "";
     } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      cap = "";
     } else if (!r) {
       c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
     } else {
       var paused = !!r.pauseStart;
       c.innerHTML = main(paused ? "resume" : "pause", "pause", paused ? PLAY_BTN : PAUSE_BTN, paused ? "Weiter" : "Pause"); lb = paused ? "Weiter" : "Pause";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl stop" data-act="stop" aria-label="Stop">' + STOP + " Stop</button>";
+      cap = '<button class="ctl stop" data-act="stop" aria-label="Stop">' + STOP + " Stop</button>";
     }
     c.innerHTML += '<span class="mb-lb">' + lb + "</span>";
     act.innerHTML = cap ? '<div class="act-col"><div class="act-row">' + cap + "</div></div>" : "";
+    durDayPaint(); paintDraftDel();
   }
   function renderCtrl() {
     if (isMob() && $("mbC")) { renderCtrlMob(); return; }
@@ -5355,7 +5369,7 @@ function appStart() {
     }
     var pr = st.modal ? (st.modal.project || "") : "";
     var curG = st.modal ? st.modal.groupId : null;
-    $("groupFieldArea").innerHTML = '<button class="proc-btn grp-btn" data-act="grp-pick"><small>Baugruppe</small>' + (cur ? esc(cur) : "Einzel&shy;arbeitsschritt") + " ›</button>";
+    $("groupFieldArea").innerHTML = '<button class="proc-btn grp-btn" data-act="grp-pick" title="' + (cur ? esc(cur) : "Einzelarbeitsschritt") + '"><small>Baugruppe</small><span class="grp-v">' + (cur ? esc(cur) : "Einzelschritt") + " ›</span></button>";
     paintRecentPick();
   }
   function openGrpPick() {
@@ -5765,6 +5779,9 @@ function appStart() {
       var tid = lastTrashId;
       if (!snap) { undoToast("Aufnahme gelöscht", tid); return; }
       undoToast(snap.man ? "Eingabe gelöscht" : "Aufnahme gelöscht", tid || "draft", function () { draftRestore(snap, tid); });
+    },
+    "draft-del-ask": function () {
+      uiConfirm(manualActive() ? "Eingabe wirklich löschen?" : "Aufnahme wirklich löschen?", "Löschen", true).then(function (ok) { if (ok) H["draft-delete"](); });
     },
     "draft-hold": function () { if (Date.now() - HOLD_FIRED < 800) return; hintToast("Zum Löschen das X kurz gedrückt halten"); },
     "dd-cancel": function () { closeSheet(); },
@@ -8527,7 +8544,35 @@ function appStart() {
   }
   function todayIso() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   // Zeit nachtragen: Feld „Dauer“ (Zeitauswahl des Geräts), daneben der Tag
+  // Löschen-Taste oben links neben der Feldauswahl (gestoppte Aufnahme oder Nachtrag)
+  function paintDraftDel() {
+    var h = document.querySelector("#main h1.qt-host"); if (!h) return;
+    var b = h.querySelector(".draft-del");
+    var show = st.view === "timer" && !st.running && !!st.draft && st.draft.isNew && (manualActive() || (st.draft.start && st.draft.dur > 0));
+    if (!show) { if (b) b.parentNode.removeChild(b); return; }
+    if (!b) {
+      b = document.createElement("button"); b.className = "plus-btn pm-like draft-del"; b.setAttribute("data-act", "draft-del-ask");
+      b.setAttribute("aria-label", "Eingabe löschen");
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      var qb = h.querySelector('[data-act="quick-toggle"]');
+      h.insertBefore(b, qb || null);
+    }
+  }
+  // Zeit-Kachel auf der Zeitseite: feste Zeile über Bilder und Stückzahl
+  function paintTimeTile() {
+    var tt = M_BODY.querySelector(".time-tile");
+    var want = M_BODY.parentNode !== M_EL && st.view === "timer" && !!st.draft && !manualActive();
+    if (!want) { if (tt) tt.parentNode.removeChild(tt); return; }
+    if (!tt) {
+      tt = document.createElement("div"); tt.className = "field time-tile";
+      tt.innerHTML = '<div class="man-f"><span>Zeit</span><b id="barTime" class="mono"></b></div>';
+      M_BODY.appendChild(tt);
+    }
+    var el = st.running ? elapsedOf(st.running) : (st.draft.dur || 0);
+    var bt = tt.querySelector("#barTime"); if (bt.textContent !== hms(el)) bt.textContent = hms(el);
+  }
   function durDayPaint() {
+    paintTimeTile();
     var f = M_BODY.querySelector('[data-f="dur"]'); if (!f) return;
     var old = f.querySelector(".dur-day"); if (old) old.parentNode.removeChild(old);
     var inp = $("durationInput"), wrap = f.querySelector(".dur-ruler"), dayF = M_BODY.querySelector(".dur-day-f");
