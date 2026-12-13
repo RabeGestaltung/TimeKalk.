@@ -136,3 +136,10 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Neues Projekt / Neue Baugruppe / Umbenennen:** Abbrechen und Bestätigen sind quadratische Tasten (roter Pfeil, grüner Haken). Eingabefelder in Pop-ups sind weiße Kacheln.
   - **Kundenformular und Feld „Neues Projekt“:** Kein doppelter Rahmen mehr, die Felder sind selbst Kacheln.
   - Geprüft: Titel, Schnellwahl, Projekt, Baugruppe, Maße, Stückzahl (Ziehen und Eintippen), Bilder (hinzufügen, beschreiben, entfernen), Aufnahme, Stopp und Speichern. Der Eintrag wird mit allen Werten gespeichert.
+- 2026-12-13: Runde 12 (Bedienung).
+  - **Rückgängig statt Nachfrage:** Arbeitsschritt löschen (Wischen) und Aufnahme löschen passieren sofort. Unten erscheint 6 Sekunden lang „Rückgängig“ (`undoToast()`, holt den Eintrag aus dem Papierkorb). `trashAdd()` merkt sich dafür die ID in `lastTrashId`. Eine gelöschte Aufnahme kommt als gespeicherter Arbeitsschritt zurück.
+  - **Aufnahme löschen** ist nach dem Stoppen eine kleine X-Taste mit Abstand zur Zeit statt eines großen roten Knopfs.
+  - **Neueste zuerst:** Arbeitsschritte (`entries`, `loose`) sind ohne eigene Wahl nach Datum sortiert, neueste oben.
+  - **Keyword-Vorschläge** finden auch das Verfahren: „schweißen“ schlägt WIG, MAG, MIG und mehr vor. Das Keyword wird angehängt, der Titel bleibt stehen. Die Liste schließt, sobald das Titelfeld verlassen wird.
+  - **Kürzere Kacheltexte:** „Projekt“ statt „Projekt wählen …“, „Einzelarbeitsschritt“ darf umbrechen. Die Verfahrenskachel geht über die volle Breite.
+  - **Leere Seiten mit Knopf:** Projekte, Baugruppen, Kunden, Verbrauch, Keywords und Aufmaß zeigen „+ Anlegen“ direkt in der leeren Kachel (`.empty-add`, wird von `pageMenus()` nicht ausgeblendet).

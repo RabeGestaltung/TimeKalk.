@@ -2034,6 +2034,16 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body #main .card.cust-form > * { margin-top: 0 !important; margin-bottom: 0 !important; }
   html body:not(.dark) #main .card.cust-form input, html body:not(.dark) #main .card.cust-form textarea, html body:not(.dark) #main .card.new-row input { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; min-height: 50px; box-sizing: border-box; }
   html body #main .card.new-row { gap: var(--gap) !important; align-items: center; }
+  /* ===== Runde 12: Bedienung ===== */
+  .undo-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 200; display: flex; align-items: center; gap: 14px; background: var(--charcoal, #2A2B2E); color: #fff; border-radius: var(--r-tile); padding: 10px 10px 10px 16px; box-shadow: 0 6px 20px rgba(0,0,0,.2); font-size: 14px; letter-spacing: .04em; white-space: nowrap; animation: utIn .2s ease-out; }
+  .undo-toast button { background: #fff; color: var(--charcoal, #2A2B2E); border: 0; border-radius: var(--r-ctl); padding: 9px 12px; font: inherit; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+  @keyframes utIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @media (min-width: 900px) { .undo-toast { bottom: 28px; } }
+  #actions .ctl.del.del-x { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; width: 44px !important; min-width: 44px !important; height: 44px !important; padding: 0 !important; margin-left: 18px !important; display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto !important; }
+  #main .draft-host .proc-btn, #main .draft-host .pick-btn { white-space: normal !important; overflow: hidden; text-overflow: clip; line-height: 1.15 !important; display: flex !important; align-items: center; hyphens: manual; overflow-wrap: anywhere; }
+  #main .draft-host #procArea > .kwfield, #main .draft-host #paramArea > * { grid-column: 1 / -1 !important; margin: 0 !important; }
+  #main .draft-host #procArea > .kwfield .proc-btn { min-height: 50px; }
+  .empty .empty-add, #main .empty .empty-add { display: block; margin: 14px auto 0; background: var(--key, #FAFAFA); border: 1px solid var(--key-line, #E1E1E1); box-shadow: var(--key-sh); border-radius: var(--r-tile); padding: 12px 18px; font: inherit; font-weight: 700; color: var(--accent); letter-spacing: .06em; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -3070,7 +3080,7 @@ function appStart() {
       if (PM_ADD.indexOf(a) < 0 || el.closest(".sheet")) return;
       if (a === "new-entry-for" && !isMob()) { el.classList.add("pm-hidden"); return; }
       var key = a + "|" + (el.getAttribute("data-id") || "");
-      el.classList.add("pm-hidden");
+      if (!el.classList.contains("empty-add")) el.classList.add("pm-hidden");
       if (a === "calc-new") { var c = el.closest(".card"); if (c && !c.classList.contains("calc-panel")) c.classList.add("pm-hidden"); }
       if (seen[key]) return; seen[key] = 1;
       items.push({ kind: "add", attrs: pmAttrs(el), label: el.textContent.replace(/^\s*\+\s*/, "").trim() });
@@ -3390,7 +3400,7 @@ function appStart() {
   function sortMode(scope) {
     var v = sortMap()[scope];
     if (v === "time" || v === "created" || v === "createdasc" || v === "custom" || v === "alpha" || v === "alphaDesc" || v === "process" || v === "tat") return v;
-    return (canCustom(scope) || scope === "calcs") ? "created" : "alpha";
+    return (canCustom(scope) || scope === "calcs" || scope === "entries" || scope === "loose") ? "created" : "alpha";
   }
   var K_ORDER = "zeit_order";
   function orderOf(scope) { var o = load(K_ORDER, {}) || {}; return Array.isArray(o[scope]) ? o[scope] : []; }
@@ -3657,7 +3667,7 @@ function appStart() {
           return '<div class="swipe"><div class="swipe-main">' + projCard(p) + '</div>' +
             '<button class="swipe-del" data-act="p-del" data-id="' + esc(p.name) + '">Löschen</button></div>';
         }).join("")
-      : '<div class="empty">' + (st.query ? "Keine Treffer für „" + esc(st.query) + "“." : "Noch keine Projekte. Lege oben ein neues an.") + "</div>";
+      : '<div class="empty">' + (st.query ? "Keine Treffer für „" + esc(st.query) + "“." : "Noch keine Projekte.") + (st.query ? "" : '<button class="empty-add" data-act="new-project">+ Neues Projekt</button>') + "</div>";
   }
 
   function projectsHtml() {
@@ -3792,7 +3802,7 @@ function appStart() {
       : '<button class="add-row" data-act="new-group"><span style="font-size:20px;line-height:1">+</span> Neue Baugruppe</button>';
     var fscope = "folders:" + name;
     var folders = sortItems(groups.map(function (gs) { return { key: gs.group.id, name: gs.group.name, time: gs.total, created: gs.created || 0, obj: gs }; }), fscope).map(function (v) { return v.obj; }).map(groupCard).join("");
-    var empty = (!folders && !st.showNewGroup) ? '<div class="empty">Noch keine Baugruppen. Lege oben eine Baugruppe an.</div>' : "";
+    var empty = (!folders && !st.showNewGroup) ? '<div class="empty">Noch keine Baugruppen.<button class="empty-add" data-act="new-group">+ Neue Baugruppe</button></div>' : "";
     return '<button class="back" data-act="back">' + ICO_L + " " + esc(name) + "</button>" +
       "<h1>Baugruppen</h1><p class=\"sub\">Alle Baugruppen von " + esc(name) + "</p>" + sortBarHtml("folders:" + name) +
       addRow + (folders ? '<div class="list" data-dl="folders:' + esc(name) + '">' + folders + "</div>" : "") + empty;
@@ -3868,7 +3878,7 @@ function appStart() {
     }).join("") + '<div class="pref-row"><input id="fireNew" class="text-input" placeholder="Neues Feuer, z. B. Esse 1" autocomplete="off" style="flex:1;min-width:0"><button class="sheet-btn ok" style="width:auto;padding:6px 12px" data-act="fire-add">Anlegen</button></div></div>';
     return "<h1>Verbrauchsgegenstände</h1><p class=\"sub\">Produkte und Verbrauchsmaterial, z. B. Lack, Brünierung, Bohrer, Kohle, Schleifmittel</p>" +
       sortBarHtml("cons", '<button class="add-row" data-act="cons-new"><span style="font-size:20px;line-height:1">+</span> Gegenstand hinzufügen</button>') + chips +
-      kohleRow + (rows ? '<div class="card pref-card">' + rows + "</div>" : '<div class="empty">Noch keine Verbrauchsgegenstände.</div>');
+      kohleRow + (rows ? '<div class="card pref-card">' + rows + "</div>" : '<div class="empty">Noch keine Verbrauchsgegenstände.<button class="empty-add" data-act="cons-new">+ Gegenstand anlegen</button></div>');
   }
   // ---------- Kohle/Koks-Verbrauch je Feuer ----------
   var kohleMigrated = false;
@@ -3894,7 +3904,7 @@ function appStart() {
       '<label class="kw-l">Menge</label><input id="amQty" class="text-input full" inputmode="numeric" placeholder="1">' +
       '<label class="kw-l">Notiz</label><input id="amNote" class="text-input full" autocomplete="off" placeholder="optional">' +
       '<button class="sheet-btn ok" data-act="aufmass-save">Aufmaß speichern</button></div>' +
-      (list.length ? rows : '<div class="empty">Noch keine Aufmaße.</div>');
+      (list.length ? rows : '<div class="empty">Noch keine Aufmaße.<button class="empty-add" data-act="am-focus">+ Erstes Aufmaß eintragen</button></div>');
   }
   function kohleList() { return load(K_KOH, []) || []; }
   function kohleAdd(rec) { save(K_KOH, kohleList().concat([rec])); }
@@ -4488,7 +4498,24 @@ function appStart() {
   function trashList() { return load(K_TRASH, []) || []; }
   function imgsOf(id) { return load(K_IMG + id, null); }
   function trashAdd(kind, label, data, sub) {
-    save(K_TRASH, [{ id: genId(), kind: kind, label: String(label || ""), sub: String(sub || ""), deletedAt: Date.now(), data: data }].concat(trashList()));
+    var tid = genId(); lastTrashId = tid;
+    save(K_TRASH, [{ id: tid, kind: kind, label: String(label || ""), sub: String(sub || ""), deletedAt: Date.now(), data: data }].concat(trashList()));
+  }
+  var lastTrashId = null;
+  // Löschen ohne Rückfrage: unten erscheint kurz „Rückgängig“ (der Eintrag liegt im Papierkorb)
+  function undoToast(text, tid) {
+    var old = document.querySelector(".undo-toast"); if (old) old.parentNode.removeChild(old);
+    if (!tid) return;
+    var el = document.createElement("div");
+    el.className = "undo-toast";
+    el.innerHTML = "<span>" + esc(text) + '</span><button type="button">Rückgängig</button>';
+    document.body.appendChild(el);
+    var tm = setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 6000);
+    el.querySelector("button").addEventListener("click", function (ev) {
+      ev.stopPropagation(); clearTimeout(tm);
+      if (el.parentNode) el.parentNode.removeChild(el);
+      trashRestore(tid); renderMain();
+    });
   }
   function untomb(k) {
     var t = tombs();
@@ -4700,7 +4727,7 @@ function appStart() {
       cap = '<button class="ctl cancel" data-act="manual-cancel" aria-label="Abbrechen">' + TRASH_ICO + " Abbrechen</button>";
     } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del" data-act="draft-delete" aria-label="Löschen">' + TRASH_ICO + " Löschen</button>";
+      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-delete" aria-label="Aufnahme löschen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     } else if (!r) {
       c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
     } else {
@@ -4730,7 +4757,7 @@ function appStart() {
     var showTime = !!r || !!(st.draft && st.draft.start && st.draft.dur > 0);
     var btns;
     if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
-      btns = '<button class="ctl del" data-act="draft-delete" aria-label="Löschen">' + TRASH_ICO + " Löschen</button>" +
+      btns = '<button class="ctl del del-x" data-act="draft-delete" aria-label="Aufnahme löschen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '<button class="ctl save" data-act="save" aria-label="Speichern">' + SAVE_ICO + " Speichern</button>";
     } else if (!r) {
       btns = '<button class="ctl start" data-act="start" aria-label="Start">' + PLAY_BTN + " Start</button>";
@@ -4823,7 +4850,7 @@ function appStart() {
   }
   function renderProjField() {
     var cur = st.modal ? (st.modal.project || "") : "";
-    $("projectFieldArea").innerHTML = '<button class="proc-btn" data-act="proj-pick">' + esc(cur || "Projekt wählen …") + " ›</button>";
+    $("projectFieldArea").innerHTML = '<button class="proc-btn" data-act="proj-pick">' + (cur ? esc(cur) : "Projekt") + " ›</button>";
   }
   function projRecent(n) {
     var rec = [], seen = {};
@@ -4882,7 +4909,7 @@ function appStart() {
     }
     var pr = st.modal ? (st.modal.project || "") : "";
     var curG = st.modal ? st.modal.groupId : null;
-    $("groupFieldArea").innerHTML = '<button class="proc-btn" data-act="grp-pick">' + esc(cur || "Einzelarbeitsschritt") + " ›</button>";
+    $("groupFieldArea").innerHTML = '<button class="proc-btn" data-act="grp-pick">' + (cur ? esc(cur) : "Einzel&shy;arbeitsschritt") + " ›</button>";
     paintRecentPick();
   }
   function openGrpPick() {
@@ -5250,7 +5277,8 @@ function appStart() {
         })
         .catch(function () { setStatus(out, "Fehler: Worker nicht erreichbar."); testSteps(out, false); });
     },
-    "draft-delete": function () { openDraftDelConfirm(); },
+    "am-focus": function () { var i = $("amProj"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } },
+    "draft-delete": function () { lastTrashId = null; H["dd-ok"](); undoToast("Aufnahme gelöscht", lastTrashId); },
     "dd-cancel": function () { closeSheet(); },
     "dd-ok": function () {
       closeSheet();
@@ -5887,7 +5915,7 @@ function appStart() {
       kwEditor();
     },
     "entry-del-ask": function (t, id) {
-      askDelete("Wirklich löschen?", "Der Arbeitsschritt wird in den Papierkorb verschoben und bleibt dort 30 Tage erhalten.", "entry-del-ok", id);
+      lastTrashId = null; delEntry(id); undoToast("Arbeitsschritt gelöscht", lastTrashId);
     },
     "entry-del-ok": function (t, id) {
       closeSheet();
@@ -6159,7 +6187,7 @@ function appStart() {
       var inp = $("nameInput");
       if (!inp) return;
       var cur = inp.value, idx = cur.search(/\S*$/), w = t.getAttribute("data-w"), val = t.getAttribute("data-val");
-      inp.value = cur.slice(0, idx) + w + " ";
+      inp.value = t.getAttribute("data-keep") ? cur.replace(/\s*$/, " ") + w + " " : cur.slice(0, idx) + w + " ";
       st.kwPicked = (st.kwPicked || []).filter(function (x) { return x !== w; }).concat([w]);
       if (val !== null) {
         var k = st.keywords.filter(function (x) { return x.word === w; })[0];
@@ -6409,6 +6437,11 @@ function appStart() {
   });
 
   document.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target && ev.target.id === "nameInput") ev.preventDefault(); });
+  // Vorschlagsliste schließt, sobald das Titelfeld verlassen wird (Tippen auf einen Vorschlag zählt noch)
+  document.addEventListener("focusout", function (ev) {
+    if (!ev.target || ev.target.id !== "nameInput") return;
+    setTimeout(function () { var bx = $("kwSuggest"); if (bx && !(document.activeElement && bx.contains(document.activeElement))) bx.hidden = true; }, 250);
+  });
   function dimsParse(v) {
     var m = /^\s*(\d+(?:[.,]\d+)?)\s*[×x*]\s*(\d+(?:[.,]\d+)?)\s*[×x*]\s*(\d+(?:[.,]\d+)?)\s*$/i.exec(v || "");
     return m ? [m[1], m[2], m[3]] : null;
@@ -6572,6 +6605,7 @@ function appStart() {
     if (!box || !inp) return;
     var v = inp.value, tok = (v.match(/\S*$/) || [""])[0].toLowerCase();
     var list = tok ? st.keywords.filter(function (k) { return nrm(k.word).indexOf(nrm(tok)) === 0; }) : [];
+    var procHit = tok.length >= 4 ? st.keywords.filter(function (k) { return list.indexOf(k) < 0 && k.process && nrm(k.process).indexOf(nrm(tok).replace(/en$|e$/, "")) >= 0; }).slice(0, 6) : [];
     var vals = [];
     if (tok) st.keywords.forEach(function (k) {
       if (list.indexOf(k) >= 0) return;
@@ -6585,6 +6619,8 @@ function appStart() {
     box.innerHTML = list.map(function (k) {
       return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(k.word) + '"><b>' + esc(k.word) + "</b>" +
         (k.process ? "<span>" + esc(k.process) + "</span>" : "") + "</button>";
+    }).join("") + procHit.map(function (k) {
+      return '<button class="kw-sug" data-act="kw-suggest" data-keep="1" data-w="' + esc(k.word) + '"><b>' + esc(k.process) + "</b><span>" + esc(k.word) + "</span></button>";
     }).join("") + vals.slice(0, 10).map(function (x) {
       return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(x.k.word) + '" data-label="' + esc(x.p.label) + '" data-val="' + esc(x.o) + '"><b>' + esc(x.o) + "</b><span>" + esc(x.k.word) + "</span></button>";
     }).join("");
@@ -6597,7 +6633,7 @@ function appStart() {
     box.innerHTML += titles.map(function (t) {
       return '<button class="kw-sug" data-act="title-suggest" data-t="' + esc(t) + '"><b>' + esc(t) + "</b><span>Titel</span></button>";
     }).join("");
-    box.hidden = !(list.length || vals.length || titles.length);
+    box.hidden = !(list.length || procHit.length || vals.length || titles.length);
   }
   document.addEventListener("change", function (ev) {
     var t = ev.target;
@@ -7989,7 +8025,7 @@ function appStart() {
       var av = c.cover ? '<img class="cust-av" src="' + c.cover + '" alt="">' : '<span class="cust-av cust-av-ph">' + esc(ini) + "</span>";
       return swipeWrap('<button class="card proj" data-act="cust-open" data-id="' + esc(c.id) + '">' + av + '<div class="proj-main"><div class="proj-name">' + esc(c.name) +
         '</div><div class="proj-sub">' + esc(c.projectName) + (c.phone ? " · " + esc(c.phone) : "") + '</div></div><span class="chev">' + ICO_R + "</span></button>", "cust-del-ask", c.id);
-    }).join("") : '<div class="empty">Noch keine Kunden angelegt. Lege den ersten Kunden an, dann kannst du ihm Projekte und Kalkulationen zuordnen.</div>';
+    }).join("") : '<div class="empty">Noch keine Kunden angelegt.<button class="empty-add" data-act="cust-new">+ Neuer Kunde</button></div>';
     return "<h1>Kunden</h1><p class=\"sub\">Kontakt und Standort. Jeder Kunde kann mit Projekten verknüpft werden.</p>" +
       sortBarHtml("customers", '<button class="add-row" data-act="cust-new"><span style="font-size:20px;line-height:1">+</span> Kunde anlegen</button>') +
       '<div class="list">' + rows + "</div>";
@@ -8826,7 +8862,7 @@ function appStart() {
     var list = st.keywords.filter(function (k) { return kwMatches(k, q); });
     var sorted = sortItems(list.map(function (k) { return { name: k.word || "", time: 0, created: k.created || 0, obj: k }; }), "params").map(function (v) { return v.obj; });
     var body;
-    if (!st.keywords.length) body = '<div class="empty">Noch keine Keywords.</div>';
+    if (!st.keywords.length) body = '<div class="empty">Noch keine Keywords.<button class="empty-add" data-act="kw-new">+ Neues Keyword</button></div>';
     else if (!list.length) body = '<div class="empty">Keine Treffer</div>';
     else if (sortMode("params") === "process") {
       var groups = [], byName = {};
