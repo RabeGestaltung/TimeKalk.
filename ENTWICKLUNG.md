@@ -171,3 +171,15 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Startseiten-Einstellung:** Die Pfeil- und Entfernen-Tasten sind Tasten und stehen bündig rechts.
   - **Speicher/Sync:** Die Bildgröße steht in höchstens 3 Knöpfen pro Zeile. Die Beispielbilder sind antippbar, die Auswahl erscheint in der Akzentfarbe. Statuszeile ohne Pille, Hauptknopf ohne Verlauf.
   - Lange Seitentitel brechen um.
+- 2026-12-13: Runde 16 (Struktur: Farbkonzepte raus, saubere Einstellungs-Zeilen, automatische Layout-Prüfung).
+  - **Farbkonzepte entfernt:** `themeNow()` liefert immer Kobalt, die Auswahl ist aus „Allgemein“ verschwunden.
+  - **Allgemein neu aufgebaut:**
+    - Feste Zeilen `.set-row` (Beschriftung links, Bedienelement rechts, alle Felder 128 px breit und rechts bündig, Einheit in fester Spalte).
+    - Die Sprache ist ein Umschalter Deutsch | English statt des kaputten Aufklappmenüs. Der Werkstattmodus steht in derselben Karte.
+    - MwSt, Standardprojekt und Standardstückzahl speichern sich beim Ändern selbst, der Firmenkopf nach der Eingabe mit Vorschau. Die Speichern-Knöpfe sind weg.
+  - **Kosten der Kalkulation:** Dasselbe Zeilenschema (`presetRows`). Kürzere Bezeichnungen, damit nichts abgeschnitten wird.
+  - **Formulare:**
+    - In Fenstern (`#sheet`), im Kundenformular, beim Firmenkopf, im Aufmaß und bei der Sync-Verbindung bleibt die Beschriftung als kleine Überschrift über dem Feld stehen (`label.lbl-cap`, Ausnahme in `fieldLabels`).
+    - Platzhalter zeigen nur noch ein Beispiel. Auf der Zeitseite bleiben die Beschriftungen wie bisher im Feld.
+  - **Umbrechen statt Abschneiden:** Auswahlknöpfe (`.seg-btn`), Kacheln im Mehr-Menü und in „Kachel hinzufügen“, die zuletzt genutzten Projekte und die Startseiten-Kachel „Neuer Arbeitsschritt“.
+  - **Layout-Prüfung (Testwerkzeug, nicht in der App):** Ein Playwright-Skript öffnet bei 375, 390 und 430 px Breite alle Seiten, Menüs, Menüpunkte, Detailseiten, Fenster und Einstellungen. Es meldet abgeschnittenen Text, zu lange Platzhalter, Elemente über dem Rand und überlappende Elemente. Vor jedem Veröffentlichen laufen lassen; das Ziel ist 0 Befunde.

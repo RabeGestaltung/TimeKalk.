@@ -2223,6 +2223,49 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main#main .cust-del-bar { background: var(--key, #FAFAFA) !important; color: #D93A3A !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; border-radius: var(--r-tile, 6px) !important; font-size: 14px !important; text-transform: uppercase; letter-spacing: .03em; margin-top: var(--gap, 8px) !important; }
   #main .trash-chk { width: 22px; height: 22px; accent-color: var(--accent, #2457D6); flex: 0 0 auto; }
   #main#main .cust-proj-item { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 12px 0 !important; border-top: 1px solid #EFEFEF !important; }
+  /* ===== Runde 16: klare Einstellungs-Zeilen (Beschriftung links, Bedienelement rechts) ===== */
+  #main#main .set-card { padding: 0 14px !important; }
+  #main .set-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; min-height: 56px; padding: 8px 0; box-sizing: border-box; }
+  #main .set-row + .set-row, #main .set-card .firma-field + .firma-field { border-top: 1px solid #EFEFEF; }
+  #main .set-lb { min-width: 0; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+  #main .set-lb small { display: block; font-size: 11px; color: var(--muted, #8a8a8e); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+  #main .set-ctl { display: inline-flex; align-items: center; gap: 6px; }
+  #main .set-ctl em { font-style: normal; font-size: 12px; color: var(--muted, #8a8a8e); min-width: 22px; }
+  #main#main .set-in { width: 84px !important; min-height: 40px !important; text-align: right; padding: 0 10px !important; background: #fff !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: none !important; border-radius: var(--r-ctl, 4px) !important; }
+  #main#main .set-sel { width: 160px !important; max-width: 48vw; min-width: 0 !important; }
+  #main#main .seg.seg-mini { display: inline-grid !important; grid-template-columns: auto auto !important; gap: 0 !important; margin: 0 !important; border: 1px solid var(--key-line, #E1E1E1); border-radius: var(--r-ctl, 4px); overflow: hidden; width: auto !important; }
+  #main#main .seg.seg-mini > .seg-btn { min-height: 38px !important; padding: 0 12px !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; font-size: 12px !important; width: auto !important; }
+  #main#main .seg.seg-mini > .seg-btn.on { background: var(--accent, #2457D6) !important; color: #fff !important; }
+  #main .set-card .firma-field { padding: 10px 0; }
+  #main .set-card .firma-field .kw-l { margin: 0 0 6px !important; }
+  /* Formular-Beschriftungen sichtbar über dem Feld */
+  label.lbl-cap, #sheet label.lbl-cap, #main label.lbl-cap { display: block !important; font-size: 10.5px !important; font-weight: 600; letter-spacing: .08em; color: #8A8A8A !important; margin: 10px 0 4px !important; padding: 0 !important; text-transform: uppercase; line-height: 1.2; }
+  #sheet .cn-grid > div > label.lbl-cap:first-child { margin-top: 0 !important; }
+  #main .am-form label.lbl-cap:first-child, #main .firma-form .firma-field label.lbl-cap { margin-top: 0 !important; }
+  input::placeholder, textarea::placeholder { text-overflow: ellipsis; }
+  #sheet input::placeholder, #main .am-form input::placeholder, #main .cust-form input::placeholder, #main .firma-form input::placeholder { font-size: 12px; letter-spacing: .02em; }
+  /* Kacheltexte und kurze Beschriftungen: umbrechen statt abschneiden */
+  .htile .ht-mid { -webkit-hyphens: auto; hyphens: auto; }
+  .more-tile span, .more-tile b, .hadd-tile span, #sheet .more-grid span { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; -webkit-hyphens: auto; hyphens: auto; line-height: 1.15; font-size: 9.5px !important; text-align: center; overflow-wrap: anywhere; }
+  #main .recent-pick .quick-chip { white-space: normal !important; line-height: 1.15 !important; text-overflow: clip !important; overflow: hidden; padding-top: 6px !important; padding-bottom: 6px !important; }
+  #matArea .mat-in { grid-template-columns: minmax(0, 1fr) 92px 44px !important; }
+  #matArea .mat-in .text-input { padding-left: 10px !important; padding-right: 8px !important; }
+  #matArea .mat-in .text-input::placeholder { font-size: 12px; }
+  #main .set-ctl em.set-unit { width: 58px; min-width: 58px; white-space: normal; line-height: 1.15; }
+  /* Einstellungs-Zeilen: alle Felder gleich breit und rechts bündig, Einheit in fester Spalte */
+  #main#main .set-in, #main#main .set-sel { width: 128px !important; max-width: none !important; min-width: 0 !important; box-sizing: border-box; min-height: 40px !important; }
+  #main .set-ctl em { width: 30px; min-width: 30px; }
+  #main .set-ctl em.set-unit { width: 58px; min-width: 58px; }
+  #main#main .set-card.firma-form { padding: 6px 14px 14px !important; }
+  #main .set-card .firma-field { padding: 8px 0 0 !important; border: 0 !important; }
+  #main .set-card .firma-field + .firma-field { border-top: 0 !important; }
+  #main .set-card .firma-field label.lbl-cap { margin: 0 0 5px !important; }
+  #main #firmaPreview .firma-prev { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: transparent !important; }
+  #main .set-lb { overflow-wrap: normal !important; -webkit-hyphens: auto; hyphens: auto; }
+  #main#main > p.sub { padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; }
+  #main#main .seg > .seg-btn { white-space: normal !important; text-overflow: clip !important; line-height: 1.15 !important; padding-top: 4px !important; padding-bottom: 4px !important; -webkit-hyphens: auto; hyphens: auto; }
+  #main .tsec-list span, #main .chip-list span, #main .pref-card .tchip span { white-space: normal !important; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; text-overflow: clip !important; }
+  #main .pref-row > span:first-child { min-width: 0; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
 </style>
 </head>
 <body>
@@ -2988,7 +3031,8 @@ function appStart() {
     { view: "settings", label: "Einstellungen", short: "Einstell." }
   ];
   var THEMES = [["kobalt", "Kobalt", "#2457D6"], ["blau", "Sky", "#4F86E8"], ["grau", "Charcoal", "#2A2B2E"], ["violett", "Violett", "#6C5CE7"], ["orange", "Orange", "#E8890C"], ["rot", "Rot", "#D93A3A"]];
-  function themeNow() { var t = THEMES.filter(function (x) { return x[0] === prefs.theme; })[0]; return t || THEMES[0]; }
+  // Farbkonzepte gibt es nicht mehr: immer Kobalt
+  function themeNow() { return THEMES[0]; }
   function applyAccent() {
     var t = themeNow(), b = document.body, dark = b.classList.contains("dark"), grey = t[0] === "grau";
     THEMES.forEach(function (x) { b.classList.remove("theme-" + x[0]); });
@@ -3139,7 +3183,7 @@ function appStart() {
     } else if (t.id === "timer") {
       var r = st.running;
       body = head("Zeiterfassung.", r ? (r.pauseStart ? "Pausiert" : "Läuft") : "Bereit") +
-        (r ? '<div class="ht-mid mono" id="homeRun">' + hms(elapsedOf(r)) + "</div>" : '<div class="ht-mid">' + (st.startPrj ? esc(st.startPrj) : "Neuer Arbeitsschritt") + "</div>") +
+        (r ? '<div class="ht-mid mono" id="homeRun">' + hms(elapsedOf(r)) + "</div>" : '<div class="ht-mid">' + (st.startPrj ? esc(st.startPrj) : "Neuer Arbeits&shy;schritt") + "</div>") +
         '<span class="ht-ico' + (r ? " run" : "") + '">' + WATCH_ICO + "</span>";
       act = ' data-act="nav" data-view="timer"';
       cls = r ? " ht-running" : "";
@@ -3994,7 +4038,7 @@ function appStart() {
     }).join("");
     return '<div class="sec"><h2>Materialliste</h2></div><div class="card pref-card">' +
       (rows || '<p class="sub">Noch kein Material eingetragen.</p>') +
-      '<div class="mat-add"><input id="matName" class="text-input" placeholder="Material, z. B. Blech 3 mm" autocomplete="off"><input id="matQty" class="text-input" placeholder="Menge" style="max-width:110px" autocomplete="off"></div>' +
+      '<div class="mat-add"><input id="matName" class="text-input" placeholder="Material" autocomplete="off"><input id="matQty" class="text-input" placeholder="Menge" style="max-width:110px" autocomplete="off"></div>' +
       '<button class="add-row" data-act="pm-mat-add" data-id="' + esc(name) + '">+ Material hinzufügen</button></div>';
   }
   // Verbrauchsmaterial dem Projekt zuordnen (Chips antippen)
@@ -4148,13 +4192,13 @@ function appStart() {
       }).join("") + "</div>";
     }).join("");
     return "<h1>Aufmaß</h1><p class=\"sub\">Maße je Projekt festhalten</p>" +
-      '<div class="card pref-card kw-pad">' +
-      '<label class="kw-l">Projekt</label><input id="amProj" class="text-input full" list="amProjList" autocomplete="off" placeholder="Projekt">' +
+      '<div class="card pref-card kw-pad am-form">' +
+      '<label class="kw-l">Projekt</label><input id="amProj" class="text-input full" list="amProjList" autocomplete="off" placeholder="Projekt wählen oder eintippen">' +
       '<datalist id="amProjList">' + st.projects.map(function (p) { return '<option value="' + esc(p) + '">'; }).join("") + "</datalist>" +
       '<label class="kw-l">Bezeichnung</label><input id="amName" class="text-input full" autocomplete="off" placeholder="z. B. Stütze links">' +
       '<label class="kw-l">Maße H × B × L (mm)</label><div class="dims-row"><input id="amH" class="dims-in" inputmode="decimal" placeholder="H"><span>×</span><input id="amB" class="dims-in" inputmode="decimal" placeholder="B"><span>×</span><input id="amL" class="dims-in" inputmode="decimal" placeholder="L"></div>' +
       '<label class="kw-l">Menge</label><input id="amQty" class="text-input full" inputmode="numeric" placeholder="1">' +
-      '<label class="kw-l">Notiz</label><input id="amNote" class="text-input full" autocomplete="off" placeholder="optional">' +
+      '<label class="kw-l">Notiz</label><input id="amNote" class="text-input full" autocomplete="off" placeholder="optional, z. B. Ecke außen">' +
       '<button class="sheet-btn ok" data-act="aufmass-save">Aufmaß speichern</button></div>' +
       (list.length ? rows : '<div class="empty">Noch keine Aufmaße.<button class="empty-add" data-act="am-focus">+ Erstes Aufmaß eintragen</button></div>');
   }
@@ -4268,7 +4312,7 @@ function appStart() {
           return esc(fmtWhen(h.until).split(",")[0]) + " bis: " + esc(String(h.net).replace(".", ",")) + " € netto";
         }).join(" · ") + "</div>" : "") +
         '<div><label class="kw-l">Lieferant / Shop</label><input id="consSupplier" class="text-input full" value="' + esc(d.supplier || "") + '" placeholder="z. B. Würth" autocomplete="off"></div>' +
-        '<div><label class="kw-l">Notiz</label><input id="consNote" class="text-input full" value="' + esc(d.note) + '" placeholder="z. B. Hersteller, Größe" autocomplete="off"></div>' +
+        '<div class="cn-full"><label class="kw-l">Notiz</label><input id="consNote" class="text-input full" value="' + esc(d.note) + '" placeholder="z. B. Hersteller, Größe" autocomplete="off"></div>' +
         '<div class="cn-full"><label class="kw-l">Link zum Produkt</label><input id="consLink" class="text-input full" value="' + esc(d.link || "") + '" placeholder="https://…" autocomplete="off"></div>' +
         '<div class="cn-full"><button class="sheet-btn" data-act="cons-search">Im Web suchen (Google öffnen)</button></div>' +
       "</div>" +
@@ -5909,8 +5953,8 @@ function appStart() {
       save("zeit_costs", c);
       renderMain();
     },
-    "set-theme": function (t) { prefs.theme = t.getAttribute("data-val"); save(K_PREFS, prefs); renderMain(); },
     "set-lang": function (t) { prefs.lang = t.getAttribute("data-val"); st.langOpen = false; save(K_PREFS, prefs); renderMain(); },
+    "set-theme": function () {},
     "settings-back": function () {
       if (st.settingsPanel) { st.settingsPanel = null; }
       else { st.view = isMob() ? "timer" : "home"; }
@@ -7178,6 +7222,8 @@ function appStart() {
   function fieldLabels(root) {
     (root || document).querySelectorAll("#main label, .modal label, #sheet label").forEach(function (lb) {
       if (lb.classList.contains("lbl-off") || lb.classList.contains("kp-top-lb") || lb.classList.contains("switch") || lb.querySelector("input")) return;
+      // In Formularen bleibt die Beschriftung sichtbar über dem Feld (Platzhalter zeigen nur ein Beispiel)
+      if (lb.closest("#sheet, .cust-form, .firma-form, .am-form, .sync-card")) { lb.classList.add("lbl-cap"); return; }
       var ctl = lb.htmlFor ? document.getElementById(lb.htmlFor) : null;
       if (!ctl) { var n = lb.nextElementSibling; while (n && n.tagName === "P") n = n.nextElementSibling; ctl = n; }
       if (!ctl) return;
@@ -7787,14 +7833,14 @@ function appStart() {
   }
   var COST_PRESETS = {
     variable: [["kfz", "KFZ-Kosten je km", "€ / km"]],
-    material: [["stahl", "Stahl", "€ / kg"], ["edelstahl", "Edelstahl", "€ / kg"], ["alu", "Aluminium", "€ / kg"], ["material_sonst", "Sonstige Materialkosten", "€"]],
-    durchlauf: [["marge_durchlauf", "Aufschlag auf Durchlaufprodukte (auf Netto)", "%"]],
-    verbrauch: [["kohle", "Kohle", "€ / kg"], ["schleif", "Schleifmittel", "€ / Stk."], ["schweissgas", "Schweißgas", "€ / l"], ["zusatz", "Schweißzusatz", "€ / kg"], ["verbrauch_sonst", "Sonstiges Verbrauchsmaterial", "€ pauschal"]]
+    material: [["stahl", "Stahl", "€ / kg"], ["edelstahl", "Edelstahl", "€ / kg"], ["alu", "Aluminium", "€ / kg"], ["material_sonst", "Sonstiges Material", "€"]],
+    durchlauf: [["marge_durchlauf", "Aufschlag Durchlaufprodukte (netto)", "%"]],
+    verbrauch: [["kohle", "Kohle", "€ / kg"], ["schleif", "Schleifmittel", "€ / Stk."], ["schweissgas", "Schweißgas", "€ / l"], ["zusatz", "Schweißzusatz", "€ / kg"], ["verbrauch_sonst", "Sonstiges (pauschal)", "€"]]
   };
   function presetRows(list, c) {
-    return '<div class="card pref-card">' + list.map(function (r) {
+    return '<div class="card pref-card set-card">' + list.map(function (r) {
       var v = (c.preset && c.preset[r[0]]) || "";
-      return '<div class="pref-row cost-preset"><span>' + esc(r[1]) + '</span><div class="cost-in-wrap"><input type="text" inputmode="decimal" class="text-input cost-in" data-preset="' + r[0] + '" value="' + esc(v) + '" placeholder="0,00"><small>' + esc(r[2]) + "</small></div></div>";
+      return '<div class="set-row"><span class="set-lb">' + esc(r[1]) + '</span><span class="set-ctl"><input type="text" inputmode="decimal" class="text-input set-in cost-in" data-preset="' + r[0] + '" value="' + esc(v) + '" placeholder="0,00"><em class="set-unit">' + esc(r[2]) + "</em></span></div>";
     }).join("") + "</div>";
   }
   function calcSettingsHtml() {
@@ -7816,7 +7862,7 @@ function appStart() {
     var label = type === "fixed" ? "Fixkosten" : "Variable Kosten";
     $("sheet").innerHTML =
       '<div class="grab"></div><div class="sheet-title">' + (id ? "Bearbeiten" : label + " anlegen") + "</div>" +
-      '<input type="text" id="costName" class="text-input full" placeholder="Bezeichnung, z. B. Stundensatz Geselle" value="' + esc(cur.name || "") + '" autocomplete="off">' +
+      '<input type="text" id="costName" class="text-input full" placeholder="z. B. Stundensatz Geselle" value="' + esc(cur.name || "") + '" autocomplete="off">' +
       '<input type="text" id="costVal" class="text-input full" inputmode="decimal" placeholder="Betrag, z. B. 58" value="' + esc(cur.value || "") + '" autocomplete="off">' +
       '<input type="text" id="costUnit" class="text-input full" placeholder="Einheit, z. B. € / h" value="' + esc(cur.unit || "") + '" autocomplete="off">' +
       '<input type="hidden" id="costType" value="' + type + '"><input type="hidden" id="costId" value="' + esc(id || "") + '">' +
@@ -7831,6 +7877,26 @@ function appStart() {
     var g = function (id) { var el = $(id); return el ? el.value.trim() : ""; };
     return { name: g("firmaName"), addr: g("firmaAddr"), tel: g("firmaTel"), mail: g("firmaMail"), ust: g("firmaUst") };
   }
+  // Allgemein: alles speichert sich beim Ändern selbst (keine eigenen Speichern-Knöpfe)
+  document.addEventListener("change", function (ev) {
+    var t = ev.target; if (!t || !t.id) return;
+    if (t.id === "vatIn") {
+      var v = parseNum(t.value);
+      if (v === "" || v < 0 || v > 100) { uiAlert("Bitte einen Wert zwischen 0 und 100 eingeben."); t.value = String(prefVat()).replace(".", ","); return; }
+      prefs.vat = v; save(K_PREFS, prefs); hintToast("MwSt gespeichert");
+    } else if (t.id === "defProj" || t.id === "defQty") {
+      var pr = $("defProj") ? $("defProj").value : "", q = Math.max(1, parseInt($("defQty") ? $("defQty").value : "1", 10) || 1);
+      if ($("defQty")) $("defQty").value = q;
+      setLocal(K_DEF, { proj: pr, qty: q }); hintToast("Vorgabe gespeichert");
+    }
+  });
+  var FIRMA_T = null;
+  document.addEventListener("input", function (ev) {
+    var t = ev.target; if (!t || !/^firma(Name|Addr|Tel|Mail|Ust)$/.test(t.id)) return;
+    var pv = $("firmaPreview"); if (pv) pv.innerHTML = firmaPreviewHtml(firmaRead());
+    clearTimeout(FIRMA_T);
+    FIRMA_T = setTimeout(function () { save(K_FIRMA, firmaRead()); }, 600);
+  });
   function firmaField(id, label, val, ph) {
     return '<div class="firma-field"><label class="kw-l" for="' + id + '">' + label + '</label><input id="' + id + '" class="text-input full" value="' + esc(val || "") + '" placeholder="' + esc(ph || "") + '" autocomplete="off"></div>';
   }
@@ -7853,38 +7919,32 @@ function appStart() {
   function generalHtml() {
     var lang = langNow();
     var en = lang === "en";
-    var names = { de: "Deutsch", en: "English" };
-    var dd = st.langOpen
-      ? '<div class="lang-dd">' + ["de", "en"].map(function (k) {
-          return '<button class="lang-opt' + (k === lang ? " on" : "") + '" data-act="set-lang" data-val="' + k + '">' + names[k] + "</button>";
-        }).join("") + "</div>"
-      : "";
+    var langSeg = '<div class="seg seg-mini">' + [["de", "Deutsch"], ["en", "English"]].map(function (o) {
+      return '<button type="button" class="seg-btn' + (o[0] === lang ? " on" : "") + '" data-act="set-lang" data-val="' + o[0] + '">' + o[1] + "</button>";
+    }).join("") + "</div>";
+    var f = firmaNow(), d = defaults();
     return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
       "<h1>" + (en ? "General" : "Allgemein") + "</h1>" +
-      '<div class="card pref-card gen-card">' +
-        '<div class="pref-row pref-stack"><span>' + (en ? "Language" : "Sprache") + "</span>" +
-          '<button class="lang-cur" data-act="lang-open">' + names[lang] + ' <span class="lang-caret">' + (st.langOpen ? "▴" : "▾") + "</span></button>" + dd + "</div>" +
+      '<div class="card pref-card set-card">' +
+        '<div class="set-row"><span class="set-lb">' + (en ? "Language" : "Sprache") + "</span>" + langSeg + "</div>" +
+        '<div class="set-row"><span class="set-lb">Werkstattmodus<small>Größere Tasten und Schrift am Handy</small></span><button class="switch' + (prefs.bigUi ? " on" : "") +
+          '" role="switch" aria-checked="' + !!prefs.bigUi + '" data-act="big-toggle"></button></div>' +
       "</div>" +
-      themeSetHtml() +
-      '<div class="sec"><h2>Bedienung</h2></div>' +
-      '<div class="card pref-card"><div class="pref-row"><span>Werkstattmodus<small class="pref-hint">Größere Tasten und Schrift am Handy, gut mit Handschuhen</small></span><button class="switch' + (prefs.bigUi ? " on" : "") +
-        '" role="switch" aria-checked="' + !!prefs.bigUi + '" data-act="big-toggle"></button></div></div>' +
-      '<div class="sec"><h2>Standardwerte</h2></div>' +
-      '<div class="card pref-card"><div class="pref-row cost-preset"><span>MwSt Standard</span><div class="cost-in-wrap"><input type="text" inputmode="decimal" id="vatIn" class="text-input cost-in" value="' + esc(String(prefVat()).replace(".", ",")) + '"><small>%</small></div></div></div>' +
-      '<button class="add-row" data-act="vat-save">MwSt speichern</button>' +
-      '<div class="sec"><h2>Vorgaben für neue Einträge</h2></div>' +
-      '<div class="card pref-card"><div class="pref-row cost-preset"><span>Standardprojekt</span><select id="defProj" class="text-input cost-in">' +
-        '<option value="">Keines</option>' + (st.projects || []).map(function (pn) {
-          return '<option value="' + esc(pn) + '"' + (defaults().proj === pn ? " selected" : "") + ">" + esc(pn) + "</option>";
-        }).join("") + '</select></div>' +
-      '<div class="pref-row cost-preset"><span>Standardstückzahl</span><input type="number" min="1" id="defQty" class="text-input cost-in" value="' + defaults().qty + '"></div></div>' +
-      '<button class="add-row" data-act="def-save">Vorgaben speichern</button>' +
+      '<div class="sec"><h2>Vorgaben</h2></div>' +
+      '<div class="card pref-card set-card">' +
+        '<div class="set-row"><span class="set-lb">MwSt</span><span class="set-ctl"><input type="text" inputmode="decimal" id="vatIn" class="text-input set-in" value="' + esc(String(prefVat()).replace(".", ",")) + '"><em>%</em></span></div>' +
+        '<div class="set-row"><span class="set-lb">Standardprojekt</span><span class="set-ctl"><select id="defProj" class="text-input set-sel">' +
+          '<option value="">Keines</option>' + (st.projects || []).map(function (pn) {
+            return '<option value="' + esc(pn) + '"' + (d.proj === pn ? " selected" : "") + ">" + esc(pn) + "</option>";
+          }).join("") + '</select><em></em></span></div>' +
+        '<div class="set-row"><span class="set-lb">Standardstückzahl</span><span class="set-ctl"><input type="text" inputmode="numeric" id="defQty" class="text-input set-in" value="' + d.qty + '"><em>Stk.</em></span></div>' +
+      "</div>" +
+      '<p class="kw-meta sec-note">Änderungen werden sofort gespeichert.</p>' +
       '<div class="sec"><h2>Firmenkopf</h2></div>' +
-      '<div class="card pref-card firma-form">' + firmaField("firmaName", "Firmenname", firmaNow().name, "z. B. Musterfirma Metallbau") +
-        firmaField("firmaAddr", "Anschrift", firmaNow().addr, "Straße, PLZ Ort") + firmaField("firmaTel", "Telefon", firmaNow().tel, "") +
-        firmaField("firmaMail", "E-Mail", firmaNow().mail, "") + firmaField("firmaUst", "USt-IdNr. / Steuernummer", firmaNow().ust, "") + "</div>" +
-      '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(firmaNow()) + "</div>" +
-      '<button class="add-row" data-act="firma-save">Firmenkopf speichern</button>';
+      '<div class="card pref-card set-card firma-form">' + firmaField("firmaName", "Firmenname", f.name, "z. B. Musterfirma Metallbau") +
+        firmaField("firmaAddr", "Anschrift", f.addr, "Straße, PLZ Ort") + firmaField("firmaTel", "Telefon", f.tel, "") +
+        firmaField("firmaMail", "E-Mail", f.mail, "") + firmaField("firmaUst", "USt-IdNr. / Steuernummer", f.ust, "") + "</div>" +
+      '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(f) + "</div>";
   }
   // ---------- Hilfe ----------
   // Pflege: Bei jeder neuen oder geänderten Funktion den Eintrag hier anpassen (gehört zum selben Commit).
@@ -8001,8 +8061,8 @@ function appStart() {
     { id: "trash", area: "Papierkorb und Daten", title: "Papierkorb", kw: "papierkorb gelöscht wiederherstellen endgültig 30 tage",
       body: ["Gelöschte Einträge bleiben 30 Tage. „Wiederherstellen“ holt sie zurück, „Endgültig löschen“ entfernt sie sofort. Der Chip oben filtert nach Art."],
       see: ["swipe"], open: "trash" },
-    { id: "settings", area: "Einstellungen und Sync", title: "Einstellungen", kw: "einstellungen zahnrad sprache farbe felder anzeige",
-      body: ["Allgemein: Sprache und Farbe. Zeiterfassung: Felder und Reihenfolge. Außerdem Kalkulation, Projekte, Auswertung, Sicherung und Speicher."],
+    { id: "settings", area: "Einstellungen und Sync", title: "Einstellungen", kw: "einstellungen zahnrad sprache felder anzeige vorgaben firmenkopf",
+      body: ["Allgemein: Sprache, Werkstattmodus, Vorgaben und Firmenkopf. Zeiterfassung: Felder und Reihenfolge. Außerdem Kalkulation, Projekte, Auswertung, Sicherung und Speicher."],
       see: ["report", "backup", "storage", "sync"], open: "settings" },
     { id: "report", area: "Einstellungen und Sync", title: "Auswertung", kw: "auswertung stunden csv export projekt kunde",
       body: ["Zeigt die Stunden je Projekt und Kunde. „CSV herunterladen“ speichert eine Tabelle, z. B. für die Buchhaltung."],
@@ -8081,7 +8141,7 @@ function appStart() {
     if (!st.settingsPanel) {
       return '<button class="back" data-act="settings-back">' + ICO_L + (isMob() ? " Zeiterfassung" : " Startseite") + "</button>" +
         "<h1>Einstellungen</h1><p class=\"sub\">Was auf den Seiten angezeigt wird</p>" +
-        setTiles("Allgemein", [["general", "Allgemein", "Sprache und Farbe", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
+        setTiles("Allgemein", [["general", "Allgemein", "Sprache, Vorgaben, Firmenkopf", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
         setTiles("Eingabe", [["tset", "Zeiterfassung", "Felder und Reihenfolge", "clock"], ["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
         setTiles("Berechnen", [["calc", "Kalkulation", "Fixe und variable Kosten", "calc"], ["report", "Auswertung", "Stunden, CSV-Export", "chart"]]) +
         setTiles("Daten", [["backup", "Sicherung", "Export, Geräte, Konflikte", "cloud"], ["storage", "Speicher", "Belegter Platz", "disk"]]) +
