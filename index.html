@@ -3201,24 +3201,26 @@ function appStart() {
   }
   var AGAIN_ICO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>';
   function lastEntry() { return (st.entries || []).slice().sort(byNewest)[0] || null; }
-  // Letzten Arbeitsschritt übernehmen (Titel, Projekt, Baugruppe, Parameter) und sofort aufnehmen
+  // Weiter wie zuletzt: zur Zeitseite, Projekt und Baugruppe des letzten Arbeitsschritts eintragen.
+  // Die Zeit startet erst mit dem Aufnahme-Knopf.
   function againStart() {
     st.homeEdit = false;
-    st.view = "timer"; st.detail = null; st.group = null;
-    if (st.running || (st.draft && st.draft.dur > 0)) { renderMain(); uiAlert("Es läuft schon eine Aufnahme. Bitte erst stoppen und speichern."); return; }
+    st.view = "timer"; st.detail = null; st.group = null; st.entryId = null;
+    if (st.running || (st.draft && st.draft.start)) { renderMain(); hintToast("Es läuft schon eine Aufnahme"); return; }
     var la = lastEntry();
     if (!la) { renderMain(); return; }
-    var d = newDraft();
-    d.name = la.name || "";
-    d.project = la.project && la.project !== "Ohne Projekt" ? la.project : "";
-    d.groupId = la.groupId || null;
-    d.params = JSON.parse(JSON.stringify(la.params || []));
-    d.verb = JSON.parse(JSON.stringify(la.verb || []));
-    d.dims = la.dims || "";
-    if (la.qty != null) d.qty = la.qty;
-    st.draft = d;
-    fillForm(d, []);
-    startTimer();
+    var proj = la.project && la.project !== "Ohne Projekt" ? la.project : "";
+    var gid = la.groupId || null;
+    if (st.draft && st.draft.isNew) {
+      st.draft.project = proj; st.draft.groupId = gid;
+      st.modal = st.draft;
+    } else {
+      var d = newDraft(); d.project = proj; d.groupId = gid;
+      st.draft = d;
+      fillForm(d, []);
+    }
+    renderMain();
+    renderProjField(); renderGroupField(); paintRecentPick();
   }
   function homeTile(t, i, S) {
     var w = HW[t.id], body = "", act = "", cls = "";
@@ -8067,7 +8069,7 @@ function appStart() {
       body: ["Start misst die Zeit, Pause hält an, Fortsetzen läuft weiter. Stopp öffnet das Formular; Speichern legt den Arbeitsschritt in die Liste. Der rote Knopf verwirft die Messung."],
       see: ["time-form", "trash"], open: "timer" },
     { id: "again", area: "Zeiterfassung", title: "Weiter wie zuletzt", kw: "weiter gestern wiederholen letzter arbeitsschritt übernehmen schnellstart",
-      body: ["Die Kachel „Weiter“ auf der Startseite übernimmt Titel, Projekt, Baugruppe und Parameter des letzten Arbeitsschritts und startet sofort die Aufnahme."],
+      body: ["Die Kachel „Weiter“ auf der Startseite öffnet die Zeiterfassung und trägt Projekt und Baugruppe des letzten Arbeitsschritts ein. Die Zeit startet erst, wenn du den Aufnahme-Knopf drückst."],
       see: ["home", "time-start"], open: "home" },
     { id: "remind", area: "Zeiterfassung", title: "Erinnerung bei langer Aufnahme", kw: "erinnerung vergessen läuft noch 4 stunden stoppen",
       body: ["Läuft eine Aufnahme länger als 4 Stunden, fragt die App beim nächsten Öffnen: „Läuft sie noch?“. „Jetzt stoppen“ beendet sie, „Läuft noch“ fragt nach 2 Stunden wieder."],
