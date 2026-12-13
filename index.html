@@ -2300,6 +2300,30 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
     .undo-toast { bottom: calc(116px + env(safe-area-inset-bottom, 0px)) !important; }
     body.v-timer .undo-toast { bottom: calc(188px + env(safe-area-inset-bottom, 0px)) !important; }
   }
+  /* Mapbox: Vorschläge, Karten, Übersicht */
+  #main .mb-sug { display: flex; flex-direction: column; margin: 4px 0 8px; border: 1px solid var(--tile-line, #E4E6EA); border-radius: var(--r-ctl, 4px); background: var(--card, #fff); overflow: hidden; }
+  #main .mb-sug[hidden] { display: none; }
+  #main .mb-sug .kw-meta { margin: 0; padding: 12px; }
+  #main .mb-opt { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 12px; border: 0; border-top: 1px solid var(--tile-line, #E4E6EA); background: none; text-align: left; font: inherit; font-size: 15px; color: inherit; cursor: pointer; width: 100%; box-sizing: border-box; }
+  #main .mb-opt:first-child { border-top: 0; }
+  #main .mb-opt svg { flex: none; color: var(--link, #0A84FF); }
+  #main .mb-opt span { min-width: 0; overflow-wrap: anywhere; }
+  #main .mb-geo .kw-meta { margin: 4px 0 8px; }
+  #main .mb-geo .mb-ok { color: var(--green, #3FA35E); }
+  #main .mb-map, #main .mb-over { position: relative; display: block; margin: 8px 0; border-radius: var(--r-ctl, 4px); overflow: hidden; background: var(--fill, #F1F2F5); text-decoration: none; color: inherit; }
+  #main .mb-map { aspect-ratio: 600 / 240; }
+  #main .mb-over { aspect-ratio: 640 / 320; padding: 0; }
+  #main .mb-map img, #main .mb-over img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #main .mb-cap { position: absolute; right: 8px; bottom: 8px; padding: 6px 10px; border-radius: var(--r-ctl, 4px); background: rgba(255,255,255,.94); font-size: 13px; font-weight: 600; color: var(--link, #0A84FF); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  #main .mb-fail { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 12px; text-align: center; font-size: 13px; color: var(--muted, #6B6F76); }
+  #main .mb-off img { display: none; }
+  #main .mb-off .mb-fail { display: flex; }
+  #main .mb-off.mb-map { aspect-ratio: auto; min-height: 92px; }
+  #main .mb-off.mb-over { aspect-ratio: auto; min-height: 72px; }
+  #main .mb-off .mb-cap { position: static; display: block; margin: 0 8px 8px auto; width: max-content; }
+  #main .mb-off.mb-map .mb-fail { position: static; display: block; padding: 12px 12px 4px; }
+  #main .mb-map.in-card { margin: 8px 0 4px; }
+  #main .mb-no { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; margin-right: 6px; padding: 0 5px; border-radius: var(--r-ctl, 4px); background: #2457D6; color: #fff; font-size: 12px; font-weight: 600; vertical-align: 1px; box-sizing: border-box; }
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
@@ -4147,14 +4171,38 @@ function appStart() {
       (chips ? '<div class="seg chip-row">' + chips + "</div>" : '<p class="sub">Noch keine Verbrauchsgegenstände angelegt.</p>') + "</div>";
   }
   // Anruf- und Routen-Schnellzugriff für einen Kunden
-  function routeUrl(addr) {
-    var apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent || "");
-    return apple ? "https://maps.apple.com/?daddr=" + encodeURIComponent(addr) : "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(addr);
+  // ---------- Mapbox: Adresssuche, Karten, Route mit Koordinaten ----------
+  var MAPBOX_PK = ""; // Schlüssel steht nicht im Code (GitHub-Sperre), sondern in Einstellungen › Allgemein
+  function mbTok() { var t = String(prefs.mapboxToken || "").trim(); return /^pk\./.test(t) ? t : MAPBOX_PK; }
+  var MB_NOKEY = "Mapbox-Schlüssel fehlt: in Einstellungen › Allgemein › Karten eintragen.";
+  function hasGeo(c) { return !!c && typeof c.lat === "number" && typeof c.lng === "number" && isFinite(c.lat) && isFinite(c.lng); }
+  function geoTxt(n) { return (Math.round(n * 1e6) / 1e6).toString(); }
+  // Route immer über Apple Karten, mit Koordinaten wenn vorhanden
+  function navUrl(c) {
+    return "https://maps.apple.com/?daddr=" + (hasGeo(c) ? geoTxt(c.lat) + "," + geoTxt(c.lng) : encodeURIComponent(c.address || "")) + "&dirflg=d";
+  }
+  function mbStatic(list, w, h) {
+    var pts = list.filter(hasGeo).slice(0, 40);
+    if (!pts.length || !mbTok()) return "";
+    var pins = pts.map(function (c, i) {
+      return "pin-" + (pts.length > 1 ? "s-" + (i + 1) : "l") + "+2457d6(" + geoTxt(c.lng) + "," + geoTxt(c.lat) + ")";
+    }).join(",");
+    var view = pts.length > 1 ? "auto" : geoTxt(pts[0].lng) + "," + geoTxt(pts[0].lat) + ",15";
+    return "https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/" + pins + "/" + view + "/" + w + "x" + h + "@2x?" +
+      (pts.length > 1 ? "padding=40&" : "") + "access_token=" + encodeURIComponent(mbTok());
+  }
+  function mbMapHtml(c, cls) {
+    if (!hasGeo(c)) return "";
+    var src = mbStatic([c], 600, 240);
+    return '<a class="mb-map' + (cls ? " " + cls : "") + (src ? "" : " mb-off") + '" href="' + esc(navUrl(c)) + '" target="_blank" rel="noopener" aria-label="Route mit Apple Karten">' +
+      (src ? '<img class="mb-img" alt="Karte" loading="lazy" src="' + esc(src) + '">' : "") +
+      '<span class="mb-fail">' + (src ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span>" +
+      '<span class="mb-cap">Route mit Apple Karten</span></a>';
   }
   function custQuick(c) {
-    if (!c || (!c.phone && !c.address)) return "";
+    if (!c || (!c.phone && !c.address && !hasGeo(c))) return "";
     var call = c.phone ? '<a class="quick-key" href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, "")) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Anrufen</span></a>' : "";
-    var route = c.address ? '<a class="quick-key" target="_blank" rel="noopener" href="' + esc(routeUrl(c.address)) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Route</span></a>' : "";
+    var route = (c.address || hasGeo(c)) ? '<a class="quick-key" target="_blank" rel="noopener" href="' + esc(navUrl(c)) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Route</span></a>' : "";
     return '<div class="quick-keys' + (call && route ? "" : " solo") + '">' + call + route + "</div>";
   }
 
@@ -4167,7 +4215,7 @@ function appStart() {
       ? '<div class="card pref-card cust-read"><div class="kv"><span>Name</span><b>' + esc(cu.name || "") + "</b></div>" +
         (cu.address ? '<div class="kv"><span>Anschrift</span><b>' + esc(cu.address) + "</b></div>" : "") +
         (cu.phone ? '<div class="kv"><span>Telefon</span><b>' + esc(cu.phone) + "</b></div>" : "") +
-        (cu.email ? '<div class="kv"><span>E-Mail</span><b>' + esc(cu.email) + "</b></div>" : "") +
+        (cu.email ? '<div class="kv"><span>E-Mail</span><b>' + esc(cu.email) + "</b></div>" : "") + mbMapHtml(cu, "in-card") +
         '<button class="add-row" data-act="proj-cust-open" data-id="' + esc(cu.id) + '">Kundenkontakt öffnen</button></div>'
       : '<div class="card pref-card"><p class="sub">Noch kein Kunde verknüpft. Im Projektmenü über „Zu Kundenprofil hinzufügen“ verknüpfen.</p></div>';
     var blk = { notiz: '<div class="sec"><h2>Notiz</h2></div><div class="card pref-card"><textarea id="pmNote" class="text-input note-area" rows="2" data-name="' + esc(name) + '" placeholder="Notiz zum Projekt …">' + esc((PMETA[name] || {}).note || "") + "</textarea></div>",
@@ -6315,6 +6363,10 @@ function appStart() {
         email: $("cf_email").value.trim(), website: $("cf_web").value.trim(), maps: $("cf_maps").value.trim(),
         info: $("cf_info") ? $("cf_info").value.trim() : ""
       };
+      var g = st.custGeo && st.custGeo.addr === c.address ? st.custGeo : (oldC && hasGeo(oldC) && oldC.address === c.address ? oldC : null);
+      if (g) { c.lat = g.lat; c.lng = g.lng; }
+      if (oldC && oldC.cover) c.cover = oldC.cover;
+      st.custGeo = null;
       st.customers = isNew ? st.customers.concat([c]) : st.customers.map(function (x) { return x.id === c.id ? c : x; });
       save(K_CUST, st.customers);
       if (st.projects.indexOf(pn) >= 0) {
@@ -8027,6 +8079,10 @@ function appStart() {
       var v = parseNum(t.value);
       if (v === "" || v < 0 || v > 100) { uiAlert("Bitte einen Wert zwischen 0 und 100 eingeben."); t.value = String(prefVat()).replace(".", ","); return; }
       prefs.vat = v; save(K_PREFS, prefs); hintToast("MwSt gespeichert");
+    } else if (t.id === "mapboxTok") {
+      var mt = t.value.trim();
+      if (mt && !/^pk\./.test(mt)) { uiAlert("Bitte nur einen öffentlichen Schlüssel eintragen, der mit pk. beginnt."); t.value = prefs.mapboxToken || ""; return; }
+      prefs.mapboxToken = mt; save(K_PREFS, prefs); hintToast(mt ? "Mapbox-Schlüssel gespeichert" : "Mapbox-Schlüssel entfernt");
     } else if (t.id === "defProj" || t.id === "defQty") {
       var pr = $("defProj") ? $("defProj").value : "", q = Math.max(1, parseInt($("defQty") ? $("defQty").value : "1", 10) || 1);
       if ($("defQty")) $("defQty").value = q;
@@ -8087,7 +8143,11 @@ function appStart() {
       '<div class="card pref-card set-card firma-form">' + firmaField("firmaName", "Firmenname", f.name, "z. B. Musterfirma Metallbau") +
         firmaField("firmaAddr", "Anschrift", f.addr, "Straße, PLZ Ort") + firmaField("firmaTel", "Telefon", f.tel, "") +
         firmaField("firmaMail", "E-Mail", f.mail, "") + firmaField("firmaUst", "USt-IdNr. / Steuernummer", f.ust, "") + "</div>" +
-      '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(f) + "</div>";
+      '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(f) + "</div>" +
+      '<div class="sec"><h2>Karten (Mapbox)</h2></div>' +
+      '<div class="card pref-card set-card firma-form"><label class="kw-l" for="mapboxTok">Öffentlicher Mapbox-Schlüssel (pk.…)</label>' +
+        '<input id="mapboxTok" class="text-input full" autocomplete="off" spellcheck="false" placeholder="pk.eyJ…" value="' + esc(prefs.mapboxToken || "") + '">' +
+        '<p class="kw-meta">Nur öffentliche Schlüssel, die mit pk. beginnen. Niemals einen geheimen sk.-Schlüssel eintragen.</p></div>';
   }
   // ---------- Hilfe ----------
   // Pflege: Bei jeder neuen oder geänderten Funktion den Eintrag hier anpassen (gehört zum selben Commit).
@@ -8183,8 +8243,9 @@ function appStart() {
     { id: "kwchips", area: "Projekte und Keywords", title: "Parameter ein- und ausblenden", kw: "keyword parameter felder karten chips ausblenden",
       body: ["Der Karten-Knopf oben rechts öffnet die Chips der Parameter. Blau heißt sichtbar, grau ausgeblendet. Erneut tippen schließt die Chips."],
       see: ["keywords"], open: "params" },
-    { id: "customers", area: "Kunden und Material", title: "Kunden", kw: "kunde kontakt anlegen karte foto",
-      body: ["Lege Kunden mit Name und Kontaktdaten an. Eine Karte öffnet die Daten. Löschen geht per Wischen wie bei Projekten."],
+    { id: "customers", area: "Kunden und Material", title: "Kunden", kw: "kunde kontakt anlegen karte foto mapbox adresse standort route navigation apple karten übersichtskarte",
+      body: ["Lege Kunden mit Name und Kontaktdaten an. Eine Karte öffnet die Daten. Löschen geht per Wischen wie bei Projekten.",
+        "Bei der Anschrift erscheinen beim Tippen Vorschläge von Mapbox. Wählst du einen, wird der Standort gespeichert: Der Kunde zeigt dann eine kleine Karte, die Kundenliste eine Übersichtskarte mit Nummern, und „Route“ öffnet Apple Karten mit den genauen Koordinaten. Das klappt nur in der veröffentlichten App mit Internet."],
       see: ["swipe"], open: "customers" },
     { id: "consumables", area: "Kunden und Material", title: "Verbrauchsgegenstände", kw: "verbrauch material lack brünierung bohrer kohle schleifmittel kosten",
       body: ["Hier stehen Lack, Brünierung, Bohrer, Kohle oder Schleifmittel mit dem Verbrauch je Einheit, z. B. 2,5 kg je Stunde. „Gegenstand hinzufügen“ legt einen an. Gegenstände ordnest du Projekten zu, indem du die Chips antippst."],
@@ -8736,16 +8797,88 @@ function appStart() {
     var list = sortItems(st.customers.map(function (c) {
       return { name: c.name || "", time: st.entries.filter(function (e) { return e.project === c.projectName; }).reduce(function (a, e) { return a + (e.duration || 0); }, 0), created: c.created || 0, obj: c };
     }), "customers").map(function (v) { return v.obj; });
+    var geoIdx = function (c) { var i = list.filter(hasGeo).slice(0, 40).indexOf(c); return i < 0 ? 0 : i + 1; };
     var rows = list.length ? list.map(function (c) {
       var ini = (c.name || "?").split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
       var av = c.cover ? '<img class="cust-av" src="' + c.cover + '" alt="">' : '<span class="cust-av cust-av-ph">' + esc(ini) + "</span>";
-      return swipeWrap('<button class="card proj" data-act="cust-open" data-id="' + esc(c.id) + '">' + av + '<div class="proj-main"><div class="proj-name">' + esc(c.name) +
+      var no = geoIdx(c);
+      return swipeWrap('<button class="card proj" data-act="cust-open" data-id="' + esc(c.id) + '">' + av + '<div class="proj-main"><div class="proj-name">' + (no ? '<span class="mb-no">' + no + "</span>" : "") + esc(c.name) +
         '</div><div class="proj-sub">' + esc(c.projectName) + (c.phone ? " · " + esc(c.phone) : "") + '</div></div><span class="chev">' + ICO_R + "</span></button>", "cust-del-ask", c.id);
     }).join("") : '<div class="empty">Noch keine Kunden angelegt.<button class="empty-add" data-act="cust-new">+ Neuer Kunde</button></div>';
-    return "<h1>Kunden</h1><p class=\"sub\">Kontakt und Standort. Jeder Kunde kann mit Projekten verknüpft werden.</p>" +
+    var geoList = list.filter(hasGeo).slice(0, 40);
+    var oSrc = mbStatic(geoList, 640, 320);
+    var over = geoList.length ? '<div class="mb-over card' + (oSrc ? "" : " mb-off") + '">' + (oSrc ? '<img class="mb-img" alt="Übersichtskarte" loading="lazy" src="' + esc(oSrc) + '">' : "") +
+      '<span class="mb-fail">' + (oSrc ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span></div>" : "";
+    return "<h1>Kunden</h1><p class=\"sub\">Kontakt und Standort. Jeder Kunde kann mit Projekten verknüpft werden.</p>" + over +
       sortBarHtml("customers", '<button class="add-row" data-act="cust-new"><span style="font-size:20px;line-height:1">+</span> Kunde anlegen</button>') +
       '<div class="list">' + rows + "</div>";
   }
+  function cfGeoHtml(g) {
+    if (!g) return '<p class="kw-meta">Anschrift tippen und einen Vorschlag wählen, dann wird der Standort für Karte und Route gespeichert.</p>';
+    return '<p class="kw-meta mb-ok">Standort gespeichert</p>' + mbMapHtml(g, "in-form");
+  }
+  // Adresssuche: Vorschläge beim Tippen in der Anschrift
+  var mbT = null, mbSeq = 0;
+  function mbSugClose() { var b = $("cfSug"); if (b) { b.hidden = true; b.innerHTML = ""; } }
+  function mbSearch(q) {
+    var box = $("cfSug"); if (!box) return;
+    var seq = ++mbSeq;
+    if (!mbTok()) { box.innerHTML = '<p class="kw-meta mb-err">' + MB_NOKEY + "</p>"; box.hidden = false; return; }
+    var url = "https://api.mapbox.com/search/geocode/v6/forward?q=" + encodeURIComponent(q) +
+      "&language=de&country=de,at,ch&limit=5&autocomplete=true&access_token=" + encodeURIComponent(mbTok());
+    var fail = function (msg) { if (seq !== mbSeq || !$("cfSug")) return; box.innerHTML = '<p class="kw-meta mb-err">' + msg + "</p>"; box.hidden = false; };
+    var pr;
+    try { pr = fetch(url); } catch (e) { fail("Adresssuche geht nur in der veröffentlichten App mit Internet."); return; }
+    pr.then(function (r) {
+      if (r.status === 401 || r.status === 403) throw new Error("tok");
+      if (!r.ok) throw new Error("net");
+      return r.json();
+    }).then(function (d) {
+      if (seq !== mbSeq || !$("cfSug")) return;
+      var fs = (d && d.features) || [];
+      mbSearch.last = fs.map(function (f) {
+        var pp = f.properties || {}, co = (f.geometry && f.geometry.coordinates) || [];
+        return { addr: pp.full_address || [pp.name, pp.place_formatted].filter(Boolean).join(", "), lng: +co[0], lat: +co[1] };
+      }).filter(function (x) { return x.addr && isFinite(x.lat) && isFinite(x.lng); });
+      if (!mbSearch.last.length) { box.innerHTML = '<p class="kw-meta">Keine Adresse gefunden.</p>'; box.hidden = false; return; }
+      box.innerHTML = mbSearch.last.map(function (x, i) {
+        return '<button type="button" class="mb-opt" data-i="' + i + '"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>' + esc(x.addr) + "</span></button>";
+      }).join("");
+      box.hidden = false;
+    }).catch(function (e) {
+      fail(e && e.message === "tok" ? "Mapbox-Schlüssel ungültig oder für diese Adresse nicht freigegeben." : "Adresssuche geht nur in der veröffentlichten App mit Internet.");
+    });
+  }
+  document.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (!t || t.id !== "cf_addr") return;
+    var v = t.value.trim();
+    if (st.custGeo && st.custGeo.addr !== v) st.custGeo = null;
+    var gb = $("cfGeo");
+    if (gb && !st.custGeo) {
+      var oc = st.customers.filter(function (x) { return x.id === st.custEdit; })[0];
+      gb.innerHTML = cfGeoHtml(oc && hasGeo(oc) && oc.address === v ? oc : null);
+    }
+    clearTimeout(mbT);
+    if (v.length < 3) { mbSeq++; mbSugClose(); return; }
+    mbT = setTimeout(function () { mbSearch(v); }, 300);
+  });
+  document.addEventListener("click", function (ev) {
+    var o = ev.target && ev.target.closest && ev.target.closest(".mb-opt");
+    if (!o) { if (!(ev.target && ev.target.closest && ev.target.closest("#cfSug, #cf_addr"))) mbSugClose(); return; }
+    ev.preventDefault();
+    var x = (mbSearch.last || [])[+o.getAttribute("data-i")];
+    if (!x) return;
+    st.custGeo = { addr: x.addr, lat: x.lat, lng: x.lng };
+    var inp = $("cf_addr"); if (inp) inp.value = x.addr;
+    mbSeq++; mbSugClose();
+    var gb = $("cfGeo"); if (gb) gb.innerHTML = cfGeoHtml(st.custGeo);
+  }, true);
+  // Kartenbild nicht ladbar (Claude-Ansicht, offline): Hinweis zeigen
+  document.addEventListener("error", function (ev) {
+    var im = ev.target;
+    if (im && im.classList && im.classList.contains("mb-img")) { var w = im.parentNode; if (w) w.classList.add("mb-off"); }
+  }, true);
   function custField(id, label, val, type) {
     return '<label class="kw-l">' + label + '</label><input id="' + id + '" type="' + (type || "text") + '" class="text-input full" value="' + esc(val || "") + '" autocomplete="off">';
   }
@@ -8781,7 +8914,7 @@ function appStart() {
       '<h1>' + esc(c.name || "") + "</h1>" + custQuick(c) +
       '<div class="card pref-card cust-read">' +
         row("Name", c.name) + row("Anschrift", c.address) + row("Telefon", c.phone) + row("E-Mail", c.email) + row("Website", c.website) + row("Info", c.info) +
-      "</div>" + custProjectsHtml(c) + custCalcsHtml(c) + mapsBtn;
+      "</div>" + mbMapHtml(c) + custProjectsHtml(c) + custCalcsHtml(c) + mapsBtn;
   }
   function custFormHtml() {
     var isNew = st.custEdit === "new";
@@ -8799,7 +8932,8 @@ function appStart() {
       (isNew ? "<h1>Neuer Kunde</h1>" : "") +
       '<div class="card pref-card cust-form">' +
         custField("cf_name", "Name", c.name) + custProjectsHtml(c) + custCalcsHtml(c) +
-        custField("cf_addr", "Anschrift", c.address) + custField("cf_phone", "Telefon", c.phone, "tel") +
+        custField("cf_addr", "Anschrift", c.address) + '<div id="cfSug" class="mb-sug" hidden></div>' +
+        '<div id="cfGeo" class="mb-geo">' + cfGeoHtml(hasGeo(c) ? c : null) + "</div>" + custField("cf_phone", "Telefon", c.phone, "tel") +
         custField("cf_email", "E-Mail", c.email, "email") + custField("cf_web", "Website", c.website, "url") +
         custField("cf_maps", "Google-Maps-Link (aus Maps hier einfügen)", c.maps, "url") +
         '<label class="kw-l">Info</label><textarea id="cf_info" class="text-input full" rows="3">' + esc(c.info || "") + "</textarea>" +

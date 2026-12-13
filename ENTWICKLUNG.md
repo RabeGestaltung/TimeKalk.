@@ -54,10 +54,8 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
 - Bedienoberfläche auf Deutsch.
 
 ## Offene Punkte (Stand 11.12.2026)
-- **Karte im Kundenkontakt:** Der Inhaber möchte eine Karte beim Kunden. Google Maps geht im Claude-Viewer nicht.
-  - Mapbox ist geplant, funktioniert aber nur in der gehosteten Web-Version. Im Viewer blockiert die Sicherheitsrichtlinie fremde Kacheln.
-  - Dafür ist nur ein öffentlicher `pk.`-Token nötig, beschränkt auf die Web-Adresse der App. Niemals einen `sk.`-Token annehmen.
-  - Im Viewer soll stattdessen der Knopf „In Karten öffnen“ ein echter `<a href>`-Link werden. Solche Links öffnet der Viewer, `window.open` dagegen nicht. Das ist noch nicht umgesetzt.
+- **Karte im Kundenkontakt:** Mit Runde 28 über Mapbox umgesetzt. Offen ist nur, dass es live erst nach dem Livegang (main) läuft.
+  - Im Mapbox-Konto muss der Token auf die Web-Adressen der App beschränkt sein (ticalc.netlify.app, rabegestaltung.github.io). Niemals einen `sk.`-Token annehmen.
 - **Hosting:** Netlify ist mit dem Repository verbunden und veröffentlicht nur `main`. GitHub Pages veröffentlicht `main` zusätzlich, vermutlich unter https://rabegestaltung.github.io/TimeKalk./ (nicht geprüft).
   - Am 11.12.2026 hatte das Netlify-Konto keine Credits mehr. Deshalb wird nur noch auf Wunsch live gestellt (Zweig `entwicklung`).
   - Das alte Vercel-Projekt (Stoppuhr-Prototyp aus dem gelöschten `TimeKalk.Tool`) sollte im Vercel-Dashboard gelöscht werden.
@@ -242,3 +240,14 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Material-Zeile:** Plus als 50-px-Kachel (weiß, Rahmen, Schatten wie die Felder), 8 px Abstand, gleiche Höhe wie Material und Menge.
   - Platzhalter im Titelfeld: „Tätigkeitsbeschreibung“.
   - Geprüft: 0 Befunde bei 375/390/430 px (auch Dialog und Nachtrag) und am Desktop, Tests angepasst und grün.
+- 2026-12-13: Runde 28 (Mapbox: Adresssuche, Karten, Route mit Apple Karten).
+  - **Schlüssel:** Der Schlüssel steht **nicht im Code**. GitHubs Push-Schutz hält den `pk.`-Token fälschlich für einen geheimen Schlüssel und blockiert den Push. Er wird in Einstellungen › Allgemein › „Karten (Mapbox)“ eingetragen (`prefs.mapboxToken`, je Gerät, wird nicht synchronisiert). Es werden nur Werte angenommen, die mit `pk.` beginnen.
+    - Ohne Schlüssel erscheint der Hinweis „Mapbox-Schlüssel fehlt“.
+    - Soll er als Vorgabe in `MAPBOX_PK`, muss der Inhaber ihn zuerst auf GitHub freigeben.
+  - **Adresssuche:** Im Kundenformular schlägt die Anschrift beim Tippen ab 3 Zeichen Adressen vor. Das läuft über Geocoding v6, mit 300 ms Verzögerung, auf DE/AT/CH beschränkt. Wer einen Vorschlag wählt, speichert `lat`/`lng` am Kunden. Wird die Anschrift danach von Hand geändert, wird der Standort wieder verworfen. Beim Speichern bleibt jetzt auch das Kundenbild (`cover`) erhalten.
+  - **Karten:** Die Bilder kommen als statische Bilder (Static Images API, ohne Kartenbibliothek):
+    - kleine Karte mit Pin in der Kundenansicht, im Formular und in der Kundenkarte auf der Projektseite
+    - Übersichtskarte mit nummerierten Pins über der Kundenliste; dieselbe Nummer steht vor dem Namen
+  - **Route:** Öffnet immer Apple Karten (`maps.apple.com/?daddr=lat,lng&dirflg=d`), und zwar als echter Link. Gibt es keinen Standort, wird stattdessen die Anschrift verwendet.
+  - **Ohne Internet / im Claude-Viewer:** Die Sicherheitsrichtlinie blockiert Mapbox. Statt der Karte erscheint dann ein Hinweis, bei der Suche eine Meldung. Ein falscher Token führt zur eigenen Meldung.
+  - Geprüft mit nachgebildeter Mapbox-Antwort: 0 Befunde bei 375/390/430 px und am Desktop. Alte Tests sind grün.
