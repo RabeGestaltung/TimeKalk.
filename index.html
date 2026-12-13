@@ -449,6 +449,11 @@
   .kw-suggest[hidden] { display: none; }
   .kw-sug { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; padding: 12px 14px; border: none; border-bottom: 1px solid var(--line); background: none; font-size: 16px; color: #000; cursor: pointer; }
   .kw-sug:last-child { border-bottom: none; }
+  .kw-code { display: block; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.35; color: #000; text-transform: none; }
+  .kw-code b { display: block; font-size: 12px; letter-spacing: .04em; color: var(--blue, #2A78D6); margin-bottom: 2px; }
+  .kw-code span { color: #333; }
+  .kp-box.fm-hit { animation: fmHit 1.4s ease-out; }
+  @keyframes fmHit { 0% { box-shadow: 0 0 0 2px #2A78D6; } 100% { box-shadow: 0 0 0 2px rgba(42,120,214,0); } }
   .kw-sug span { color: var(--muted); font-size: 13px; margin-left: 10px; }
   .draft-host .m-body > .field[data-f="dims"] { width: calc(50% - 6px); min-width: 0; order: 0; margin: 0; }
   .draft-host .m-body > .field[data-f="dims"] input { width: 100%; box-sizing: border-box; }
@@ -3000,8 +3005,138 @@ function appStart() {
   var K_KW = "zeit_keywords";
   var K_LASTP = "zeit_lastparams";
   var K_CONS = "zeit_consumables";
-  var CONS_CATS = ["Lack", "Brünierung", "Bohrer", "Kohle", "Werkzeug", "Schleifmittel", "Schweißzusatz", "Gas", "Sonstiges"];
-  var CONS_UNITS = ["Stk", "l", "kg", "m", "Dose", "Rolle", "Paket"];
+  var CONS_CATS = ["Lack", "Brünierung", "Bohrer", "Kohle", "Werkzeug", "Schleifmittel", "Schweißzusatz", "Gas", "Lot und Flussmittel", "Befestigung", "Klebstoff", "Sonstiges"];
+  var CONS_UNITS = ["Stk", "l", "kg", "m", "Dose", "Rolle", "Paket", "Flasche", "Kartusche"];
+  // Vorlagen für Verbrauchsgegenstände: [Bezeichnung, Kategorie, Einheit, Notiz]
+  var CONS_TPL = [
+    ["MAG-Draht G3Si1 Ø 0,8 mm", "Schweißzusatz", "kg", "EN ISO 14341, Spule 5 oder 15 kg, für S235/S355"],
+    ["MAG-Draht G3Si1 Ø 1,0 mm", "Schweißzusatz", "kg", "EN ISO 14341, Spule 15 kg"],
+    ["MAG-Draht G3Si1 Ø 1,2 mm", "Schweißzusatz", "kg", "EN ISO 14341, Spule 15 kg"],
+    ["MAG-Draht G4Si1 Ø 1,0 mm", "Schweißzusatz", "kg", "mehr Mangan und Silizium, für leicht rostige Bleche"],
+    ["Fülldraht rutil Ø 1,2 mm", "Schweißzusatz", "kg", "Zwangslagen, hohe Abschmelzleistung"],
+    ["Edelstahldraht 308LSi (G 19 9 L Si) Ø 1,0 mm", "Schweißzusatz", "kg", "für 1.4301, Gas M12"],
+    ["Edelstahldraht 316LSi (G 19 12 3 L Si) Ø 1,0 mm", "Schweißzusatz", "kg", "für 1.4404/1.4571, Gas M12"],
+    ["Aluminiumdraht AlMg5 (5356) Ø 1,2 mm", "Schweißzusatz", "kg", "Gas I1, für AlMg-Legierungen"],
+    ["Aluminiumdraht AlSi5 (4043) Ø 1,2 mm", "Schweißzusatz", "kg", "Gas I1, für AlSi und AlMgSi"],
+    ["Lötdraht CuSi3 Ø 1,0 mm", "Schweißzusatz", "kg", "MIG-Löten von verzinktem Blech, Gas I1"],
+    ["WIG-Stab W2Si Ø 2,4 mm", "Schweißzusatz", "kg", "unlegierter Stahl, EN ISO 636"],
+    ["WIG-Stab 308LSi Ø 1,6 mm", "Schweißzusatz", "kg", "Edelstahl 1.4301"],
+    ["WIG-Stab 316LSi Ø 2,4 mm", "Schweißzusatz", "kg", "Edelstahl 1.4404/1.4571"],
+    ["WIG-Stab AlMg5 (5356) Ø 2,4 mm", "Schweißzusatz", "kg", "Wechselstrom, Gas I1"],
+    ["WIG-Stab AlSi5 (4043) Ø 2,4 mm", "Schweißzusatz", "kg", "Wechselstrom, Gas I1"],
+    ["Wolframelektrode WL15 gold Ø 2,4 mm", "Schweißzusatz", "Stk", "Gleich- und Wechselstrom, Allrounder"],
+    ["Wolframelektrode WC20 grau Ø 1,6 mm", "Schweißzusatz", "Stk", "gute Zündung bei kleinem Strom"],
+    ["Stabelektrode rutil E 38 0 RC 11 (≈ E6013) Ø 2,5 mm", "Schweißzusatz", "Paket", "universell, alle Positionen, ca. 80 A"],
+    ["Stabelektrode rutil E 38 0 RC 11 (≈ E6013) Ø 3,2 mm", "Schweißzusatz", "Paket", "ca. 110–130 A"],
+    ["Stabelektrode basisch E 42 4 B 42 H5 (≈ E7018) Ø 3,2 mm", "Schweißzusatz", "Paket", "zäh, rissunempfindlich, vor Gebrauch trocknen (rückgetrocknet lagern)"],
+    ["Edelstahlelektrode E 19 9 L R (308L-16) Ø 2,5 mm", "Schweißzusatz", "Paket", "für 1.4301"],
+    ["Gusselektrode Nickel (ENi-CI) Ø 3,2 mm", "Schweißzusatz", "Paket", "Grauguss kalt schweißen"],
+    ["Gasschweißstab O I Ø 2,0 mm", "Schweißzusatz", "kg", "Gasschmelzschweißen unlegierter Stahl"],
+    ["Fugenhobel-Kohleelektrode Ø 6,4 mm", "Schweißzusatz", "Paket", "verkupfert, Lichtbogen-Druckluft"],
+    ["Argon 4.6 (I1)", "Gas", "Flasche", "WIG, MIG, Plasma, Formieren"],
+    ["Mischgas M21 (Ar + 18 % CO₂)", "Gas", "Flasche", "MAG an Baustahl"],
+    ["Mischgas M20 (Ar + 8 % CO₂)", "Gas", "Flasche", "MAG, weniger Spritzer, Dünnblech"],
+    ["Mischgas M12 (Ar + 2,5 % CO₂)", "Gas", "Flasche", "MAG an Edelstahl"],
+    ["Argon/Helium I3 (70/30)", "Gas", "Flasche", "Aluminium und Kupfer, dickere Wände"],
+    ["Kohlendioxid C1", "Gas", "Flasche", "nur unlegierter Stahl, tiefer Einbrand"],
+    ["Formiergas 90/10 (N₂ + H₂, F2)", "Gas", "Flasche", "Wurzelschutz Edelstahl (nicht für Duplex/Titan)"],
+    ["Sauerstoff", "Gas", "Flasche", "Brennschneiden, Gasschweißen, Flammrichten"],
+    ["Acetylen", "Gas", "Flasche", "Entnahme höchstens 1,5 bar, liegend nicht entnehmen"],
+    ["Propan", "Gas", "Flasche", "Vorwärmen, Brennschneiden, Weichlöten"],
+    ["Weichlot S-Sn97Cu3 Ø 2 mm", "Lot und Flussmittel", "kg", "bleifrei, 230–250 °C, Kupferrohr"],
+    ["Weichlot S-Pb60Sn40 (Stangenlot)", "Lot und Flussmittel", "kg", "183–235 °C, Titanzink und Klempner"],
+    ["Weichlot S-Sn60Pb40 mit Flussmittelseele", "Lot und Flussmittel", "Rolle", "183–190 °C, Feinlötungen"],
+    ["Lötwasser (Flussmittel 3.1.1)", "Lot und Flussmittel", "l", "Zinkchlorid, Reste gründlich abwaschen"],
+    ["Lötpaste / Lötfett für Kupferrohr", "Lot und Flussmittel", "Dose", "Weichlöten Installation"],
+    ["Silberlot Ag 145 (45 % Ag) Ø 1,5 mm", "Lot und Flussmittel", "Paket", "ca. 670 °C, Stahl, Kupfer, Messing, Edelstahl"],
+    ["Silberlot Ag 155 (55 % Ag) Ø 1,5 mm", "Lot und Flussmittel", "Paket", "ca. 650 °C, auch Edelstahl"],
+    ["Phosphorkupferlot CuP7", "Lot und Flussmittel", "kg", "Kupfer an Kupfer ohne Flussmittel, nicht für Stahl"],
+    ["Messinglot CuZn40 Ø 2 mm", "Lot und Flussmittel", "kg", "ca. 900 °C, mit Flussmittel FH21"],
+    ["Hartlot-Flussmittel FH10", "Lot und Flussmittel", "Dose", "550–800 °C, für Silberlote"],
+    ["Hartlot-Flussmittel FH21", "Lot und Flussmittel", "Dose", "750–1100 °C, für Messinglote"],
+    ["Borax", "Lot und Flussmittel", "kg", "Feuerschweißen, Hartlöten"],
+    ["Quarzsand (Schweißsand)", "Lot und Flussmittel", "kg", "Feuerschweißen"],
+    ["Trennscheibe Stahl 125 × 1,0 mm", "Schleifmittel", "Paket", "Höchstdrehzahl 12 250 U/min (80 m/s)"],
+    ["Trennscheibe Inox 125 × 1,0 mm", "Schleifmittel", "Paket", "eisen- und schwefelfrei"],
+    ["Trennscheibe Stahl 230 × 1,9 mm", "Schleifmittel", "Paket", "Höchstdrehzahl 6 650 U/min"],
+    ["Schruppscheibe 125 × 6 mm", "Schleifmittel", "Paket", "Schweißnähte verputzen"],
+    ["Fächerscheibe K40 Zirkon 125 mm", "Schleifmittel", "Paket", "Grobschliff"],
+    ["Fächerscheibe K80 Zirkon 125 mm", "Schleifmittel", "Paket", "Feinschliff"],
+    ["Fiberscheibe K36 125 mm", "Schleifmittel", "Paket", "mit Stützteller"],
+    ["Schleifvlies-Scheibe mittel", "Schleifmittel", "Paket", "Edelstahl-Finish"],
+    ["Topfbürste gezopft M14", "Schleifmittel", "Stk", "Entrosten, Zunder"],
+    ["Edelstahl-Drahtbürste", "Schleifmittel", "Stk", "nur für Edelstahl verwenden (Fremdrost)"],
+    ["Polierfilz mit Polierpaste", "Schleifmittel", "Stk", "Hochglanz"],
+    ["Bandsägeblatt Bimetall M42", "Schleifmittel", "Stk", "Länge und Zahnteilung passend zur Säge"],
+    ["HSS-Bohrersatz 1–13 mm", "Bohrer", "Paket", "Spitzenwinkel 118°"],
+    ["HSS-Co-Bohrer (Edelstahl) Satz", "Bohrer", "Paket", "kleine Drehzahl, Bohröl"],
+    ["Stufenbohrer 4–20 mm", "Bohrer", "Stk", "Blech bis 4 mm"],
+    ["Kernbohrer HSS Ø 18 mm", "Bohrer", "Stk", "Magnetbohrmaschine"],
+    ["Maschinengewindebohrer M8", "Bohrer", "Stk", "Kernloch 6,8 mm"],
+    ["Steinbohrer SDS-plus Ø 10 mm", "Bohrer", "Stk", "Dübelmontage"],
+    ["Blindniete Alu/Stahl 4,0 × 10 mm", "Befestigung", "Paket", "Bohrloch 4,1 mm"],
+    ["Blindniete Edelstahl A2 4,8 × 12 mm", "Befestigung", "Paket", "Bohrloch 4,9 mm"],
+    ["Blindnietmutter M6 Stahl verzinkt", "Befestigung", "Paket", "Bohrloch 9 mm"],
+    ["Sechskantschraube M12 × 40 8.8 verzinkt", "Befestigung", "Paket", "mit Mutter und Scheibe"],
+    ["HV-Garnitur M16 10.9 feuerverzinkt", "Befestigung", "Stk", "EN 14399, Schraube, Mutter, 2 Scheiben"],
+    ["Bolzenanker M10 × 95", "Befestigung", "Stk", "Beton, Durchsteckmontage, Bohrung 10 mm"],
+    ["Injektionsmörtel (Verbundmörtel)", "Befestigung", "Kartusche", "mit Mischer, Bohrloch ausblasen und bürsten"],
+    ["Ankerstange M12 × 160 verzinkt", "Befestigung", "Stk", "für Injektionsmörtel"],
+    ["Rahmendübel 10 × 100 mm", "Befestigung", "Paket", "Durchsteckmontage"],
+    ["Nylondübel 8 mm", "Befestigung", "Paket", "mit Holzschraube 5–6 mm"],
+    ["Betonschraube 7,5 × 80 mm", "Befestigung", "Paket", "ohne Dübel in Beton"],
+    ["Setzbolzen mit Kartuschen", "Befestigung", "Paket", "Kartuschenfarbe nach Untergrund"],
+    ["Schweißbolzen M8 mit Keramikringen", "Befestigung", "Paket", "Hubzündung"],
+    ["Schnellzement / Montagemörtel", "Befestigung", "kg", "schützt Stahl vor Korrosion (anders als Gips)"],
+    ["2K-Epoxid-Klebstoff", "Klebstoff", "Kartusche", "Spalt klein halten, Flächen entfetten"],
+    ["MMA-Konstruktionsklebstoff", "Klebstoff", "Kartusche", "Metall, wenig Vorbehandlung"],
+    ["MS-Polymer Kleb- und Dichtstoff", "Klebstoff", "Kartusche", "elastisch, überlackierbar"],
+    ["Silikon neutral", "Klebstoff", "Kartusche", "Abdichten, nicht überlackierbar"],
+    ["Cyanacrylat (Sekundenkleber)", "Klebstoff", "Stk", "kleine Teile, enger Spalt"],
+    ["Schraubensicherung mittelfest", "Klebstoff", "Stk", "anaerob, lösbar"],
+    ["Primer / Haftvermittler", "Klebstoff", "Dose", "vor dem Kleben"],
+    ["Zinkspray (Kaltverzinkung)", "Lack", "Dose", "Schweißnähte an verzinkten Teilen nachbessern"],
+    ["Zinkstaub-Grundierung", "Lack", "l", "Korrosionsschutz"],
+    ["Rostschutzgrundierung", "Lack", "l", ""],
+    ["Rostumwandler", "Lack", "l", "nur auf festem Rost"],
+    ["Edelstahl-Beizpaste", "Lack", "kg", "Anlauffarben entfernen, danach abspülen und passivieren"],
+    ["Verdünnung / Entfetter", "Lack", "l", "Aceton oder Nitroverdünnung"],
+    ["Schweißschutzspray (Antispritz)", "Werkzeug", "Dose", "Brenner und Werkstück"],
+    ["Stromdüse M6 Ø 1,0 mm", "Werkzeug", "Stk", "MAG-Brenner"],
+    ["Gasdüse MAG konisch", "Werkzeug", "Stk", ""],
+    ["Keramikdüse WIG Größe 6", "Werkzeug", "Stk", ""],
+    ["Speckstein / Schweißerkreide", "Werkzeug", "Stk", "Anreißen, Flammrichtfiguren"],
+    ["Schmiedekohle (Fettnuss)", "Kohle", "kg", ""],
+    ["Koks", "Kohle", "kg", ""]
+  ];
+  var consTplUi = { q: "" };
+  function consTplRender() {
+    var q = nrm(consTplUi.q.trim()), have = {};
+    consList().forEach(function (x) { have[nrm(x.name)] = 1; });
+    var html = "";
+    CONS_CATS.forEach(function (c) {
+      var items = CONS_TPL.map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return o.x[1] === c && (!q || nrm(o.x[0] + " " + o.x[1] + " " + o.x[3]).indexOf(q) >= 0); });
+      if (!items.length) return;
+      html += '<div class="sec"><h2>' + esc(c) + "</h2><span>" + items.length + "</span></div>" + '<div class="tform kw-list">' + items.map(function (o) {
+        return '<div class="tr kw-tile"><button class="kw-tap" data-act="cons-tpl-pick" data-val="' + o.i + '"><b>' + esc(o.x[0]) + "</b><small>" + esc((have[nrm(o.x[0])] ? "Schon angelegt · " : "") + o.x[2] + (o.x[3] ? " · " + o.x[3] : "")) + "</small></button></div>";
+      }).join("") + "</div>";
+    });
+    var box = $("consTplList");
+    if (box) box.innerHTML = html || '<div class="tform">' + tsTile("Vorlagen", "Nichts gefunden", "c6") + "</div>";
+  }
+  function consTplMenu() {
+    $("sheet").classList.add("kw-wide");
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Vorlage wählen</div>' +
+      '<div class="tform">' + tfIn("consTplSearch", "Suchen, z. B. G3Si1, Argon, Trennscheibe", consTplUi.q, "search") + "</div>" +
+      '<div id="consTplList"></div>' +
+      '<div class="tform">' + tbBtn("cons-tpl-back", null, "Zurück", false, "") + "</div>";
+    $("sheetOverlay").classList.add("open");
+    $("sheet").classList.add("open");
+    var si = $("consTplSearch");
+    if (si) si.addEventListener("input", function () { consTplUi.q = si.value; consTplRender(); });
+    consTplRender();
+  }
+
   function consList() { return load(K_CONS, []) || []; }
   var consSup = "", consPending = null;
   function parseNum(v) { var n = parseFloat(String(v || "").replace(",", ".")); return isNaN(n) ? "" : n; }
@@ -4468,11 +4603,14 @@ function appStart() {
   }
   function consForm(item) {
     var d = item || { id: "", name: "", category: "Sonstiges", unit: "Stk", note: "" };
+    var isEdit = !!(item && item.id);
+    $("sheet").classList.remove("kw-wide");
     $("sheet").classList.add("cons-sheet");
     var num = function (v) { return v === undefined || v === "" || v === null ? "" : String(v).replace(".", ","); };
     var sgeo = supGeo(d.supplier);
-    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">' + (item ? "Gegenstand bearbeiten" : "Neuer Gegenstand") + "</div>" +
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">' + (isEdit ? "Gegenstand bearbeiten" : "Neuer Gegenstand") + "</div>" +
       '<div class="tform">' +
+        (isEdit ? "" : tbBtn("cons-tpl", null, "Aus Vorlage wählen ›", false, "tb-l", "Vorlage")) +
         tfIn("consName", "Bezeichnung", d.name) +
         tfSel("consCat", "Kategorie", CONS_CATS, d.category, "c3") + tfSel("consUnit", "Einheit", CONS_UNITS, d.unit, "c3") +
         tfLab("consStock", "Bestand", num(d.stock), "c3") + tfLab("consMin", "Mindest", num(d.minStock), "c3") +
@@ -4488,7 +4626,7 @@ function appStart() {
           return esc(fmtWhen(h.until).split(",")[0]) + " bis: " + esc(String(h.net).replace(".", ",")) + " € netto";
         }).join(" · ") + "</p>" : "") +
       "</div>" +
-      '<div class="sheet-row cn-actions">' + (item ? '<button class="sheet-btn tf-del" data-act="cons-del" data-id="' + esc(d.id) + '" aria-label="Löschen">' + DEL_ICO + "</button>" : "") +
+      '<div class="sheet-row cn-actions">' + (isEdit ? '<button class="sheet-btn tf-del" data-act="cons-del" data-id="' + esc(d.id) + '" aria-label="Löschen">' + DEL_ICO + "</button>" : "") +
       '<button class="sheet-btn half cancel-red" data-act="sheet-close">Abbrechen</button>' +
       '<button class="sheet-btn half ok" data-act="cons-save" data-id="' + esc(d.id) + '">Speichern</button></div>';
     $("sheetOverlay").classList.add("open");
@@ -6490,6 +6628,12 @@ function appStart() {
     },
     "kw-pick-proc": function () { captureWord(); procMenu(); },
     "cons-new": function () { consForm(null); },
+    "cons-tpl": function () { consTplUi.q = ""; consTplMenu(); },
+    "cons-tpl-back": function () { consForm(null); },
+    "cons-tpl-pick": function (t) {
+      var x = CONS_TPL[parseInt(t.getAttribute("data-val"), 10)];
+      if (x) consForm({ id: "", name: x[0], category: x[1], unit: x[2], note: x[3] || "" });
+    },
     "sup-new": function () { supForm(""); },
     "sup-edit": function (t, id) { supForm(id); },
     "sup-save": function (t, id) {
@@ -6646,6 +6790,7 @@ function appStart() {
     "proc-grp": function (t) { procUi.g = t.getAttribute("data-val") || ""; procMenu(); },
     "proc-sort": function (t) { procUi.sort = t.getAttribute("data-val") || "kat"; procMenu(); },
     "lib-grp": function (t) { libUi.g = t.getAttribute("data-val") || ""; libMenu(); },
+    "lib-all": function (t) { libUi.all = t.getAttribute("data-val") === "1"; libMenu(); },
     "lib-sort": function (t) { libUi.sort = t.getAttribute("data-val") || "kat"; libMenu(); },
     "kw-proc": function (t) {
       captureWord();
@@ -6668,7 +6813,7 @@ function appStart() {
       st.kwDraft.params = [];
       kwEditor();
     },
-    "kw-par-add": function () { captureWord(); libMenu(); },
+    "kw-par-add": function () { captureWord(); libUi.all = false; libUi.q = ""; libMenu(); },
     "kw-lib": function (t) {
       captureWord();
       var p = st.tmpParams[parseInt(t.getAttribute("data-val"), 10)];
@@ -7186,7 +7331,40 @@ function appStart() {
   }
   // Wortähnlichkeit: Begriffe, die man sagen könnte → passende Keywords (Wort) oder freie Tätigkeiten ("")
   var SYN = [
-    { t: "schneiden trennen ablaengen zuschneiden zuschnitt kappen abschneiden schnitt saegen absaegen kuerzen teilen", s: [["Sägen an Bandsäge", "saegen"], ["Sägen an Kreissäge", "saegen"], ["Flexschnitt", "flex"], ["Plasmaschneiden", "plasma"], ["Brennschneiden", "brennen"], ["Laserschneiden", "laser"], ["Abschroten", "abschroten"], ["Scheren", ""]] },
+    { t: "elektrode ehand stabelektrode stabschweissen lichtbogenhand elektroden", s: [["E-Hand-Schweißen", "elektrode"], ["E-Hand mit basischer Elektrode", "elektrode"], ["E-Hand mit Rutilelektrode", "elektrode"], ["Fugenhobeln", "fugenhobeln"]] },
+    { t: "schutzgas mischgas argon co2 kohlendioxid drahtschweissen draht schutzgasschweissen", s: [["MAG-Schweißen", "mag"], ["MIG-Schweißen", "mig"], ["WIG-Schweißen", "wig"], ["Plasmaschweißen", "plasmaschweissen"]] },
+    { t: "schweissen verschweissen zuschweissen anschweissen schweissnaht naht kehlnaht", s: [["MAG-Schweißen", "mag"], ["WIG-Schweißen", "wig"], ["E-Hand-Schweißen", "elektrode"], ["Heften", "heften"], ["Kehlnaht schweißen", "mag"], ["Gasschmelzschweißen", "gasschweissen"]] },
+    { t: "alu aluminium aluschweissen", s: [["MIG-Schweißen Aluminium", "mig"], ["WIG-Schweißen mit Wechselstrom", "wig"], ["Flammrichten Aluminium", "flammrichten"]] },
+    { t: "edelstahl nirosta inox rostfrei v2a v4a", s: [["WIG-Schweißen Edelstahl", "wig"], ["MAG-Schweißen Edelstahl", "mag"], ["Beizen und Passivieren", "passivieren"], ["Schleifen mit Schleifvlies", "schleifen"]] },
+    { t: "formieren formiergas wurzelschutz wurzel gegenlage", s: [["WIG-Schweißen mit Formiergas", "wig"], ["Fugenhobeln", "fugenhobeln"]] },
+    { t: "punkten punktschweissen widerstandsschweissen schweisspunkt", s: [["Punktschweißen", "punkt"], ["Stumpfschweißen (Widerstand)", "stumpfschweissen"]] },
+    { t: "bolzen gewindebolzen schweissbolzen kopfbolzen hubzuendung spitzenzuendung", s: [["Bolzenschweißen", "bolzenschweissen"], ["Bolzenschweißen mit Hubzündung", "bolzenschweissen"], ["Bolzenschweißen mit Spitzenzündung", "bolzenschweissen"]] },
+    { t: "autogen gasschweissen acetylen azetylen brenner flamme", s: [["Gasschmelzschweißen", "gasschweissen"], ["Brennschneiden", "brennen"], ["Flammrichten", "flammrichten"], ["Hartlöten", "hartloeten"]] },
+    { t: "fugenhobeln ausfugen arcair ausarbeiten ausnuten", s: [["Fugenhobeln", "fugenhobeln"], ["Schleifen", "schleifen"]] },
+    { t: "flammrichten waermekeil waermepunkt waermeoval waermestrasse verzug verzogen", s: [["Flammrichten", "flammrichten"], ["Flammrichten mit Wärmekeil", "flammrichten"], ["Flammrichten mit Wärmepunkt", "flammrichten"], ["Richten", ""]] },
+    { t: "loeten weichloeten hartloeten silberlot lot zinn verzinnen lotdraht", s: [["Weichlöten", "weichloeten"], ["Hartlöten", "hartloeten"], ["Hartlöten mit Silberlot", "hartloeten"], ["Flammenlöten", "hartloeten"], ["Kolbenlöten", "weichloeten"]] },
+    { t: "kleben verkleben klebstoff epoxid kleber", s: [["Kleben", "kleben"], ["Kleben mit Epoxid 2K", "kleben"], ["Kleben mit MS-Polymer", "kleben"]] },
+    { t: "nieten blindniet blindnieten popniete popnieten nietmutter nietmuttern", s: [["Blindnieten", "blindnieten"], ["Blindnietmutter setzen", "blindnieten"], ["Nieten", ""], ["Warmnieten (historisch)", ""]] },
+    { t: "duebel duebeln anker schwerlastanker verankern injektion verbundmoertel bolzenanker betonschraube", s: [["Dübelmontage", "duebeln"], ["Dübelmontage mit Injektionsanker", "duebeln"], ["Dübelmontage mit Bolzenanker", "duebeln"], ["Einmörteln", "einmoerteln"]] },
+    { t: "einmoerteln einbetonieren einzementieren eingipsen steinschraube maueranker einlassen", s: [["Einmörteln", "einmoerteln"], ["Dübelmontage", "duebeln"]] },
+    { t: "setzgeraet bolzensetzen schiessen setzbolzen kartusche", s: [["Bolzensetzen", "bolzensetzen"]] },
+    { t: "scheren schere blechschere hebelschere nibbeln knabber knabbern", s: [["Scheren", "scheren"], ["Tafelscheren", ""], ["Nibbeln", "scheren"]] },
+    { t: "sicken sicke sickenmaschine", s: [["Sicken", "sicken"]] },
+    { t: "durchsetzen kroepfen gekroepft", s: [["Durchsetzen", "durchsetzen"], ["Abkanten", "abkanten"]] },
+    { t: "ausklinken ausklinkung ausklinkmaschine", s: [["Ausklinken", "ausklinken"]] },
+    { t: "verguetung vergueten verguetet", s: [["Vergüten", "vergueten"], ["Härten", "haerten"], ["Anlassen", "anlassen"]] },
+    { t: "einsatzhaerten aufkohlen einsetzen randschicht", s: [["Einsatzhärten", "einsatzhaerten"], ["Flammhärten", "flammhaerten"]] },
+    { t: "flammhaerten randschichthaerten brennhaerten", s: [["Flammhärten", "flammhaerten"]] },
+    { t: "plasmaschweissen mikroplasma", s: [["Plasmaschweißen", "plasmaschweissen"]] },
+    { t: "laserschweissen laserstrahlschweissen", s: [["Laserstrahlschweißen", "laserschweissen"]] },
+    { t: "unterpulver upschweissen", s: [["UP-Schweißen", "up"]] },
+    { t: "kunststoffschweissen pvc heissluft warmgas extrusion", s: [["Kunststoffschweißen", "kunststoffschweissen"]] },
+    { t: "beizen passivieren anlauffarben beizpaste", s: [["Beizen und Passivieren", "passivieren"], ["Beizen", ""]] },
+    { t: "heften tackern anheften heftnaht", s: [["Heften", "heften"]] },
+    { t: "polieren buersten buerste vlies hochglanz", s: [["Schleifen mit Polierfilz", "schleifen"], ["Schleifen mit Topfbürste", "schleifen"], ["Schleifen mit Schleifvlies", "schleifen"]] },
+    { t: "verputzen naht verschleifen beischleifen", s: [["Schleifen mit Fächerscheibe", "schleifen"], ["Schleifen mit Schruppscheibe", "schleifen"]] },
+    { t: "schrauben verschrauben schraube hv vorspannen anziehen", s: [["Schraubverbindung", "schrauben"], ["HV-Schrauben vorspannen", "schrauben"]] },
+    { t: "schneiden trennen ablaengen zuschneiden zuschnitt kappen abschneiden schnitt saegen absaegen kuerzen teilen", s: [["Sägen an Bandsäge", "saegen"], ["Sägen an Kreissäge", "saegen"], ["Flexschnitt", "flex"], ["Plasmaschneiden", "plasma"], ["Brennschneiden", "brennen"], ["Laserschneiden", "laser"], ["Abschroten", "abschroten"], ["Scheren", "scheren"], ["Ausklinken", "ausklinken"]] },
     { t: "lochen loch loecher lochung bohrung durchbohren durchbrechen durchschlagen ausklinken lochhammer lochdorn durchschlag", s: [["Bohren", "bohren"], ["Kernloch bohren", "kernloch"], ["Geschmiedete Lochung", "lochen"], ["Lochen mit Lochhammer", "lochen"], ["Lochen mit Lochdorn", "lochen"], ["Schlitzen", "schlitzen"], ["Stanzen", ""], ["Langloch fräsen", "fraesen"]] },
     { t: "stanzen stanze ausstanzen nibbeln", s: [["Stanzen", ""], ["Bohren", "bohren"], ["Geschmiedete Lochung", "lochen"]] },
     { t: "haerten abschrecken abloeschen haertung", s: [["Härten", "haerten"], ["Härten in Wasser", "haerten"], ["Härten in Öl", "haerten"], ["Anlassen", "anlassen"]] },
@@ -7252,6 +7430,89 @@ function appStart() {
     }
     var m = Infinity; for (j = Math.max(0, a.length - lim); j <= b.length; j++) m = Math.min(m, prev[j]);
     return m <= lim;
+  }
+  // ---------- Kürzel-Erklärung: Werkstoffe, Gase, Schrauben, Zusätze, Lote, Positionen ----------
+  var CODE_FIX = {
+    "1.0037": "S235JR (alte Nummer), unlegierter Baustahl", "1.0038": "S235JR, unlegierter Baustahl", "1.0114": "S235J0, unlegierter Baustahl", "1.0117": "S235J2, unlegierter Baustahl",
+    "1.0044": "S275JR, unlegierter Baustahl", "1.0045": "S355JR, unlegierter Baustahl", "1.0553": "S355J0, unlegierter Baustahl", "1.0570": "S355J2 (alt St 52-3), unlegierter Baustahl", "1.0577": "S355J2, unlegierter Baustahl",
+    "1.0503": "C45, unlegierter Vergütungsstahl", "1.0601": "C60, unlegierter Vergütungsstahl", "1.7225": "42CrMo4, Vergütungsstahl", "1.7131": "16MnCr5, Einsatzstahl",
+    "1.4301": "X5CrNi18-10, Edelstahl rostfrei „V2A“, austenitisch", "1.4307": "X2CrNi18-9, Edelstahl rostfrei, kohlenstoffarm (gut schweißbar)", "1.4401": "X5CrNiMo17-12-2, Edelstahl „V4A“ mit Molybdän",
+    "1.4404": "X2CrNiMo17-12-2, Edelstahl „V4A“, kohlenstoffarm", "1.4571": "X6CrNiMoTi17-12-2, Edelstahl „V4A“, titanstabilisiert", "1.4016": "X6Cr17, ferritischer Chromstahl", "1.4462": "X2CrNiMoN22-5-3, Duplex-Edelstahl",
+    "1.4539": "X1NiCrMoCu25-20-5, hochkorrosionsbeständig (Schwimmbad, Lochfraß)", "1.4003": "X2CrNi12, ferritischer Chromstahl",
+    "I1": "Schutzgas Argon (inert), für WIG, MIG und Plasma", "I2": "Schutzgas Helium (inert), heißer Lichtbogen", "I3": "Schutzgas Argon + Helium (inert), für Aluminium und Kupfer",
+    "M12": "Mischgas Argon + 0,5–5 % CO₂, schwach oxidierend, für Edelstahl", "M13": "Mischgas Argon + 0,5–3 % O₂", "M14": "Mischgas Argon + 0,5–5 % CO₂ + 0,5–3 % O₂",
+    "M20": "Mischgas Argon + 5–15 % CO₂, für Baustahl, wenig Spritzer", "M21": "Mischgas Argon + 15–25 % CO₂, Standard für MAG an Baustahl (z. B. 82/18)", "M22": "Mischgas Argon + 3–10 % O₂",
+    "M23": "Mischgas Argon + 0,5–5 % CO₂ + 3–10 % O₂", "M24": "Mischgas Argon + 5–15 % CO₂ + 0,5–3 % O₂", "M25": "Mischgas Argon + 5–15 % CO₂ + 3–10 % O₂", "M26": "Mischgas Argon + 15–25 % CO₂ + 0,5–3 % O₂",
+    "C1": "Schutzgas 100 % Kohlendioxid, nur für unlegierte und niedriglegierte Stähle, tiefer Einbrand, mehr Spritzer", "C2": "Kohlendioxid + bis 30 % Sauerstoff",
+    "R1": "Argon + 0,5–15 % Wasserstoff, reduzierend (WIG/Plasma an Edelstahl)", "R2": "Argon + 15–50 % Wasserstoff", "F1": "Formiergas Stickstoff (Wurzelschutz)", "F2": "Formiergas Stickstoff + Wasserstoff (z. B. 90/10, Wurzelschutz)",
+    "PA": "Schweißposition Wannenlage (flach)", "PB": "Schweißposition horizontal-vertikal (Kehlnaht)", "PC": "Schweißposition Querposition", "PD": "Schweißposition horizontal-überkopf",
+    "PE": "Schweißposition Überkopf", "PF": "Schweißposition steigend", "PG": "Schweißposition fallend", "PH": "Rohr steigend", "PJ": "Rohr fallend",
+    "SA1": "Strahlgrad Sa 1: leichtes Strahlen, lose Teile entfernt", "SA2": "Strahlgrad Sa 2: gründliches Strahlen, fast aller Zunder und Rost entfernt",
+    "SA21/2": "Strahlgrad Sa 2½: sehr gründliches Strahlen, nur leichte Schattierungen bleiben", "SA2½": "Strahlgrad Sa 2½: sehr gründliches Strahlen, nur leichte Schattierungen bleiben",
+    "SA3": "Strahlgrad Sa 3: metallisch blank", "ST2": "Reinheitsgrad St 2: gründlich von Hand oder maschinell entrostet", "ST3": "Reinheitsgrad St 3: sehr gründlich entrostet, metallischer Glanz",
+    "G3SI1": "MAG-Massivdraht nach EN ISO 14341 (ca. 1,5 % Mn, 0,9 % Si), Standard für S235/S355", "G4SI1": "MAG-Massivdraht mit mehr Mangan und Silizium (ca. 1,7 % Mn), für höhere Festigkeit und leicht rostige Bleche",
+    "W2SI": "WIG-Stab für unlegierten Stahl nach EN ISO 636", "W3SI1": "WIG-Stab für unlegierten Stahl, mehr Mangan",
+    "CUSI3": "Kupfer-Silizium-Draht, MIG-Löten von verzinktem Blech (Zinkschicht bleibt weitgehend erhalten)", "CUAL8": "Aluminiumbronze-Draht, MIG-Löten und Auftragen",
+    "ALMG5": "Aluminiumdraht 5356, für AlMg-Legierungen, gut anodisierbar", "ALMG3": "Aluminium-Knetlegierung 5754, seewasserbeständig", "ALSI5": "Aluminiumdraht 4043, dünnflüssig, für AlSi- und AlMgSi-Legierungen",
+    "ALMG4,5MN": "Aluminiumdraht 5183, für hochfeste AlMg-Legierungen",
+    "WL15": "Wolframelektrode lanthaniert 1,5 %, gold, Allrounder für Gleich- und Wechselstrom", "WL20": "Wolframelektrode lanthaniert 2 %, blau", "WC20": "Wolframelektrode ceriert 2 %, grau, gute Zündung bei kleinem Strom",
+    "WP": "Wolframelektrode rein, grün, für Wechselstrom (Aluminium)", "WZ8": "Wolframelektrode zirkoniert, weiß, für Wechselstrom", "WT20": "Wolframelektrode thoriert, rot, leicht radioaktiv, Schleifstaub absaugen",
+    "FH10": "Hartlot-Flussmittel nach EN 1045 für 550–800 °C (Silberlote)", "FH11": "Flussmittel für 550–850 °C, Aluminiumbronze und Al-haltige Kupferlegierungen", "FH20": "Hartlot-Flussmittel für 700–1000 °C",
+    "FH21": "Hartlot-Flussmittel für 750–1100 °C (Messinglote)", "FH30": "Flussmittel über 1000 °C (Kupfer- und Nickellote)", "FH40": "borfreies Flussmittel 600–1000 °C",
+    "L-AG12": "Hartlot 12 % Silber, 48 % Kupfer, Rest Zink, 800–830 °C, für Stahl, Kupfer, Messing", "L-CU": "Kupferlot 99,9 % Cu, 1083 °C, Ofenlöten von Stahl", "L-NI5": "Nickellot (Ni 71 %, Cr 19 %, Si 10 %), 1080–1135 °C, Hochtemperatur",
+    "AG145": "Silberhartlot 45 % Ag (Ag45CuZnSn), Arbeitstemperatur ca. 670 °C", "AG155": "Silberhartlot 55 % Ag, Arbeitstemperatur ca. 650 °C, auch für Edelstahl", "AG244": "Silberhartlot 44 % Ag, Arbeitstemperatur ca. 730 °C",
+    "CUP7": "Phosphorkupferlot, Kupfer an Kupfer ohne Flussmittel, nicht für Stahl", "CUZN40": "Messinglot (Neusilber-/Messinghartlot), ca. 900 °C, Gasschmelzlöten",
+    "S-SN97CU3": "Weichlot bleifrei, 230–250 °C, Kupferrohr (Trinkwasser)", "S-SN96AG4": "Weichlot bleifrei mit Silber, ca. 221 °C", "S-SN60PB40": "Weichlot 60 % Zinn, 183–190 °C, Feinlötungen",
+    "S-PB60SN40": "Weichlot 40 % Zinn, 183–235 °C, Klempner, Titanzink", "L-PBSN40": "Weichlot (alte Bezeichnung) 40 % Zinn, 183–235 °C, Klempnerarbeiten",
+    "SL": "Schraubverbindung Scher-Lochleibung, Löcher bis 2 mm größer als die Schraube", "SLP": "Scher-Lochleibungs-Passverbindung, Loch höchstens 0,3 mm größer",
+    "GV": "gleitfest vorgespannte Verbindung (HV-Schrauben, Kraft über Reibung)", "GVP": "gleitfest vorgespannte Passverbindung", "HV": "hochfeste vorgespannte Schraubengarnitur (10.9) für den Stahlbau",
+    "TZN": "feuerverzinkt (Schrauben)", "A2": "Edelstahl-Schraube aus 1.4301-Gruppe, innen und außen ohne Chlorid", "A4": "Edelstahl-Schraube mit Molybdän (1.4401/1.4571), Außen, Schwimmbad bedingt",
+    "EN-GJL-250": "Gusseisen mit Lamellengrafit (alt GG-25), Mindestzugfestigkeit 250 N/mm²", "EN-GJS-400-15": "Gusseisen mit Kugelgrafit (Sphäroguss), 400 N/mm², 15 % Bruchdehnung"
+  };
+  var KF = { JR: "Kerbschlagarbeit 27 J bei +20 °C", J0: "27 J bei 0 °C", J2: "27 J bei −20 °C", K2: "40 J bei −20 °C", N: "normalgeglüht", NL: "normalgeglüht, kaltzäh", M: "thermomechanisch gewalzt", ML: "thermomechanisch, kaltzäh", Q: "vergütet", W: "wetterfest" };
+  var EL_F = { Cr: 4, Co: 4, Mn: 4, Ni: 4, Si: 4, W: 4, Al: 10, Be: 10, Cu: 10, Mo: 10, Nb: 10, Pb: 10, Ta: 10, Ti: 10, V: 10, Zr: 10, Ce: 100, N: 100, P: 100, S: 100, B: 1000 };
+  var EL_N = { Cr: "Chrom", Co: "Kobalt", Mn: "Mangan", Ni: "Nickel", Si: "Silizium", W: "Wolfram", Al: "Aluminium", Cu: "Kupfer", Mo: "Molybdän", Nb: "Niob", Ti: "Titan", V: "Vanadium", N: "Stickstoff", S: "Schwefel", B: "Bor", Pb: "Blei", Zr: "Zirkon" };
+  function dz(n) { return String(n).replace(".", ","); }
+  function codeInfo(raw) {
+    var s = String(raw || "").trim().replace(/[.,;:]+$/, function (m) { return /^\d/.test(raw) ? m : ""; });
+    if (!s || s.length < 2) return null;
+    var up = s.toUpperCase().replace(/\s+/g, "");
+    if (CODE_FIX[s]) return { c: s, t: CODE_FIX[s] };
+    if (CODE_FIX[up] && (up.length > 2 || s === up)) return { c: s, t: CODE_FIX[up] };
+    var m;
+    if ((m = up.match(/^S(185|235|275|355|420|460|500|550|620|690|890|960)(JR|J0|J2|K2|NL|N|ML|M|QL|Q)?(W|\+N|\+AR|\+M)?$/))) {
+      var t = "Stahlbau-Baustahl, Mindeststreckgrenze " + m[1] + " N/mm²";
+      if (m[2]) t += ", " + KF[m[2]]; if (m[3] === "W") t += ", wetterfest";
+      return { c: s, t: t };
+    }
+    if ((m = up.match(/^(4|5|6|8)\.(6|8|9)$/)) || (m = up.match(/^(10|12)\.(9)$/))) {
+      var rm = m[1] * 100, re = m[1] * m[2] * 10;
+      return { c: s, t: "Schrauben-Festigkeitsklasse: Zugfestigkeit " + rm + " N/mm², Streckgrenze " + re + " N/mm²" };
+    }
+    if ((m = up.match(/^C(\d{2,3})(E|R)?$/))) return { c: s, t: "unlegierter Stahl mit ca. " + dz(m[1] / 100) + " % Kohlenstoff" + (m[1] >= 35 && m[1] <= 60 ? ", Vergütungsstahl" : m[1] < 25 ? ", Einsatzstahl" : ", Werkzeug- oder Federstahl") };
+    if ((m = up.match(/^C(\d{2,3})U$/))) return { c: s, t: "unlegierter Werkzeugstahl mit ca. " + dz(m[1] / 100) + " % Kohlenstoff" };
+    if ((m = s.match(/^X(\d{1,3})((?:[A-Z][a-z]?)+)(\d+(?:-\d+)*)$/))) {
+      var els = m[2].match(/[A-Z][a-z]?/g), nums = m[3].split("-");
+      return { c: s, t: "hochlegierter Stahl: " + dz(m[1] / 100) + " % C" + els.map(function (e, i) { return nums[i] ? ", " + nums[i] + " % " + (EL_N[e] || e) : ", " + (EL_N[e] || e); }).join("") + (/Cr/.test(m[2]) && nums[0] >= 12 ? " (nichtrostend)" : "") };
+    }
+    if ((m = s.match(/^(\d{2,3})((?:[A-Z][a-z]?)+)(\d+(?:-\d+)*)$/))) {
+      var els2 = m[2].match(/[A-Z][a-z]?/g), nums2 = m[3].split("-");
+      if (els2.every(function (e) { return EL_F[e]; })) return { c: s, t: "niedriglegierter Stahl: " + dz(m[1] / 100) + " % C" + els2.map(function (e, i) { return nums2[i] ? ", " + dz(Math.round(nums2[i] / EL_F[e] * 100) / 100) + " % " + (EL_N[e] || e) : ", etwas " + (EL_N[e] || e); }).join("") };
+    }
+    if ((m = up.match(/^E(60|70|80)(\d)(\d)$/))) {
+      var cov = { "0": "zellulose", "1": "zellulose (Wechselstrom)", "3": "rutil", "4": "rutil mit Eisenpulver", "6": "basisch", "8": "basisch mit Eisenpulver" }[m[3]] || "";
+      return { c: s, t: "Stabelektrode (AWS): Zugfestigkeit " + m[1] + " ksi (ca. " + Math.round(m[1] * 6.895) + " N/mm²), " + (m[2] === "1" ? "alle Positionen" : "Wanne und horizontal") + (cov ? ", Umhüllung " + cov : "") };
+    }
+    if ((m = String(raw).toUpperCase().match(/\bE\s?(35|38|42|46|50)\s?([AZ0-6])\s?(?:\d?NI|MO|MN\S*)?\s?(RR|RC|RA|RB|A|C|R|B)\b/))) {
+      var kt = { Z: "keine Anforderung", A: "+20 °C", "0": "0 °C", "2": "−20 °C", "3": "−30 °C", "4": "−40 °C", "5": "−50 °C", "6": "−60 °C" }[m[2]];
+      var um = { A: "sauer", C: "zellulose", R: "rutil", RR: "dick rutil", RC: "rutil-zellulose", RA: "rutil-sauer", RB: "rutil-basisch", B: "basisch" }[m[3]];
+      return { c: "E " + m[1] + " " + m[2] + " … " + m[3], t: "Stabelektrode EN ISO 2560: Streckgrenze Schweißgut " + m[1] + "0 N/mm², 47 J bei " + kt + ", Umhüllung " + um };
+    }
+    if ((m = up.match(/^EN(?:-)?AW-?(\d{4})$/))) {
+      var ser = { "1": "Reinaluminium", "2": "AlCu (aushärtbar, schlecht schweißbar)", "3": "AlMn", "5": "AlMg (seewasserbeständig, nicht aushärtbar)", "6": "AlMgSi (aushärtbar, Strangpressprofile)", "7": "AlZn (hochfest)" }[m[1][0]];
+      return { c: s, t: "Aluminium-Knetlegierung " + m[1] + (ser ? ": " + ser : "") };
+    }
+    return null;
   }
   function stem(w) { return w.replace(/(ungen|ung|en|er|et|st|e|n|t)$/, ""); }
   function termHit(tok, term) {
@@ -7323,7 +7584,10 @@ function appStart() {
     box.innerHTML += titles.map(function (t) {
       return '<button class="kw-sug" data-act="title-suggest" data-t="' + esc(t) + '"><b>' + esc(t) + "</b><span>Titel</span></button>";
     }).join("");
-    box.hidden = !(list.length || procHit.length || syns.length || vals.length || titles.length);
+    var parts = v.trim().split(/\s+/), ci = null;
+    [(v.match(/\S*$/) || [""])[0], parts.slice(-2).join(" "), parts.slice(-3).join(""), v].some(function (c) { ci = c && codeInfo(c); return !!ci; });
+    if (ci) box.innerHTML = '<div class="kw-code"><b>' + esc(ci.c) + "</b><span>" + esc(ci.t) + "</span></div>" + box.innerHTML;
+    box.hidden = !(ci || list.length || procHit.length || syns.length || vals.length || titles.length);
   }
   document.addEventListener("change", function (ev) {
     var t = ev.target;
@@ -9068,18 +9332,102 @@ function appStart() {
     "Gewindeschneiden": ["Anreißen", "Körnen", "Bohren (Kernloch)", "Entgraten"],
     "Gewinde formen": ["Anreißen", "Körnen", "Bohren (Kernloch)", "Entgraten"],
     "Sichtprüfung": ["Entgraten"], "Farbeindringprüfung": ["Entfetten", "Schleifen"], "Magnetpulverprüfung": ["Entfetten"],
-    "Ultraschallprüfung": ["Schleifen"], "Härteprüfung": ["Schleifen"], "Dichtheitsprüfung": ["Entgraten"]
+    "Ultraschallprüfung": ["Schleifen"], "Härteprüfung": ["Schleifen"], "Dichtheitsprüfung": ["Entgraten"],
+    "Vergüten": ["Erwärmen"], "Blindnieten": ["Anreißen", "Bohren"], "Dübelmontage": ["Anreißen"], "Beizen und Passivieren (Edelstahl)": ["Entfetten"],
+    "Plasmaschweißen": ["Entfetten"], "Fugenhobeln": [], "Flammrichten": [], "Einsatzhärten": [], "Flammhärten": []
   };
 
-  var PROC_GROUPS = ["Vorbereitung", "Fügen", "Schweißen", "Trennen", "Zerspanen", "Umformen", "Schmieden", "Beschichten", "Denkmalschutz", "Zerstörungsfreie Prüfung"];
+  // ---------- v6: Erweiterung aus dem Metallbau-Fachbuch (Schweißen, Löten, Trennen, Fügen, Wärmebehandlung) ----------
+  // Schutzgase nach EN ISO 14175 (früher EN 439), Wolframelektroden nach EN ISO 6848, Hartlote nach EN ISO 17672 / DIN EN 1044,
+  // Weichlote nach EN ISO 9453, Flussmittel nach EN 1045 / EN ISO 9454. Richtwerte, keine Herstellerfreigabe.
+  var GAS_MAG = ["M21 (Ar + 15–25 % CO₂)", "M20 (Ar + 5–15 % CO₂)", "M12 (Ar + 0,5–5 % CO₂, Edelstahl)", "M13 (Ar + 0,5–3 % O₂)", "M14 (Ar + CO₂ + O₂)", "M24 (Ar + 5–15 % CO₂ + O₂)", "C1 (100 % CO₂)"];
+  var GAS_INERT = ["I1 (Argon)", "I3 (Argon + Helium)", "I2 (Helium)"];
+  var NAHT = ["Kehlnaht", "I-Naht", "V-Naht", "HV-Naht", "Y-Naht", "X-Naht", "Bördelnaht", "Ecknaht", "Überlappnaht"];
+  var POS = ["PA (Wannenlage)", "PB (horizontal-vertikal)", "PC (Querposition)", "PD (horizontal-überkopf)", "PE (Überkopf)", "PF (steigend)", "PG (fallend)"];
+  var LAGE = ["einlagig", "Wurzel", "Fülllage", "Decklage", "Gegenlage"];
+  var WEICHLOT = ["S-Sn97Cu3 (bleifrei, 230–250 °C)", "S-Sn96Ag4 (bleifrei, 221–230 °C)", "S-Sn60Pb40 (183–190 °C)", "S-Pb60Sn40 (183–235 °C, Titanzink)", "S-Pb77Sn20Sb3 (186–270 °C, Kühlerbau)"];
+  var HARTLOT = ["Ag 145 (45 % Ag, ca. 670 °C)", "Ag 155 (55 % Ag, ca. 650 °C)", "Ag 244 (44 % Ag, ca. 730 °C)", "L-Ag12 (12 % Ag, 800–830 °C)", "CuP7 Phosphorlot (ca. 730 °C, Cu an Cu)", "CuZn40 Messinglot (ca. 900 °C)", "L-Cu Kupferlot (ca. 1100 °C, Ofen)", "L-Ni5 Nickellot (1080–1135 °C)"];
+  var FLUX_W = ["3.1.1 Lötwasser (Zinkchlorid, auswaschen)", "Lötfett / Lötpaste", "1.1.2 Kolophonium (Elektronik)", "ohne (Lotdraht mit Flussmittelseele)"];
+  var FLUX_H = ["FH10 (550–800 °C)", "FH11 (550–850 °C, Aluminiumbronze)", "FH20 (700–1000 °C)", "FH21 (750–1100 °C)", "FH30 (über 1000 °C)", "FH40 (borfrei, 600–1000 °C)", "ohne (Phosphorlot Cu an Cu)"];
+  var LOETV = ["Kolbenlöten", "Flammenlöten", "Induktionslöten", "Ofenlöten", "Tauchlöten", "Widerstandslöten"];
+  var PROC_V6 = [
+    { name: "Plasmaschweißen", group: "Schweißen", params: [R("Strom", "A", 1, 400, 1), LST("Plasmagas", "", ["Argon", "Argon + Wasserstoff", "Argon + Helium"]), LST("Schutzgas", "", ["I1 (Argon)", "R1 (Argon + Wasserstoff)", "I3 (Argon + Helium)"]), R("Blechdicke", "mm", 0.1, 10, 0.1), LST("Werkstoff", "", ["Edelstahl", "Aluminium", "Kupfer", "Titan", "Nickellegierung"]), R("Nahtlänge", "mm", 1, 5000, 10)] },
+    { name: "Laserstrahlschweißen", group: "Schweißen", params: [R("Laserleistung", "kW", 0.5, 10, 0.5), R("Schweißgeschwindigkeit", "m/min", 0.5, 10, 0.1), LST("Schutzgas", "", ["I1 (Argon)", "I2 (Helium)", "N₂ (Stickstoff)"]), R("Blechdicke", "mm", 0.3, 15, 0.1), R("Nahtlänge", "mm", 1, 5000, 10)] },
+    { name: "UP-Schweißen", group: "Schweißen", params: [R("Strom", "A", 150, 2000, 10), R("Spannung", "V", 25, 45, 0.5), LST("Drahtdurchmesser", "mm", ["2.0", "2.5", "3.0", "4.0", "5.0"]), LST("Pulver", "", ["aluminat-basisch", "fluorid-basisch", "Mangan-Silikat"]), R("Wanddicke", "mm", 4, 100, 1), R("Nahtlänge", "mm", 1, 20000, 10)] },
+    { name: "Stumpfschweißen (Widerstand)", group: "Schweißen", params: [LST("Verfahren", "", ["Pressstumpfschweißen (Wulst)", "Abbrennstumpfschweißen"]), R("Durchmesser", "mm", 2, 100, 1), LST("Werkstoff", "", ["Baustahl", "Werkzeugstahl an Baustahl", "Kupfer", "Aluminium"]), R("Anzahl Stöße", "Stk", 1, 500, 1)] },
+    { name: "Kunststoffschweißen", group: "Schweißen", params: [LST("Verfahren", "", ["Warmgas-Fächelschweißen", "Warmgas-Ziehschweißen", "Heizelementschweißen", "Extrusionsschweißen"]), LST("Kunststoff", "", ["PVC", "PE", "PP", "PVDF"]), R("Warmgastemperatur", "°C", 250, 600, 10), LST("Schweißdraht", "mm", ["3", "4", "5", "Profil"]), R("Nahtlänge", "mm", 1, 5000, 10)] },
+    { name: "Fugenhobeln", group: "Trennen", params: [LST("Verfahren", "", ["Lichtbogen-Druckluft (Kohleelektrode)", "Brennfugenhobeln", "Plasmafugen"]), LST("Kohleelektrode", "mm", ["4.0", "6.4", "8.0", "10.0", "13.0"]), R("Strom", "A", 100, 1000, 10), R("Druckluft", "bar", 4, 8, 0.5), R("Fugentiefe", "mm", 1, 20, 0.5), R("Fugenlänge", "mm", 1, 5000, 10)] },
+    { name: "Scheren", group: "Trennen", params: [LST("Schere", "", ["Handblechschere", "Durchlaufschere", "Hebelschere", "Knabberschere (Nibbler)", "Elektroschere", "Profilschere"]), R("Blechdicke", "mm", 0.2, 10, 0.1), R("Schneidspalt", "mm", 0.01, 1, 0.01), LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer", "Titanzink"]), R("Schnittlänge", "mm", 10, 4000, 10)] },
+    { name: "Ausklinken", group: "Trennen", params: [LST("Verfahren", "", ["Ausklinkmaschine", "Flex", "Sägen", "Brennschneiden", "Plasmaschneiden"]), LST("Ausklinkform", "", ["Rechteck", "Winkel", "Rundung", "Profilanschluss"]), R("Blech- oder Flanschdicke", "mm", 0.5, 20, 0.5), R("Anzahl Ausklinkungen", "Stk", 1, 200, 1)] },
+    { name: "Flammrichten", group: "Umformen", params: [LST("Werkstoff", "", ["unlegierter Stahl", "nichtrostender Stahl", "feuerverzinkter Stahl", "Aluminium", "Kupfer"]), R("Richttemperatur", "°C", 150, 850, 10), LST("Wärmefigur", "", ["Wärmepunkt", "Wärmeoval", "Wärmekeil", "Wärmestraße"]), R("Blechdicke", "mm", 0.5, 40, 0.5), LST("Brennereinsatz", "", ["1", "2", "3", "4", "5", "6", "7"]), R("Anzahl Wärmestellen", "Stk", 1, 200, 1)] },
+    { name: "Sicken", group: "Umformen", params: [LST("Sickenform", "", ["Rundsicke", "Trapezsicke", "Spitzsicke", "Kastensicke"]), LST("Werkzeug", "", ["Sickenmaschine", "Sickenzange", "Abkantpresse"]), R("Blechdicke", "mm", 0.3, 3, 0.1), R("Sickenlänge", "mm", 10, 4000, 10)] },
+    { name: "Durchsetzen", group: "Umformen", params: [R("Blechdicke", "mm", 0.3, 10, 0.1), R("Durchsetzhöhe", "mm", 0.5, 20, 0.5), R("Durchsetzlänge", "mm", 10, 2000, 10), LST("Werkzeug", "", ["Durchsetzzange", "Abkantpresse", "Hammer und Setzeisen"])] },
+    { name: "Vergüten", group: "Wärmebehandlung", params: [LST("Stahl", "", ["C45", "C60", "25CrMo4", "42CrMo4", "34CrNiMo6", "51CrV4 (Federstahl)"]), R("Härtetemperatur", "°C", 800, 900, 10), LST("Abschreckmittel", "", ["Wasser", "Öl", "Polymer"]), R("Anlasstemperatur", "°C", 500, 700, 10), R("Zugfestigkeit", "N/mm²", 500, 1400, 10)] },
+    { name: "Einsatzhärten", group: "Wärmebehandlung", params: [LST("Stahl", "", ["C10", "C15", "16MnCr5", "20MnCr5", "18CrNiMo7-6"]), LST("Aufkohlungsmittel", "", ["Pulver", "Granulat", "Salzbad", "Gas"]), R("Aufkohlungstemperatur", "°C", 880, 950, 10), R("Einsatzhärtetiefe", "mm", 0.1, 2, 0.1), R("Anlasstemperatur", "°C", 150, 200, 10)] },
+    { name: "Flammhärten", group: "Wärmebehandlung", params: [R("Härtetemperatur", "°C", 780, 900, 10), LST("Brenner", "", ["Einzelbrenner", "Flächenbrenner", "Ringbrenner"]), R("Einhärtetiefe", "mm", 1, 6, 0.5), LST("Abschreckmittel", "", ["Wasserbrause", "Öl", "Polymer"]), LST("Stahl", "", ["C45", "C60", "42CrMo4", "Gusseisen"])] },
+    { name: "Blindnieten", group: "Fügen", params: [LST("Nietdurchmesser", "mm", ["2.4", "3.0", "3.2", "4.0", "4.8", "5.0", "6.0", "6.4"]), R("Bohrlochdurchmesser", "mm", 2.4, 6.6, 0.1), R("Klemmlänge", "mm", 0.5, 25, 0.5), LST("Werkstoff Hülse/Dorn", "", ["Alu/Stahl", "Alu/Alu", "Stahl/Stahl", "Edelstahl/Edelstahl", "Kupfer/Stahl"]), LST("Kopfform", "", ["Flachrundkopf", "Senkkopf", "Großkopf"]), LST("Bauart", "", ["offen", "geschlossen (dicht)", "Mehrbereich", "Blindnietmutter"]), R("Anzahl", "Stk", 1, 2000, 1)] },
+    { name: "Dübelmontage", group: "Fügen", params: [LST("Dübelart", "", ["Nylondübel (Spreizdübel)", "Rahmendübel", "Metallspreizdübel (wegkontrolliert)", "Bolzenanker (kraftkontrolliert)", "Schwerlastanker", "Injektionsanker (Verbundmörtel)", "Betonschraube", "Hohlraumdübel"]), LST("Untergrund", "", ["Beton", "Vollziegel", "Kalksandstein", "Lochziegel", "Porenbeton", "Naturstein", "Holz"]), LST("Montageart", "", ["Vorsteckmontage", "Durchsteckmontage", "Abstandsmontage"]), R("Bohrdurchmesser", "mm", 5, 32, 1), R("Bohrlochtiefe", "mm", 30, 400, 5), R("Anzahl", "Stk", 1, 500, 1)] },
+    { name: "Einmörteln", group: "Fügen", params: [LST("Bauteil", "", ["Steinschraube", "Maueranker", "Geländerpfosten", "Torband / Kloben", "Stabanker"]), LST("Mörtel", "", ["Schnellzement / Montagemörtel", "Zementmörtel", "Verbundmörtel (Injektion)"]), R("Einbindetiefe", "mm", 40, 400, 5), R("Anzahl", "Stk", 1, 200, 1)] },
+    { name: "Bolzensetzen", group: "Fügen", params: [LST("Kartusche", "", ["grau (sehr schwach)", "braun (schwach)", "grün (mittel)", "gelb (stark)", "rot (sehr stark)", "schwarz (extrem stark)"]), LST("Untergrund", "", ["Stahl", "Beton", "Kalksandstein"]), R("Nagellänge", "mm", 12, 100, 1), R("Anzahl", "Stk", 1, 1000, 1)] },
+    { name: "Beizen und Passivieren (Edelstahl)", group: "Beschichten", params: [LST("Verfahren", "", ["Beizpaste", "Sprühbeize", "Tauchbeize", "elektrolytisch"]), R("Einwirkzeit", "min", 5, 240, 5), LST("Nachbehandlung", "", ["mit Wasser abspülen", "Passivierung", "Hochdruckreiniger"]), R("Fläche", "m²", 0.1, 100, 0.1)] }
+  ];
+  // Vorhandene Verfahren: zusätzliche Felder und genauere Auswahlwerte
+  var PROC_EXT = {
+    "MAG-Schweißen": { opts: { "Schutzgasart": GAS_MAG }, add: [LST("Lichtbogenart", "", ["Kurzlichtbogen", "Übergangslichtbogen", "Sprühlichtbogen", "Impulslichtbogen", "Langlichtbogen"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), LST("Lage", "", LAGE), R("Blechdicke", "mm", 0.5, 30, 0.5), LST("Werkstoff", "", ["S235", "S355", "Feinkornbaustahl", "Edelstahl", "verzinkter Stahl"])] },
+    "MIG-Schweißen": { opts: { "Schutzgasart": GAS_INERT, "Zusatzart": WELD_DB.mig.concat(["CuAl8"]) }, add: [LST("Lichtbogenart", "", ["Kurzlichtbogen", "Sprühlichtbogen", "Impulslichtbogen"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), R("Blechdicke", "mm", 0.5, 30, 0.5), LST("Werkstoff", "", ["Aluminium", "Aluminiumlegierung", "Kupfer", "verzinkter Stahl (MIG-Löten)", "Edelstahl"])] },
+    "WIG-Schweißen": { opts: { "Gasart": GAS_INERT.concat(["R1 (Argon + Wasserstoff, Edelstahl)"]) }, add: [LST("Stromart", "", ["Gleichstrom, Minuspol an Elektrode", "Wechselstrom (Aluminium)"]), LST("Wolframelektrode", "", ["WL15 gold (lanthaniert)", "WL20 blau (lanthaniert)", "WC20 grau (ceriert)", "WP grün (rein)", "WZ8 weiß (zirkoniert)", "WT20 rot (thoriert)"]), LST("Formiergas", "", ["ohne", "F1 (Stickstoff)", "F2 (Stickstoff + Wasserstoff)", "I1 (Argon)"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), R("Blechdicke", "mm", 0.3, 10, 0.1), LST("Werkstoff", "", ["Edelstahl", "Aluminium", "Baustahl", "Kupfer", "Titan"])] },
+    "E-Hand-Schweißen": { opts: { "Elektrodentyp": ["E 38 0 RC 11 (rutil-zellulose)", "E 42 0 RR 12 (dick rutil)", "E 38 2 RB 12 (rutil-basisch)", "E 42 4 B 42 H5 (basisch)"].concat(WELD_DB.eh), "Elektroden-Durchmesser": ["1.6", "2.0", "2.5", "3.2", "4.0", "5.0"] }, add: [LST("Umhüllung", "", ["rutil (R, RR)", "rutil-zellulose (RC)", "rutil-basisch (RB)", "basisch (B)", "zellulose (C)", "sauer (A)"]), LST("Stromart", "", ["Gleichstrom, Minuspol an Elektrode", "Gleichstrom, Pluspol an Elektrode", "Wechselstrom"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), LST("Lage", "", LAGE), R("Blechdicke", "mm", 1, 40, 0.5)] },
+    "Punktschweißen": { add: [R("Linsendurchmesser", "mm", 2, 15, 0.1), LST("Elektrodenwerkstoff", "", ["CuCr1Zr", "CuCo2Be", "Kupfer"]), R("Anzahl Punkte", "Stk", 1, 2000, 1)] },
+    "Bolzenschweißen": { set: { "Bolzendurchmesser": R("Bolzendurchmesser", "mm", 2, 30, 1) }, add: [LST("Zündart", "", ["Hubzündung mit Keramikring", "Hubzündung mit Schutzgas", "Spitzenzündung (Kondensator)"]), LST("Bolzenart", "", ["Gewindebolzen", "Stift", "Kopfbolzendübel", "Innengewindebuchse"]), R("Anzahl Bolzen", "Stk", 1, 2000, 1)] },
+    "Gasschmelzschweißen": { opts: { "Schweißdüse": ["1", "2", "3", "4", "5", "6", "7"] }, add: [LST("Flammeneinstellung", "", ["neutral", "Sauerstoffüberschuss", "Acetylenüberschuss"]), LST("Schweißrichtung", "", ["Nachlinksschweißen", "Nachrechtsschweißen"]), R("Blechdicke", "mm", 0.5, 20, 0.5), LST("Schweißstab", "", ["O I", "O II", "O III", "O IV", "CuZn40 (Gasschmelzlöten)"]), R("Sauerstoffdruck", "bar", 1, 5, 0.5), R("Acetylendruck", "bar", 0.2, 1.5, 0.1)] },
+    "Weichlöten": { opts: { "Weichlot": WEICHLOT }, add: [LST("Lötverfahren", "", LOETV), LST("Flussmittel", "", FLUX_W), R("Lötspalt", "mm", 0.05, 0.5, 0.05), LST("Werkstoff", "", ["Kupfer", "Messing", "verzinkter Stahl", "Titanzink", "Weißblech", "Edelstahl"]), R("Lötnahtlänge", "mm", 1, 5000, 10)] },
+    "Hartlöten": { opts: { "Hartlot": HARTLOT, "Flussmittel": FLUX_H }, set: { "Löttemperatur": R("Löttemperatur", "°C", 450, 1150, 10) }, add: [LST("Lötverfahren", "", LOETV), R("Lötspalt", "mm", 0.05, 0.5, 0.05), LST("Werkstoff", "", ["Stahl", "Edelstahl", "Kupfer", "Messing", "Hartmetall auf Stahl"]), R("Lötnahtlänge", "mm", 1, 5000, 10)] },
+    "Brennschneiden": { add: [LST("Brenngas", "", ["Acetylen", "Propan", "Erdgas"]), R("Schnittgeschwindigkeit", "mm/min", 100, 1000, 10), R("Düsenabstand", "mm", 2, 10, 0.5), LST("Fase", "", ["ohne", "V-Fase", "Y-Fase", "K-Fase"])] },
+    "Plasmaschneiden": { opts: { "Plasmagas": ["Luft", "Sauerstoff", "Stickstoff", "Argon/H2"] }, add: [R("Schnittdicke", "mm", 0.5, 50, 0.5)] },
+    "Laserschneiden": { add: [R("Schnittdicke", "mm", 0.5, 30, 0.5)] },
+    "Tafelscheren": { add: [R("Schneidspalt", "mm", 0.01, 1, 0.01), LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer", "Titanzink"])] },
+    "Flexschnitt": { add: [LST("Scheibendurchmesser", "mm", ["115", "125", "150", "180", "230"]), R("Höchstdrehzahl", "U/min", 5000, 14000, 50), LST("Trennscheibe", "", ["Stahl", "Inox (eisenfrei)", "Aluminium", "Stein (Diamant)"])] },
+    "Schleifen": { opts: { "Körnung": ["24", "36", "40", "60", "80", "120", "180", "240", "400"], "Schleifmittel": ["Korund", "Zirkonkorund", "Keramikkorn", "Siliziumkarbid", "Diamant", "CBN"] }, add: [LST("Werkzeug", "", ["Schruppscheibe", "Fächerscheibe", "Fiberscheibe", "Lamellenschleifteller", "Topfbürste", "Kegelbürste", "Schleifvlies", "Polierfilz", "Bandschleifer"]), LST("Bindung", "", ["Kunstharz (B, BF)", "keramisch (V)", "Gummi (R)"]), LST("Härtegrad", "", ["sehr weich (E–G)", "weich (H–K)", "mittel (L–O)", "hart (P–S)"]), LST("Arbeitshöchstgeschwindigkeit", "m/s", ["35", "50", "63", "80", "100"]), R("Höchstdrehzahl", "U/min", 1000, 14000, 50)] },
+    "Bohren": { add: [R("Schnittgeschwindigkeit", "m/min", 5, 150, 1), LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Gusseisen", "Kupfer/Messing"]), LST("Spitzenwinkel", "°", ["118", "130", "140"])] },
+    "Bohren (Kernloch)": { add: [LST("Gewinde", "", ["M3", "M4", "M5", "M6", "M8", "M10", "M12", "M14", "M16", "M20", "M24"]), R("Schnittgeschwindigkeit", "m/min", 5, 150, 1), LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Gusseisen", "Kupfer/Messing"])] },
+    "Fräsen": { add: [LST("Fräsverfahren", "", ["Gleichlauf", "Gegenlauf", "Stirnfräsen", "Umfangfräsen"])] },
+    "Gewindeschneiden": { opts: { "Gewinde": ["M3", "M4", "M5", "M6", "M8", "M10", "M12", "M14", "M16", "M20", "M24"] }, add: [R("Kernlochdurchmesser", "mm", 1, 25, 0.1)] },
+    "Abkanten": { add: [R("Gesenkweite (V)", "mm", 4, 200, 1), R("Innenradius", "mm", 0.5, 40, 0.5), LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer", "Titanzink"])] },
+    "Richten": { add: [LST("Richtverfahren", "", ["Hämmern", "Presse", "Rollenrichtmaschine", "Flammrichten"])] },
+    "Schraubverbindung": { opts: { "Schraubengröße": ["M6", "M8", "M10", "M12", "M16", "M20", "M22", "M24", "M27", "M30"], "Festigkeitsklasse": ["4.6", "5.6", "8.8", "10.9", "12.9"] }, add: [LST("Verbindungsart", "", ["SL (Scher-Lochleibung)", "SLP (Passschraube)", "GV (gleitfest vorgespannt)", "GVP (gleitfest, Passschraube)", "Zugverbindung"]), R("Zugfestigkeit", "N/mm²", 300, 1300, 10), R("Streckgrenze", "N/mm²", 200, 1200, 10), LST("Oberfläche", "", ["blank", "galvanisch verzinkt", "feuerverzinkt (tZn)", "Edelstahl A2", "Edelstahl A4"]), R("Anzahl Schrauben", "Stk", 1, 1000, 1)] },
+    "Nieten": { opts: { "Nietart": ["Blindniet", "Vollniet", "Stanzniet", "Schließringbolzen"] } },
+    "Kleben": { opts: { "Klebstoff": ["Epoxid 2K", "PUR 1K", "PUR 2K", "MMA (Methacrylat)", "Cyanacrylat", "MS-Polymer", "Silikon", "anaerob (Schraubensicherung)", "Schmelzklebstoff"] }, add: [LST("Vorbehandlung", "", ["Entfetten", "Anschleifen", "Strahlen", "Primer"]), R("Klebspalt", "mm", 0.01, 3, 0.01), R("Überlappungslänge", "mm", 5, 100, 1), R("Pressdruck", "N/mm²", 0, 50, 0.5), R("Aushärtetemperatur", "°C", 15, 180, 5)] },
+    "Strahlen": { opts: { "Reinheitsgrad": ["Sa 1", "Sa 2", "Sa 2½", "Sa 3", "St 2", "St 3"], "Strahlmittel": ["Korund", "Glasperlen", "Stahlgrit", "Stahlkies (Shot)", "Schlacke", "Trockeneis"] } },
+    "Entrosten": { opts: { "Verfahren": ["Drahtbürste", "Strahlen", "Beizen", "Schleifen", "Nadelpistole", "Rostumwandler"] }, add: [LST("Reinheitsgrad", "", ["St 2", "St 3", "Sa 2", "Sa 2½", "Sa 3"])] },
+    "Beizen": { opts: { "Beizmittel": ["Salzsäure", "Schwefelsäure", "Phosphorsäure", "Edelstahl-Beizpaste (Salpeter-/Flusssäure)"] } }
+  };
+  // Alte Bibliotheksstände merken (für die Übernahme in bestehende Keywords), dann erweitern
+  var PROC_OLD = {};
+  function procExtend() {
+    PROC_LIB.forEach(function (pr) {
+      var ext = PROC_EXT[pr.name];
+      PROC_OLD[pr.name] = JSON.parse(JSON.stringify(pr.params || []));
+      if (!ext) return;
+      pr.params = (pr.params || []).map(function (p) {
+        if (ext.set && ext.set[p.label]) return JSON.parse(JSON.stringify(ext.set[p.label]));
+        if (ext.opts && ext.opts[p.label] && p.type === "list") return Object.assign({}, p, { options: ext.opts[p.label].slice() });
+        return p;
+      });
+      (ext.add || []).forEach(function (np) {
+        if (!pr.params.some(function (p) { return p.label === np.label; })) pr.params.push(JSON.parse(JSON.stringify(np)));
+      });
+    });
+  }
+  var PROC_GROUPS = ["Vorbereitung", "Fügen", "Schweißen", "Trennen", "Zerspanen", "Umformen", "Schmieden", "Wärmebehandlung", "Beschichten", "Denkmalschutz", "Zerstörungsfreie Prüfung"];
   var PROC_GROUP_FIX = { "Spanend": "Zerspanen", "Verbinden": "Fügen", "Oberfläche": "Beschichten" };
   var PROC_NAME_GROUP = { "Strahlen": "Vorbereitung" };
-  PROC_LIB = PROC_LIB.concat(PROC_NEW);
+  PROC_LIB = PROC_LIB.concat(PROC_NEW).concat(PROC_V6);
   PROC_LIB.forEach(function (pr) {
     if (PROC_NAME_GROUP[pr.name]) pr.group = PROC_NAME_GROUP[pr.name];
     else if (PROC_GROUP_FIX[pr.group]) pr.group = PROC_GROUP_FIX[pr.group];
     pr.req = PROC_REQ[pr.name] || [];
   });
+  procExtend();
 
   // Rang nach Metallbautechniken-Datensatz: erst Verfahrensgruppe (PROC_GROUPS), dann Reihenfolge im Datensatz (PROC_LIB); unbekannt/leer ans Ende
   function procRank(name) {
@@ -9245,9 +9593,114 @@ function appStart() {
   function setTmp(word, p, value) {
     var i = -1;
     st.procTmp.forEach(function (r, k) { if (r.word === word && r.label === p.label) i = k; });
+    var prev = i >= 0 ? st.procTmp[i].value : undefined;
     var rec = { word: word, label: p.label, unit: p.unit || "", value: value };
     if (i >= 0) st.procTmp[i] = rec; else st.procTmp.push(rec);
+    if (!st.fmBuilding && prev !== value) fmApply(word, p.label);
   }
+  // ---------- Formeln: ein Feld ändert sich, verwandte Felder werden vorgeschlagen (überschreibbar) ----------
+  function fmNum(v) { var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isNaN(n) ? null : n; }
+  function fmDeg(v) { var m = String(v || "").match(/(\d{3,4})\s*°C\)?\s*$/) || String(v || "").match(/(\d{3,4})\s*°C/); return m ? parseInt(m[1], 10) : null; }
+  var KERNLOCH = { M3: 2.5, M4: 3.3, M5: 4.2, M6: 5, M8: 6.8, M10: 8.5, M12: 10.2, M14: 12, M16: 14, M20: 17.5, M22: 19.5, M24: 21, M27: 24, M30: 26.5 };
+  // Anziehdrehmomente in Nm für Regelgewinde, Reibwert µ ≈ 0,14 (Richtwerte nach VDI 2230)
+  var MA = { "8.8": { M6: 10, M8: 25, M10: 49, M12: 85, M16: 210, M20: 410, M22: 550, M24: 710, M27: 1050, M30: 1420 },
+    "10.9": { M6: 14, M8: 35, M10: 69, M12: 120, M16: 295, M20: 580, M22: 780, M24: 1000, M27: 1500, M30: 2000 },
+    "12.9": { M6: 17, M8: 41, M10: 83, M12: 145, M16: 355, M20: 690, M22: 930, M24: 1200, M27: 1800, M30: 2400 } };
+  // Schnittgeschwindigkeit HSS-Bohrer in m/min
+  var VC_BOHR = { "Baustahl": 25, "Edelstahl": 10, "Aluminium": 60, "Gusseisen": 20, "Kupfer/Messing": 40 };
+  var T_RICHT = { "unlegierter Stahl": 700, "nichtrostender Stahl": 650, "feuerverzinkter Stahl": 650, "Aluminium": 300, "Kupfer": 500 };
+  var T_HAERT = { C45: 840, C60: 820, C75: 800, "Federstahl": 850, "Werkzeugstahl": 800, "25CrMo4": 860, "42CrMo4": 850, "34CrNiMo6": 850, "51CrV4 (Federstahl)": 850, "Gusseisen": 850 };
+  var T_ANL = { C45: 600, C60: 600, "25CrMo4": 600, "42CrMo4": 600, "34CrNiMo6": 600, "51CrV4 (Federstahl)": 500 };
+  var DUESE = [[1, "1"], [2, "2"], [4, "3"], [6, "4"], [9, "5"], [14, "6"], [20, "7"]];
+  var FORMULAS = [
+    { p: ["Punktschweißen"], from: ["Blechdicke"], to: "Linsendurchmesser", f: function (v) { var s = fmNum(v.Blechdicke); return s ? Math.round(5 * Math.sqrt(s) * 10) / 10 : null; }, why: "d ≈ 5 · √s" },
+    { p: ["Tafelscheren", "Scheren"], from: ["Blechdicke", "Werkstoff"], to: "Schneidspalt", f: function (v) { var s = fmNum(v.Blechdicke); if (!s) return null; var q = /Alu|Kupfer|Titanzink/.test(v.Werkstoff || "") ? 0.04 : /Edel/.test(v.Werkstoff || "") ? 0.07 : 0.06; return Math.round(s * q * 100) / 100; }, why: "4–8 % der Blechdicke" },
+    { p: ["Blindnieten"], from: ["Nietdurchmesser"], to: "Bohrlochdurchmesser", f: function (v) { var d = fmNum(v.Nietdurchmesser); return d ? Math.round((d + 0.1) * 10) / 10 : null; }, why: "Niet + 0,1 mm" },
+    { p: ["E-Hand-Schweißen"], from: ["Elektroden-Durchmesser"], to: "Strom", f: function (v) { var d = fmNum(v["Elektroden-Durchmesser"]); return d ? Math.round(d * 40 / 5) * 5 : null; }, why: "≈ 40 A je mm Kerndurchmesser" },
+    { p: ["E-Hand-Schweißen"], from: ["Elektrodentyp"], to: "Umhüllung", f: function (v) { var t = v.Elektrodentyp || ""; return / RC | 6013/.test(" " + t) ? "rutil-zellulose (RC)" : / RR /.test(t + " ") ? "rutil (R, RR)" : / RB /.test(t + " ") ? "rutil-basisch (RB)" : / B |7018|7016|basisch/.test(t + " ") ? "basisch (B)" : /6010/.test(t) ? "zellulose (C)" : null; } },
+    { p: ["Bohren", "Bohren (Kernloch)"], from: ["Werkstoff"], to: "Schnittgeschwindigkeit", f: function (v) { return VC_BOHR[v.Werkstoff] || null; }, why: "HSS-Richtwert" },
+    { p: ["Bohren (Kernloch)", "Gewindeschneiden"], from: ["Gewinde"], to: "Kernlochdurchmesser", f: function (v) { return KERNLOCH[v.Gewinde] || null; }, why: "Nenndurchmesser − Steigung" },
+    { p: ["Bohren"], from: ["Bohrdurchmesser", "Schnittgeschwindigkeit", "Werkstoff"], to: "Drehzahl", f: function (v) { var d = fmNum(v.Bohrdurchmesser), vc = fmNum(v.Schnittgeschwindigkeit) || VC_BOHR[v.Werkstoff] || 25; return d ? Math.round(vc * 1000 / (Math.PI * d) / 10) * 10 : null; }, why: "n = vc · 1000 / (π · d)" },
+    { p: ["Bohren (Kernloch)"], from: ["Kernlochdurchmesser", "Schnittgeschwindigkeit", "Werkstoff"], to: "Drehzahl", f: function (v) { var d = fmNum(v.Kernlochdurchmesser), vc = fmNum(v.Schnittgeschwindigkeit) || VC_BOHR[v.Werkstoff] || 25; return d ? Math.round(vc * 1000 / (Math.PI * d) / 10) * 10 : null; }, why: "n = vc · 1000 / (π · d)" },
+    { p: ["Schraubverbindung"], from: ["Festigkeitsklasse"], to: "Zugfestigkeit", f: function (v) { var m = String(v.Festigkeitsklasse || "").match(/^(\d+)\.(\d)$/); return m ? m[1] * 100 : null; }, why: "erste Zahl · 100" },
+    { p: ["Schraubverbindung"], from: ["Festigkeitsklasse"], to: "Streckgrenze", f: function (v) { var m = String(v.Festigkeitsklasse || "").match(/^(\d+)\.(\d)$/); return m ? m[1] * m[2] * 10 : null; }, why: "erste · zweite Zahl · 10" },
+    { p: ["Schraubverbindung"], from: ["Festigkeitsklasse", "Schraubengröße"], to: "Anzugsmoment", f: function (v) { var t = MA[v.Festigkeitsklasse]; return t && t[v.Schraubengröße] || null; }, why: "Richtwert µ 0,14" },
+    { p: ["Flexschnitt", "Schleifen"], from: ["Scheibendurchmesser", "Arbeitshöchstgeschwindigkeit"], to: "Höchstdrehzahl", f: function (v) { var D = fmNum(v.Scheibendurchmesser), vs = fmNum(v.Arbeitshöchstgeschwindigkeit) || 80; return D ? Math.round(vs * 60000 / (Math.PI * D) / 50) * 50 : null; }, why: "n = v · 60000 / (π · D)" },
+    { p: null, from: ["Anlassfarbe"], to: "Anlasstemperatur", f: function (v) { return fmDeg(v.Anlassfarbe); } },
+    { p: ["Weichlöten"], from: ["Weichlot"], to: "Löttemperatur", f: function (v) { var t = fmDeg(v.Weichlot); return t ? t + 30 : null; }, why: "Liquidus + ca. 30 °C" },
+    { p: ["Hartlöten"], from: ["Hartlot"], to: "Löttemperatur", f: function (v) { return fmDeg(v.Hartlot); }, why: "Arbeitstemperatur des Lots" },
+    { p: ["Hartlöten"], from: ["Hartlot"], to: "Flussmittel", f: function (v) { var t = fmDeg(v.Hartlot) || 0, h = v.Hartlot || ""; if (/^CuP/.test(h)) return "ohne (Phosphorlot Cu an Cu)"; if (!t) return null; return t <= 800 ? "FH10 (550–800 °C)" : t <= 1000 ? "FH20 (700–1000 °C)" : "FH30 (über 1000 °C)"; } },
+    { p: ["Flammrichten"], from: ["Werkstoff"], to: "Richttemperatur", f: function (v) { return T_RICHT[v.Werkstoff] || null; }, why: "Werkstoff-Richtwert" },
+    { p: ["Flammrichten", "Gasschmelzschweißen"], from: ["Blechdicke"], to: "Brennereinsatz", f: function (v) { var s = fmNum(v.Blechdicke); if (!s) return null; for (var i = 0; i < DUESE.length; i++) if (s <= DUESE[i][0]) return DUESE[i][1]; return "7"; } },
+    { p: ["Gasschmelzschweißen"], from: ["Blechdicke"], to: "Schweißdüse", f: function (v) { var s = fmNum(v.Blechdicke); if (!s) return null; for (var i = 0; i < DUESE.length; i++) if (s <= DUESE[i][0]) return DUESE[i][1]; return "7"; }, why: "Einsatzgröße nach Blechdicke" },
+    { p: ["Gasschmelzschweißen"], from: ["Blechdicke"], to: "Schweißrichtung", f: function (v) { var s = fmNum(v.Blechdicke); return s ? (s <= 3 ? "Nachlinksschweißen" : "Nachrechtsschweißen") : null; } },
+    { p: ["Abkanten"], from: ["Blechdicke"], to: "Gesenkweite (V)", f: function (v) { var s = fmNum(v.Blechdicke); return s ? Math.round(s * (s > 8 ? 10 : 8)) : null; }, why: "V ≈ 8 · s" },
+    { p: ["Abkanten"], from: ["Blechdicke", "Gesenkweite (V)"], to: "Innenradius", f: function (v) { var V = fmNum(v["Gesenkweite (V)"]) || (fmNum(v.Blechdicke) || 0) * 8; return V ? Math.round(V / 6 * 2) / 2 : null; }, why: "ri ≈ V / 6" },
+    { p: ["Härten", "Vergüten", "Flammhärten"], from: ["Stahl"], to: "Härtetemperatur", f: function (v) { return T_HAERT[v.Stahl] || null; } },
+    { p: ["Vergüten"], from: ["Stahl"], to: "Anlasstemperatur", f: function (v) { return T_ANL[v.Stahl] || null; } },
+    { p: ["Härten", "Vergüten"], from: ["Stahl"], to: "Abschreckmittel", f: function (v) { return /^C\d/.test(v.Stahl || "") ? "Wasser" : v.Stahl ? "Öl" : null; } },
+    { p: ["MAG-Schweißen", "MIG-Schweißen"], from: ["Blechdicke"], to: "Drahtdurchmesser", f: function (v) { var s = fmNum(v.Blechdicke); return s ? (s <= 1.5 ? "0.8" : s <= 6 ? "1.0" : "1.2") : null; } },
+    { p: ["MAG-Schweißen"], from: ["Blechdicke"], to: "Lichtbogenart", f: function (v) { var s = fmNum(v.Blechdicke); return s ? (s <= 3 ? "Kurzlichtbogen" : s <= 6 ? "Übergangslichtbogen" : "Sprühlichtbogen") : null; } },
+    { p: ["MAG-Schweißen"], from: ["Werkstoff"], to: "Schutzgasart", f: function (v) { return /Edel/.test(v.Werkstoff || "") ? "M12 (Ar + 0,5–5 % CO₂, Edelstahl)" : v.Werkstoff ? "M21 (Ar + 15–25 % CO₂)" : null; } },
+    { p: ["WIG-Schweißen"], from: ["Werkstoff"], to: "Stromart", f: function (v) { return /Alu/.test(v.Werkstoff || "") ? "Wechselstrom (Aluminium)" : v.Werkstoff ? "Gleichstrom, Minuspol an Elektrode" : null; } },
+    { p: ["WIG-Schweißen"], from: ["Werkstoff"], to: "Formiergas", f: function (v) { return /Edel|Titan/.test(v.Werkstoff || "") ? "F2 (Stickstoff + Wasserstoff)" : null; } },
+    { p: ["Dübelmontage"], from: ["Dübelart"], to: "Montageart", f: function (v) { return /Bolzenanker|Schwerlast|Betonschraube|Rahmen/.test(v["Dübelart"] || "") ? "Durchsteckmontage" : v["Dübelart"] ? "Vorsteckmontage" : null; } }
+  ];
+  var fmDepth = 0;
+  function fmApply(word, label) {
+    if (fmDepth > 3 || !st.procTmp) return;
+    var k = st.keywords.filter(function (x) { return x.word === word; })[0];
+    if (!k) return;
+    FORMULAS.forEach(function (fm) {
+      if (fm.p && fm.p.indexOf(k.process) < 0) return;
+      if (fm.from.indexOf(label) < 0 || fm.to === label) return;
+      var v = {};
+      st.procTmp.forEach(function (r) { if (r.word === word) v[r.label] = r.value; });
+      var p = (k.params || []).filter(function (x) { return x.label === fm.to; })[0];
+      if (!p || kpHidden(word, p.label)) return;
+      var res = fm.f(v);
+      if (res == null || res === "") return;
+      fmDepth++;
+      try { fmSet(word, p, res); } finally { fmDepth--; }
+    });
+  }
+  function fmSet(word, p, res) {
+    var kp = $("kwPanel"); if (!kp) return;
+    var box = null, val = res;
+    if (p.type === "list") {
+      var opts = (p.options || []).map(String), s = String(res);
+      val = opts.indexOf(s) >= 0 ? s : opts.filter(function (o) { return o.indexOf(s) === 0 || fmNum(o) === fmNum(s) && fmNum(s) != null; })[0];
+      if (val == null) return;
+    }
+    var ws = kp.querySelectorAll(".pw");
+    for (var i = 0; i < ws.length; i++) {
+      var it = ws[i].__it;
+      if (!it || it.word !== word || it.p.label !== p.label) continue;
+      var vals = paramValues(p); if (!vals.length) return;
+      var n = fmNum(res); if (n == null) return;
+      var best = 0; vals.forEach(function (x, j) { if (Math.abs(x - n) < Math.abs(vals[best] - n)) best = j; });
+      ws[i].scrollLeft = best * QW;
+      box = ws[i].closest(".kp-box");
+      setTmp(word, p, vals[best]);
+      fmFlash(box);
+      return;
+    }
+    var els = kp.querySelectorAll(".pt-text");
+    for (var e = 0; e < els.length; e++) {
+      var el = els[e];
+      if (el.getAttribute("data-w") !== word || el.getAttribute("data-l") !== p.label) continue;
+      el.value = String(val);
+      setTmp(word, p, el.type === "number" ? fmNum(val) : val);
+      fmFlash(el.closest(".kp-box"));
+      return;
+    }
+  }
+  function fmFlash(box) {
+    if (!box) return;
+    box.classList.remove("fm-hit"); void box.offsetWidth; box.classList.add("fm-hit");
+    setTimeout(function () { box.classList.remove("fm-hit"); }, 1400);
+  }
+
   function kpHidden(word, label) {
     var h = prefs.kpHide && prefs.kpHide[word];
     return Array.isArray(h) && h.indexOf(label) >= 0;
@@ -9316,6 +9769,7 @@ function appStart() {
       '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></button>';
     kp.classList.add("open");
     var wheels = kp.querySelectorAll(".pw");
+    st.fmBuilding = true;
     pend.forEach(function (it, i) {
       var w = wheels[i];
       if (w) w.__it = it;
@@ -9327,6 +9781,7 @@ function appStart() {
       setTmp(it.word, it.p, vals[i0]);
       buildValueWheel(w, vals, i0, function (v) { setTmp(it.word, it.p, v); });
     });
+    st.fmBuilding = false;
   }
   function paramRows(e) {
     if (!Array.isArray(e.params)) return "";
@@ -9751,15 +10206,36 @@ function appStart() {
         tbBtn("kw-back", null, "Abbrechen", false, "c3") + '<button type="button" class="tb c3 tb-blue" data-act="kp-save" data-val="' + idx + '"><b>Übernehmen</b></button>' +
       "</div>";
   }
+  // Verwandte Verfahren, deren Felder beim Hinzufügen als „passend“ gelten; aus der übrigen Gruppe nur allgemeine Felder
+  var PROC_REL = {
+    "MAG-Schweißen": ["MIG-Schweißen", "Heften"], "MIG-Schweißen": ["MAG-Schweißen", "Heften"], "WIG-Schweißen": ["Plasmaschweißen", "Heften"], "E-Hand-Schweißen": ["Heften", "Fugenhobeln"],
+    "Plasmaschweißen": ["WIG-Schweißen"], "Gasschmelzschweißen": ["Hartlöten", "Flammrichten"], "Punktschweißen": ["Stumpfschweißen (Widerstand)"],
+    "Weichlöten": ["Löten", "Hartlöten"], "Hartlöten": ["Löten", "Weichlöten"], "Löten": ["Weichlöten", "Hartlöten"],
+    "Bohren": ["Bohren (Kernloch)", "Senken", "Reiben"], "Bohren (Kernloch)": ["Bohren", "Gewindeschneiden"], "Gewindeschneiden": ["Bohren (Kernloch)", "Gewinde formen"],
+    "Tafelscheren": ["Scheren"], "Scheren": ["Tafelscheren"], "Brennschneiden": ["Plasmaschneiden"], "Plasmaschneiden": ["Brennschneiden", "Laserschneiden"], "Laserschneiden": ["Plasmaschneiden"],
+    "Flexschnitt": ["Schleifen"], "Schleifen": ["Flexschnitt"], "Biegen": ["Abkanten", "Rundbiegen"], "Abkanten": ["Biegen"], "Richten": ["Flammrichten"], "Flammrichten": ["Richten"],
+    "Härten": ["Anlassen", "Vergüten"], "Anlassen": ["Härten"], "Vergüten": ["Härten", "Anlassen"], "Flammhärten": ["Härten", "Anlassen"], "Einsatzhärten": ["Härten", "Anlassen"],
+    "Nieten": ["Blindnieten"], "Blindnieten": ["Nieten"], "Dübelmontage": ["Einmörteln", "Bolzensetzen"], "Einmörteln": ["Dübelmontage"], "Schraubverbindung": ["Dübelmontage"]
+  };
+  var PARAM_GEN = ["Blechdicke", "Werkstoff", "Nahtlänge", "Schnittlänge", "Anzahl", "Dauer", "Nahtart", "Schweißposition"];
+  function libFit() {
+    var chosen = st.kwDraft && st.kwDraft.process ? st.kwDraft.process : "";
+    var pr = PROC_LIB.filter(function (x) { return x.name === chosen; })[0];
+    return pr && !libUi.all ? pr : null;
+  }
   function libRender() {
     var chosen = st.kwDraft && st.kwDraft.process ? st.kwDraft.process : "";
     var q = libUi.q.trim().toLowerCase();
-    var seen = {}, out = [];
+    var seen = {}, out = [], fit = libFit();
+    (st.kwDraft && st.kwDraft.params || []).forEach(function (p) { if (fit) seen[p.label + "|" + (p.unit || "")] = true; });
     PROC_LIB.forEach(function (pr) {
-      if (libUi.g && pr.group !== libUi.g) return;
+      var rel = fit ? (pr.name === fit.name ? 2 : (PROC_REL[fit.name] || []).indexOf(pr.name) >= 0 ? 1 : pr.group === fit.group ? 0 : -1) : 2;
+      if (rel < 0) return;
+      if (!fit && libUi.g && pr.group !== libUi.g) return;
       pr.params.forEach(function (p) {
         var key = p.label + "|" + (p.unit || "");
         if (seen[key]) return;
+        if (rel === 0 && PARAM_GEN.indexOf(p.label) < 0) return;
         if (q && (p.label + " " + (p.unit || "") + " " + pr.name + " " + pr.group + " " + paramSummary(p)).toLowerCase().indexOf(q) === -1) return;
         seen[key] = true;
         out.push({ p: p, pr: pr });
@@ -9777,17 +10253,19 @@ function appStart() {
     st.tmpParams = out.map(function (o) { return o.p; });
     var box = $("libList");
     if (box) box.innerHTML = out.map(function (o, i) {
-      return '<button class="sheet-btn" data-act="kw-lib" data-val="' + i + '">' + esc(o.p.label) + (o.p.unit ? " (" + esc(o.p.unit) + ")" : "") +
-        '<span class="kw-meta kw-inline">' + esc(o.pr.name) + " · " + esc(paramSummary(o.p)) + "</span></button>";
-    }).join("") || '<div class="kw-meta kw-pad">Kein Keyword gefunden.</div>';
+      return '<div class="tr kw-tile"><button class="kw-tap" data-act="kw-lib" data-val="' + i + '"><b>' + esc(o.p.label) + (o.p.unit ? " (" + esc(o.p.unit) + ")" : "") + "</b>" +
+        "<small>" + esc((fit && o.pr.name === fit.name ? "" : o.pr.name + " · ") + paramSummary(o.p)) + "</small></button></div>";
+    }).join("") || tsTile("Parameter", fit ? "Alle passenden Parameter sind schon drin" : "Nichts gefunden", "c6");
   }
   function libMenu() {
-    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Keyword hinzufügen</div>' +
-      '<input type="search" id="libSearch" class="text-input full" placeholder="Suchen, z. B. Strom, Schichtdicke" autocomplete="off" value="' + esc(libUi.q) + '">' +
-      groupChips(libUi, "lib-grp") + sortRow(libUi, "lib-sort") +
-      '<div id="libList"></div>' +
-      '<button class="sheet-btn" data-act="kw-par-new">Eigenes Keyword</button>' +
-      '<button class="sheet-btn" data-act="kw-back">Zurück</button>';
+    var fit = libFit(), chosen = st.kwDraft && st.kwDraft.process ? st.kwDraft.process : "";
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Parameter hinzufügen</div>' +
+      '<div class="tform">' + tfIn("libSearch", "Suchen, z. B. Strom, Schichtdicke", libUi.q, "search") +
+        (chosen && PROC_LIB.some(function (x) { return x.name === chosen; }) ? '<div class="tseg">' + tbBtn("lib-all", "0", "Passend zu " + esc(chosen), !libUi.all) + tbBtn("lib-all", "1", "Alle", !!libUi.all) + "</div>" : "") +
+      "</div>" +
+      (fit ? "" : groupChips(libUi, "lib-grp") + sortRow(libUi, "lib-sort")) +
+      '<div id="libList" class="tform kw-list"></div>' +
+      '<div class="tform">' + tbBtn("kw-back", null, "Zurück", false, "c3") + tbBtn("kw-par-new", null, "Eigener Parameter", false, "c3") + "</div>";
     var si = $("libSearch");
     if (si) si.addEventListener("input", function () { libUi.q = si.value; libRender(); });
     libRender();
@@ -9919,6 +10397,33 @@ function appStart() {
       var libL = pr.params.map(function (x) { return x.label; });
       var own = (k.params || []).some(function (x) { return libL.indexOf(x.label) < 0 && OLD5.indexOf(x.label) < 0; });
       if (!own) k.params = copyParams(pr.params);
+    });
+    st.keywords.sort(function (a, b) { return a.word.localeCompare(b.word, "de", { sensitivity: "base" }); });
+    save(K_KW, st.keywords);
+  }
+  // v6: neue Verfahren als Keywords anlegen; bestehende Keywords mit unveränderten Bibliotheksfeldern erweitern
+  if (!load("zeit_kw_seed_v6", false)) {
+    setLocal("zeit_kw_seed_v6", true);
+    [["plasmaschweissen", "Plasmaschweißen"], ["laserschweissen", "Laserstrahlschweißen"], ["up", "UP-Schweißen"], ["stumpfschweissen", "Stumpfschweißen (Widerstand)"],
+     ["kunststoffschweissen", "Kunststoffschweißen"], ["fugenhobeln", "Fugenhobeln"], ["scheren", "Scheren"], ["ausklinken", "Ausklinken"], ["flammrichten", "Flammrichten"],
+     ["sicken", "Sicken"], ["durchsetzen", "Durchsetzen"], ["vergueten", "Vergüten"], ["einsatzhaerten", "Einsatzhärten"], ["flammhaerten", "Flammhärten"],
+     ["blindnieten", "Blindnieten"], ["duebeln", "Dübelmontage"], ["einmoerteln", "Einmörteln"], ["bolzensetzen", "Bolzensetzen"], ["passivieren", "Beizen und Passivieren (Edelstahl)"],
+     ["weichloeten", "Weichlöten"], ["hartloeten", "Hartlöten"], ["bolzenschweissen", "Bolzenschweißen"], ["gasschweissen", "Gasschmelzschweißen"], ["kleben", "Kleben"], ["schrauben", "Schraubverbindung"]].forEach(function (sd) {
+      if (st.keywords.some(function (k) { return k.word === sd[0]; })) return;
+      var pr = PROC_LIB.filter(function (x) { return x.name === sd[1]; })[0];
+      if (pr) st.keywords.push({ word: sd[0], process: pr.name, params: copyParams(pr.params) });
+    });
+    st.keywords.forEach(function (k) {
+      var pr = PROC_LIB.filter(function (x) { return x.name === k.process; })[0], old = PROC_OLD[k.process];
+      if (!pr || !old || !PROC_EXT[k.process]) return;
+      var oldJ = {}; old.forEach(function (p) { oldJ[p.label] = JSON.stringify(p); });
+      var full = old.every(function (p) { return (k.params || []).some(function (x) { return x.label === p.label; }); });
+      k.params = (k.params || []).map(function (p) {
+        if (oldJ[p.label] !== JSON.stringify(p)) return p;
+        var np = pr.params.filter(function (x) { return x.label === p.label; })[0];
+        return np ? copyParams([np])[0] : p;
+      });
+      if (full) pr.params.forEach(function (np) { if (!k.params.some(function (x) { return x.label === np.label; })) k.params.push(copyParams([np])[0]); });
     });
     st.keywords.sort(function (a, b) { return a.word.localeCompare(b.word, "de", { sensitivity: "base" }); });
     save(K_KW, st.keywords);
