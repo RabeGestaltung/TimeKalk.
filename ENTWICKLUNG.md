@@ -224,3 +224,4 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Speichern-Symbol:** Der Pfeil ist immer grün (#2FA84F), wo der Speichern-Knopf erscheint (Leiste unten und Desktop-Knopf).
   - **Baugruppen-Kachel:** Zeigt oben klein „Baugruppe“, darunter die Baugruppe oder „Einzelarbeitsschritt“.
   - Geprüft: 0 Befunde bei 375/390/430 px, Tests grün.
+- 2026-12-13: Runde 24: Untere Leiste am Handy schließt bündig an den Bildschirmrand an (kein Seiten- und Unterrand, keine runden Ecken, nur eine feine Linie oben und ein leichter Schatten nach oben). Unten bekommt sie den Platz für den iPhone-Balken (`env(safe-area-inset-bottom)`). Geprüft: 0 Befunde bei 375/390/430 px, Tests grün.
