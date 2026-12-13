@@ -1977,6 +1977,10 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .htile .ht-head b { font-size: 12px !important; letter-spacing: .01em !important; }
   .htile .ht-head { padding-right: 38px !important; }
   html body #main .ph-row textarea.title-in, html body #main .detail-head textarea.title-in { font-size: 16px !important; letter-spacing: 0 !important; min-height: 0 !important; height: 1.3em !important; line-height: 1.3 !important; margin-bottom: 2px !important; }
+  /* ===== Runde 9: Reglertitel oben, wenn er im Feld nicht passt ===== */
+  .kp-box.kp-top > label.kp-top-lb { display: block !important; font-size: 11px; letter-spacing: .08em; font-weight: 400; color: #8A8A8A; margin: 0 0 6px; padding: 0; white-space: normal; line-height: 1.35; }
+  .kp-box.kp-top { display: flex; flex-direction: column; justify-content: flex-start; }
+  .qty-wheel-wrap .pw-input { position: absolute !important; margin: 0 !important; min-height: 0 !important; padding: 0 !important; text-align: center !important; font-family: inherit; font-weight: 700; color: var(--charcoal, #2A2B2E) !important; background: #fff !important; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -3124,7 +3128,7 @@ function appStart() {
   window.addEventListener("scroll", pmClose, { passive: true });
 
   // ---------- Seitenleiste am Desktop ----------
-  var SD_SET = [["general", "Allgemein"], ["home", "Startseite"], ["files", "Projekte"], ["consumables", "Verbrauchsgegenstände"], ["calc", "Kalkulation"], ["report", "Auswertung"], ["backup", "Sicherung und Geräte"], ["storage", "Speicher"]];
+  var SD_SET = [["general", "Allgemein"], ["home", "Startseite"], ["tset", "Zeiterfassung"], ["files", "Projekte"], ["consumables", "Verbrauchsgegenstände"], ["calc", "Kalkulation"], ["report", "Auswertung"], ["backup", "Sicherung und Geräte"], ["storage", "Speicher"]];
   function sideKids(v) {
     if (v === "projects") {
       var ps = (st.projects || []).slice().sort(function (a, b) { return a.localeCompare(b, "de"); });
@@ -5224,7 +5228,7 @@ function appStart() {
       st.showNew = false; st.showNewGroup = false;
       setDrawer(false); renderMain();
     },
-    "settings-pick": function (t, id) { st.settingsPanel = id; renderMain(); },
+    "settings-pick": function (t, id) { if (id === "params") { st.settingsPanel = null; st.view = "params"; renderMain(); return; } st.settingsPanel = id; renderMain(); },
     "lang-open": function () { st.langOpen = !st.langOpen; renderMain(); },
     "calc-new": function () {
       var calcs = load("zeit_calcs", []);
@@ -5467,7 +5471,7 @@ function appStart() {
     "set-lang": function (t) { prefs.lang = t.getAttribute("data-val"); st.langOpen = false; save(K_PREFS, prefs); renderMain(); },
     "settings-back": function () {
       if (st.settingsPanel) { st.settingsPanel = null; }
-      else { st.view = "timer"; }
+      else { st.view = isMob() ? "timer" : "home"; }
       renderMain();
     },
     "quick-toggle": function () { st.quickOpen = !st.quickOpen; renderMain(); paintQuick(); },
@@ -6259,7 +6263,7 @@ function appStart() {
       $("kwSuggest").hidden = true;
     }
     if (ev.target.classList && ev.target.classList.contains("qty-lens") && ev.target.closest && ev.target.closest("#kwPanel")) {
-      if (window.matchMedia("(min-width: 900px)").matches) { pwEdit(ev.target); return; }
+      pwEdit(ev.target); return;
       var lw = ev.target.parentNode.querySelector(".pw");
       var it = lw && lw.__it;
       if (it) {
@@ -6679,6 +6683,13 @@ function appStart() {
         var lbt = w.id === "qtyWheel" ? "Stk." : kpl ? kpl.textContent.trim() : "";
         if (lbt) { var lb = document.createElement("span"); lb.className = "qr-lb"; lb.textContent = lbt; wrap.appendChild(lb); w.classList.add("has-lb"); if (kpl) kpl.classList.add("lbl-off"); }
       }
+      var qlb = wrap.querySelector(".qr-lb");
+      if (qlb && qlb.clientWidth > 0 && qlb.scrollWidth > qlb.clientWidth + 1) {
+        // Titel passt nicht ins Feld: Titel oben in die Kachel, Regler darunter
+        var box = wrap.parentNode, kl = box && box.querySelector(":scope > label");
+        if (kl) { kl.classList.remove("lbl-off"); kl.classList.add("kp-top-lb"); box.classList.add("kp-top"); }
+        qlb.parentNode.removeChild(qlb); w.classList.remove("has-lb"); w.classList.add("lb-gone");
+      }
       var on = w.querySelector(".qi.on"), tx = on ? on.textContent : "";
       if (val.textContent !== tx) { val.textContent = tx; val.classList.toggle("long", tx.length > 4); }
     });
@@ -6686,7 +6697,7 @@ function appStart() {
   // Feldtitel entfallen: der Titel wird zum Platzhalter im Feld (nur der Feldinhalt bleibt sichtbar)
   function fieldLabels(root) {
     (root || document).querySelectorAll("#main label, .modal label, #sheet label").forEach(function (lb) {
-      if (lb.classList.contains("lbl-off") || lb.classList.contains("switch") || lb.querySelector("input")) return;
+      if (lb.classList.contains("lbl-off") || lb.classList.contains("kp-top-lb") || lb.classList.contains("switch") || lb.querySelector("input")) return;
       var ctl = lb.htmlFor ? document.getElementById(lb.htmlFor) : null;
       if (!ctl) { var n = lb.nextElementSibling; while (n && n.tagName === "P") n = n.nextElementSibling; ctl = n; }
       if (!ctl) return;
@@ -7510,6 +7521,7 @@ function appStart() {
     calc: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
     cloud: '<path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 .5 9.5z"/>',
+    clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2.5h4"/>',
     disk: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
   };
   function setTiles(title, items) {
@@ -7517,12 +7529,23 @@ function appStart() {
       return '<button class="stile" data-act="settings-pick" data-id="' + x[0] + '"><span class="ht-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + SET_ICO[x[3]] + '</svg></span><b>' + x[1] + "</b><span>" + x[2] + "</span></button>";
     }).join("") + "</div>";
   }
+  // Einstellungen der Zeiterfassungsseite: auch am Computer einstellbar (die Stoppuhr selbst gibt es nur am Handy)
+  function timerSetHtml() {
+    var rows = PREF_ROWS.time.map(function (r) {
+      return '<div class="pref-row"><span>' + r[1] + '</span><button class="switch' + (pref(r[0]) ? " on" : "") +
+        '" role="switch" aria-checked="' + pref(r[0]) + '" data-act="pref-toggle" data-key="' + r[0] + '" data-id="time"></button></div>';
+    }).join("");
+    return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
+      '<h1>Zeiterfassung</h1><p class="sub">' + (isMob() ? "Welche Felder beim Erfassen erscheinen" : "Aufgezeichnet wird am Handy. Hier stellst du die Seite dafür ein.") + "</p>" +
+      '<div class="sec"><h2>Felder</h2></div><div class="card pref-card">' + rows + "</div>" + timeOrderHtml() +
+      setTiles("Parameter", [["params", "Keywords", "Verfahren und Parameter", "grid"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]);
+  }
   function settingsHtml() {
     if (!st.settingsPanel) {
-      return '<button class="back" data-act="settings-back">' + ICO_L + " Zeiterfassung</button>" +
+      return '<button class="back" data-act="settings-back">' + ICO_L + (isMob() ? " Zeiterfassung" : " Startseite") + "</button>" +
         "<h1>Einstellungen</h1><p class=\"sub\">Was auf den Seiten angezeigt wird</p>" +
         setTiles("Allgemein", [["general", "Allgemein", "Sprache und Farbe", "gear"], ["home", "Startseite", "Kacheln anordnen", "grid"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
-        setTiles("Eingabe", [["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
+        setTiles("Eingabe", [["tset", "Zeiterfassung", "Felder und Reihenfolge", "clock"], ["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
         setTiles("Berechnen", [["calc", "Kalkulation", "Fixe und variable Kosten", "calc"], ["report", "Auswertung", "Stunden, CSV-Export", "chart"]]) +
         setTiles("Daten", [["backup", "Sicherung", "Export, Geräte, Konflikte", "cloud"], ["storage", "Speicher", "Belegter Platz", "disk"]]) +
         "<div id=\"deskInstallSlot\"></div>";
@@ -7530,6 +7553,7 @@ function appStart() {
     var panel = st.settingsPanel;
     if (panel === "time") panel = "consumables";
     if (panel === "general") return generalHtml();
+    if (panel === "tset") return timerSetHtml();
     if (panel === "mbar") return mbarSetHtml();
     if (panel === "home") return homeSetHtml();
     if (panel === "calc") return calcSettingsHtml();

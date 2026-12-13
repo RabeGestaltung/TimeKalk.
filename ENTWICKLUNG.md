@@ -121,3 +121,7 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
     - „Mehr“-Raster: Die Beschriftungen laufen nicht mehr über den Rand.
     - Vollbild „Verbrauchsgegenstände“: Der Kopf ist neu geordnet, der Übernehmen-Knopf ist eine Taste mit grünem Haken.
     - „Neues Projekt“ und „Neue Baugruppe“ haben Tasten für Abbrechen und Anlegen.
+- 2026-12-13: Runde 9.
+  - **Zeiterfassung am Computer einstellen:** Neue Einstellungskachel „Zeiterfassung“ (Panel `tset`, `timerSetHtml()`), auch in der Desktop-Seitenleiste. Sie enthält die Felder (`PREF_ROWS.time`), deren Reihenfolge (`timeOrderHtml()`) und Kacheln zu Keywords und Verbrauch. Die Stoppuhr selbst bleibt nur am Handy. „Zurück“ aus den Einstellungen führt am Desktop zur Startseite.
+  - **Reglertitel:** Passt der Titel nicht in das Lineal-Feld, steht er oben in der Kachel und der Regler darunter (`rulerDecorate()` misst und setzt `.kp-top`).
+  - **Wert antippen:** Auch am Handy öffnet sich kein Eingabefenster mehr. Im Wertefeld erscheint direkt ein Zahlenfeld (`pwEdit()`, `inputmode="decimal"`), das die Zahlentastatur öffnet.
