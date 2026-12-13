@@ -8,3 +8,4 @@ Auf main (= Netlify-Livegang, kostet Credits) nur mergen, wenn der Inhaber es au
 - Kurze Antworten: „Erledigt“ plus wenige Stichpunkte, keine langen Erklärungen.
 - Kleinkram (Texte, Farben, Abstände): nur die betroffene Seite prüfen. Die volle Prüfung (crawl3 in 375/390/430 + Desktop) nur bei größeren Umbauten.
 - Artifact und ENTWICKLUNG.md nur am Sitzungsende oder auf Zuruf aktualisieren; auf GitHub (`entwicklung`) weiterhin jedes Mal pushen.
+- Gestaltungs-Standard: Eingabeseiten wie die Zeiterfassung (einzelne Kacheln 50 px, 8 px Abstand, Feldname als Platzhalter in der Kachel; im Code `.tform` mit `tfIn`/`tfLab`/`tfSel`). Keine verbindenden Hintergrund-Karten. Kleine Radien (6 px) überall, nur die runde Aufnahmetaste bleibt rund. Hinzufügen = blauer, matter Plus-Knopf oben neben dem Filter.
