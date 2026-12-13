@@ -2316,15 +2316,21 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main #draftHost .man-f > input::-webkit-calendar-picker-indicator { display: none; }
   #main .proc-btn.grp-btn, .modal .proc-btn.grp-btn { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; text-align: left; }
   #main .proc-btn.grp-btn small { display: block; font-size: 10px; letter-spacing: .08em; color: #8A8A8A; font-weight: 400; margin-bottom: 2px; text-transform: uppercase; }
-  #main #draftHost .m-body > .time-tile { order: 98 !important; grid-column: 1 / -1 !important; margin: 0 !important; }
+  #main #draftHost .m-body > .time-tile { order: 98 !important; grid-column: 1 / 2 !important; margin: 0 !important; min-width: 0; }
   #main #draftHost .time-tile .man-f { cursor: default; }
-  #main #draftHost .time-tile b { font-size: 20px; font-weight: 700; color: var(--charcoal, #2A2B2E); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  #main #draftHost .time-tile b { font-size: 16px; font-weight: 500; color: var(--charcoal, #2A2B2E); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
   #main h1.qt-host .draft-del { margin-left: auto !important; }
-  #main h1.qt-host .draft-del + .plus-btn { margin-left: 8px !important; }
+  #main h1.qt-host .draft-del + .plus-btn { margin-left: -4px !important; }
+  html body .ui-dlg .chip-btn.ui-dlg-btn.ui-dlg-ico { width: 50px !important; height: 50px !important; min-width: 50px !important; padding: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; color: var(--charcoal, #2A2B2E) !important; }
+  html body .ui-dlg .ui-dlg-row:has(.ui-dlg-ico) { justify-content: center; gap: 12px; }
+  /* Material-Zeile: gleiches Raster, Plus als 50-px-Kachel */
+  #main #matArea .mat-in { grid-template-columns: minmax(0, 1fr) 92px 50px !important; gap: 8px !important; align-items: stretch; }
+  #main #matArea .mat-in .mat-plus { width: 50px !important; height: 50px !important; min-height: 50px !important; margin: 0 !important; padding: 0 !important; align-self: stretch; display: flex !important; align-items: center; justify-content: center; background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile, 6px) !important; }
   #main h1.qt-host .draft-del svg { width: 18px !important; height: 18px !important; stroke: #D93A3A !important; }
   #main h1.qt-host .draft-del svg path { stroke: #D93A3A !important; }
   html body .ui-dlg button, html body .ui-dlg .chip-btn.ui-dlg-btn, html body .ui-dlg .chip-btn.ui-dlg-btn.ui-dlg-danger, html body .ui-dlg .chip-btn.ui-dlg-btn.ok { border-radius: var(--r-ctl) !important; }
   html body .ui-dlg .chip-btn.ui-dlg-btn:focus { outline: none !important; }
+  html body .ui-dlg .ui-dlg-row .chip-btn.ui-dlg-btn.ui-dlg-ico, html body .ui-dlg .ui-dlg-row .chip-btn.ui-dlg-btn:not(.x-a):not(.x-b) { border-radius: var(--r-ctl) !important; }
   #main .draft-host .proc-btn.grp-btn { padding-top: 4px !important; padding-bottom: 4px !important; }
   /* Gleiches Raster: jede Kachel 50 px hoch, 8 px Abstand */
   #main #draftHost .field[data-f="name"] textarea.title-area { display: block !important; }
@@ -2388,7 +2394,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
     </div>
     <div class="m-body">
       <div class="row-top">
-      <div class="field" data-f="name"><label for="nameInput">Titel/Beschreibung des Arbeitsschrittes</label><textarea id="nameInput" class="title-area" rows="1" placeholder="Titel eingeben" autocomplete="off"></textarea><div id="kwSuggest" class="kw-suggest" hidden></div></div>
+      <div class="field" data-f="name"><label for="nameInput">Titel/Beschreibung des Arbeitsschrittes</label><textarea id="nameInput" class="title-area" rows="1" placeholder="Tätigkeitsbeschreibung" autocomplete="off"></textarea><div id="kwSuggest" class="kw-suggest" hidden></div></div>
       <button class="plus-btn plus-in-title" data-act="quick-toggle" aria-label="Felder auf der Seite ein- und ausblenden" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="13" height="16" rx="2.5" fill="#FFFFFF" /><rect x="3" y="7" width="13" height="14" rx="2.5" fill="#2A78D6" stroke="#FFFFFF" stroke-width="2" /></svg></button>
       </div>
       <div class="field" data-f="dur"><label for="durationInput">Zeit</label><input type="text" id="durationInput" placeholder="00:00" readonly data-act="dur-pick" /></div>
@@ -2514,12 +2520,12 @@ function appStart() {
         var row = document.createElement("div"); row.className = "ui-dlg-row";
         function done(v) { document.removeEventListener("keydown", onKey, true); ov.remove(); resolve(v); }
         if (opts.cancel) {
-          var c = document.createElement("button"); c.type = "button"; c.className = "chip-btn cancel ui-dlg-btn"; c.textContent = opts.cancel;
+          var c = document.createElement("button"); c.type = "button"; c.className = "chip-btn cancel ui-dlg-btn" + (opts.cancelHtml ? " ui-dlg-ico" : ""); if (opts.cancelHtml) { c.innerHTML = opts.cancelHtml; c.setAttribute("aria-label", opts.cancel); } else c.textContent = opts.cancel;
           c.onclick = function () { done(opts.input ? null : false); };
           row.appendChild(c);
         }
         var ok = document.createElement("button"); ok.type = "button";
-        ok.className = "chip-btn ui-dlg-btn " + (opts.danger ? "ui-dlg-danger" : "ok"); ok.textContent = opts.ok || "OK";
+        ok.className = "chip-btn ui-dlg-btn " + (opts.okHtml ? "ui-dlg-ico ui-dlg-del" : opts.danger ? "ui-dlg-danger" : "ok"); if (opts.okHtml) { ok.innerHTML = opts.okHtml; ok.setAttribute("aria-label", opts.ok || "OK"); } else ok.textContent = opts.ok || "OK";
         ok.onclick = function () { done(opts.input ? inp.value : true); };
         row.appendChild(ok);
         box.appendChild(row);
@@ -5780,14 +5786,13 @@ function appStart() {
     "am-focus": function () { var i = $("amProj"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } },
     "draft-delete": function () {
       var snap = draftSnapshot();
-      if (snap && snap.man) { prefs.dur = false; save(K_PREFS, prefs); }
       lastTrashId = null; H["dd-ok"]();
       var tid = lastTrashId;
       if (!snap) { undoToast("Aufnahme gelöscht", tid); return; }
       undoToast(snap.man ? "Eingabe gelöscht" : "Aufnahme gelöscht", tid || "draft", function () { draftRestore(snap, tid); });
     },
     "draft-del-ask": function () {
-      uiConfirm(manualActive() ? "Eingabe wirklich löschen?" : "Aufnahme wirklich löschen?", "Löschen", true).then(function (ok) { if (ok) H["draft-delete"](); });
+      uiDialog({ text: manualActive() ? "Eingabe wirklich löschen?" : "Aufnahme wirklich löschen?", ok: "Löschen", okHtml: DEL_ICO, cancel: "Zurück", cancelHtml: BACK_ICO }).then(function (ok) { if (ok) H["draft-delete"](); });
     },
     "draft-hold": function () { if (Date.now() - HOLD_FIRED < 800) return; hintToast("Zum Löschen das X kurz gedrückt halten"); },
     "dd-cancel": function () { closeSheet(); },
@@ -6761,7 +6766,7 @@ function appStart() {
       var man = manualActive();
       if (man && !(st.modal && st.modal.dur > 0)) { hintToast("Bitte zuerst die Dauer eingeben"); var dt = $("durTime"); if (dt) { dt.focus(); try { dt.showPicker && dt.showPicker(); } catch (e) {} } return; }
       saveEntry();
-      if (man) { prefs.dur = false; save(K_PREFS, prefs); hintToast("Arbeitsschritt nachgetragen"); }
+      if (man) hintToast("Arbeitsschritt nachgetragen");
     },
     "manual-entry-for": function (t, id) {
       if (!isMob()) { uiAlert("Arbeitsschritte werden am Handy erfasst und nachgetragen. Am Computer kannst du sie ansehen und bearbeiten."); return; }
@@ -8550,6 +8555,8 @@ function appStart() {
   }
   function todayIso() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   // Zeit nachtragen: Feld „Dauer“ (Zeitauswahl des Geräts), daneben der Tag
+  var DEL_ICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4h6v3"/></svg>';
+  var BACK_ICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
   // Löschen-Taste oben links neben der Feldauswahl (gestoppte Aufnahme oder Nachtrag)
   function paintDraftDel() {
     var h = document.querySelector("#main h1.qt-host"); if (!h) return;
@@ -8559,7 +8566,7 @@ function appStart() {
     if (!b) {
       b = document.createElement("button"); b.className = "plus-btn pm-like draft-del"; b.setAttribute("data-act", "draft-del-ask");
       b.setAttribute("aria-label", "Eingabe löschen");
-      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      b.innerHTML = DEL_ICO;
       var qb = h.querySelector('[data-act="quick-toggle"]');
       h.insertBefore(b, qb || null);
     }
@@ -8571,7 +8578,7 @@ function appStart() {
     if (!want) { if (tt) tt.parentNode.removeChild(tt); return; }
     if (!tt) {
       tt = document.createElement("div"); tt.className = "field time-tile";
-      tt.innerHTML = '<div class="man-f"><span>Zeit</span><b id="barTime" class="mono"></b></div>';
+      tt.innerHTML = '<div class="man-f"><span>Zeit</span><b id="barTime"></b></div>';
       M_BODY.appendChild(tt);
     }
     var el = st.running ? elapsedOf(st.running) : (st.draft.dur || 0);

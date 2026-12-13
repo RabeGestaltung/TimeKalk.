@@ -235,3 +235,10 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - Untere Leiste (Handy): unten mindestens 20 px Luft (`max(env(safe-area-inset-bottom), 20px)`), damit die Symbole so hoch sitzen wie in der Claude-App (Mitte etwa 52 px über dem Bildschirmrand). Hinweis-Leisten („Rückgängig“) entsprechend 20 px höher.
   - Zeitseite im 50/8-Raster: Titelfeld 50 statt 54 px (Textfeld als Block), Projekt- und Baugruppen-Kachel 50 statt 52 px (doppelter Rahmen ausgeglichen), Dauer/Tag 50 statt 53 px. Alle Kacheln haben jetzt 8 px Abstand.
   - Geprüft: 0 Befunde bei 375/390/430 px und am Desktop, Tests grün.
+- 2026-12-13: Runde 27 (Zeitseite: Zeit links, Nachtrag bleibt an, Papierkorb, Material-Zeile).
+  - **Zeit-Kachel:** Halbe Breite in der linken Spalte, direkt über „Bilder hinzufügen“. Normale Schrift (16 px, mittelkräftig) statt fetter Schreibmaschinen-Schrift.
+  - **Nachtragen bleibt an:** Nach dem Speichern (und nach dem Löschen) bleibt „Zeit eingeben“ an. Zurück zur Stoppuhr geht es nur, wenn man den Chip in der Feldauswahl abwählt.
+  - **Löschen:** Statt des X ein kleiner roter Papierkorb (`DEL_ICO`) neben der Feldauswahl, 8 px Abstand wie zwischen Kacheln. Die Rückfrage hat statt Text-Knöpfen einen Zurück-Pfeil (`BACK_ICO`) und den Papierkorb (`uiDialog` kann jetzt `okHtml`/`cancelHtml`, Klasse `ui-dlg-ico`). Alle Dialog-Knöpfe eckig, auch gegen die alte Pillen-Regel `.chip-btn:not(.ok)…`.
+  - **Material-Zeile:** Plus als 50-px-Kachel (weiß, Rahmen, Schatten wie die Felder), 8 px Abstand, gleiche Höhe wie Material und Menge.
+  - Platzhalter im Titelfeld: „Tätigkeitsbeschreibung“.
+  - Geprüft: 0 Befunde bei 375/390/430 px (auch Dialog und Nachtrag) und am Desktop, Tests angepasst und grün.
