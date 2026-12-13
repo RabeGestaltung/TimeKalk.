@@ -209,3 +209,10 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **„Zuletzt verwendet“ auf der Zeitseite:** Der Rahmen um beide Kacheln hatte noch weißen Hintergrund, Rand und Schatten, dadurch wirkten sie verbunden. Jetzt ist er unsichtbar, es sind zwei eigene Kacheln.
   - Die Kacheln lassen sich in der Feldauswahl (≡) mit dem Chip „Zuletzt verwendet“ aus- und einschalten (`prefs.recent`, erster Eintrag in `PREF_ROWS.time`, auch in den Feld-Einstellungen).
   - Geprüft: 0 Befunde bei 375/390/430 px und am Desktop, alle Tests grün.
+- 2026-12-13: Runde 20 (Zeit nachtragen mit Lineal).
+  - Im Nachtrag-Modus ist die Zeit ein Lineal wie bei den Keyword-Parametern (`#durWheel` in `.dur-ruler`, 5-Minuten-Schritte von 0:00 bis 24:00, Beschriftung „Zeit“ links, Wert rechts). Kein Fenster mehr. Das Feld ist eine halbe Kachel.
+  - Daneben steht als zweite halbe Kachel der Tag (`#durDay`, native Datumsauswahl, höchstens heute). Bei einem früheren Tag beginnt der Arbeitsschritt dort um 7:00 Uhr.
+  - Über dem Speichern-Knopf steht nur noch das X (ohne Zeitanzeige und ohne Leisten-Hintergrund).
+  - Speichern ohne Zeit zeigt „Bitte zuerst die Zeit am Lineal einstellen“.
+  - `durDayPaint()` baut Lineal und Tag auf und räumt beides wieder weg, sobald der Modus endet. Im Bearbeiten-Fenster bleibt das bisherige Zeitfeld.
+  - Geprüft: 0 Befunde bei 375/390/430 px (auch im Nachtrag-Zustand) und am Desktop, Tests grün.

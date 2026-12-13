@@ -2296,7 +2296,11 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
-  body.manual-time #main #draftHost .m-body > .field[data-f="dur"] { order: 1 !important; grid-column: 1 / -1 !important; width: 100% !important; flex: 1 1 100% !important; margin: 0 !important; justify-self: stretch !important; }
+  body.manual-time #main #draftHost .m-body > .field[data-f="dur"] { order: 1 !important; grid-column: 1 / 2 !important; width: auto !important; flex: 1 1 0 !important; margin: 0 !important; justify-self: stretch !important; align-self: stretch; }
+  body.manual-time #main #draftHost .m-body > .field[data-f="dur"] > label { display: none !important; }
+  body.manual-time #actions, body.manual-time.has-mbar #actions { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body.manual-time #main #draftHost .m-body > .dur-day-f { order: 1 !important; grid-column: 2 / 3 !important; margin: 0 !important; min-width: 0; }
+  #main #draftHost .dur-day-f input { width: 100% !important; box-sizing: border-box; min-height: 50px; background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile, 6px) !important; padding: 0 12px !important; font: inherit; font-size: 15px; color: var(--charcoal, #2A2B2E); -webkit-appearance: none; appearance: none; text-align: left; }
   .tw-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; font-size: 12px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
   .tw-day input { width: 170px !important; flex: 0 0 auto; }
   .qchip.qchip-add { background: #fff !important; color: var(--charcoal, #2A2B2E) !important; border: 1px dashed #C9C9C9 !important; box-shadow: none !important; }
@@ -5140,7 +5144,7 @@ function appStart() {
     var cap = "", lb;
     if (manualOn) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Eingabe löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      cap = '<button class="ctl del del-x" data-act="draft-hold" aria-label="Eingabe löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
       cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
@@ -6716,7 +6720,7 @@ function appStart() {
     "modal-close": function () { closeModal(); },
     "save": function () {
       var man = manualActive();
-      if (man && !(st.modal && st.modal.dur > 0)) { hintToast("Bitte zuerst die Zeit eingeben"); openDurSheet(); return; }
+      if (man && !(st.modal && st.modal.dur > 0)) { hintToast("Bitte zuerst die Zeit am Lineal einstellen"); return; }
       saveEntry();
       if (man) { prefs.dur = false; save(K_PREFS, prefs); hintToast("Arbeitsschritt nachgetragen"); }
     },
@@ -7293,11 +7297,11 @@ function appStart() {
         val = document.createElement("span"); val.className = "qr-val"; val.setAttribute("data-act", "qr-edit");
         wrap.appendChild(val);
         var kpl = wrap.parentNode && wrap.parentNode.classList.contains("kp-box") ? wrap.parentNode.querySelector("label") : null;
-        var lbt = w.id === "qtyWheel" ? "Stk." : kpl ? kpl.textContent.trim() : "";
+        var lbt = w.id === "qtyWheel" ? "Stk." : w.id === "durWheel" ? "Zeit" : kpl ? kpl.textContent.trim() : "";
         if (lbt) { var lb = document.createElement("span"); lb.className = "qr-lb"; lb.textContent = lbt; wrap.appendChild(lb); w.classList.add("has-lb"); if (kpl) kpl.classList.add("lbl-off"); }
       }
       var qlb = wrap.querySelector(".qr-lb");
-      if (qlb && qlb.clientWidth > 0 && qlb.scrollWidth > qlb.clientWidth + 1) {
+      if (qlb && w.id !== "durWheel" && qlb.clientWidth > 0 && qlb.scrollWidth > qlb.clientWidth + 1) {
         // Titel passt nicht ins Feld: Titel oben in die Kachel, Regler darunter
         var box = wrap.parentNode, kl = box && box.querySelector(":scope > label");
         if (kl) { kl.classList.remove("lbl-off"); kl.classList.add("kp-top-lb"); box.classList.add("kp-top"); }
@@ -8109,7 +8113,7 @@ function appStart() {
       body: ["Jedes Projekt ist eine Karte. Tippe sie an, um Baugruppen, Arbeitsschritte, Material und Kontakt zu sehen. „Neues Projekt“ legt eins an."],
       see: ["sort", "swipe", "loose-folder", "project-note"], open: "projects" },
     { id: "manual-time", area: "Zeiterfassung", title: "Zeit nachtragen", kw: "zeit nachtragen manuell speichern eingeben feld chip",
-      body: ["Schalte im Felder-Knopf den Chip „Zeit eingeben“ ein. Tippe dann das Feld Zeit an, stelle Stunden und Minuten im Rad ein und wähle bei Bedarf den Tag. Der Aufnahme-Knopf wird zu Speichern und legt den Arbeitsschritt an. Das X darüber kurz halten löscht die Eingabe.", "Schneller geht es aus einem Projekt, einer Baugruppe oder den Einzelarbeitsschritten: „+ Arbeitsschritt nachtragen“ öffnet die Zeitseite mit eingestelltem Projekt, das Zeitfeld ist schon da."],
+      body: ["Schalte im Felder-Knopf den Chip „Zeit eingeben“ ein. Stelle die Zeit am Lineal ein (in 5-Minuten-Schritten) und wähle daneben bei Bedarf den Tag. Der Aufnahme-Knopf wird zu Speichern und legt den Arbeitsschritt an. Das X darüber kurz halten löscht die Eingabe.", "Schneller geht es aus einem Projekt, einer Baugruppe oder den Einzelarbeitsschritten: „+ Arbeitsschritt nachtragen“ öffnet die Zeitseite mit eingestelltem Projekt, das Zeitfeld ist schon da."],
       see: ["fields", "time-form"], open: "timer" },
     { id: "project-note", area: "Projekte und Keywords", title: "Notiz zum Projekt", kw: "notiz notizen projekt text hinweis",
       body: ["Über den Ordnern steht ein Notizfeld. Es wächst mit dem Text. Die Notiz wird gespeichert, sobald du tippst. Sie gehört zum Projekt und geht mit der Cloud-Synchronisation auf die anderen Geräte, wenn sie eingerichtet ist."],
@@ -8506,14 +8510,45 @@ function appStart() {
     return st.view === "timer" && pref("dur") && !st.running && !!st.draft && !st.draft.start && !(st.modal && !st.modal.isNew);
   }
   function todayIso() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  // Zeit nachtragen: Lineal (5-Minuten-Schritte) statt Fenster, daneben der Tag
+  var DUR_VALS = (function () { var v = []; for (var m = 0; m <= 24 * 60; m += 5) v.push(Math.floor(m / 60) + ":" + ("0" + (m % 60)).slice(-2)); return v; })();
   function durDayPaint() {
     var f = M_BODY.querySelector('[data-f="dur"]'); if (!f) return;
-    var sp = f.querySelector(".dur-day");
-    var m = st.modal, day = m && m.isNew && m.mday && m.mday !== todayIso() ? m.mday : "";
-    if (!day) { if (sp) sp.parentNode.removeChild(sp); return; }
-    if (!sp) { sp = document.createElement("span"); sp.className = "dur-day"; sp.setAttribute("data-act", "dur-pick"); f.appendChild(sp); }
-    var pr = day.split("-"); sp.textContent = pr[2] + "." + pr[1] + "." + pr[0];
+    var old = f.querySelector(".dur-day"); if (old) old.parentNode.removeChild(old);
+    var inp = $("durationInput"), wrap = f.querySelector(".dur-ruler"), dayF = M_BODY.querySelector(".dur-day-f");
+    var m = st.modal;
+    if (!manualActive() || !m) {
+      if (wrap) wrap.parentNode.removeChild(wrap);
+      if (dayF) dayF.parentNode.removeChild(dayF);
+      if (inp) inp.hidden = false;
+      return;
+    }
+    if (inp) inp.hidden = true;
+    if (wrap && wrap.__id !== m.id) { wrap.parentNode.removeChild(wrap); wrap = null; }
+    if (!wrap) {
+      wrap = document.createElement("div"); wrap.className = "qty-wheel-wrap dur-ruler"; wrap.__id = m.id;
+      wrap.innerHTML = '<div class="qty-wheel" id="durWheel"></div><div class="qty-lens"></div>';
+      f.appendChild(wrap);
+      var i0 = Math.max(0, Math.min(DUR_VALS.length - 1, Math.round((m.dur || 0) / 300)));
+      buildValueWheel(wrap.querySelector(".qty-wheel"), DUR_VALS, i0, function (v) {
+        if (!st.modal) return;
+        var pr = v.split(":"); st.modal.dur = (+pr[0]) * 3600 + (+pr[1]) * 60;
+        if (inp) inp.value = hms(st.modal.dur);
+      });
+      rulerDecorate();
+    }
+    if (!dayF) {
+      dayF = document.createElement("div"); dayF.className = "field dur-day-f";
+      dayF.innerHTML = '<input type="date" id="durDay" class="text-input" aria-label="Tag">';
+      f.parentNode.insertBefore(dayF, f.nextSibling);
+    }
+    var di = dayF.querySelector("input");
+    di.max = todayIso();
+    var want = m.mday || todayIso(); if (di.value !== want) di.value = want;
   }
+  document.addEventListener("change", function (ev) {
+    if (ev.target && ev.target.id === "durDay" && st.modal) { var v = ev.target.value; st.modal.mday = v && v <= todayIso() ? v : null; if (!st.modal.mday) ev.target.value = todayIso(); }
+  });
   // Arbeitsschritt nachtragen: Zeitseite mit Projekt (und Baugruppe), Zeit-Kachel ist an
   function startManualEntry(project, groupId) {
     startNewEntry(project, groupId);
