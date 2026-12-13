@@ -3020,6 +3020,13 @@ function appStart() {
     ["Aluminiumdraht AlSi5 (4043) Ø 1,2 mm", "Schweißzusatz", "kg", "Gas I1, für AlSi und AlMgSi"],
     ["Lötdraht CuSi3 Ø 1,0 mm", "Schweißzusatz", "kg", "MIG-Löten von verzinktem Blech, Gas I1"],
     ["WIG-Stab W2Si Ø 2,4 mm", "Schweißzusatz", "kg", "unlegierter Stahl, EN ISO 636"],
+    ["WIG-Stab DT-SG2 Ø 1,6 mm", "Schweißzusatz", "kg", "≈ W 3Si1 / ER70S-6, unlegierter Baustahl S235–S355"],
+    ["WIG-Stab ER80S-G (Corten) Ø 1,6 mm", "Schweißzusatz", "kg", "NiCu, wetterfester Stahl S235J2W–S355J2W, Corten, Gas I1"],
+    ["WIG-Stab 1.4316 (308LSi) Ø 1,6 mm", "Schweißzusatz", "kg", "Edelstahl 1.4301, 1.4306, 1.4307, 1.4541"],
+    ["WIG-Stab 2.1056 CuSn12", "Schweißzusatz", "kg", "Zinnbronze, Rotguss, Auftrag auf Gusseisen; ab 6 mm vorwärmen"],
+    ["WIG-Stab ERCuSn-A (Phosphorbronze)", "Schweißzusatz", "kg", "Zinnbronze, Kupfer, Messing, Auftrag auf Stahl"],
+    ["WIG-Stab CuSi3 (2.1461)", "Schweißzusatz", "kg", "Kupfer, Messing, WIG-Löten verzinkter Stahl"],
+    ["WIG-Stab UTP A 73 G 3 Ø 2,0 mm", "Schweißzusatz", "kg", "EN 14700 S Z Fe3, Auftrag an Warmarbeitswerkzeugen und Gesenken"],
     ["WIG-Stab 308LSi Ø 1,6 mm", "Schweißzusatz", "kg", "Edelstahl 1.4301"],
     ["WIG-Stab 316LSi Ø 2,4 mm", "Schweißzusatz", "kg", "Edelstahl 1.4404/1.4571"],
     ["WIG-Stab AlMg5 (5356) Ø 2,4 mm", "Schweißzusatz", "kg", "Wechselstrom, Gas I1"],
@@ -3049,7 +3056,7 @@ function appStart() {
     ["Lötwasser (Flussmittel 3.1.1)", "Lot und Flussmittel", "l", "Zinkchlorid, Reste gründlich abwaschen"],
     ["Lötpaste / Lötfett für Kupferrohr", "Lot und Flussmittel", "Dose", "Weichlöten Installation"],
     ["Silberlot Ag 145 (45 % Ag) Ø 1,5 mm", "Lot und Flussmittel", "Paket", "ca. 670 °C, Stahl, Kupfer, Messing, Edelstahl"],
-    ["Silberlot Ag 155 (55 % Ag) Ø 1,5 mm", "Lot und Flussmittel", "Paket", "ca. 650 °C, auch Edelstahl"],
+    ["Silberhartlot Ag 156 · L-Ag55Sn Ø 1,5 mm, flussmittelummantelt", "Lot und Flussmittel", "kg", "650 °C, FH10-Mantel, Stahl, Edelstahl, Kupfer, Messing"],
     ["Phosphorkupferlot CuP7", "Lot und Flussmittel", "kg", "Kupfer an Kupfer ohne Flussmittel, nicht für Stahl"],
     ["Messinglot CuZn40 Ø 2 mm", "Lot und Flussmittel", "kg", "ca. 900 °C, mit Flussmittel FH21"],
     ["Hartlot-Flussmittel FH10", "Lot und Flussmittel", "Dose", "550–800 °C, für Silberlote"],
@@ -7460,7 +7467,20 @@ function appStart() {
     "FH10": "Hartlot-Flussmittel nach EN 1045 für 550–800 °C (Silberlote)", "FH11": "Flussmittel für 550–850 °C, Aluminiumbronze und Al-haltige Kupferlegierungen", "FH20": "Hartlot-Flussmittel für 700–1000 °C",
     "FH21": "Hartlot-Flussmittel für 750–1100 °C (Messinglote)", "FH30": "Flussmittel über 1000 °C (Kupfer- und Nickellote)", "FH40": "borfreies Flussmittel 600–1000 °C",
     "L-AG12": "Hartlot 12 % Silber, 48 % Kupfer, Rest Zink, 800–830 °C, für Stahl, Kupfer, Messing", "L-CU": "Kupferlot 99,9 % Cu, 1083 °C, Ofenlöten von Stahl", "L-NI5": "Nickellot (Ni 71 %, Cr 19 %, Si 10 %), 1080–1135 °C, Hochtemperatur",
-    "AG145": "Silberhartlot 45 % Ag (Ag45CuZnSn), Arbeitstemperatur ca. 670 °C", "AG155": "Silberhartlot 55 % Ag, Arbeitstemperatur ca. 650 °C, auch für Edelstahl", "AG244": "Silberhartlot 44 % Ag, Arbeitstemperatur ca. 730 °C",
+    "AG145": "Silberhartlot L-Ag45Sn (45 % Ag), Arbeitstemperatur ca. 670 °C, Stahl, Edelstahl, Kupfer, Messing",
+    "AG156": "Silberhartlot L-Ag55Sn (55 % Ag, mit Zinn), Arbeitstemperatur 650 °C, Flussmittel FH10, für Stahl, Edelstahl, Kupfer, Messing",
+    "L-AG55SN": "Silberhartlot Ag 156 (55 % Ag), Arbeitstemperatur 650 °C, Flussmittel FH10", "L-AG45SN": "Silberhartlot Ag 145 (45 % Ag), Arbeitstemperatur ca. 670 °C",
+    "SG2": "Schweißdraht/-stab nach alter DIN 8559 ≈ G3Si1 / W 3Si1 (ER70S-6), für unlegierten Baustahl S235–S355", "DT-SG2": "WIG-Stab SG2 ≈ W 3Si1 (ER70S-6), für unlegierten Baustahl S235–S355",
+    "SG3": "Schweißdraht nach alter DIN 8559 ≈ G4Si1, für Baustahl bis S355",
+    "ER70S-6": "unlegierter Draht/Stab (≈ G3Si1 / W 3Si1), für Baustahl S235–S355", "ER70S-2": "WIG-Stab mit Ti/Zr/Al (≈ W 2Si), Baustahl, Rohrwurzeln",
+    "ER80S-G": "niedriglegierter Stab/Draht AWS A5.28, Analyse je Hersteller; meist NiCu für wetterfesten Stahl (Corten, S235J2W–S355J2W)",
+    "1.4316": "Schweißzusatz X1CrNi19-9 (ER308LSi, W 19 9 L Si), für Edelstahl 1.4301, 1.4306, 1.4307, 1.4541",
+    "1.4430": "Schweißzusatz ER316LSi (W 19 12 3 L Si), für Edelstahl 1.4401, 1.4404, 1.4571", "1.4332": "Schweißzusatz ER309LSi (W 23 12 L Si), für Baustahl an Edelstahl",
+    "2.1056": "Schweißzusatz Zinnbronze CuSn12 (S Cu 5410), für Zinnbronze, Rotguss, Auftrag auf Gusseisen; ab 6 mm auf ca. 250 °C vorwärmen",
+    "ERCUSN-A": "Phosphorbronze-Stab CuSn6 (AWS A5.7), für Zinnbronze, Kupfer, Messing, Auftrag auf Stahl", "2.1461": "Schweißzusatz CuSi3, für Kupfer, Messing, MIG/WIG-Löten von verzinktem Stahl",
+    "2.0921": "Schweißzusatz CuAl8 (Aluminiumbronze), MIG-Löten und Auftragen",
+    "ER308LSI": "Edelstahlzusatz 1.4316, für 1.4301/1.4307", "ER316LSI": "Edelstahlzusatz 1.4430, für 1.4404/1.4571", "ER309LSI": "Zusatz 1.4332, Baustahl an Edelstahl",
+    "ER4043": "Aluminiumzusatz AlSi5, für AlSi- und AlMgSi-Legierungen", "ER5356": "Aluminiumzusatz AlMg5, für AlMg-Legierungen", "AG244": "Silberhartlot 44 % Ag, Arbeitstemperatur ca. 730 °C",
     "CUP7": "Phosphorkupferlot, Kupfer an Kupfer ohne Flussmittel, nicht für Stahl", "CUZN40": "Messinglot (Neusilber-/Messinghartlot), ca. 900 °C, Gasschmelzlöten",
     "S-SN97CU3": "Weichlot bleifrei, 230–250 °C, Kupferrohr (Trinkwasser)", "S-SN96AG4": "Weichlot bleifrei mit Silber, ca. 221 °C", "S-SN60PB40": "Weichlot 60 % Zinn, 183–190 °C, Feinlötungen",
     "S-PB60SN40": "Weichlot 40 % Zinn, 183–235 °C, Klempner, Titanzink", "L-PBSN40": "Weichlot (alte Bezeichnung) 40 % Zinn, 183–235 °C, Klempnerarbeiten",
@@ -9349,6 +9369,33 @@ function appStart() {
   var HARTLOT = ["Ag 145 (45 % Ag, ca. 670 °C)", "Ag 155 (55 % Ag, ca. 650 °C)", "Ag 244 (44 % Ag, ca. 730 °C)", "L-Ag12 (12 % Ag, 800–830 °C)", "CuP7 Phosphorlot (ca. 730 °C, Cu an Cu)", "CuZn40 Messinglot (ca. 900 °C)", "L-Cu Kupferlot (ca. 1100 °C, Ofen)", "L-Ni5 Nickellot (1080–1135 °C)"];
   var FLUX_W = ["3.1.1 Lötwasser (Zinkchlorid, auswaschen)", "Lötfett / Lötpaste", "1.1.2 Kolophonium (Elektronik)", "ohne (Lotdraht mit Flussmittelseele)"];
   var FLUX_H = ["FH10 (550–800 °C)", "FH11 (550–850 °C, Aluminiumbronze)", "FH20 (700–1000 °C)", "FH21 (750–1100 °C)", "FH30 (über 1000 °C)", "FH40 (borfrei, 600–1000 °C)", "ohne (Phosphorlot Cu an Cu)"];
+  // v7: Zusatzwerkstoffe immer mit passendem Grundwerkstoff („Zusatz – geeignet für …“)
+  var Z_WIG = ["DT-SG2 · W 3Si1 (ER70S-6) – unlegierter Baustahl S235–S355", "ER70S-2 · W 2Si – unlegierter Baustahl, Rohrwurzeln",
+    "ER80S-G · NiCu (Corten) – wetterfester Stahl S235J2W–S355J2W, Corten", "1.4316 · ER308LSi (W 19 9 L Si) – Edelstahl 1.4301, 1.4306, 1.4307, 1.4541",
+    "1.4430 · ER316LSi (W 19 12 3 L Si) – Edelstahl 1.4401, 1.4404, 1.4571", "1.4332 · ER309LSi (W 23 12 L Si) – Baustahl an Edelstahl (Schwarz-Weiß)",
+    "ER2209 (W 22 9 3 N L) – Duplex 1.4462", "2.1056 · CuSn12 (S Cu 5410) – Zinnbronze, Rotguss, Auftrag auf Gusseisen",
+    "ERCuSn-A · Phosphorbronze CuSn6 – Zinnbronze, Kupfer, Messing, Auftrag auf Stahl", "2.1461 · CuSi3 (ERCuSi-A) – Kupfer, Messing, WIG-Löten verzinkter Stahl",
+    "ER4043 · AlSi5 – AlSi- und AlMgSi-Legierungen (6060, 6082), Alu-Guss", "ER5356 · AlMg5 – AlMg-Legierungen (5754, 5083), anodisierbar",
+    "ER5183 · AlMg4,5Mn – hochfeste AlMg-Legierungen (5083)", "ERNiCr-3 – Nickellegierungen, Schwarz-Weiß, warmfest",
+    "UTP A 73 G 3 (EN 14700 S Z Fe3) – Auftrag an Warmarbeitswerkzeugen, Gesenken"];
+  var Z_MAG = ["G3Si1 (SG2, ER70S-6) – unlegierter Baustahl S235–S355", "G4Si1 (SG3) – Baustahl bis S355, leicht verzunderte Bleche",
+    "Fülldraht rutil (T 42) – Baustahl, Zwangslagen", "ER80S-G · NiCu (Corten) – wetterfester Stahl S235J2W–S355J2W",
+    "G 19 9 L Si (308LSi) – Edelstahl 1.4301, 1.4307", "G 19 12 3 L Si (316LSi) – Edelstahl 1.4404, 1.4571", "G 23 12 L Si (309LSi) – Baustahl an Edelstahl"];
+  var Z_MIG = ["AlMg5 (5356) – AlMg-Legierungen 5754, 5083", "AlMg4,5Mn (5183) – hochfeste AlMg 5083", "AlMg3 (5754) – AlMg3-Bleche",
+    "AlSi5 (4043) – AlSi, AlMgSi 6060/6082, Alu-Guss", "AlSi12 (4047) – Alu-Guss, rissarm", "2.1461 · CuSi3 – MIG-Löten verzinkter Stahl, Kupfer, Messing",
+    "2.0921 · CuAl8 – MIG-Löten, Aluminiumbronze, Auftrag"];
+  var Z_EH = ["E 38 0 RC 11 (≈ E6013) – unlegierter Baustahl, universell", "E 42 0 RR 12 – Baustahl, glatte Sichtnähte", "E 38 2 RB 12 – Baustahl, Wurzellagen",
+    "E 42 4 B 42 H5 (≈ E7018) – Baustahl, Feinkornstahl, dicke Bleche", "E 7024 (Eisenpulver) – Baustahl, Kehlnähte in Wanne", "E 6010 (zellulose) – Rohre fallend",
+    "E 19 9 L R (308L-16) – Edelstahl 1.4301", "E 19 12 3 L R (316L-16) – Edelstahl 1.4404, 1.4571", "E 23 12 L R (309L-16) – Baustahl an Edelstahl",
+    "ENi-CI (Nickel) – Gusseisen kalt schweißen"];
+  var Z_GAS = ["O I – unlegierter Baustahl S235", "O II – Baustahl S235/S275, Rohre", "O III – Baustahl, Kesselbleche", "O IV – warmfeste Mo-Stähle (16Mo3)",
+    "CuZn40 (Messinglot) – Gasschmelzlöten Stahl, Guss, Kupfer"];
+  var Z_WEICH = ["S-Sn97Cu3 (230–250 °C) – Kupferrohr, Trinkwasser", "S-Sn96Ag4 (221–230 °C) – Kupfer, Edelstahl, Elektrik", "S-Sn60Pb40 (183–190 °C) – Elektronik, Feinblech",
+    "S-Pb60Sn40 (183–235 °C) – Titanzink, verzinktes Blech, Klempner", "S-Pb77Sn20Sb3 (186–270 °C) – Kühlerbau, Karosserie"];
+  var Z_HART = ["Ag 156 · L-Ag55Sn (650 °C, FH10-ummantelt) – Stahl, Edelstahl, Kupfer, Messing", "Ag 145 · L-Ag45Sn (670 °C) – Stahl, Edelstahl, Kupfer, Messing",
+    "Ag 244 · L-Ag44 (730 °C) – Stahl, Kupfer, Messing", "L-Ag12 (800–830 °C) – Stahl, Kupfer, Messing", "CuP7 Phosphorlot (730 °C) – nur Kupfer an Kupfer",
+    "CuZn40 Messinglot (900 °C) – Stahl, Guss, Kupfer", "L-Cu Kupferlot (1100 °C) – Stahl, Ofenlöten unter Schutzgas", "L-Ni5 Nickellot (1080–1135 °C) – Edelstahl, Nickellegierungen"];
+  var FLUX_H7 = ["ohne (Lot ist flussmittelummantelt)"];
   var LOETV = ["Kolbenlöten", "Flammenlöten", "Induktionslöten", "Ofenlöten", "Tauchlöten", "Widerstandslöten"];
   var PROC_V6 = [
     { name: "Plasmaschweißen", group: "Schweißen", params: [R("Strom", "A", 1, 400, 1), LST("Plasmagas", "", ["Argon", "Argon + Wasserstoff", "Argon + Helium"]), LST("Schutzgas", "", ["I1 (Argon)", "R1 (Argon + Wasserstoff)", "I3 (Argon + Helium)"]), R("Blechdicke", "mm", 0.1, 10, 0.1), LST("Werkstoff", "", ["Edelstahl", "Aluminium", "Kupfer", "Titan", "Nickellegierung"]), R("Nahtlänge", "mm", 1, 5000, 10)] },
@@ -9373,15 +9420,15 @@ function appStart() {
   ];
   // Vorhandene Verfahren: zusätzliche Felder und genauere Auswahlwerte
   var PROC_EXT = {
-    "MAG-Schweißen": { opts: { "Schutzgasart": GAS_MAG }, add: [LST("Lichtbogenart", "", ["Kurzlichtbogen", "Übergangslichtbogen", "Sprühlichtbogen", "Impulslichtbogen", "Langlichtbogen"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), LST("Lage", "", LAGE), R("Blechdicke", "mm", 0.5, 30, 0.5), LST("Werkstoff", "", ["S235", "S355", "Feinkornbaustahl", "Edelstahl", "verzinkter Stahl"])] },
-    "MIG-Schweißen": { opts: { "Schutzgasart": GAS_INERT, "Zusatzart": WELD_DB.mig.concat(["CuAl8"]) }, add: [LST("Lichtbogenart", "", ["Kurzlichtbogen", "Sprühlichtbogen", "Impulslichtbogen"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), R("Blechdicke", "mm", 0.5, 30, 0.5), LST("Werkstoff", "", ["Aluminium", "Aluminiumlegierung", "Kupfer", "verzinkter Stahl (MIG-Löten)", "Edelstahl"])] },
-    "WIG-Schweißen": { opts: { "Gasart": GAS_INERT.concat(["R1 (Argon + Wasserstoff, Edelstahl)"]) }, add: [LST("Stromart", "", ["Gleichstrom, Minuspol an Elektrode", "Wechselstrom (Aluminium)"]), LST("Wolframelektrode", "", ["WL15 gold (lanthaniert)", "WL20 blau (lanthaniert)", "WC20 grau (ceriert)", "WP grün (rein)", "WZ8 weiß (zirkoniert)", "WT20 rot (thoriert)"]), LST("Formiergas", "", ["ohne", "F1 (Stickstoff)", "F2 (Stickstoff + Wasserstoff)", "I1 (Argon)"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), R("Blechdicke", "mm", 0.3, 10, 0.1), LST("Werkstoff", "", ["Edelstahl", "Aluminium", "Baustahl", "Kupfer", "Titan"])] },
-    "E-Hand-Schweißen": { opts: { "Elektrodentyp": ["E 38 0 RC 11 (rutil-zellulose)", "E 42 0 RR 12 (dick rutil)", "E 38 2 RB 12 (rutil-basisch)", "E 42 4 B 42 H5 (basisch)"].concat(WELD_DB.eh), "Elektroden-Durchmesser": ["1.6", "2.0", "2.5", "3.2", "4.0", "5.0"] }, add: [LST("Umhüllung", "", ["rutil (R, RR)", "rutil-zellulose (RC)", "rutil-basisch (RB)", "basisch (B)", "zellulose (C)", "sauer (A)"]), LST("Stromart", "", ["Gleichstrom, Minuspol an Elektrode", "Gleichstrom, Pluspol an Elektrode", "Wechselstrom"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), LST("Lage", "", LAGE), R("Blechdicke", "mm", 1, 40, 0.5)] },
+    "MAG-Schweißen": { opts: { "Schutzgasart": GAS_MAG, "Zusatzart": Z_MAG }, add: [LST("Lichtbogenart", "", ["Kurzlichtbogen", "Übergangslichtbogen", "Sprühlichtbogen", "Impulslichtbogen", "Langlichtbogen"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), LST("Lage", "", LAGE), R("Blechdicke", "mm", 0.5, 30, 0.5), LST("Werkstoff", "", ["S235", "S355", "Feinkornbaustahl", "Edelstahl", "verzinkter Stahl"])] },
+    "MIG-Schweißen": { opts: { "Schutzgasart": GAS_INERT, "Zusatzart": Z_MIG }, add: [LST("Lichtbogenart", "", ["Kurzlichtbogen", "Sprühlichtbogen", "Impulslichtbogen"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), R("Blechdicke", "mm", 0.5, 30, 0.5), LST("Werkstoff", "", ["Aluminium", "Aluminiumlegierung", "Kupfer", "verzinkter Stahl (MIG-Löten)", "Edelstahl"])] },
+    "WIG-Schweißen": { opts: { "Gasart": GAS_INERT.concat(["R1 (Argon + Wasserstoff, Edelstahl)"]), "Zusatzart": Z_WIG, "Zusatz-Durchmesser": ["1.0", "1.6", "2.0", "2.4", "3.2"] }, add: [LST("Stromart", "", ["Gleichstrom, Minuspol an Elektrode", "Wechselstrom (Aluminium)"]), LST("Wolframelektrode", "", ["WL15 gold (lanthaniert)", "WL20 blau (lanthaniert)", "WC20 grau (ceriert)", "WP grün (rein)", "WZ8 weiß (zirkoniert)", "WT20 rot (thoriert)"]), LST("Formiergas", "", ["ohne", "F1 (Stickstoff)", "F2 (Stickstoff + Wasserstoff)", "I1 (Argon)"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), R("Blechdicke", "mm", 0.3, 10, 0.1), LST("Werkstoff", "", ["Edelstahl", "Aluminium", "Baustahl", "Kupfer", "Titan"])] },
+    "E-Hand-Schweißen": { opts: { "Elektrodentyp": Z_EH, "Elektroden-Durchmesser": ["1.6", "2.0", "2.5", "3.2", "4.0", "5.0"] }, add: [LST("Umhüllung", "", ["rutil (R, RR)", "rutil-zellulose (RC)", "rutil-basisch (RB)", "basisch (B)", "zellulose (C)", "sauer (A)"]), LST("Stromart", "", ["Gleichstrom, Minuspol an Elektrode", "Gleichstrom, Pluspol an Elektrode", "Wechselstrom"]), LST("Nahtart", "", NAHT), LST("Schweißposition", "", POS), LST("Lage", "", LAGE), R("Blechdicke", "mm", 1, 40, 0.5)] },
     "Punktschweißen": { add: [R("Linsendurchmesser", "mm", 2, 15, 0.1), LST("Elektrodenwerkstoff", "", ["CuCr1Zr", "CuCo2Be", "Kupfer"]), R("Anzahl Punkte", "Stk", 1, 2000, 1)] },
     "Bolzenschweißen": { set: { "Bolzendurchmesser": R("Bolzendurchmesser", "mm", 2, 30, 1) }, add: [LST("Zündart", "", ["Hubzündung mit Keramikring", "Hubzündung mit Schutzgas", "Spitzenzündung (Kondensator)"]), LST("Bolzenart", "", ["Gewindebolzen", "Stift", "Kopfbolzendübel", "Innengewindebuchse"]), R("Anzahl Bolzen", "Stk", 1, 2000, 1)] },
-    "Gasschmelzschweißen": { opts: { "Schweißdüse": ["1", "2", "3", "4", "5", "6", "7"] }, add: [LST("Flammeneinstellung", "", ["neutral", "Sauerstoffüberschuss", "Acetylenüberschuss"]), LST("Schweißrichtung", "", ["Nachlinksschweißen", "Nachrechtsschweißen"]), R("Blechdicke", "mm", 0.5, 20, 0.5), LST("Schweißstab", "", ["O I", "O II", "O III", "O IV", "CuZn40 (Gasschmelzlöten)"]), R("Sauerstoffdruck", "bar", 1, 5, 0.5), R("Acetylendruck", "bar", 0.2, 1.5, 0.1)] },
-    "Weichlöten": { opts: { "Weichlot": WEICHLOT }, add: [LST("Lötverfahren", "", LOETV), LST("Flussmittel", "", FLUX_W), R("Lötspalt", "mm", 0.05, 0.5, 0.05), LST("Werkstoff", "", ["Kupfer", "Messing", "verzinkter Stahl", "Titanzink", "Weißblech", "Edelstahl"]), R("Lötnahtlänge", "mm", 1, 5000, 10)] },
-    "Hartlöten": { opts: { "Hartlot": HARTLOT, "Flussmittel": FLUX_H }, set: { "Löttemperatur": R("Löttemperatur", "°C", 450, 1150, 10) }, add: [LST("Lötverfahren", "", LOETV), R("Lötspalt", "mm", 0.05, 0.5, 0.05), LST("Werkstoff", "", ["Stahl", "Edelstahl", "Kupfer", "Messing", "Hartmetall auf Stahl"]), R("Lötnahtlänge", "mm", 1, 5000, 10)] },
+    "Gasschmelzschweißen": { opts: { "Schweißdüse": ["1", "2", "3", "4", "5", "6", "7"] }, add: [LST("Flammeneinstellung", "", ["neutral", "Sauerstoffüberschuss", "Acetylenüberschuss"]), LST("Schweißrichtung", "", ["Nachlinksschweißen", "Nachrechtsschweißen"]), R("Blechdicke", "mm", 0.5, 20, 0.5), LST("Schweißstab", "", Z_GAS), R("Sauerstoffdruck", "bar", 1, 5, 0.5), R("Acetylendruck", "bar", 0.2, 1.5, 0.1)] },
+    "Weichlöten": { opts: { "Weichlot": Z_WEICH }, add: [LST("Lötverfahren", "", LOETV), LST("Flussmittel", "", FLUX_W), R("Lötspalt", "mm", 0.05, 0.5, 0.05), LST("Werkstoff", "", ["Kupfer", "Messing", "verzinkter Stahl", "Titanzink", "Weißblech", "Edelstahl"]), R("Lötnahtlänge", "mm", 1, 5000, 10)] },
+    "Hartlöten": { opts: { "Hartlot": Z_HART, "Flussmittel": FLUX_H7.concat(FLUX_H) }, set: { "Löttemperatur": R("Löttemperatur", "°C", 450, 1150, 10) }, add: [LST("Lötverfahren", "", LOETV), R("Lötspalt", "mm", 0.05, 0.5, 0.05), LST("Werkstoff", "", ["Stahl", "Edelstahl", "Kupfer", "Messing", "Hartmetall auf Stahl"]), R("Lötnahtlänge", "mm", 1, 5000, 10)] },
     "Brennschneiden": { add: [LST("Brenngas", "", ["Acetylen", "Propan", "Erdgas"]), R("Schnittgeschwindigkeit", "mm/min", 100, 1000, 10), R("Düsenabstand", "mm", 2, 10, 0.5), LST("Fase", "", ["ohne", "V-Fase", "Y-Fase", "K-Fase"])] },
     "Plasmaschneiden": { opts: { "Plasmagas": ["Luft", "Sauerstoff", "Stickstoff", "Argon/H2"] }, add: [R("Schnittdicke", "mm", 0.5, 50, 0.5)] },
     "Laserschneiden": { add: [R("Schnittdicke", "mm", 0.5, 30, 0.5)] },
@@ -9395,6 +9442,7 @@ function appStart() {
     "Abkanten": { add: [R("Gesenkweite (V)", "mm", 4, 200, 1), R("Innenradius", "mm", 0.5, 40, 0.5), LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer", "Titanzink"])] },
     "Richten": { add: [LST("Richtverfahren", "", ["Hämmern", "Presse", "Rollenrichtmaschine", "Flammrichten"])] },
     "Schraubverbindung": { opts: { "Schraubengröße": ["M6", "M8", "M10", "M12", "M16", "M20", "M22", "M24", "M27", "M30"], "Festigkeitsklasse": ["4.6", "5.6", "8.8", "10.9", "12.9"] }, add: [LST("Verbindungsart", "", ["SL (Scher-Lochleibung)", "SLP (Passschraube)", "GV (gleitfest vorgespannt)", "GVP (gleitfest, Passschraube)", "Zugverbindung"]), R("Zugfestigkeit", "N/mm²", 300, 1300, 10), R("Streckgrenze", "N/mm²", 200, 1200, 10), LST("Oberfläche", "", ["blank", "galvanisch verzinkt", "feuerverzinkt (tZn)", "Edelstahl A2", "Edelstahl A4"]), R("Anzahl Schrauben", "Stk", 1, 1000, 1)] },
+    "Löten": { opts: { "Lot": Z_HART.concat(Z_WEICH) } },
     "Nieten": { opts: { "Nietart": ["Blindniet", "Vollniet", "Stanzniet", "Schließringbolzen"] } },
     "Kleben": { opts: { "Klebstoff": ["Epoxid 2K", "PUR 1K", "PUR 2K", "MMA (Methacrylat)", "Cyanacrylat", "MS-Polymer", "Silikon", "anaerob (Schraubensicherung)", "Schmelzklebstoff"] }, add: [LST("Vorbehandlung", "", ["Entfetten", "Anschleifen", "Strahlen", "Primer"]), R("Klebspalt", "mm", 0.01, 3, 0.01), R("Überlappungslänge", "mm", 5, 100, 1), R("Pressdruck", "N/mm²", 0, 50, 0.5), R("Aushärtetemperatur", "°C", 15, 180, 5)] },
     "Strahlen": { opts: { "Reinheitsgrad": ["Sa 1", "Sa 2", "Sa 2½", "Sa 3", "St 2", "St 3"], "Strahlmittel": ["Korund", "Glasperlen", "Stahlgrit", "Stahlkies (Shot)", "Schlacke", "Trockeneis"] } },
@@ -9571,13 +9619,16 @@ function appStart() {
     var words = kws.map(function (k) { return k.word; });
     st.modal.params = st.modal.params.filter(function (r) { return words.indexOf(r.word) >= 0; });
     kws.forEach(function (k) {
+      var fresh = {};
       (k.params || []).forEach(function (p) {
         var vals = paramValues(p);
         if (vals.length && findParam(k.word, p.label) < 0) {
           var lastV = ((load(K_LASTP, {}) || {})[k.word] || {})[p.label];
           setParam(k.word, p, vals.indexOf(lastV) >= 0 ? lastV : vals[0]);
+          if (vals.indexOf(lastV) < 0) fresh[p.label] = 1;
         }
       });
+      fmDefaults(k, fresh);
     });
     area.innerHTML = kws.map(function (k) {
       var parts = (k.params || []).map(function (p) {
@@ -9629,7 +9680,8 @@ function appStart() {
     { p: null, from: ["Anlassfarbe"], to: "Anlasstemperatur", f: function (v) { return fmDeg(v.Anlassfarbe); } },
     { p: ["Weichlöten"], from: ["Weichlot"], to: "Löttemperatur", f: function (v) { var t = fmDeg(v.Weichlot); return t ? t + 30 : null; }, why: "Liquidus + ca. 30 °C" },
     { p: ["Hartlöten"], from: ["Hartlot"], to: "Löttemperatur", f: function (v) { return fmDeg(v.Hartlot); }, why: "Arbeitstemperatur des Lots" },
-    { p: ["Hartlöten"], from: ["Hartlot"], to: "Flussmittel", f: function (v) { var t = fmDeg(v.Hartlot) || 0, h = v.Hartlot || ""; if (/^CuP/.test(h)) return "ohne (Phosphorlot Cu an Cu)"; if (!t) return null; return t <= 800 ? "FH10 (550–800 °C)" : t <= 1000 ? "FH20 (700–1000 °C)" : "FH30 (über 1000 °C)"; } },
+    { p: ["Hartlöten"], from: ["Hartlot"], to: "Flussmittel", f: function (v) { var t = fmDeg(v.Hartlot) || 0, h = v.Hartlot || ""; if (/ummantelt/.test(h)) return FLUX_H7[0]; if (/^CuP/.test(h)) return "ohne (Phosphorlot Cu an Cu)"; if (!t) return null; return t <= 800 ? "FH10 (550–800 °C)" : t <= 1000 ? "FH20 (700–1000 °C)" : "FH30 (über 1000 °C)"; } },
+    { p: ["Löten"], from: ["Lot"], to: "Temperatur", f: function (v) { var t = fmDeg(v.Lot); return t ? (/^S-/.test(v.Lot || "") ? t + 30 : t) : null; } },
     { p: ["Flammrichten"], from: ["Werkstoff"], to: "Richttemperatur", f: function (v) { return T_RICHT[v.Werkstoff] || null; }, why: "Werkstoff-Richtwert" },
     { p: ["Flammrichten", "Gasschmelzschweißen"], from: ["Blechdicke"], to: "Brennereinsatz", f: function (v) { var s = fmNum(v.Blechdicke); if (!s) return null; for (var i = 0; i < DUESE.length; i++) if (s <= DUESE[i][0]) return DUESE[i][1]; return "7"; } },
     { p: ["Gasschmelzschweißen"], from: ["Blechdicke"], to: "Schweißdüse", f: function (v) { var s = fmNum(v.Blechdicke); if (!s) return null; for (var i = 0; i < DUESE.length; i++) if (s <= DUESE[i][0]) return DUESE[i][1]; return "7"; }, why: "Einsatzgröße nach Blechdicke" },
@@ -9646,6 +9698,28 @@ function appStart() {
     { p: ["WIG-Schweißen"], from: ["Werkstoff"], to: "Formiergas", f: function (v) { return /Edel|Titan/.test(v.Werkstoff || "") ? "F2 (Stickstoff + Wasserstoff)" : null; } },
     { p: ["Dübelmontage"], from: ["Dübelart"], to: "Montageart", f: function (v) { return /Bolzenanker|Schwerlast|Betonschraube|Rahmen/.test(v["Dübelart"] || "") ? "Durchsteckmontage" : v["Dübelart"] ? "Vorsteckmontage" : null; } }
   ];
+  // Startwerte: Felder, die nur auf dem ersten Wert stehen, aus den Formeln ableiten (z. B. Lot -> Löttemperatur)
+  function fmDefaults(k, fresh) {
+    if (!Object.keys(fresh).length) return;
+    for (var pass = 0; pass < 2; pass++) FORMULAS.forEach(function (fm) {
+      if ((fm.p && fm.p.indexOf(k.process) < 0) || !fresh[fm.to]) return;
+      var p = (k.params || []).filter(function (x) { return x.label === fm.to; })[0];
+      if (!p) return;
+      var v = {};
+      st.modal.params.forEach(function (r) { if (r.word === k.word) v[r.label] = r.value; });
+      var res = fm.f(v);
+      if (res == null || res === "") return;
+      var vals = paramValues(p), out = null;
+      if (p.type === "list") {
+        var s1 = String(res);
+        out = vals.indexOf(s1) >= 0 ? s1 : vals.filter(function (o) { return String(o).indexOf(s1) === 0; })[0];
+      } else if (vals.length) {
+        var n = fmNum(res); if (n == null) return;
+        out = vals.reduce(function (b, x) { return Math.abs(x - n) < Math.abs(b - n) ? x : b; }, vals[0]);
+      }
+      if (out != null) setParam(k.word, p, out);
+    });
+  }
   var fmDepth = 0;
   function fmApply(word, label) {
     if (fmDepth > 3 || !st.procTmp) return;
@@ -10427,6 +10501,31 @@ function appStart() {
     });
     st.keywords.sort(function (a, b) { return a.word.localeCompare(b.word, "de", { sensitivity: "base" }); });
     save(K_KW, st.keywords);
+  }
+  if (!load("zeit_kw_seed_v7", false)) {
+    setLocal("zeit_kw_seed_v7", true);
+    var OLD7 = [].concat(WELD_DB.mag, WELD_DB.mig, ["CuAl8"], WELD_DB.wig, WELD_DB.eh, WEICHLOT, HARTLOT, FLUX_H, ["O I", "O II", "O III", "O IV", "CuZn40 (Gasschmelzlöten)"],
+      ["E 38 0 RC 11 (rutil-zellulose)", "E 42 0 RR 12 (dick rutil)", "E 38 2 RB 12 (rutil-basisch)", "E 42 4 B 42 H5 (basisch)"],
+      ["Ag-Lot", "Messinglot", "Weichlot", "Silberlot", "Kupferlot", "Zinn-Blei", "Zinn bleifrei", "Borax", "Fluorid frei", "Silberflussmittel", "1.0", "1.6", "2.4", "3.2"]);
+    var FILL7 = ["Zusatzart", "Elektrodentyp", "Schweißstab", "Weichlot", "Hartlot", "Lot", "Flussmittel", "Zusatz-Durchmesser"];
+    st.keywords.forEach(function (k) {
+      var pr = PROC_LIB.filter(function (x) { return x.name === k.process; })[0];
+      if (!pr) return;
+      (k.params || []).forEach(function (p, i) {
+        if (p.type !== "list" || FILL7.indexOf(p.label) < 0) return;
+        var np = pr.params.filter(function (x) { return x.label === p.label && x.type === "list"; })[0];
+        if (!np) return;
+        if ((p.options || []).every(function (o) { return OLD7.indexOf(o) >= 0 || np.options.indexOf(o) >= 0; })) k.params[i] = Object.assign({}, p, { options: np.options.slice() });
+      });
+    });
+    save(K_KW, st.keywords);
+    var cl = consList();
+    if (!cl.some(function (x) { return /Ag55Sn|Ag 156/i.test(x.name || ""); })) {
+      cl.push({ id: genId(), name: "Silberhartlot „UM“ Ag 156 · L-Ag55Sn Ø 1,5 mm", category: "Lot und Flussmittel", unit: "kg", stock: 2, minStock: "", rate: "", rateBase: "Stunde",
+        note: "Felder Löttechnik, Art.-Nr. 3455155090, DIN EN ISO 17672, flussmittelummantelt nach DIN EN 1045-FH10, Arbeitstemperatur 650 °C, Stäbe 500 mm, 1,0 kg je Packung. Für Stahl, Edelstahl, Kupfer, Messing. Enthält Borate: Handschuhe, Absaugung.",
+        supplier: "", link: "", priceNet: "", vat: prefVat(), place: "", created: Date.now(), updated: Date.now(), priceHist: [] });
+      save(K_CONS, cl);
+    }
   }
   try { dailyBackupCheck(); } catch (e) { /* Sicherung ist optional */ }
   // Startfenster, solange keine Cloud-Verbindung hinterlegt ist
