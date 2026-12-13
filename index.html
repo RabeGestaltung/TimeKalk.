@@ -1981,6 +1981,41 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .kp-box.kp-top > label.kp-top-lb { display: block !important; font-size: 11px; letter-spacing: .08em; font-weight: 400; color: #8A8A8A; margin: 0 0 6px; padding: 0; white-space: normal; line-height: 1.35; }
   .kp-box.kp-top { display: flex; flex-direction: column; justify-content: flex-start; }
   .qty-wheel-wrap .pw-input { position: absolute !important; margin: 0 !important; min-height: 0 !important; padding: 0 !important; text-align: center !important; font-family: inherit; font-weight: 700; color: var(--charcoal, #2A2B2E) !important; background: #fff !important; text-transform: uppercase; }
+  /* ===== Runde 10: weicher Übergang oben, gleichmäßiges Raster auf der Zeitseite ===== */
+  .topbar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; background: linear-gradient(to bottom, var(--bg-analog, #ECECEC), rgba(236,236,236,0)); pointer-events: none; }
+  .topbar, body.has-mbar .topbar { border-bottom: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  @media (min-width: 900px) { body.has-side .topbar { background: linear-gradient(to bottom, var(--bg-analog, #ECECEC) 60%, rgba(236,236,236,0)) !important; } body.has-side .topbar::after { display: none; } }
+  #main .draft-host .m-body { grid-auto-flow: row !important; }
+  #main .draft-host .m-body.img-pair > .field[data-f="images"] { grid-column: 1 / 2 !important; }
+  #main .draft-host .m-body.img-pair > .field[data-f="qty"] { grid-column: 2 / 3 !important; align-self: start; }
+  #main .draft-host .row-pg > .field.pg-solo { grid-column: 1 / -1 !important; }
+  #main .draft-host .field[data-f="dims"] .dims-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) !important; }
+  #main .draft-host .field[data-f="dims"] .dims-row > span { display: none !important; }
+  #main .draft-host .field[data-f="dims"] input { width: 100% !important; margin: 0 !important; }
+  #main .recent-pick { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main .recent-pick .quick-chip { min-height: 50px !important; margin: 0 !important; min-width: 0; width: 100% !important; }
+  #main .recent-pick .quick-chip:only-child, #main .recent-pick .quick-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #main .draft-host #imgGrid:empty { display: none !important; }
+  #main .draft-host .img-col-l { display: flex !important; flex-direction: column; margin: 0 !important; }
+  #main .draft-host .img-col-l > *, #main .draft-host .field[data-f="images"] > * { margin-top: 0 !important; margin-bottom: 0 !important; }
+  #main .draft-host .m-body > * > input, #main .draft-host .m-body > * > textarea, #main .draft-host .row-pg .field > * { min-height: 50px; box-sizing: border-box; }
+  /* Runde 10: Formulare ohne doppelte Rahmen – Felder sind selbst weiße Kacheln */
+  html body #main .card.kw-pad:has(#amProj), html body #main .calc-panel-list { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; display: flex; flex-direction: column; gap: var(--gap); }
+  html body:not(.dark) #main .card.kw-pad:has(#amProj) input, html body:not(.dark) #main .calc-panel-list input, html body:not(.dark) #main .calc-panel-list .empty { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; min-height: 50px; margin: 0 !important; box-sizing: border-box; }
+  #main .card.kw-pad:has(#amProj) .dims-row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) !important; margin: 0 !important; }
+  #main .card.kw-pad:has(#amProj) .dims-row > span { display: none !important; }
+  #main .card.kw-pad:has(#amProj) .dims-row input { width: 100% !important; text-align: center; }
+  #main .card.kw-pad:has(#amProj) .sheet-btn { margin: 0 !important; min-height: 50px; border-radius: var(--r-tile) !important; }
+  #main .calc-panel-list .calc-panel-title { font-size: 11px; letter-spacing: .08em; font-weight: 400; color: #8A8A8A; margin: 8px 0 0 !important; padding: 0 2px; }
+  #main .calc-panel-list .calc-search-wrap, #main .calc-panel-list .calc-list { margin: 0 !important; }
+  #main:not(.ios-set) > .calc-page { margin-top: var(--gap) !important; background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; gap: var(--gap) !important; }
+  html body #main:not(.ios-set) > .calc-page, html body #main:not(.ios-set) > .calc-page > .calc-panel-list { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  @media (min-width: 900px) { html body #main:not(.ios-set) > .calc-page { display: flex !important; flex-direction: column; } }
+  html body #main:not(.ios-set) > .card.kw-pad:has(#amProj), html body #main:has(#pmNote) > .card, html body #main:has(#pmNote) > .list { max-width: none !important; width: auto !important; }
+  html body:not(.dark) #main #calcSearch { background: #fff !important; border: 1px solid #E4E4E4 !important; box-shadow: var(--tile-sh) !important; border-radius: var(--r-tile) !important; min-height: 50px; }
+  #main h1.pm-host { min-height: 38px; margin-bottom: var(--gap) !important; }
+  html body:not(.dark) #main .card.pref-card:has(> #pmNote) { padding: 0 !important; }
+  html body:not(.dark) #main #pmNote { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 14px !important; min-height: 50px; }
 </style>
 </head>
 <body>
@@ -3468,7 +3503,7 @@ function appStart() {
   }
   function paintQuick() { var q = $("quickSlot"); if (q) q.innerHTML = st.quickOpen ? quickPanelHtml() : ""; }
   function quickPanelHtml() {
-    var chips = PREF_ROWS.time.map(function (r) {
+    var chips = PREF_ROWS.time.filter(function (r) { return r[0] !== "dur" || M_BODY.parentNode === M_EL; }).map(function (r) {
       var on = pref(r[0]);
       return '<button class="qchip' + (on ? " on" : "") + '" data-act="quick-field" data-key="' + r[0] + '" aria-pressed="' + on + '">' + esc(r[1]) + "</button>";
     }).join("");
@@ -4639,7 +4674,7 @@ function appStart() {
         (r ? '<span class="mb-lb mono" id="barTime">' + hms(elapsed) + "</span>" : '<span class="mb-lb">Zeit</span>');
       return;
     }
-    var manualOn = !r && !!st.draft && !st.draft.start && pref("dur");
+    var manualOn = false;
     document.body.classList.toggle("manual-time", manualOn);
     var cap = "", lb;
     if (manualOn) {
@@ -4666,7 +4701,7 @@ function appStart() {
     var elapsed = r ? elapsedOf(r) : (st.draft ? (st.draft.dur || 0) : 0);
     bar.innerHTML = "";
     // Zeit-Feld an: Zeit nachtragen statt Start; unten rechts Abbrechen (rot) und Speichern (blau)
-    var manualOn = !r && !!st.draft && !st.draft.start && pref("dur");
+    var manualOn = false;
     document.body.classList.toggle("manual-time", manualOn);
     if (manualOn) {
       act.innerHTML = '<div class="act-col"><div class="act-row">' +
@@ -6367,7 +6402,7 @@ function appStart() {
       html = '<input type="text" id="dimsText" class="dims-free" value="' + esc(v) + '" autocomplete="off" />' +
         '<a class="inline-link" data-act="dims-std">Maße eintragen</a>';
     } else {
-      var lab = ["H", "B", "L"];
+      var lab = ["H mm", "B mm", "L mm"];
       html = '<div class="dims-row">' + [0, 1, 2].map(function (i) {
         return (i ? "<span>×</span>" : "") + '<input type="number" inputmode="decimal" class="dims-in" placeholder="' + lab[i] + '" value="' + (p ? esc(p[i]) : "") + '" />';
       }).join("") + '<span class="dims-u">mm</span></div>' +
@@ -6818,13 +6853,27 @@ function appStart() {
     var du = $("durationInput");
     if (du) du.readOnly = true;
 
+    // Auf der Zeitseite gibt es keine Zeit-Kachel: die Zeit kommt von der Stoppuhr
+    var inDraft = M_BODY.parentNode !== M_EL;
+    var duEl = M_BODY.querySelector('[data-f="dur"]');
+    if (duEl && inDraft) duEl.style.display = "none";
     var tord = tsecOrder();
     M_BODY.querySelectorAll("[data-f]").forEach(function (el) {
-      var i = tord.indexOf(el.getAttribute("data-f")); el.style.order = i >= 0 ? String(i) : "";
+      var i = tord.indexOf(el.getAttribute("data-f"));
+      if (i >= 0) el.style.setProperty("order", String(i * 2), "important"); else el.style.removeProperty("order");
     });
-    // Stückzahl liegt immer direkt neben der Bauteilabmessung
-    var dEl = M_BODY.querySelector('[data-f="dims"]'), qEl = M_BODY.querySelector('[data-f="qty"]');
-    if (dEl && qEl) qEl.style.order = dEl.style.order;
+    var nEl = M_BODY.querySelector('[data-f="name"]'), rtEl = M_BODY.querySelector(".row-top");
+    if (nEl && rtEl) rtEl.style.setProperty("order", nEl.style.order || "0", "important");
+    // Bilder und Stückzahl als halbe Kacheln nebeneinander: Bilder immer links, Stückzahl rechts
+    var iEl = M_BODY.querySelector('[data-f="images"]'), qEl = M_BODY.querySelector('[data-f="qty"]'), dEl = M_BODY.querySelector('[data-f="dims"]');
+    var iOn = iEl && iEl.style.display !== "none";
+    if (qEl) qEl.style.setProperty("order", String(parseInt((iOn ? iEl : dEl || iEl).style.order || "0", 10) + 1), "important");
+    M_BODY.classList.toggle("img-pair", !!iOn);
+    // Projekt oder Baugruppe allein: volle Breite statt halber Kachel mit Loch daneben
+    var pEl = M_BODY.querySelector('[data-f="project"]'), gEl = M_BODY.querySelector('[data-f="group"]');
+    var pOn = pEl && pEl.style.display !== "none", gOn = gEl && gEl.style.display !== "none";
+    if (pEl) pEl.classList.toggle("pg-solo", pOn && !gOn);
+    if (gEl) gEl.classList.toggle("pg-solo", gOn && !pOn);
   }
   function openDurSheet() {
     var cur = (st.modal && st.modal.dur) || 0;
@@ -7531,7 +7580,7 @@ function appStart() {
   }
   // Einstellungen der Zeiterfassungsseite: auch am Computer einstellbar (die Stoppuhr selbst gibt es nur am Handy)
   function timerSetHtml() {
-    var rows = PREF_ROWS.time.map(function (r) {
+    var rows = PREF_ROWS.time.filter(function (r) { return r[0] !== "dur"; }).map(function (r) {
       return '<div class="pref-row"><span>' + r[1] + '</span><button class="switch' + (pref(r[0]) ? " on" : "") +
         '" role="switch" aria-checked="' + pref(r[0]) + '" data-act="pref-toggle" data-key="' + r[0] + '" data-id="time"></button></div>';
     }).join("");
