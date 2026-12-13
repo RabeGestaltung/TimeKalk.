@@ -2069,6 +2069,73 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body #main#main .card .add-row, html body:not(.dark) #main#main .card .add-row { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; color: var(--accent) !important; }
   .pmenu { min-width: 270px !important; max-width: calc(100vw - 24px); }
   .pmenu .pm-it, .pmenu .pm-it * { white-space: normal !important; text-overflow: clip !important; }
+  /* ===== Runde 14: Weiter wie zuletzt, Erinnerung, Wochenzettel, Werkstattmodus, Material, Anruf/Route, Sync-Punkt ===== */
+  @media (min-width: 900px) { .htile.ht-again { display: none !important; } }
+  .htile .ht-mid.ht-again { display: block !important; -webkit-line-clamp: unset !important; }
+  .htile .ht-mid.ht-again { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .htile .ht-mid.ht-again em { display: block; font-style: normal; font-size: 12px; font-weight: 500; color: var(--muted, #8a8a8e); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; }
+  /* Sync-Punkt */
+  .sync-dot { position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: #B8B8BC; box-shadow: 0 0 0 2px #fff; pointer-events: none; }
+  .dtop-gear, .sd-foot .sd-ic { position: relative; }
+  .sd-foot .sd-ic .sync-dot { top: -2px; right: -3px; width: 8px; height: 8px; }
+  .sync-dot[data-s="ok"] { background: #2FA84F; }
+  .sync-dot[data-s="pend"], .sync-dot[data-s="offline"] { background: #E8962E; }
+  .sync-dot[data-s="err"] { background: #D93A3A; }
+  .sync-dot[data-s="busy"] { background: var(--accent, #2457D6); animation: syncPulse 1s ease-in-out infinite; }
+  @keyframes syncPulse { 50% { opacity: .35; } }
+  .sync-dot.inl { position: static; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; box-shadow: none; }
+  .sync-line { margin: 0 0 8px; font-size: 13px; color: var(--muted, #6b6b70); display: flex; align-items: center; }
+  /* Anrufen / Route als Tasten unter dem Projektkopf */
+  #main .quick-keys { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap, 8px); margin: 0 0 var(--gap, 8px); }
+  #main .quick-keys.solo { grid-template-columns: 1fr; }
+  #main .quick-key { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: var(--r-ctl, 4px); background: var(--key, #FAFAFA); border: 1px solid var(--key-line, #E1E1E1); box-shadow: var(--key-sh, 0 1px 0 rgba(0,0,0,.06)); color: var(--charcoal, #1C1C1E); text-decoration: none; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: .02em; }
+  #main .quick-key:active { transform: translateY(1px); box-shadow: none; }
+  #main .quick-key svg { color: var(--accent, #2457D6); }
+  body.dark #main .quick-key { background: #3a3a38; border-color: #4a4a48; color: #fff; }
+  .mat-src { display: block; font-size: 11px; color: var(--muted, #8a8a8e); margin-top: 1px; }
+  /* Material beim Arbeitsschritt */
+  #matArea .mat-it { display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 44px; box-sizing: border-box; background: #fff; box-shadow: var(--tile-sh, 0 1px 3px rgba(0,0,0,.08)); border-radius: var(--r-ctl, 4px); margin-bottom: 6px; font-size: 14px; }
+  #matArea .mat-it span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #matArea .mat-it b { font-weight: 600; font-size: 13px; }
+  #matArea .mat-x { width: 28px; height: 28px; border: 1px solid var(--key-line, #E1E1E1); background: var(--key, #FAFAFA); border-radius: var(--r-ctl, 4px); color: #D93A3A; font-size: 18px; line-height: 1; padding: 0; cursor: pointer; }
+  #matArea .mat-in { display: grid; grid-template-columns: 1fr 86px 44px; gap: 6px; }
+  #matArea .mat-in .text-input { min-width: 0; width: 100%; background: #fff !important; }
+  #matArea .mat-plus { height: 44px; border-radius: var(--r-ctl, 4px); border: 1px solid var(--key-line, #E1E1E1); background: var(--key, #FAFAFA); box-shadow: var(--key-sh, 0 1px 0 rgba(0,0,0,.06)); font-size: 22px; line-height: 1; color: var(--accent, #2457D6); cursor: pointer; padding: 0; }
+  body .draft-host .m-body > .field[data-f="mat"] { order: 9 !important; grid-column: 1 / -1; }
+  /* Wochenzettel */
+  #offerPanel .wz-scroll { overflow-x: auto; }
+  #offerPanel .wz-tbl { font-size: 12px; min-width: 560px; }
+  #offerPanel .wz-tbl th, #offerPanel .wz-tbl td { padding: 6px 4px; white-space: nowrap; }
+  #offerPanel .wz-tbl td:first-child { white-space: normal; min-width: 110px; }
+  #offerPanel .wz-tbl small { font-weight: 400; color: #666; }
+  #offerPanel .wz-tbl tfoot th { border-top: 2px solid #000; }
+  #offerPanel .wz-list { font-size: 12px; }
+  #offerPanel .wz-list .wz-day td { background: #f2f2f2; padding-top: 10px; }
+  #offerPanel .wz-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; font-size: 11px; color: #444; }
+  #offerPanel .wz-sign span { display: block; border-bottom: 1px solid #000; height: 34px; margin-bottom: 4px; }
+  #offerPanel .offer-bar { flex-wrap: wrap; }
+  .pref-hint { display: block; font-size: 12px; font-weight: 400; color: var(--muted, #8a8a8e); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+  /* Werkstattmodus: größere Tasten und Schrift (nur Handy) */
+  body.big-ui #main { font-size: 17px; }
+  body.big-ui #main h1 { font-size: 30px !important; }
+  body.big-ui #main .proc-btn, body.big-ui #main .text-input, body.big-ui #main select, body.big-ui #main textarea:not(.img-desc) { font-size: 18px !important; min-height: 54px !important; }
+  body.big-ui #main .field > label, body.big-ui #main .kw-l { font-size: 14px !important; }
+  body.big-ui #main .card.proj, body.big-ui #main .add-row, body.big-ui #main .sheet-btn, body.big-ui #main .quick-key, body.big-ui #main .upload { min-height: 58px !important; font-size: 16px !important; }
+  body.big-ui #main .proj-name { font-size: 18px !important; }
+  body.big-ui #main .proj-sub { font-size: 14px !important; }
+  body.big-ui #main .quick-chip, body.big-ui #main .qchip, body.big-ui #main .seg-btn { min-height: 46px !important; font-size: 15px !important; }
+  body.big-ui .mb-main { width: 78px !important; height: 78px !important; }
+  body.big-ui .mb-main svg { width: 34px !important; height: 34px !important; }
+  body.big-ui #actions .ctl { min-height: 52px !important; min-width: 52px !important; font-size: 16px !important; }
+  body.big-ui .top-time, body.big-ui #timerDisplay { font-size: 1.2em; }
+  body.big-ui .htile .ht-head b { font-size: 15px !important; }
+  body.big-ui .htile.w1 .ht-mid { font-size: 18px !important; }
+  body.big-ui .sheet .sheet-btn, body.big-ui .ui-dlg-btn { min-height: 56px !important; font-size: 17px !important; }
+  body.big-ui .ui-dlg-msg { font-size: 18px !important; }
+  body.big-ui #main .proc-btn { font-size: 16px !important; }
+  body.big-ui #main .upload { font-size: 14px !important; white-space: normal !important; }
+  body.big-ui #matArea .mat-in { grid-template-columns: 1fr 96px 54px; }
+  body.big-ui #matArea .mat-plus { height: 54px; }
 </style>
 </head>
 <body>
@@ -2139,6 +2206,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
       <div class="field" data-f="info"><label for="infoText">Info</label><textarea id="infoText" class="info-text" rows="2" placeholder="Hinweise, Notizen …"></textarea></div>
       <div id="procArea"></div>
       <div class="field" data-f="verb"><label>Verbrauchsgegenstände</label><div id="verbArea"></div></div>
+      <div class="field" data-f="mat"><label>Material</label><div id="matArea"></div></div>
       <div class="field" data-f="images">
         <div class="img-col img-col-l">
           <label>Bilder</label>
@@ -2320,11 +2388,13 @@ function appStart() {
     Array.prototype.forEach.call(document.styleSheets, function (ss) {
       try { Array.prototype.forEach.call(ss.cssRules, function (r) { if (r.selectorText && r.selectorText.indexOf("offer") >= 0) css += r.cssText + "\n"; }); } catch (e) {}
     });
-    var html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Angebot</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:24px;color:#000;background:#fff}' + css +
-      "</style></head><body>" + sheet.outerHTML + "<script>window.onload=function(){window.print();};<\/script></body></html>";
+    var fn = ($("offerPanel") && $("offerPanel").getAttribute("data-file")) || "";
     var d = new Date();
-    uiAlert("Drucken ist in dieser Ansicht nicht möglich. Das Angebot wird als Datei gespeichert: öffnen, dann drucken oder als PDF sichern.").then(function () {
-      saveFile("Angebot-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + ".html", new Blob([html], { type: "text/html" }));
+    var title = fn ? fn.split("-")[0] : "Angebot";
+    var html = '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>' + title + '</title><style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:24px;color:#000;background:#fff}' + css +
+      '</style></head><body><div id="offerPanel" style="display:block;position:static">' + sheet.outerHTML + "</div><script>window.onload=function(){window.print();};<\/script></body></html>";
+    uiAlert("Drucken ist in dieser Ansicht nicht möglich. " + (fn ? "Der " + title : "Das Angebot") + " wird als Datei gespeichert: öffnen, dann drucken oder als PDF sichern.").then(function () {
+      saveFile((fn || "Angebot-" + d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())) + ".html", new Blob([html], { type: "text/html" }));
     });
   }
 
@@ -2524,7 +2594,33 @@ function appStart() {
     });
   }
   // Automatisches Hochladen nach Änderungen: wartet kurz, lädt nur hoch und lädt die Seite nicht neu
-  var SYNC_T = null, SYNC_BUSY = false, SYNC_PENDING = false;
+  var SYNC_T = null, SYNC_BUSY = false, SYNC_PENDING = false, SYNC_ERR = false;
+  // Sync-Punkt: grau = keine Cloud, grün = alles in der Cloud, orange = Änderungen nur auf dem Gerät, blau = lädt, rot = Fehler
+  function syncState() {
+    if (!syncConf()) return "off";
+    if (SYNC_BUSY) return "busy";
+    var mt = MEM.zeit_mt || {}, sy = load(K_SYNCED, {}) || {};
+    var pend = syncKeyList().some(function (k) { return mt[k] && mt[k] > (sy[k] || 0); }) || Object.keys(tombs()).length > 0;
+    if (pend && navigator.onLine === false) return "offline";
+    if (SYNC_ERR) return "err";
+    return pend ? "pend" : "ok";
+  }
+  var SYNC_TXT = { off: "Keine Cloud verbunden: Daten nur auf diesem Gerät", busy: "Wird gerade hochgeladen …", offline: "Kein Internet: Änderungen liegen nur auf diesem Gerät", err: "Hochladen fehlgeschlagen: Änderungen liegen nur auf diesem Gerät", pend: "Änderungen werden gleich hochgeladen", ok: "Alles in der Cloud gesichert" };
+  function paintSyncDot() {
+    var s = syncState();
+    document.querySelectorAll('.dtop-gear, .sd-foot [data-view="settings"]:not(.sd-ch), .sd-foot [data-act="settings-open"]:not(.sd-ch)').forEach(function (b) {
+      var host = b.querySelector(".sd-ic") || b;
+      var d = host.querySelector(".sync-dot");
+      if (!d) { d = document.createElement("i"); d.className = "sync-dot"; host.appendChild(d); }
+      if (d.getAttribute("data-s") !== s) d.setAttribute("data-s", s);
+      b.title = SYNC_TXT[s];
+    });
+    var st2 = document.getElementById("syncStateLine");
+    if (st2) { st2.firstChild.setAttribute("data-s", s); st2.lastChild.textContent = SYNC_TXT[s]; }
+  }
+  setInterval(paintSyncDot, 3000);
+  window.addEventListener("online", function () { paintSyncDot(); if (syncConf()) scheduleSync(); });
+  window.addEventListener("offline", paintSyncDot);
   function scheduleSync() {
     if (!syncConf()) { diag("Änderung gespeichert, aber keine Cloud-Verbindung hinterlegt"); return; }
     clearTimeout(SYNC_T);
@@ -2533,13 +2629,15 @@ function appStart() {
   function runPush() {
     if (SYNC_BUSY) { SYNC_PENDING = true; return; }
     diag("Änderung wird hochgeladen …");
-    SYNC_BUSY = true;
+    SYNC_BUSY = true; paintSyncDot();
     syncNow(true).then(function (r) {
+      SYNC_ERR = false;
       if (r.pushed || r.removed) diag("Automatisch hochgeladen: " + r.pushed + " Datei(en), " + r.removed + " Löschung(en)");
     }).catch(function (e) {
+      SYNC_ERR = true;
       diag("Automatischer Upload fehlgeschlagen: " + (e && e.message || e));
     }).then(function () {
-      SYNC_BUSY = false;
+      SYNC_BUSY = false; paintSyncDot();
       if (SYNC_PENDING) { SYNC_PENDING = false; scheduleSync(); }
     });
   }
@@ -2731,7 +2829,7 @@ function appStart() {
   function pref(k) { return (k === "info" || k === "kohle" || k === "verb" || k === "dur") ? prefs[k] === true : prefs[k] !== false; }
   var PREF_ROWS = {
     consumables: [["kohle", "Kohle/Koks-Verbrauch"]],
-    time: [["name", "Name"], ["dur", "Zeit"], ["qty", "Stückzahl"], ["project", "Projekt"], ["group", "Baugruppe"], ["images", "Bilder"], ["dims", "Bauteilabmessung (H × B × L)"], ["info", "Infofeld"], ["verb", "Verbrauchsgegenstände"]],
+    time: [["name", "Name"], ["dur", "Zeit"], ["qty", "Stückzahl"], ["project", "Projekt"], ["group", "Baugruppe"], ["images", "Bilder"], ["dims", "Bauteilabmessung (H × B × L)"], ["info", "Infofeld"], ["verb", "Verbrauchsgegenstände"], ["mat", "Material"]],
     files: [["search", "Suche (Lupe)"], ["sort", "Sortierung"], ["pjKunde", "Kunde in der Projektübersicht"], ["pjMat", "Materialliste"], ["pjVerb", "Verbrauchsmaterial"], ["pjStatus", "Status und Liefertermin"]]
   };
 
@@ -2884,9 +2982,10 @@ function appStart() {
 
   // ---------- Startseite (Home) mit Kacheln ----------
   // Kacheln liegen in prefs.home als [{id, w}] (w: 1 = klein, 2 = breit). Bearbeiten: lange drücken oder „Bearbeiten“.
-  var HOME_DEFAULT = [{ id: "timer", w: 1 }, { id: "week", w: 1 }, { id: "recent", w: 2 }, { id: "projects", w: 1 }, { id: "customers", w: 1 }];
+  var HOME_DEFAULT = [{ id: "timer", w: 1 }, { id: "again", w: 1 }, { id: "week", w: 1 }, { id: "recent", w: 2 }, { id: "projects", w: 1 }, { id: "customers", w: 1 }];
   var HW = {
     timer: { name: "Zeiterfassung", sizes: [1, 2] },
+    again: { name: "Weiter wie zuletzt", sizes: [1, 2] },
     week: { name: "Diese Woche", sizes: [1, 2] },
     recent: { name: "Zuletzt erfasst", sizes: [2] },
     projects: { name: "Projekte", sizes: [1, 2] },
@@ -2896,6 +2995,15 @@ function appStart() {
   };
   AREAS.forEach(function (a) { if (a.view !== "home" && a.view !== "timer") HW["go:" + a.view] = { name: a.label, sizes: [1], go: a.view }; });
   function homeList() {
+    // Runde 14: „Weiter wie zuletzt“ einmalig hinter die Zeiterfassung setzen
+    if (Array.isArray(prefs.home) && !prefs.homeAgain) {
+      prefs.homeAgain = 1;
+      if (!prefs.home.some(function (x) { return x && x.id === "again"; })) {
+        var ti = prefs.home.map(function (x) { return x && x.id; }).indexOf("timer");
+        prefs.home.splice(ti + 1, 0, { id: "again", w: 1 });
+      }
+      save(K_PREFS, prefs);
+    }
     var h = Array.isArray(prefs.home) ? prefs.home : HOME_DEFAULT;
     return h.filter(function (x) { return x && HW[x.id]; }).map(function (x) { return { id: x.id, w: HW[x.id].sizes.indexOf(x.w) >= 0 ? x.w : HW[x.id].sizes[0] }; });
   }
@@ -2916,6 +3024,27 @@ function appStart() {
     if (st.running) { var re = elapsedOf(st.running); today += re; week[(now.getDay() + 6) % 7] += re; }
     return { today: today, todayN: todayN, todayP: Object.keys(todayP).length, week: week, wd: (now.getDay() + 6) % 7 };
   }
+  var AGAIN_ICO = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/></svg>';
+  function lastEntry() { return (st.entries || []).slice().sort(byNewest)[0] || null; }
+  // Letzten Arbeitsschritt übernehmen (Titel, Projekt, Baugruppe, Parameter) und sofort aufnehmen
+  function againStart() {
+    st.homeEdit = false;
+    st.view = "timer"; st.detail = null; st.group = null;
+    if (st.running || (st.draft && st.draft.dur > 0)) { renderMain(); uiAlert("Es läuft schon eine Aufnahme. Bitte erst stoppen und speichern."); return; }
+    var la = lastEntry();
+    if (!la) { renderMain(); return; }
+    var d = newDraft();
+    d.name = la.name || "";
+    d.project = la.project && la.project !== "Ohne Projekt" ? la.project : "";
+    d.groupId = la.groupId || null;
+    d.params = JSON.parse(JSON.stringify(la.params || []));
+    d.verb = JSON.parse(JSON.stringify(la.verb || []));
+    d.dims = la.dims || "";
+    if (la.qty != null) d.qty = la.qty;
+    st.draft = d;
+    fillForm(d, []);
+    startTimer();
+  }
   function homeTile(t, i, S) {
     var w = HW[t.id], body = "", act = "", cls = "";
     var head = function (title, sub) { return '<div class="ht-head"><b>' + String(title).replace(/\.$/, "") + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>"; };
@@ -2927,6 +3056,12 @@ function appStart() {
         '<span class="ht-ico' + (r ? " run" : "") + '">' + WATCH_ICO + "</span>";
       act = ' data-act="nav" data-view="timer"';
       cls = r ? " ht-running" : "";
+    } else if (t.id === "again") {
+      var la = lastEntry();
+      body = head("Weiter.", "wie zuletzt") + '<span class="ht-ico">' + AGAIN_ICO + "</span>" +
+        (la ? '<div class="ht-mid ht-again">' + esc(la.name || "Ohne Titel") + "<em>" + esc(la.project || "Kein Projekt") + "</em></div>"
+            : '<div class="ht-mid">Noch nichts erfasst</div>');
+      act = ' data-act="again-start"';
     } else if (t.id === "week") {
       var mx = Math.max.apply(null, S.week.concat([3600]));
       var tot = S.week.reduce(function (a, b) { return a + b; }, 0);
@@ -2947,8 +3082,9 @@ function appStart() {
       body = head(w.name + ".", "") + '<span class="ht-ico">' + areaIco(v) + '</span><div class="ht-num">' + n + "</div>";
       act = ' data-act="nav" data-view="' + v + '"';
     } else if (t.id === "sync") {
-      var on = !!syncConf();
-      body = head("Cloud.", on ? "Verbunden" : "Nicht verbunden") + '<span class="ht-ico">' + VIEW_ICO.restore + '</span><div class="ht-mid">' + (on ? "Synchronisiert" : "Offline") + "</div>";
+      var on = !!syncConf(), ss = syncState();
+      var sl = { off: "Nur auf dem Gerät", busy: "Lädt hoch …", offline: "Kein Internet", err: "Nicht gesichert", pend: "Wird gesichert", ok: "Alles gesichert" }[ss];
+      body = head("Cloud.", on ? "Verbunden" : "Nicht verbunden") + '<span class="ht-ico">' + VIEW_ICO.restore + '</span><div class="ht-mid"><i class="sync-dot inl" data-s="' + ss + '"></i>' + sl + "</div>";
       act = ' data-act="settings-open"';
       cls = on ? "" : " ht-warn";
     } else if (w.go) {
@@ -3767,7 +3903,7 @@ function appStart() {
   function matHtml(name) {
     var list = (PMETA[name] && PMETA[name].materials) || [];
     var rows = list.map(function (it, i) {
-      return '<div class="kv"><span>' + esc(it.name) + (it.qty ? " · " + esc(it.qty) : "") + '</span><button class="link-del" data-act="pm-mat-del" data-id="' + esc(name) + '" data-val="' + i + '">Entfernen</button></div>';
+      return '<div class="kv"><span>' + esc(it.name) + (it.qty ? " · " + esc(it.qty) : "") + (it.src ? '<small class="mat-src">aus Zeiterfassung</small>' : "") + '</span><button class="link-del" data-act="pm-mat-del" data-id="' + esc(name) + '" data-val="' + i + '">Entfernen</button></div>';
     }).join("");
     return '<div class="sec"><h2>Materialliste</h2></div><div class="card pref-card">' +
       (rows || '<p class="sub">Noch kein Material eingetragen.</p>') +
@@ -3786,11 +3922,15 @@ function appStart() {
       (chips ? '<div class="seg chip-row">' + chips + "</div>" : '<p class="sub">Noch keine Verbrauchsgegenstände angelegt.</p>') + "</div>";
   }
   // Anruf- und Routen-Schnellzugriff für einen Kunden
+  function routeUrl(addr) {
+    var apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent || "");
+    return apple ? "https://maps.apple.com/?daddr=" + encodeURIComponent(addr) : "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(addr);
+  }
   function custQuick(c) {
-    var out = "";
-    if (c.phone) out += '<a class="add-row cust-link" href="tel:' + esc(String(c.phone).replace(/\s/g, "")) + '">Anrufen: ' + esc(c.phone) + "</a>";
-    if (c.address) out += '<a class="add-row cust-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(c.address) + '">Route anzeigen</a>';
-    return out;
+    if (!c || (!c.phone && !c.address)) return "";
+    var call = c.phone ? '<a class="quick-key" href="tel:' + esc(String(c.phone).replace(/[^0-9+]/g, "")) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Anrufen</span></a>' : "";
+    var route = c.address ? '<a class="quick-key" target="_blank" rel="noopener" href="' + esc(routeUrl(c.address)) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg><span>Route</span></a>' : "";
+    return '<div class="quick-keys' + (call && route ? "" : " solo") + '">' + call + route + "</div>";
   }
 
   function projectDetailHtml(name) {
@@ -3803,7 +3943,7 @@ function appStart() {
         (cu.address ? '<div class="kv"><span>Anschrift</span><b>' + esc(cu.address) + "</b></div>" : "") +
         (cu.phone ? '<div class="kv"><span>Telefon</span><b>' + esc(cu.phone) + "</b></div>" : "") +
         (cu.email ? '<div class="kv"><span>E-Mail</span><b>' + esc(cu.email) + "</b></div>" : "") +
-        custQuick(cu) + '<button class="add-row" data-act="proj-cust-open" data-id="' + esc(cu.id) + '">Kundenkontakt öffnen</button></div>'
+        '<button class="add-row" data-act="proj-cust-open" data-id="' + esc(cu.id) + '">Kundenkontakt öffnen</button></div>'
       : '<div class="card pref-card"><p class="sub">Noch kein Kunde verknüpft. Im Projektmenü über „Zu Kundenprofil hinzufügen“ verknüpfen.</p></div>';
     var blk = { notiz: '<div class="sec"><h2>Notiz</h2></div><div class="card pref-card"><textarea id="pmNote" class="text-input note-area" rows="2" data-name="' + esc(name) + '" placeholder="Notiz zum Projekt …">' + esc((PMETA[name] || {}).note || "") + "</textarea></div>",
       kunde: '<div class="sec"><h2>Kunde</h2></div>' + custCard, status: projStatusHtml(name), mat: matHtml(name), verb: verbHtml(name) };
@@ -3816,7 +3956,7 @@ function appStart() {
       '<div class="detail-head">' + iconBox("p", name, c.bg, c.dot, 30, true) +
       '<div class="dh-text">' + '<textarea id="ptitle" class="text-input title-in title-wrap" rows="2" autocomplete="off">' + esc(name) + '</textarea>' + '<p class="total-big mono">Gesamtzeit ' + hms(p.total) + "</p></div>" +
       '<button class="dots-btn dots-inline" data-act="p-menu" data-id="' + esc(name) + '" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' +
-      "</div>" +
+      "</div>" + custQuick(cu) +
       psecOrder().filter(psecVisible).map(function (k) { return blk[k]; }).join("");
   }
   // Baugruppen eines Projekts (Ordnerliste)
@@ -4204,6 +4344,8 @@ function appStart() {
     t.style.height = (t.scrollHeight + (t.offsetHeight - t.clientHeight)) + "px";
   }
   function renderMain() {
+    document.body.classList.toggle("big-ui", !!prefs.bigUi && isMob());
+    setTimeout(paintSyncDot, 0);
     // Zeiterfassung gibt es nur am Handy; am Desktop werden die Daten nur angesehen und bearbeitet
     if (!isMob() && st.view === "timer" && !st.searchOpen) st.view = "home";
     qtHome();
@@ -4683,7 +4825,24 @@ function appStart() {
       if (bt && st.running) bt.textContent = hms(elapsedOf(st.running));
       var di = $("durationInput");
       if (di && st.running && st.modal && st.modal.isNew) di.value = hms(elapsedOf(st.running));
+      runReminder();
     }, 1000);
+  }
+  // Erinnerung: läuft eine Aufnahme länger als 4 Stunden, kurz nachfragen (danach alle 2 Stunden)
+  var REMIND_OPEN = false;
+  function runReminder() {
+    var r = st.running;
+    if (!r || r.pauseStart || REMIND_OPEN) return;
+    var el = elapsedOf(r), next = r.remindAt || 4 * 3600;
+    if (el < next) return;
+    REMIND_OPEN = true;
+    uiDialog({ text: "Die Aufnahme läuft schon " + hm(el) + " Stunden. Läuft sie noch?", ok: "Jetzt stoppen", cancel: "Läuft noch" }).then(function (stop) {
+      REMIND_OPEN = false;
+      if (!st.running) return;
+      if (stop) { st.view = "timer"; stopTimer(); return; }
+      st.running.remindAt = elapsedOf(st.running) + 2 * 3600;
+      save(K_RUN, st.running);
+    });
   }
   function stopTick() { if (tickId) clearInterval(tickId); tickId = null; }
 
@@ -4811,6 +4970,7 @@ function appStart() {
     growDesc($("nameInput"));
     renderDims(e.dims || "");
     renderVerbArea();
+    renderMatArea();
     if ($("infoText")) { $("infoText").value = load(K_INFO, ""); growDesc($("infoText")); }
     $("qtyInput").value = e.qty != null && e.qty !== "" ? e.qty : 1;
     var dur = $("durationInput");
@@ -4991,7 +5151,8 @@ function appStart() {
   function openEdit(id) {
     var e = st.entries.filter(function (x) { return x.id === id; })[0];
     if (!e) return;
-    openModal({ id: e.id, name: e.name, project: e.project, start: e.start, end: e.end, groupId: e.groupId || null, qty: e.qty != null ? e.qty : 1, isNew: false },
+    openModal({ id: e.id, name: e.name, project: e.project, start: e.start, end: e.end, groupId: e.groupId || null, qty: e.qty != null ? e.qty : 1, isNew: false,
+      params: JSON.parse(JSON.stringify(e.params || [])), verb: JSON.parse(JSON.stringify(e.verb || [])), dims: e.dims || "", mat: JSON.parse(JSON.stringify(e.mat || [])) },
       normImgs(load(K_IMG + id, [])));
   }
   function saveEntry() {
@@ -5022,6 +5183,7 @@ function appStart() {
         id: m.id, name: name, project: project, start: m.start, end: m.end,
         duration: (m.dur != null) ? m.dur : (new Date(m.end) - new Date(m.start)) / 1000,
         qty: qty, dims: ($("dimsInput") ? $("dimsInput").value.trim() : ""), groupId: groupId, params: Array.isArray(m.params) ? m.params : [], verb: Array.isArray(m.verb) ? m.verb : [],
+        mat: (Array.isArray(m.mat) ? m.mat : []).filter(function (x) { return x && x.name; }),
         imageCount: imgs.length,
         photos: ths.map(function (t, i) { return { t: t, d: imgs[i].d }; })
       };
@@ -5035,6 +5197,7 @@ function appStart() {
       });
       save(K_LASTP, lp);
       addProject(project);
+      matToProject(m.id, project, meta.mat);
       if (m.isNew) st.entries.push(meta);
       else st.entries = st.entries.map(function (e) { return e.id === meta.id ? meta : e; });
       st.entries.sort(byOldest);
@@ -5047,6 +5210,23 @@ function appStart() {
       btn.disabled = false;
       btn.textContent = (st.modal && st.modal.isNew) ? "Speichern" : "Fertig";
     });
+  }
+  // Material eines Arbeitsschritts in der Materialliste des Projekts führen (Herkunft: src = Eintrag)
+  function matToProject(eid, project, list) {
+    var changed = false;
+    Object.keys(PMETA).forEach(function (pn) {
+      var ml = (PMETA[pn] || {}).materials;
+      if (ml && ml.some(function (x) { return x && x.src === eid; })) {
+        PMETA[pn] = Object.assign({}, PMETA[pn], { materials: ml.filter(function (x) { return !x || x.src !== eid; }) });
+        changed = true;
+      }
+    });
+    if (list && list.length) {
+      var cur = ((PMETA[project] || {}).materials || []);
+      PMETA[project] = Object.assign({}, PMETA[project] || {}, { materials: cur.concat(list.map(function (x) { return { name: x.name, qty: x.qty || "", src: eid }; })) });
+      changed = true;
+    }
+    if (changed) save(K_PMETA, PMETA);
   }
   function delEntry(id) {
     var de = st.entries.filter(function (e) { return e.id === id; })[0];
@@ -5169,6 +5349,9 @@ function appStart() {
     "backup-restore": function (t, id) { backupRestore(id); renderMain(); },
     "report-range": function (t) { st.reportRange = t.getAttribute("data-val"); renderMain(); },
     "report-csv": function () { reportCsv(); },
+    "wz-open": function () { wzOpen(0); },
+    "wz-prev": function () { wzOpen((st.wzOff || 0) - 1); },
+    "wz-next": function () { wzOpen((st.wzOff || 0) + 1); },
     "backup-export": function () { backupExport(); },
     "backup-import-pick": function () { backupImportPick(); },
     "backup-import-ok": function () {
@@ -5545,6 +5728,7 @@ function appStart() {
       if (st2) st2.textContent = "Synchronisiere …";
       syncWithSteps(st2).then(function (r) {
         if (r.pulled) { location.reload(); return; }
+        SYNC_ERR = false; paintSyncDot();
         setStatus($("syncStatus"), "Verbunden. Synchronisiert.");
       }).catch(function (e) {
         if ($("syncStatus")) $("syncStatus").textContent = "Fehler: Synchronisation fehlgeschlagen.";
@@ -5722,6 +5906,21 @@ function appStart() {
     "p-del-ok": function (t, id) { closeSheet(); deleteProject(id); renderMain(); },
     "p-del-back": function (t, id) { openProjSheet(id); },
     "start": function () { startTimer(); },
+    "again-start": function () { againStart(); },
+    "mat-add": function () {
+      if (!st.modal) return;
+      var n = $("dMatName"), q = $("dMatQty"), nm = n ? n.value.trim() : "";
+      if (!nm) { if (n) n.focus(); return; }
+      st.modal.mat = (Array.isArray(st.modal.mat) ? st.modal.mat : []).concat([{ name: nm, qty: q ? q.value.trim() : "" }]);
+      renderMatArea();
+    },
+    "mat-del": function (t) {
+      if (!st.modal || !Array.isArray(st.modal.mat)) return;
+      var i = +t.getAttribute("data-i");
+      st.modal.mat = st.modal.mat.filter(function (_, k) { return k !== i; });
+      renderMatArea();
+    },
+    "big-toggle": function () { prefs.bigUi = !prefs.bigUi; save(K_PREFS, prefs); renderMain(); },
     "pause": function () { togglePause(); },
     "stop": function () { stopTimer(); },
     "start-stop": function () { if (st.running) stopTimer(); else startTimer(); },
@@ -6526,6 +6725,21 @@ function appStart() {
     var txt = parts.length ? parts.join(", ") : "Gegenstände wählen";
     a.innerHTML = '<button class="proc-btn" data-act="verb-pick">' + txt + " ›</button>";
   }
+  // Material direkt beim Arbeitsschritt: landet beim Speichern in der Materialliste des Projekts
+  function renderMatArea() {
+    var a = $("matArea"); if (!a) return;
+    var list = (st.modal && Array.isArray(st.modal.mat)) ? st.modal.mat : [];
+    var names = {};
+    Object.keys(PMETA).forEach(function (pn) { ((PMETA[pn] || {}).materials || []).forEach(function (x) { if (x && x.name) names[x.name] = 1; }); });
+    a.innerHTML = list.map(function (x, i) {
+      return '<div class="mat-it"><span>' + esc(x.name) + "</span>" + (x.qty ? '<b class="mono">' + esc(x.qty) + "</b>" : "") +
+        '<button class="mat-x" data-act="mat-del" data-i="' + i + '" aria-label="Entfernen">&times;</button></div>';
+    }).join("") +
+      '<div class="mat-in"><input id="dMatName" class="text-input" list="dMatList" placeholder="Material" autocomplete="off">' +
+      '<input id="dMatQty" class="text-input" placeholder="Menge" autocomplete="off">' +
+      '<button class="mat-plus" data-act="mat-add" aria-label="Material hinzufügen">+</button></div>' +
+      '<datalist id="dMatList">' + Object.keys(names).sort().map(function (n) { return '<option value="' + esc(n) + '">'; }).join("") + "</datalist>";
+  }
   function verbChipsHtml() {
     var m = st.modal || {}, ids = (Array.isArray(m.verb) ? m.verb : []).map(function (x) { return x.id; });
     var chips = consList().map(function (x) {
@@ -7205,7 +7419,7 @@ function appStart() {
       '<div class="seg">' + seg + "</div>" +
       '<div class="sec"><h2>Je Projekt</h2></div><div class="card pref-card kv-card">' + rowsOf(byProj) + "</div>" +
       '<div class="sec"><h2>Je Kunde</h2></div><div class="card pref-card kv-card">' + rowsOf(byCust) + "</div>" +
-      '<div class="sheet-row"><button class="sheet-btn half ok" data-act="report-csv">CSV herunterladen</button></div>';
+      '<div class="sheet-row"><button class="sheet-btn half" data-act="wz-open">Wochenzettel</button><button class="sheet-btn half ok" data-act="report-csv">CSV herunterladen</button></div>';
   }
   function reportCsv() {
     var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
@@ -7325,6 +7539,7 @@ function appStart() {
       '<p class="kw-meta">Die Größe ist eine Schätzung aus den Daten der App. Den genauen Verbrauch zeigt Cloudflare in deinem Konto.</p>' +
       '<p class="kw-meta">Die Größe hängt von Safari und vom freien Speicher des Geräts ab.</p>' +
       '<div class="sec"><h2>Synchronisation</h2></div>' +
+      '<p class="sync-line" id="syncStateLine"><i class="sync-dot inl" data-s="' + syncState() + '"></i><span>' + SYNC_TXT[syncState()] + "</span></p>" +
       // Als Formular, damit der iCloud-Schlüsselbund (Safari) Adresse und Schlüssel erkennt und sichert
       '<iframe name="zeitSyncSink" title="Speicherhilfe" hidden style="display:none"></iframe>' +
       '<form id="syncForm" class="card pref-card sync-card" method="post" action="about:blank" target="zeitSyncSink">' +
@@ -7488,6 +7703,9 @@ function appStart() {
           '<button class="lang-cur" data-act="lang-open">' + names[lang] + ' <span class="lang-caret">' + (st.langOpen ? "▴" : "▾") + "</span></button>" + dd + "</div>" +
       "</div>" +
       themeSetHtml() +
+      '<div class="sec"><h2>Bedienung</h2></div>' +
+      '<div class="card pref-card"><div class="pref-row"><span>Werkstattmodus<small class="pref-hint">Größere Tasten und Schrift am Handy, gut mit Handschuhen</small></span><button class="switch' + (prefs.bigUi ? " on" : "") +
+        '" role="switch" aria-checked="' + !!prefs.bigUi + '" data-act="big-toggle"></button></div></div>' +
       '<div class="sec"><h2>Standardwerte</h2></div>' +
       '<div class="card pref-card"><div class="pref-row cost-preset"><span>MwSt Standard</span><div class="cost-in-wrap"><input type="text" inputmode="decimal" id="vatIn" class="text-input cost-in" value="' + esc(String(prefVat()).replace(".", ",")) + '"><small>%</small></div></div></div>' +
       '<button class="add-row" data-act="vat-save">MwSt speichern</button>' +
@@ -7527,6 +7745,24 @@ function appStart() {
     { id: "time-start", area: "Zeiterfassung", title: "Zeit erfassen", kw: "start pause stopp timer zeit messen stoppuhr speichern",
       body: ["Start misst die Zeit, Pause hält an, Fortsetzen läuft weiter. Stopp öffnet das Formular; Speichern legt den Arbeitsschritt in die Liste. Der rote Knopf verwirft die Messung."],
       see: ["time-form", "trash"], open: "timer" },
+    { id: "again", area: "Zeiterfassung", title: "Weiter wie zuletzt", kw: "weiter gestern wiederholen letzter arbeitsschritt übernehmen schnellstart",
+      body: ["Die Kachel „Weiter“ auf der Startseite übernimmt Titel, Projekt, Baugruppe und Parameter des letzten Arbeitsschritts und startet sofort die Aufnahme."],
+      see: ["home", "time-start"], open: "home" },
+    { id: "remind", area: "Zeiterfassung", title: "Erinnerung bei langer Aufnahme", kw: "erinnerung vergessen läuft noch 4 stunden stoppen",
+      body: ["Läuft eine Aufnahme länger als 4 Stunden, fragt die App beim nächsten Öffnen: „Läuft sie noch?“. „Jetzt stoppen“ beendet sie, „Läuft noch“ fragt nach 2 Stunden wieder."],
+      see: ["time-start"], open: "timer" },
+    { id: "time-mat", area: "Zeiterfassung", title: "Material beim Arbeitsschritt", kw: "material menge flachstahl blech materialliste projekt",
+      body: ["Im Feld „Material“ Name und Menge eintragen und auf + tippen. Beim Speichern landet das Material automatisch in der Materialliste des Projekts (Hinweis „aus Zeiterfassung“)."],
+      see: ["time-form"], open: "timer" },
+    { id: "werkstatt", area: "Einstellungen und Sync", title: "Werkstattmodus", kw: "werkstattmodus groß tasten schrift handschuhe",
+      body: ["Einstellungen → Allgemein → Werkstattmodus: größere Tasten und Schrift am Handy, gut mit Handschuhen."],
+      see: [], open: "settings" },
+    { id: "wochenzettel", area: "Einstellungen und Sync", title: "Wochenzettel", kw: "wochenzettel stundenzettel woche pdf drucken unterschrift kw",
+      body: ["Einstellungen → Auswertung → Wochenzettel: Stunden je Projekt und Tag für eine Woche, mit allen Arbeitsschritten und Unterschriftsfeldern. Mit „Vorwoche“/„Nächste“ blättern, „Drucken / als PDF“ speichert oder druckt."],
+      see: ["report"], open: "settings" },
+    { id: "syncdot", area: "Einstellungen und Sync", title: "Sync-Punkt am Zahnrad", kw: "sync punkt offline cloud gesichert orange grün grau",
+      body: ["Der kleine Punkt am Zahnrad zeigt den Stand: grün = alles in der Cloud, orange = Änderungen liegen noch nur auf dem Gerät, blau = lädt gerade, rot = Hochladen fehlgeschlagen, grau = keine Cloud verbunden."],
+      see: ["sync"], open: "settings" },
     { id: "time-form", area: "Zeiterfassung", title: "Arbeitsschritt ausfüllen", kw: "formular felder dauer titel projekt baugruppe stückzahl eingabe abmessung",
       body: ["Der Titel beschreibt die Arbeit. Projekt und Baugruppe ordnen sie ein, Stückzahl zählt die Teile. Die Abmessung trägst du als H × B × L in mm ein.", "Welche Felder sichtbar sind, legst du unter Einstellungen → Zeiterfassung fest."],
       see: ["project-pick", "recent-pick", "fields", "keyword-params", "consum-field", "images", "info"], open: "timer" },
@@ -8715,12 +8951,68 @@ function appStart() {
       "<tr><th>Brutto</th><th class=\"r\">" + eur(net * (1 + vat / 100)) + "</th></tr></table>" +
       (c.text ? '<h2 class="offer-h2">Leistungsbeschreibung</h2><pre class="offer-text">' + esc(c.text) + "</pre>" : "") +
       "</div>";
+    offerShow(html, "");
+  }
+  // ---------- Wochenzettel: Stunden je Projekt und Tag, zum Drucken oder als PDF ----------
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dn = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - dn);
+    var y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return Math.ceil(((t - y0) / 864e5 + 1) / 7);
+  }
+  function wzOpen(off) {
+    st.wzOff = off;
+    var mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7) + 7 * off);
+    var days = [], keys = {};
+    for (var i = 0; i < 7; i++) { var dd = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i); days.push(dd); keys[dayKey(dd)] = i; }
+    var byP = {}, tot = [0, 0, 0, 0, 0, 0, 0], perDay = [[], [], [], [], [], [], []];
+    (st.entries || []).forEach(function (e) {
+      if (!e || !e.start) return;
+      var k = keys[dayKey(new Date(e.start))];
+      if (k == null) return;
+      var pn = e.project || "Ohne Projekt", d = e.duration || 0;
+      if (!byP[pn]) byP[pn] = [0, 0, 0, 0, 0, 0, 0];
+      byP[pn][k] += d; tot[k] += d; perDay[k].push(e);
+    });
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    var dec = function (sec) { return (Math.round(sec / 36) / 100).toFixed(2).replace(".", ","); };
+    var cell = function (v) { return '<td class="r">' + (v ? hm(v) : "") + "</td>"; };
+    var fmtD = function (d) { return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "."; };
+    var tm = function (iso) { var d = new Date(iso); return pad(d.getHours()) + ":" + pad(d.getMinutes()); };
+    var head = "<tr><th>Projekt</th>" + days.map(function (d, i) { return '<th class="r">' + ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"][i] + "<br><small>" + fmtD(d) + "</small></th>"; }).join("") + '<th class="r">Summe</th></tr>';
+    var rows = Object.keys(byP).sort(function (a, b) { return a.localeCompare(b, "de"); }).map(function (pn) {
+      return "<tr><td>" + esc(pn) + "</td>" + byP[pn].map(cell).join("") + '<td class="r"><b>' + hm(sum(byP[pn])) + "</b></td></tr>";
+    }).join("");
+    var foot = "<tr><th>Summe</th>" + tot.map(function (v) { return '<th class="r">' + (v ? hm(v) : "") + "</th>"; }).join("") + '<th class="r">' + hm(sum(tot)) + "</th></tr>";
+    var detail = perDay.map(function (list, i) {
+      if (!list.length) return "";
+      list = list.slice().sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
+      return "<tr class=\"wz-day\"><td colspan=\"4\"><b>" + ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"][i] + ", " + fmtD(days[i]) + "</b></td></tr>" +
+        list.map(function (e) {
+          return "<tr><td>" + tm(e.start) + (e.end ? "–" + tm(e.end) : "") + "</td><td>" + esc(e.project || "Ohne Projekt") + "</td><td>" + esc(e.name || "Ohne Titel") + '</td><td class="r">' + hm(e.duration || 0) + "</td></tr>";
+        }).join("");
+    }).join("");
+    var f = firmaNow(), end = days[6];
+    var html = '<div class="offer-bar"><button onclick="window.__offerPrint()">Drucken / als PDF</button> <button data-act="wz-prev">‹ Vorwoche</button> <button data-act="wz-next">Nächste ›</button> <button data-act="offer-close">Schließen</button></div>' +
+      '<div class="offer-sheet wz-sheet">' + ((f.name || f.addr || f.tel || f.mail || f.ust) ? '<div class="offer-firma">' + firmaHeadHtml(f) + "</div>" : "") +
+      "<h1>Wochenzettel</h1>" +
+      '<p class="offer-meta">KW ' + isoWeek(mon) + " · " + fmtD(mon) + "–" + fmtD(end) + end.getFullYear() + "</p>" +
+      '<p class="offer-meta">Gesamt: <b>' + hm(sum(tot)) + " Std.</b> (" + dec(sum(tot)) + " h)</p>" +
+      (rows ? '<div class="wz-scroll"><table class="offer-tbl wz-tbl"><thead>' + head + "</thead><tbody>" + rows + "</tbody><tfoot>" + foot + "</tfoot></table></div>" +
+        '<h2 class="offer-h2">Arbeitsschritte</h2><table class="offer-tbl wz-list"><thead><tr><th>Zeit</th><th>Projekt</th><th>Arbeitsschritt</th><th class="r">Dauer</th></tr></thead><tbody>' + detail + "</tbody></table>"
+        : '<p class="offer-meta">In dieser Woche wurde nichts erfasst.</p>') +
+      '<div class="wz-sign"><div><span></span>Datum, Unterschrift Mitarbeiter</div><div><span></span>Datum, Unterschrift Kunde / Bauleitung</div></div>' +
+      "</div>";
+    offerShow(html, "Wochenzettel-KW" + isoWeek(mon) + "-" + mon.getFullYear());
+  }
+  function offerShow(html, fname) {
     var o = $("offerPanel");
     if (!o) {
       o = document.createElement("div"); o.id = "offerPanel";
       document.body.appendChild(o);
       window.__offerPrint = function () { printOffer(); };
     }
+    o.setAttribute("data-file", fname || "");
     o.innerHTML = html;
     o.style.display = "block";
     o.scrollTop = 0;
