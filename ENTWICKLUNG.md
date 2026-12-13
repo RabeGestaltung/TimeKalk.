@@ -193,3 +193,13 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - Platzhalter der Kalkulationssuche gekürzt („Kalkulation suchen“), er war am Desktop abgeschnitten.
   - **Layout-Prüfung erweitert:** meldet jetzt auch runde Altformen (Radius ≥ 12 px bei Tasten/Chips) und Bedienelemente im Kopfleisten-Verlauf. Ergebnis: 0 Befunde bei 375, 390 und 430 px (je 67 Zustände) und am Desktop (1280 px, alle Seiten).
   - Mapbox ist weiter offen (siehe offene Punkte), auf Wunsch des Inhabers später.
+- 2026-12-13: Runde 18 (Arbeitsschritte nachtragen, mehr wählbare Parameter, Ring um den Sync-Punkt).
+  - **Arbeitsschritt nachtragen (Zeit von Hand):**
+    - In der Feldauswahl der Zeitseite gibt es den Chip „Zeit eingeben“, solange keine Messung läuft oder gestoppt wartet. Ist er an (`manualActive()`), steht das Zeitfeld in voller Breite direkt unter dem Titel. Der Aufnahme-Knopf wird zu Speichern, darüber stehen Zeit und das rote X (1,5 s halten löscht, mit Rückgängig).
+    - Das Zeitfeld öffnet das Stunden/Minuten-Rad. Dazu gibt es jetzt einen Tag (`#durDate`, höchstens heute). Bei einem früheren Tag beginnt der Arbeitsschritt dort um 7:00 Uhr. Der Tag steht klein rechts im Feld (`.dur-day`).
+    - Speichern ohne Zeit zeigt einen Hinweis und öffnet das Rad. Nach dem Speichern oder Löschen schaltet sich „Zeit eingeben“ wieder aus, die Stoppuhr ist wieder da.
+    - „+ Arbeitsschritt nachtragen“ (`manual-entry-for`) auf der Projektseite, in den Einzelarbeitsschritten eines Projekts, in jeder Baugruppe (`data-g`) und bei den Einzelarbeitsschritten ohne Projekt. Es öffnet die Zeitseite mit Projekt und Baugruppe, das Zeitfeld ist schon da. Läuft gerade eine Messung, kommt ein Hinweis. Eine ungespeicherte Eingabe wird erst nach Rückfrage ersetzt. Nur am Handy (am Desktop ausgeblendet).
+  - **Parameter-Seite (Keyword-Kachel, ≡):** Unter den gewählten Feldern stehen jetzt „Weitere Felder“ (gestrichelt, mit +). Sie kommen aus der Bibliothek: aus demselben Verfahren und aus Verfahren derselben Gruppe (`kwExtraParams`). Antippen nimmt das Feld dauerhaft ins Keyword auf (`kp-chip-add`).
+  - **Sync-Punkt:** Hat wieder den dünnen Ring wie der frühere Innenkreis des Zahnrads (Ring in der Zahnradfarbe).
+  - Hilfe „Zeit nachtragen“ angepasst.
+  - Geprüft: Layout-Prüfung 0 Befunde bei 375/390/430 px und am Desktop. Neue Tests: Nachtragen über Projekt mit Tag, über den Chip, Löschen mit Rückgängig, weitere Parameter aufnehmen. Alte Tests grün.
