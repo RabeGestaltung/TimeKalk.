@@ -4178,6 +4178,36 @@ function appStart() {
   // ---------- Mapbox: Adresssuche, Karten, Route mit Koordinaten ----------
   var MAPBOX_PK = ""; // Schlüssel steht nicht im Code (GitHub-Sperre), sondern in Einstellungen › Allgemein
   function mbTok() { var t = String(prefs.mapboxToken || "").trim(); return /^pk\./.test(t) ? t : MAPBOX_PK; }
+  // Fehlende Standorte nachtragen: vorhandene Anschriften einmal über Mapbox suchen (erster Treffer)
+  var geoTried = {}, geoBusy = false;
+  function mbFetch(url) { return fetch(url, { referrerPolicy: "strict-origin-when-cross-origin" }); }
+  function geoOne(addr) {
+    return mbFetch("https://api.mapbox.com/search/geocode/v6/forward?q=" + encodeURIComponent(addr) + "&language=de&country=de,at,ch&limit=1&access_token=" + encodeURIComponent(mbTok()))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { var f = d && d.features && d.features[0], co = f && f.geometry && f.geometry.coordinates; return co && isFinite(+co[0]) && isFinite(+co[1]) ? { lng: +co[0], lat: +co[1] } : null; })
+      .catch(function () { return null; });
+  }
+  function geoFill() {
+    if (geoBusy || !mbTok()) return;
+    var jobs = [];
+    st.customers.forEach(function (c) { if (c.address && !hasGeo(c) && !geoTried["c" + c.id + c.address]) jobs.push({ k: "c" + c.id + c.address, addr: c.address, put: function (g) {
+      st.customers = st.customers.map(function (x) { return x.id === c.id && x.address === c.address ? Object.assign({}, x, g) : x; }); save(K_CUST, st.customers); } }); });
+    var f = load(K_FIRMA, {}) || {};
+    if (f.addr && !hasGeo(f) && !geoTried["f" + f.addr]) jobs.push({ k: "f" + f.addr, addr: f.addr, put: function (g) { var ff = load(K_FIRMA, {}) || {}; if (ff.addr === f.addr) save(K_FIRMA, Object.assign({}, ff, g)); } });
+    var sa = supAll();
+    Object.keys(sa).forEach(function (k) { var x = sa[k]; if (x.address && !hasGeo(x) && !geoTried["s" + k + x.address]) jobs.push({ k: "s" + k + x.address, addr: x.address, put: function (g) {
+      var all = supAll(); if (all[k] && all[k].address === x.address) { all[k] = Object.assign({}, all[k], g); save(K_SUP, all); } } }); });
+    jobs = jobs.slice(0, 15);
+    if (!jobs.length) return;
+    geoBusy = true;
+    var any = false, i = 0;
+    var next = function () {
+      if (i >= jobs.length) { geoBusy = false; if (any && !document.querySelector(".mb-sug:not([hidden]), #sheet.open") && !document.activeElement.matches("input, textarea, select")) renderMain(); return; }
+      var j = jobs[i++]; geoTried[j.k] = true;
+      geoOne(j.addr).then(function (g) { if (g) { j.put(g); any = true; } next(); });
+    };
+    next();
+  }
   // Status der Mapbox-Verbindung (wie beim Cloud-Sync)
   function mbCheckSoon() { setTimeout(mbCheck, 0); return ""; }
   function mbCheck() {
@@ -4186,7 +4216,7 @@ function appStart() {
     if (!mbTok()) { set("bad", "Nicht verbunden: kein Schlüssel eingetragen."); return; }
     set("", "Verbindung wird geprüft …");
     var pr;
-    try { pr = fetch("https://api.mapbox.com/search/geocode/v6/forward?q=Berlin&limit=1&access_token=" + encodeURIComponent(mbTok())); }
+    try { pr = mbFetch("https://api.mapbox.com/search/geocode/v6/forward?q=Berlin&limit=1&access_token=" + encodeURIComponent(mbTok())); }
     catch (e) { set("bad", "Keine Verbindung zu Mapbox (offline oder in der Claude-Ansicht gesperrt)."); return; }
     pr.then(function (r) {
       if (r.ok) set("ok", "Verbunden. Adresssuche und Karten sind bereit.");
@@ -4217,7 +4247,7 @@ function appStart() {
     if (!hasGeo(c)) return "";
     var src = mbStatic([c], 600, 240);
     return '<a class="mb-map' + (cls ? " " + cls : "") + (src ? "" : " mb-off") + '" href="' + esc(navUrl(c)) + '" target="_blank" rel="noopener" aria-label="Route mit Apple Karten">' +
-      (src ? '<img class="mb-img" alt="Karte" loading="lazy" src="' + esc(src) + '">' : "") +
+      (src ? '<img class="mb-img" referrerpolicy="strict-origin-when-cross-origin" alt="Karte" loading="lazy" src="' + esc(src) + '">' : "") +
       '<span class="mb-fail">' + (src ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span>" +
       '<span class="mb-cap">Route mit Apple Karten</span></a>';
   }
@@ -4366,7 +4396,7 @@ function appStart() {
   function supHtml() {
     var sl = supList(), geo = sl.filter(hasGeo).slice(0, 40);
     var src = mbStatic(geo, 640, 320);
-    var over = geo.length ? '<div class="mb-over card' + (src ? "" : " mb-off") + '">' + (src ? '<img class="mb-img" alt="Händlerkarte" loading="lazy" src="' + esc(src) + '">' : "") +
+    var over = geo.length ? '<div class="mb-over card' + (src ? "" : " mb-off") + '">' + (src ? '<img class="mb-img" referrerpolicy="strict-origin-when-cross-origin" alt="Händlerkarte" loading="lazy" src="' + esc(src) + '">' : "") +
       '<span class="mb-fail">' + (src ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span></div>" : "";
     var rows = sl.length ? '<div class="card pref-card">' + sl.map(function (x) {
       var no = geo.length > 1 ? geo.indexOf(x) + 1 : 0;
@@ -4681,6 +4711,7 @@ function appStart() {
     document.body.classList.toggle("big-ui", !!prefs.bigUi && isMob());
     document.body.classList.toggle("v-timer", st.view === "timer");
     setTimeout(paintSyncDot, 0);
+    if (st.view === "customers" || st.view === "projects" || st.view === "consumables") setTimeout(geoFill, 400);
     // Zeiterfassung gibt es nur am Handy; am Desktop werden die Daten nur angesehen und bearbeitet
     if (!isMob() && st.view === "timer" && !st.searchOpen) st.view = "home";
     qtHome();
@@ -8894,7 +8925,7 @@ function appStart() {
     }).join("") : '<div class="empty">Noch keine Kunden angelegt.<button class="empty-add" data-act="cust-new">+ Neuer Kunde</button></div>';
     var geoList = list.filter(hasGeo).slice(0, 40);
     var oSrc = mbStatic(geoList, 640, 320);
-    var over = geoList.length ? '<div class="mb-over card' + (oSrc ? "" : " mb-off") + '">' + (oSrc ? '<img class="mb-img" alt="Übersichtskarte" loading="lazy" src="' + esc(oSrc) + '">' : "") +
+    var over = geoList.length ? '<div class="mb-over card' + (oSrc ? "" : " mb-off") + '">' + (oSrc ? '<img class="mb-img" referrerpolicy="strict-origin-when-cross-origin" alt="Übersichtskarte" loading="lazy" src="' + esc(oSrc) + '">' : "") +
       '<span class="mb-fail">' + (oSrc ? "Karte lädt nur in der veröffentlichten App mit Internet." : MB_NOKEY) + "</span></div>" : "";
     return "<h1>Kunden</h1><p class=\"sub\">Kontakt und Standort. Jeder Kunde kann mit Projekten verknüpft werden.</p>" + over +
       sortBarHtml("customers", '<button class="add-row" data-act="cust-new"><span style="font-size:20px;line-height:1">+</span> Kunde anlegen</button>') +
@@ -8937,7 +8968,7 @@ function appStart() {
       "&language=de&country=de,at,ch&limit=5&autocomplete=true&access_token=" + encodeURIComponent(mbTok());
     var fail = function (msg) { if (seq !== mbSeq || !box.isConnected) return; box.innerHTML = '<p class="kw-meta mb-err">' + msg + "</p>"; box.hidden = false; };
     var pr;
-    try { pr = fetch(url); } catch (e) { fail("Adresssuche geht nur in der veröffentlichten App mit Internet."); return; }
+    try { pr = mbFetch(url); } catch (e) { fail("Adresssuche geht nur in der veröffentlichten App mit Internet."); return; }
     pr.then(function (r) {
       if (r.status === 401 || r.status === 403) throw new Error("tok");
       if (!r.ok) throw new Error("net");
@@ -9024,7 +9055,7 @@ function appStart() {
       '<h1>' + esc(c.name || "") + "</h1>" + custQuick(c) +
       '<div class="card pref-card cust-read">' +
         row("Name", c.name) + row("Anschrift", c.address) + row("Telefon", c.phone) + row("E-Mail", c.email) + row("Website", c.website) + row("Info", c.info) +
-      "</div>" + mbMapHtml(c) + custProjectsHtml(c) + custCalcsHtml(c) + mapsBtn;
+      "</div>" + (hasGeo(c) ? mbMapHtml(c) : c.address ? '<p class="kw-meta mb-miss">Noch keine Karte: Der Standort wird gesucht, sobald Mapbox verbunden ist. Oder „Kundenkontakt bearbeiten“ und bei der Anschrift einen Vorschlag wählen.</p>' : "") + custProjectsHtml(c) + custCalcsHtml(c) + mapsBtn;
   }
   function custFormHtml() {
     var isNew = st.custEdit === "new";
