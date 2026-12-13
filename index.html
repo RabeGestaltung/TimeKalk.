@@ -6751,6 +6751,24 @@ function appStart() {
         if (w) { st.kwPhr = st.kwPhr || {}; st.kwPhr[w] = nrm(ins); }
       } else inp.value = t.getAttribute("data-keep") ? cur.replace(/\s*$/, " ") + w + " " : cur.slice(0, idx) + w + " ";
       if (w) st.kwPicked = (st.kwPicked || []).filter(function (x) { return x !== w; }).concat([w]);
+      // Vorschlag wie „Gabelschweißung“ oder „Härten in Öl“: passenden Auswahlwert gleich setzen
+      if (ins && w) {
+        var kk = st.keywords.filter(function (x) { return x.word === w; })[0], pn = " " + nrm(ins) + " ";
+        (kk ? kk.params || [] : []).forEach(function (pp) {
+          if (pp.type !== "list") return;
+          var best = null;
+          (pp.options || []).forEach(function (o) {
+            var base = nrm(String(o).replace(/\s*\(.*\)\s*/, "")).trim();
+            if (base.length >= 2 && pn.indexOf(" " + base + " ") >= 0 && (!best || base.length > best.b.length)) best = { o: String(o), b: base };
+          });
+          if (best) {
+            setParam(w, pp, best.o);
+            // Anlassfarbe „Blau (ca. 300 °C)“ → Temperaturfeld mitsetzen
+            var tm = best.o.match(/ca\. (\d+) °C/);
+            if (tm) (kk.params || []).forEach(function (q2) { if (q2.unit === "°C" && q2.type !== "list") setParam(w, q2, +tm[1]); });
+          }
+        });
+      }
       if (val !== null) {
         var k = st.keywords.filter(function (x) { return x.word === w; })[0];
         var p = k ? (k.params || []).filter(function (x) { return x.label === t.getAttribute("data-label"); })[0] : null;
@@ -7171,6 +7189,10 @@ function appStart() {
     { t: "schneiden trennen ablaengen zuschneiden zuschnitt kappen abschneiden schnitt saegen absaegen kuerzen teilen", s: [["Sägen an Bandsäge", "saegen"], ["Sägen an Kreissäge", "saegen"], ["Flexschnitt", "flex"], ["Plasmaschneiden", "plasma"], ["Brennschneiden", "brennen"], ["Laserschneiden", "laser"], ["Abschroten", "abschroten"], ["Scheren", ""]] },
     { t: "lochen loch loecher lochung bohrung durchbohren durchbrechen durchschlagen ausklinken lochhammer lochdorn durchschlag", s: [["Bohren", "bohren"], ["Kernloch bohren", "kernloch"], ["Geschmiedete Lochung", "lochen"], ["Lochen mit Lochhammer", "lochen"], ["Lochen mit Lochdorn", "lochen"], ["Schlitzen", "schlitzen"], ["Stanzen", ""], ["Langloch fräsen", "fraesen"]] },
     { t: "stanzen stanze ausstanzen nibbeln", s: [["Stanzen", ""], ["Bohren", "bohren"], ["Geschmiedete Lochung", "lochen"]] },
+    { t: "haerten abschrecken abloeschen haertung", s: [["Härten", "haerten"], ["Härten in Wasser", "haerten"], ["Härten in Öl", "haerten"], ["Anlassen", "anlassen"]] },
+    { t: "anlassen anlassfarbe nachlassen blau anlassen", s: [["Anlassen", "anlassen"], ["Blau anlassen", "anlassen"], ["Strohgelb anlassen", "anlassen"]] },
+    { t: "gluehen weichgluehen normalgluehen spannungsarmgluehen ausgluehen", s: [["Glühen", "gluehen"], ["Weichglühen", "gluehen"], ["Normalglühen", "gluehen"], ["Spannungsarm glühen", "gluehen"]] },
+    { t: "borax flussmittel sand quarzsand", s: [["Feuerschweißen mit Borax", "feuerschweissen"], ["Feuerschweißen mit Sand", "feuerschweissen"]] },
     { t: "stauchen anstauchen aufstauchen kopf anstauchen stauchschlag", s: [["Stauchen", "stauchen"], ["Kopf anstauchen", "stauchen"], ["Ende anstauchen", "stauchen"]] },
     { t: "strecken recken ausrecken breiten spitzen spitze laengen ausziehen", s: [["Strecken", "strecken"], ["Breiten", "strecken"], ["Spitze ausschmieden", "strecken"]] },
     { t: "absetzen absatz zapfen kehlhammer kehlschrot setzhammer setzstock schrothammer vierkantzapfen rundzapfen", s: [["Absetzen", "absetzen"], ["Abgerundet absetzen", "absetzen"], ["Scharfkantig absetzen", "absetzen"], ["Zapfen anschmieden", "absetzen"]] },
@@ -7192,7 +7214,7 @@ function appStart() {
     { t: "entgraten grat fasen anfasen verrunden kanten brechen abrunden", s: [["Entgraten", "entgraten"], ["Schleifen", "schleifen"]] },
     { t: "biegen umbiegen kroepfen abwinkeln winkeln runden walzen richten umformen", s: [["Biegen", "biegen"], ["Warm biegen", "warmbiegen"], ["Rundbiegen am Amboss", "rundbiegen"], ["Abkanten", "abkanten"], ["Schmieden", "schmieden"], ["Richten am Ringhorn", ""]] },
     { t: "kanten abkanten kantbank falzen kantung", s: [["Abkanten", "abkanten"], ["Biegen", "biegen"]] },
-    { t: "schmieden hammer haemmern ausschmieden esse amboss warmumformen feuer gluehen", s: [["Schmieden", "schmieden"], ["Strecken", "strecken"], ["Stauchen", "stauchen"], ["Absetzen", "absetzen"], ["Warm biegen", "warmbiegen"], ["Geschmiedete Lochung", "lochen"], ["Feuerschweißen", "feuerschweissen"]] },
+    { t: "schmieden hammer haemmern ausschmieden esse amboss warmumformen feuer", s: [["Schmieden", "schmieden"], ["Strecken", "strecken"], ["Stauchen", "stauchen"], ["Absetzen", "absetzen"], ["Warm biegen", "warmbiegen"], ["Geschmiedete Lochung", "lochen"], ["Feuerschweißen", "feuerschweissen"]] },
     { t: "lackieren streichen anstreichen malen farbe spritzen spruehen lack decklack", s: [["Spritzlackieren", "lackieren"], ["Grundieren", "grundieren"], ["Beschichten", "beschichten"], ["Pulverbeschichten", "pulver"]] },
     { t: "grundieren grundierung primer vorstreichen", s: [["Grundieren", "grundieren"], ["Spritzlackieren", "lackieren"]] },
     { t: "beschichten beschichtung oberflaeche korrosionsschutz rostschutz schutz", s: [["Beschichten", "beschichten"], ["Feuerverzinken", "feuerverzinken"], ["Grundieren", "grundieren"], ["Pulverbeschichten", "pulver"]] },
@@ -8989,12 +9011,16 @@ function appStart() {
     { name: "Verdrehen (Tordieren)", group: "Schmieden", params: [R("Verdrehwinkel", "°", 0, 720, 5), R("Stabdurchmesser", "mm", 8, 40, 1), R("Stablänge", "mm", 100, 3000, 10)] },
     { name: "Abschroten", group: "Schmieden", params: [LST("Zustand", "", ["warm", "kalt"]), LST("Werkzeug", "", ["Schrotmeißel", "Abschrot", "Warmschrot", "Kaltschrot"]), R("Querschnitt", "mm", 5, 150, 1)] },
     { name: "Spalten", group: "Schmieden", params: [LST("Werkzeug", "", ["Spaltmeißel", "Schrotmeißel", "Schlitzmeißel"]), R("Spaltlänge", "mm", 10, 500, 5), R("Werkstückdicke", "mm", 5, 100, 1)] },
-    { name: "Lochen (Schmieden)", group: "Schmieden", params: [LST("Lochwerkzeug", "", ["Lochhammer", "Lochdorn", "Durchschlag"]), LST("Lochform", "", ["rund", "quadratisch", "rechteckig", "oval", "halbrund"]), R("Lochdurchmesser", "mm", 3, 100, 1), R("Werkstückdicke", "mm", 3, 100, 1), R("Lochanzahl", "Stk", 1, 100, 1)] },
+    { name: "Lochen (Schmieden)", group: "Schmieden", params: [R("Lochdurchmesser", "mm", 3, 100, 1), LST("Lochform", "", ["rund", "quadratisch", "rechteckig", "oval", "halbrund"]), LST("Lochwerkzeug", "", ["Lochhammer", "Lochdorn", "Durchschlag"]), R("Werkstückdicke", "mm", 3, 100, 1), R("Lochanzahl", "Stk", 1, 100, 1)] },
     { name: "Schlitzen", group: "Schmieden", params: [LST("Werkzeug", "", ["Schlitzhammer", "Schlitzmeißel"]), R("Stabbreite", "mm", 5, 100, 1), R("Lochdurchmesser", "mm", 5, 100, 1), R("Schlitzlänge", "mm", 5, 200, 1)] },
     { name: "Aufdornen", group: "Schmieden", params: [LST("Dornform", "", ["rund", "quadratisch", "rechteckig", "oval", "halbrund", "Achtkant"]), R("Lochdurchmesser", "mm", 3, 100, 1)] },
     { name: "Löcher erweitern", group: "Schmieden", params: [LST("Werkzeug", "", ["Lochhammer", "Lochdorn"]), R("Ausgangsdurchmesser", "mm", 3, 100, 1), R("Enddurchmesser", "mm", 3, 150, 1)] },
     { name: "Schrumpfen", group: "Schmieden", params: [LST("Paarung", "", ["Stahl auf Stahl", "Stahl auf Stahlguss", "Stahl auf Holz"]), LST("Bauteil", "", ["Bund", "Ring", "Reifen", "Laufkranz", "Radreifen"]), R("Durchmesser", "mm", 20, 2000, 5), R("Erwärmtemperatur", "°C", 200, 900, 10)] },
-    { name: "Feuerschweißen", group: "Schmieden", params: [LST("Schweißart", "", ["Überlappte Schweißung", "Keilschweißung", "Gabelschweißung", "Klauenschweißung"]), R("Schweißtemperatur", "°C", 1250, 1450, 10), LST("Flussmittel", "", ["Quarzsand", "Borax", "Schweißpulver", "Schweißplättchen"]), R("Querschnitt", "mm", 5, 80, 1)] },
+    { name: "Feuerschweißen", group: "Schmieden", params: [LST("Schweißvorbereitung", "", ["Überlappte Schweißung", "Keilschweißung", "Gabelschweißung", "Klauenschweißung"]), LST("Flussmittel", "", ["Borax", "Sand (Quarzsand)"]), R("Schweißtemperatur", "°C", 1300, 1450, 10), R("Querschnitt", "mm", 5, 80, 1)] },
+    // Wärmebehandlung nach dem Schmieden (Werte: Stahl-Datenblätter, z. B. C45: Härten 820–860 °C Wasser/Öl, Anlassen 550–660 °C)
+    { name: "Härten", group: "Schmieden", params: [R("Härtetemperatur", "°C", 760, 900, 10), LST("Abschreckmittel", "", ["Wasser", "Öl", "Luft"]), LST("Stahl", "", ["C45", "C60", "C75", "Federstahl", "Werkzeugstahl"])] },
+    { name: "Anlassen", group: "Schmieden", params: [LST("Anlassfarbe", "", ["Hellgelb (ca. 200 °C)", "Strohgelb (ca. 220 °C)", "Goldgelb (ca. 240 °C)", "Braun (ca. 260 °C)", "Purpur (ca. 280 °C)", "Violett (ca. 290 °C)", "Blau (ca. 300 °C)", "Hellblau (ca. 320 °C)", "Grau (über 350 °C)"]), R("Anlasstemperatur", "°C", 180, 680, 10), R("Haltezeit", "min", 5, 240, 5)] },
+    { name: "Glühen", group: "Schmieden", params: [LST("Art", "", ["Normalglühen", "Weichglühen", "Spannungsarmglühen"]), R("Glühtemperatur", "°C", 500, 950, 10), LST("Abkühlung", "", ["im Ofen", "an Luft", "in Asche/Kalk"])] },
     { name: "Abkanten", group: "Umformen", params: [R("Abkantwinkel", "°", 0, 180, 1), R("Abkantlänge", "mm", 50, 4000, 10), R("Blechdicke", "mm", 0.5, 12, 0.5), R("Abkantkraft", "t", 5, 300, 5)] },
     { name: "Rundbiegen", group: "Umformen", params: [R("Radius", "mm", 100, 3000, 10), R("Blechdicke", "mm", 0.5, 20, 0.5), R("Blechlänge", "mm", 100, 4000, 10)] },
     { name: "Falzen", group: "Umformen", params: [LST("Falzart", "", ["Stehfalz", "Doppelfalz", "Liegender Falz"]), R("Falzbreite", "mm", 10, 60, 1)] },
@@ -9031,7 +9057,7 @@ function appStart() {
     "Schmieden": ["Erwärmen"], "Verdrehen (Tordieren)": ["Erwärmen"], "Feuerschweißen": ["Erwärmen", "Entrosten"],
     "Abschroten": ["Anreißen"], "Spalten": ["Anreißen", "Erwärmen"], "Lochen (Schmieden)": ["Anreißen", "Körnen", "Erwärmen"],
     "Schlitzen": ["Anreißen", "Erwärmen"], "Aufdornen": ["Schlitzen"], "Löcher erweitern": ["Lochen (Schmieden)"],
-    "Rundbiegen am Amboss": ["Erwärmen"], "Stauchen": ["Erwärmen"], "Strecken": ["Erwärmen"], "Absetzen": ["Anreißen", "Erwärmen"], "Biegen (Schmiede)": ["Anreißen", "Erwärmen"], "Richten am Ringhorn": ["Rundbiegen am Amboss"], "Schlichten": ["Schmieden"], "Schrumpfen": ["Erwärmen"],
+    "Rundbiegen am Amboss": ["Erwärmen"], "Härten": ["Schmieden"], "Anlassen": ["Härten"], "Stauchen": ["Erwärmen"], "Strecken": ["Erwärmen"], "Absetzen": ["Anreißen", "Erwärmen"], "Biegen (Schmiede)": ["Anreißen", "Erwärmen"], "Richten am Ringhorn": ["Rundbiegen am Amboss"], "Schlichten": ["Schmieden"], "Schrumpfen": ["Erwärmen"],
     "Treiben": ["Anreißen"], "Warmnieten (historisch)": ["Anreißen", "Bohren", "Erwärmen"],
     "Patinieren": ["Entfetten", "Schonstrahlen"], "Vergolden": ["Grundieren", "Schleifen"], "Schonstrahlen": ["Entfetten"],
     "Grundieren": ["Entfetten", "Entrosten"], "Entrosten": ["Entfetten"], "Spritzlackieren": ["Entfetten", "Grundieren"],
@@ -9873,6 +9899,26 @@ function appStart() {
       if (st.keywords.some(function (k) { return k.word === sd[0]; })) return;
       var pr = PROC_LIB.filter(function (x) { return x.name === sd[1]; })[0];
       if (pr) st.keywords.push({ word: sd[0], process: pr.name, params: copyParams(pr.params) });
+    });
+    st.keywords.sort(function (a, b) { return a.word.localeCompare(b.word, "de", { sensitivity: "base" }); });
+    save(K_KW, st.keywords);
+  }
+  // v5: Schmiede-Keywords auf die neuen Parameter heben (nur wenn nicht selbst verändert) und Wärmebehandlung ergänzen
+  if (!load("zeit_kw_seed_v5", false)) {
+    setLocal("zeit_kw_seed_v5", true);
+    var SM5 = { lochen: "Lochen (Schmieden)", schlitzen: "Schlitzen", aufdornen: "Aufdornen", abschroten: "Abschroten", spalten: "Spalten",
+      feuerschweissen: "Feuerschweißen", schlichten: "Schlichten", schrumpfen: "Schrumpfen", rundbiegen: "Rundbiegen am Amboss",
+      stauchen: "Stauchen", strecken: "Strecken", absetzen: "Absetzen", warmbiegen: "Biegen (Schmiede)", verdrehen: "Verdrehen (Tordieren)",
+      haerten: "Härten", anlassen: "Anlassen", gluehen: "Glühen" };
+    var OLD5 = ["Schweißart"];
+    Object.keys(SM5).forEach(function (w) {
+      var pr = PROC_LIB.filter(function (x) { return x.name === SM5[w]; })[0]; if (!pr) return;
+      var k = st.keywords.filter(function (x) { return x.word === w; })[0];
+      if (!k) { if (/^(haerten|anlassen|gluehen)$/.test(w)) st.keywords.push({ word: w, process: pr.name, params: copyParams(pr.params) }); return; }
+      if (k.process !== pr.name) return;
+      var libL = pr.params.map(function (x) { return x.label; });
+      var own = (k.params || []).some(function (x) { return libL.indexOf(x.label) < 0 && OLD5.indexOf(x.label) < 0; });
+      if (!own) k.params = copyParams(pr.params);
     });
     st.keywords.sort(function (a, b) { return a.word.localeCompare(b.word, "de", { sensitivity: "base" }); });
     save(K_KW, st.keywords);
