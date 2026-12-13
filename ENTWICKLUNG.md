@@ -203,3 +203,9 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Sync-Punkt:** Hat wieder den dünnen Ring wie der frühere Innenkreis des Zahnrads (Ring in der Zahnradfarbe).
   - Hilfe „Zeit nachtragen“ angepasst.
   - Geprüft: Layout-Prüfung 0 Befunde bei 375/390/430 px und am Desktop. Neue Tests: Nachtragen über Projekt mit Tag, über den Chip, Löschen mit Rückgängig, weitere Parameter aufnehmen. Alte Tests grün.
+- 2026-12-13: Runde 19 (kürzer halten zum Löschen, Lupe als Taste, „Zuletzt verwendet“ abschaltbar).
+  - **Löschen per X:** Kurz halten (0,3 s) statt 1,5 s. Ein einfacher Tipp löscht weiter nicht, er zeigt nur den Hinweis. Rückgängig bleibt. Texte und Hilfe angepasst („kurz halten“).
+  - **Lupe oben:** Gleiche Taste wie das Zahnrad (40 px, Tastenfläche, Rand, leichter Schatten). Geöffnete Suche unverändert.
+  - **„Zuletzt verwendet“ auf der Zeitseite:** Der Rahmen um beide Kacheln hatte noch weißen Hintergrund, Rand und Schatten, dadurch wirkten sie verbunden. Jetzt ist er unsichtbar, es sind zwei eigene Kacheln.
+  - Die Kacheln lassen sich in der Feldauswahl (≡) mit dem Chip „Zuletzt verwendet“ aus- und einschalten (`prefs.recent`, erster Eintrag in `PREF_ROWS.time`, auch in den Feld-Einstellungen).
+  - Geprüft: 0 Befunde bei 375/390/430 px und am Desktop, alle Tests grün.

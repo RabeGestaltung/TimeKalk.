@@ -2288,6 +2288,11 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   /* Sync-Punkt sitzt in der Mitte des Zahnrads (ersetzt den Innenkreis) */
   .has-sdot > svg circle { display: none; }
   .has-sdot > .sync-dot, .sd-foot .sd-ic.has-sdot > .sync-dot { top: 50% !important; left: 50% !important; right: auto !important; width: 8px !important; height: 8px !important; margin: -3px 0 0 -3px; width: 6px !important; height: 6px !important; box-shadow: 0 0 0 1.8px currentColor !important; }
+  /* „Zuletzt verwendet“: zwei eigene Kacheln, kein gemeinsamer Hintergrund */
+  #main#main .recent-pick { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  /* Lupe wie das Zahnrad: Taste mit Rand und leichtem Schatten */
+  .topbar .sbox:not(.open) .s-btn { background: var(--key, #FAFAFA) !important; border: 1px solid var(--key-line, #E1E1E1) !important; box-shadow: var(--key-sh) !important; width: 40px !important; height: 40px !important; box-sizing: border-box; }
+  .topbar .sbox:not(.open) { width: 40px !important; height: 40px !important; }
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
@@ -2994,7 +2999,7 @@ function appStart() {
   function pref(k) { return (k === "info" || k === "kohle" || k === "verb" || k === "dur") ? prefs[k] === true : prefs[k] !== false; }
   var PREF_ROWS = {
     consumables: [["kohle", "Kohle/Koks-Verbrauch"]],
-    time: [["name", "Name"], ["dur", "Zeit"], ["qty", "Stückzahl"], ["project", "Projekt"], ["group", "Baugruppe"], ["images", "Bilder"], ["dims", "Bauteilabmessung (H × B × L)"], ["info", "Infofeld"], ["verb", "Verbrauchsgegenstände"], ["mat", "Material"]],
+    time: [["recent", "Zuletzt verwendet"], ["name", "Name"], ["dur", "Zeit"], ["qty", "Stückzahl"], ["project", "Projekt"], ["group", "Baugruppe"], ["images", "Bilder"], ["dims", "Bauteilabmessung (H × B × L)"], ["info", "Infofeld"], ["verb", "Verbrauchsgegenstände"], ["mat", "Material"]],
     files: [["search", "Suche (Lupe)"], ["sort", "Sortierung"], ["pjKunde", "Kunde in der Projektübersicht"], ["pjMat", "Materialliste"], ["pjVerb", "Verbrauchsmaterial"], ["pjStatus", "Status und Liefertermin"]]
   };
 
@@ -3902,7 +3907,7 @@ function appStart() {
     if (!st.draft) return head;
     var rp = recentCombos();
     lastRecent = rp;
-    var rowHtml = rp.length ? '<div class="recent-pick" id="recentPick">' + recentPickHtml(rp) + "</div>" : "";
+    var rowHtml = rp.length && pref("recent") ? '<div class="recent-pick" id="recentPick">' + recentPickHtml(rp) + "</div>" : "";
     return head + '<div id="quickTop"></div>' + rowHtml + '<div class="card draft-host" id="draftHost"></div>';
   }
 
@@ -4890,7 +4895,7 @@ function appStart() {
       HOLD = null; HOLD_FIRED = Date.now();
       try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
       H["draft-delete"]();
-    }, 1500) };
+    }, 300) };
   }, true);
   function holdEnd() { if (!HOLD) return; clearTimeout(HOLD.t); HOLD.b.classList.remove("holding"); HOLD = null; }
   ["pointerup", "pointercancel"].forEach(function (n) { document.addEventListener(n, holdEnd, true); });
@@ -5135,10 +5140,10 @@ function appStart() {
     var cap = "", lb;
     if (manualOn) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Eingabe löschen (1,5 Sekunden halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Eingabe löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
-      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (1,5 Sekunden halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      cap = '<div class="act-time" id="barTime">' + hms(elapsed) + '</div><button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
     } else if (!r) {
       c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
     } else {
@@ -5168,7 +5173,7 @@ function appStart() {
     var showTime = !!r || !!(st.draft && st.draft.start && st.draft.dur > 0);
     var btns;
     if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
-      btns = '<button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (1,5 Sekunden halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      btns = '<button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
         '<button class="ctl save" data-act="save" aria-label="Speichern">' + SAVE_ICO + " Speichern</button>";
     } else if (!r) {
       btns = '<button class="ctl start" data-act="start" aria-label="Start">' + PLAY_BTN + " Start</button>";
@@ -5741,7 +5746,7 @@ function appStart() {
       if (!snap) { undoToast("Aufnahme gelöscht", tid); return; }
       undoToast(snap.man ? "Eingabe gelöscht" : "Aufnahme gelöscht", tid || "draft", function () { draftRestore(snap, tid); });
     },
-    "draft-hold": function () { if (Date.now() - HOLD_FIRED < 800) return; hintToast("Zum Löschen das X 1,5 Sekunden gedrückt halten"); },
+    "draft-hold": function () { if (Date.now() - HOLD_FIRED < 800) return; hintToast("Zum Löschen das X kurz gedrückt halten"); },
     "dd-cancel": function () { closeSheet(); },
     "dd-ok": function () {
       closeSheet();
@@ -8104,7 +8109,7 @@ function appStart() {
       body: ["Jedes Projekt ist eine Karte. Tippe sie an, um Baugruppen, Arbeitsschritte, Material und Kontakt zu sehen. „Neues Projekt“ legt eins an."],
       see: ["sort", "swipe", "loose-folder", "project-note"], open: "projects" },
     { id: "manual-time", area: "Zeiterfassung", title: "Zeit nachtragen", kw: "zeit nachtragen manuell speichern eingeben feld chip",
-      body: ["Schalte im Felder-Knopf den Chip „Zeit eingeben“ ein. Tippe dann das Feld Zeit an, stelle Stunden und Minuten im Rad ein und wähle bei Bedarf den Tag. Der Aufnahme-Knopf wird zu Speichern und legt den Arbeitsschritt an. Das X darüber 1,5 Sekunden halten löscht die Eingabe.", "Schneller geht es aus einem Projekt, einer Baugruppe oder den Einzelarbeitsschritten: „+ Arbeitsschritt nachtragen“ öffnet die Zeitseite mit eingestelltem Projekt, das Zeitfeld ist schon da."],
+      body: ["Schalte im Felder-Knopf den Chip „Zeit eingeben“ ein. Tippe dann das Feld Zeit an, stelle Stunden und Minuten im Rad ein und wähle bei Bedarf den Tag. Der Aufnahme-Knopf wird zu Speichern und legt den Arbeitsschritt an. Das X darüber kurz halten löscht die Eingabe.", "Schneller geht es aus einem Projekt, einer Baugruppe oder den Einzelarbeitsschritten: „+ Arbeitsschritt nachtragen“ öffnet die Zeitseite mit eingestelltem Projekt, das Zeitfeld ist schon da."],
       see: ["fields", "time-form"], open: "timer" },
     { id: "project-note", area: "Projekte und Keywords", title: "Notiz zum Projekt", kw: "notiz notizen projekt text hinweis",
       body: ["Über den Ordnern steht ein Notizfeld. Es wächst mit dem Text. Die Notiz wird gespeichert, sobald du tippst. Sie gehört zum Projekt und geht mit der Cloud-Synchronisation auf die anderen Geräte, wenn sie eingerichtet ist."],
