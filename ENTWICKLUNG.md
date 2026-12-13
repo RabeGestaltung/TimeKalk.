@@ -262,3 +262,13 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Lager:** Die Seite „Verbrauchsgegenstände“ heißt jetzt „Lager“ (`view` bleibt `consumables`). Sie hat Kacheln für „Verbrauchsgegenstände“ (die bisherige Liste) und „Zulieferer / Händler“ (Karte mit Nummern, Liste, Route). Der Zustand steht in `st.lagerSub`.
   - **Fehler behoben:** Gegenstände der Kategorie „Sonstiges“ (Vorgabe beim Anlegen) tauchten in der Liste nicht auf. Name und Angaben stehen jetzt untereinander, damit sie sich nicht mehr überlappen.
   - Geprüft: 0 Befunde bei 375/390/430 px und am Desktop. Neue Abläufe sind mit nachgebildeter Mapbox-Antwort getestet. Alte Tests sind grün.
+- 2026-12-13: Runde 30–32 (Mapbox-Status, Aufräumen, Plus-Knopf, Kachel-Formulare).
+  - **Mapbox:**
+    - Statusanzeige unter dem Schlüssel (`mbCheck`).
+    - Das Google-Maps-Feld ist raus.
+    - Fehlende Standorte sucht `geoFill` automatisch (erster Treffer).
+    - Anfragen schicken die Web-Adresse mit (`strict-origin-when-cross-origin`), auch in `_headers`.
+  - **Aufräumen:** 18 tote Aktionen, 10 Funktionen und 139 CSS-Regeln entfernt; ESLint ist sauber. Die Bilder vorher und nachher sind pixelgleich.
+  - **Hintergrund:** Uhr und Sync-Punkt ruhen im Hintergrund. Bei Rückkehr zeichnet `tickPaint` sofort neu.
+  - **Plus-Knopf:** `pageMenus` setzt das erste Hinzufügen als blauen Knopf (`.pm-plus` in `.pm-pair`) neben das Menü. „Nachtragen“ (`manual-entry-for`) hat dabei Vorrang. Die großen Hinzufügen-Felder sind ausgeblendet.
+  - **Kachel-Formulare:** `.tform` mit `tfIn`/`tfLab`/`tfSel` für Kunde und Gegenstand. Der Gegenstand passt ohne Scrollen auf den Bildschirm. Neu sind die Händler-Sheets `supForm`, `sup-save`, `sup-edit`.
