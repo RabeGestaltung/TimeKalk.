@@ -2696,9 +2696,9 @@ function appStart() {
   }
   function timeOrderHtml() {
     return '<div class="sec"><h2>Reihenfolge der Felder</h2></div>' +
-      '<div class="sec-col"><div class="sec-box" data-dl="tsecs">' + tsecOrder().filter(function (k) { return pref(k); }).map(function (k) {
+      '<div class="sec-col"><div class="sec-box" data-dl="tsecs">' + tsecOrder().filter(function (k) { return pref(k) && k !== "images"; }).map(function (k) {
         return '<div class="sec-chip" data-dk="' + k + '">' + TSEC_LABEL[k] + "</div>";
-      }).join("") + '</div></div><p class="kw-meta sec-note">Chip gedrückt halten und an die gewünschte Stelle ziehen. Die Änderung wird sofort gespeichert.</p>';
+      }).join("") + '</div></div><p class="kw-meta sec-note">Chip gedrückt halten und an die gewünschte Stelle ziehen. Die Änderung wird sofort gespeichert. Bilder stehen immer unten links.</p>';
   }
   function folderIco(color, size) {
     return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
@@ -6867,6 +6867,8 @@ function appStart() {
     // Bilder und Stückzahl als halbe Kacheln nebeneinander: Bilder immer links, Stückzahl rechts
     var iEl = M_BODY.querySelector('[data-f="images"]'), qEl = M_BODY.querySelector('[data-f="qty"]'), dEl = M_BODY.querySelector('[data-f="dims"]');
     var iOn = iEl && iEl.style.display !== "none";
+    // Bilder bilden immer den Abschluss unten links
+    if (iEl) iEl.style.setProperty("order", "100", "important");
     if (qEl) qEl.style.setProperty("order", String(parseInt((iOn ? iEl : dEl || iEl).style.order || "0", 10) + 1), "important");
     M_BODY.classList.toggle("img-pair", !!iOn);
     // Projekt oder Baugruppe allein: volle Breite statt halber Kachel mit Loch daneben
