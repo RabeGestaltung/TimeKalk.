@@ -2327,6 +2327,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   body .mb-home { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; text-decoration: none; }
   #main .sup-txt { min-width: 0; flex: 1; overflow-wrap: anywhere; }
   #main .cons-route { margin-left: 8px; }
+  #main #mapboxTok { text-transform: none !important; font-family: ui-monospace, Menlo, monospace; font-size: 14px; }
   @media (min-width: 900px) { #main .man-add { display: none !important; } }
   .dur-day { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; letter-spacing: .04em; color: var(--accent); cursor: pointer; }
   #main .draft-host .field[data-f="dur"] { position: relative; }
@@ -4177,6 +4178,22 @@ function appStart() {
   // ---------- Mapbox: Adresssuche, Karten, Route mit Koordinaten ----------
   var MAPBOX_PK = ""; // Schlüssel steht nicht im Code (GitHub-Sperre), sondern in Einstellungen › Allgemein
   function mbTok() { var t = String(prefs.mapboxToken || "").trim(); return /^pk\./.test(t) ? t : MAPBOX_PK; }
+  // Status der Mapbox-Verbindung (wie beim Cloud-Sync)
+  function mbCheckSoon() { setTimeout(mbCheck, 0); return ""; }
+  function mbCheck() {
+    var el = $("mbStatus"); if (!el) return;
+    var set = function (cls, txt) { if (!el.isConnected) return; el.className = "conn-status" + (cls ? " " + cls : ""); el.textContent = txt; };
+    if (!mbTok()) { set("bad", "Nicht verbunden: kein Schlüssel eingetragen."); return; }
+    set("", "Verbindung wird geprüft …");
+    var pr;
+    try { pr = fetch("https://api.mapbox.com/search/geocode/v6/forward?q=Berlin&limit=1&access_token=" + encodeURIComponent(mbTok())); }
+    catch (e) { set("bad", "Keine Verbindung zu Mapbox (offline oder in der Claude-Ansicht gesperrt)."); return; }
+    pr.then(function (r) {
+      if (r.ok) set("ok", "Verbunden. Adresssuche und Karten sind bereit.");
+      else if (r.status === 401 || r.status === 403) set("bad", "Schlüssel ungültig oder für diese Web-Adresse nicht freigegeben.");
+      else set("bad", "Mapbox antwortet nicht (Fehler " + r.status + ").");
+    }).catch(function () { set("bad", "Keine Verbindung zu Mapbox (offline oder in der Claude-Ansicht gesperrt)."); });
+  }
   var MB_NOKEY = "Mapbox-Schlüssel fehlt: in Einstellungen › Allgemein › Karten eintragen.";
   function hasGeo(c) { return !!c && typeof c.lat === "number" && typeof c.lng === "number" && isFinite(c.lat) && isFinite(c.lng); }
   function geoTxt(n) { return (Math.round(n * 1e6) / 1e6).toString(); }
@@ -6404,7 +6421,7 @@ function appStart() {
         id: isNew ? genId() : st.custEdit, name: name, projectName: pn,
         created: isNew ? Date.now() : ((oldC && oldC.created) || 0),
         address: $("cf_addr").value.trim(), phone: $("cf_phone").value.trim(),
-        email: $("cf_email").value.trim(), website: $("cf_web").value.trim(), maps: $("cf_maps").value.trim(),
+        email: $("cf_email").value.trim(), website: $("cf_web").value.trim(), maps: $("cf_maps") ? $("cf_maps").value.trim() : ((oldC && oldC.maps) || ""),
         info: $("cf_info") ? $("cf_info").value.trim() : ""
       };
       var g = st.custGeo && st.custGeo.addr === c.address ? st.custGeo : (oldC && hasGeo(oldC) && oldC.address === c.address ? oldC : null);
@@ -8145,7 +8162,7 @@ function appStart() {
     } else if (t.id === "mapboxTok") {
       var mt = t.value.trim();
       if (mt && !/^pk\./.test(mt)) { uiAlert("Bitte nur einen öffentlichen Schlüssel eintragen, der mit pk. beginnt."); t.value = prefs.mapboxToken || ""; return; }
-      prefs.mapboxToken = mt; save(K_PREFS, prefs); hintToast(mt ? "Mapbox-Schlüssel gespeichert" : "Mapbox-Schlüssel entfernt");
+      prefs.mapboxToken = mt; save(K_PREFS, prefs); hintToast(mt ? "Mapbox-Schlüssel gespeichert" : "Mapbox-Schlüssel entfernt"); mbCheck();
     } else if (t.id === "defProj" || t.id === "defQty") {
       var pr = $("defProj") ? $("defProj").value : "", q = Math.max(1, parseInt($("defQty") ? $("defQty").value : "1", 10) || 1);
       if ($("defQty")) $("defQty").value = q;
@@ -8204,14 +8221,15 @@ function appStart() {
       '<p class="kw-meta sec-note">Änderungen werden sofort gespeichert.</p>' +
       '<div class="sec"><h2>Firmenkopf</h2></div>' +
       '<div class="card pref-card set-card firma-form">' + firmaField("firmaName", "Firmenname", f.name, "z. B. Musterfirma Metallbau") +
-        firmaField("firmaAddr", "Anschrift (Betriebsstandort)", f.addr, "Straße, PLZ Ort") + '<div id="fmSug" class="mb-sug" hidden></div>' +
+        firmaField("firmaAddr", "Anschrift (Betriebsstandort, Mapbox-Suche)", f.addr, "Adresse suchen …") + '<div id="fmSug" class="mb-sug" hidden></div>' +
         '<div id="fmGeo" class="mb-geo">' + cfGeoHtml(hasGeo(f) ? { address: f.addr, lat: f.lat, lng: f.lng } : null) + "</div>" + firmaField("firmaTel", "Telefon", f.tel, "") +
         firmaField("firmaMail", "E-Mail", f.mail, "") + firmaField("firmaUst", "USt-IdNr. / Steuernummer", f.ust, "") + "</div>" +
       '<div class="sec"><h2>Vorschau auf dem Angebot</h2></div><div class="card pref-card" id="firmaPreview">' + firmaPreviewHtml(f) + "</div>" +
       '<div class="sec"><h2>Karten (Mapbox)</h2></div>' +
       '<div class="card pref-card set-card firma-form"><label class="kw-l" for="mapboxTok">Öffentlicher Mapbox-Schlüssel (pk.…)</label>' +
         '<input id="mapboxTok" class="text-input full" autocomplete="off" spellcheck="false" placeholder="pk.eyJ…" value="' + esc(prefs.mapboxToken || "") + '">' +
-        '<p class="kw-meta">Nur öffentliche Schlüssel, die mit pk. beginnen. Niemals einen geheimen sk.-Schlüssel eintragen.</p></div>';
+        '<p class="conn-status" id="mbStatus"></p>' +
+        '<p class="kw-meta">Nur öffentliche Schlüssel, die mit pk. beginnen. Niemals einen geheimen sk.-Schlüssel eintragen.</p></div>' + mbCheckSoon();
   }
   // ---------- Hilfe ----------
   // Pflege: Bei jeder neuen oder geänderten Funktion den Eintrag hier anpassen (gehört zum selben Commit).
@@ -8970,7 +8988,9 @@ function appStart() {
     if (im && im.classList && im.classList.contains("mb-img")) { var w = im.parentNode; if (w) w.classList.add("mb-off"); }
   }, true);
   function custField(id, label, val, type) {
-    return '<label class="kw-l">' + label + '</label><input id="' + id + '" type="' + (type || "text") + '" class="text-input full" value="' + esc(val || "") + '" autocomplete="off">';
+    var srch = type === "search";
+    return '<label class="kw-l">' + label + '</label><input id="' + id + '" type="' + (srch ? "text" : (type || "text")) + '" class="text-input full" value="' + esc(val || "") + '"' +
+      (srch ? ' placeholder="Adresse suchen …" enterkeyhint="search"' : "") + ' autocomplete="off">';
   }
   function custProjectsHtml(c) {
     // Projekte des Kunden: direkt verknüpfte Projekte und Projekte aus seinen Kalkulationen
@@ -9022,10 +9042,9 @@ function appStart() {
       (isNew ? "<h1>Neuer Kunde</h1>" : "") +
       '<div class="card pref-card cust-form">' +
         custField("cf_name", "Name", c.name) + custProjectsHtml(c) + custCalcsHtml(c) +
-        custField("cf_addr", "Anschrift", c.address) + '<div id="cfSug" class="mb-sug" hidden></div>' +
+        custField("cf_addr", "Anschrift (Mapbox-Suche)", c.address, "search") + '<div id="cfSug" class="mb-sug" hidden></div>' +
         '<div id="cfGeo" class="mb-geo">' + cfGeoHtml(hasGeo(c) ? c : null) + "</div>" + custField("cf_phone", "Telefon", c.phone, "tel") +
         custField("cf_email", "E-Mail", c.email, "email") + custField("cf_web", "Website", c.website, "url") +
-        custField("cf_maps", "Google-Maps-Link (aus Maps hier einfügen)", c.maps, "url") +
         '<label class="kw-l">Info</label><textarea id="cf_info" class="text-input full" rows="3">' + esc(c.info || "") + "</textarea>" +
       "</div>" + mapsBtn + projBtn + bottom;
   }
