@@ -4141,7 +4141,6 @@ function appStart() {
       '<div class="dh-text">' + '<textarea id="ptitle" class="text-input title-in title-wrap" rows="2" autocomplete="off">' + esc(name) + '</textarea>' + '<p class="total-big mono">Gesamtzeit ' + hms(p.total) + "</p></div>" +
       '<button class="dots-btn dots-inline" data-act="p-menu" data-id="' + esc(name) + '" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' +
       "</div>" + custQuick(cu) +
-      '<button class="add-row man-add" data-act="manual-entry-for" data-id="' + esc(name) + '"><span style="font-size:20px;line-height:1">+</span> Arbeitsschritt nachtragen</button>' +
       psecOrder().filter(psecVisible).map(function (k) { return blk[k]; }).join("");
   }
   // Baugruppen eines Projekts (Ordnerliste)
