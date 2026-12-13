@@ -218,3 +218,9 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - Geprüft: 0 Befunde bei 375/390/430 px (auch im Nachtrag-Zustand) und am Desktop, Tests grün.
 - 2026-12-13: Runde 21: „+ Arbeitsschritt nachtragen“ von der Projekt-Übersichtsseite entfernt. Nachtragen geht in den Einzelarbeitsschritten eines Projekts, in jeder Baugruppe und bei den Einzelarbeitsschritten ohne Projekt. Layout-Prüfung 0 Befunde (375/390/430 px).
 - 2026-12-13: Runde 22: Kachel „Weiter wie zuletzt“ startet die Zeit nicht mehr. `againStart()` öffnet nur die Zeitseite und trägt Projekt und Baugruppe des letzten Arbeitsschritts ein (ein offener, noch nicht gestarteter Entwurf behält Titel und Felder). Die Zeit startet erst mit dem Aufnahme-Knopf. Läuft schon eine Aufnahme, kommt nur ein Hinweis. Hilfetext angepasst. Geprüft: 0 Befunde bei 390 px, Tests grün.
+- 2026-12-13: Runde 23 (Nachtragen: Dauer-Feld, X-Position, grüner Speichern-Pfeil, Baugruppen-Beschriftung).
+  - **Dauer statt Lineal:** Im Nachtrag-Modus sind Dauer und Tag zwei einfache Anzeigefelder (`.man-f`, halbe Kacheln, kleine Beschriftung links, Wert rechts). Dauer ist ein `input type="time"` (`#durTime`): Antippen öffnet die Zeitauswahl des Geräts (auf dem iPhone die Drehräder), der Tag öffnet den Kalender. Die Dauer wird als Stunden:Minuten gelesen. Die Kalender-Symbole von Chrome sind ausgeblendet.
+  - **X über Speichern:** Sitzt jetzt an derselben Stelle wie im gestoppten Zustand (rechts neben dem Platz der Zeitanzeige, die unsichtbar bleibt, `.act-ghost`).
+  - **Speichern-Symbol:** Der Pfeil ist immer grün (#2FA84F), wo der Speichern-Knopf erscheint (Leiste unten und Desktop-Knopf).
+  - **Baugruppen-Kachel:** Zeigt oben klein „Baugruppe“, darunter die Baugruppe oder „Einzelarbeitsschritt“.
+  - Geprüft: 0 Befunde bei 375/390/430 px, Tests grün.
