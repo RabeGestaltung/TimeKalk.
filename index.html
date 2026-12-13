@@ -2298,6 +2298,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   body.manual-time #actions, body.manual-time.has-mbar #actions { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .mb-main.save, .mbar2 .mb-main.save, #actions .ctl.save { color: #2FA84F !important; }
   .mb-main.save svg, .ctl.save svg { stroke: currentColor; }
+  body.has-side #actions .ctl.save { color: #fff !important; } body.has-side #actions .ctl.save:disabled { opacity: .45; }
   #main #draftHost .man-f { display: flex; align-items: center; justify-content: space-between; gap: 8px; box-sizing: border-box; width: 100%; min-height: 50px; padding: 0 12px; background: #fff; border: 1px solid #E4E4E4; box-shadow: var(--tile-sh); border-radius: var(--r-tile, 6px); cursor: pointer; }
   #main #draftHost .man-f > span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8A8A8A; flex: 0 0 auto; }
   #main #draftHost .man-f > input { flex: 1 1 auto; min-width: 0; width: 100% !important; border: 0 !important; background: transparent !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; font: inherit; font-size: 15px; font-weight: 600; color: var(--charcoal, #2A2B2E); text-align: right; -webkit-appearance: none; appearance: none; font-variant-numeric: tabular-nums; }
@@ -8539,10 +8540,13 @@ function appStart() {
     var tf = f.querySelector(".man-time");
     if (!tf) {
       tf = document.createElement("label"); tf.className = "man-f man-time";
-      tf.innerHTML = '<span>Dauer</span><input type="time" id="durTime" step="60" aria-label="Dauer">';
+      // Am Computer: freie Eingabe (1:30, 1,5 h, 90 min); am Handy das Zeitrad des Systems
+      tf.innerHTML = '<span>Dauer</span>' + (isMob() ? '<input type="time" id="durTime" step="60" aria-label="Dauer">'
+        : '<input type="text" id="durTime" inputmode="decimal" placeholder="Std:Min, z. B. 1:30" aria-label="Dauer in Stunden und Minuten" autocomplete="off">');
       f.appendChild(tf);
     }
-    var ti = tf.querySelector("input"), dv = m.dur > 0 ? ("0" + Math.floor(m.dur / 3600)).slice(-2) + ":" + ("0" + Math.floor((m.dur % 3600) / 60)).slice(-2) : "";
+    var ti = tf.querySelector("input"), dh = Math.floor(m.dur / 3600), dmn = ("0" + Math.floor((m.dur % 3600) / 60)).slice(-2);
+    var dv = m.dur > 0 ? (ti.type === "time" ? ("0" + dh).slice(-2) : String(dh)) + ":" + dmn : "";
     if (document.activeElement !== ti && ti.value !== dv) ti.value = dv;
     if (!dayF) {
       dayF = document.createElement("div"); dayF.className = "field dur-day-f";
@@ -8553,9 +8557,33 @@ function appStart() {
     di.max = todayIso();
     var want = m.mday || todayIso(); if (di.value !== want) di.value = want;
   }
+  // Am Computer öffnet ein Klick auf die Tag-Kachel den Kalender
+  document.addEventListener("click", function (ev) {
+    var lf = ev.target && ev.target.closest && ev.target.closest(".dur-day-f .man-f");
+    if (!lf || isMob()) return;
+    var di = $("durDay"); if (!di) return;
+    try { if (di.showPicker) di.showPicker(); } catch (e) {}
+  });
+  // „1:30“, „1,5“, „1.5 h“, „90 min“, „1h 30“, „45m“ → Sekunden (bis 24 h)
+  function parseDurText(v) {
+    var t = String(v || "").toLowerCase().replace(/\s+/g, " ").trim(), sec = 0, mm;
+    if (!t) return 0;
+    if ((mm = t.match(/^(\d{1,2}):(\d{1,2})$/))) sec = +mm[1] * 3600 + +mm[2] * 60;
+    else if ((mm = t.match(/^(\d+(?:[.,]\d+)?) ?(?:h|std|stunden?)? ?(?:(\d{1,2}) ?(?:m|min|minuten?)?)?$/)) && !/^\d+ ?(m|min|minuten?)$/.test(t)) {
+      var h = parseFloat(mm[1].replace(",", "."));
+      sec = Math.round(h * 3600) + (mm[2] ? +mm[2] * 60 : 0);
+      if (!mm[2] && !/[.,]/.test(mm[1]) && !/h|std/.test(t) && h > 24) sec = h * 60; // „90“ = 90 Minuten
+    } else if ((mm = t.match(/^(\d+) ?(?:m|min|minuten?)$/))) sec = +mm[1] * 60;
+    sec = Math.round(sec / 60) * 60;
+    return sec > 0 && sec <= 86400 ? sec : 0;
+  }
   ["input", "change"].forEach(function (n) { document.addEventListener(n, function (ev) {
     if (!(ev.target && ev.target.id === "durTime" && st.modal)) return;
-    var pr = (ev.target.value || "").split(":"), sec = ((+pr[0] || 0) * 3600) + ((+pr[1] || 0) * 60);
+    var sec;
+    if (ev.target.type === "text") {
+      sec = parseDurText(ev.target.value);
+      if (n === "change" && sec > 0) ev.target.value = Math.floor(sec / 3600) + ":" + ("0" + Math.floor((sec % 3600) / 60)).slice(-2);
+    } else { var pr = (ev.target.value || "").split(":"); sec = ((+pr[0] || 0) * 3600) + ((+pr[1] || 0) * 60); }
     st.modal.dur = sec; if ($("durationInput")) $("durationInput").value = hms(sec);
     if (!isMob()) renderCtrl();
   }); });
