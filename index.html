@@ -2397,6 +2397,31 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main .calc-total .kv small.calc-ek .wr-sw { width: 9px; height: 9px; margin-right: 4px; }
   #main .fx-f { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #2A2B2E; text-transform: none; letter-spacing: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
   body.dark #main .fx-f { color: #E5E5EA; }
+  #main details.fx-more { margin: 8px 0 4px; border: 1px solid var(--key-line, #E1E1E1); border-radius: 6px; background: #fff; padding: 0 14px; }
+  body.dark #main details.fx-more { background: #1c1c1e; border-color: #3a3a3c; }
+  #main details.fx-more > summary { cursor: pointer; list-style: none; padding: 14px 0; font-size: 13px; font-weight: 600; color: var(--link, #2457D6); text-transform: none; letter-spacing: 0; }
+  #main details.fx-more > summary::-webkit-details-marker { display: none; }
+  #main details.fx-more > summary::after { content: "▸"; float: right; }
+  #main details.fx-more[open] > summary::after { content: "▾"; }
+  #main details.fx-more[open] { padding-bottom: 12px; }
+  #main .fx-more .ex-h { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #8A8F98; margin: 10px 0 4px; }
+  #main .fx-more .ex-f { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 1.5; padding: 8px 10px; background: var(--accent-soft); border-radius: 6px; text-transform: none; overflow-wrap: anywhere; }
+  #main .fx-more .ex-l { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; padding: 4px 0; border-bottom: 1px dashed var(--line); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+  #main .fx-more .ex-l:last-child { border-bottom: none; }
+  #main .fx-svg { display: block; width: 100%; max-width: 360px; height: auto; margin: 6px auto 0; }
+  #main .fx-svg line, #main .fx-svg path, #main .fx-svg circle, #main .fx-svg rect { stroke: #2A2B2E; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  #main .fx-svg .f { fill: #DDE1E7; }
+  #main .fx-svg .w { fill: #fff; }
+  #main .fx-svg .d { stroke: #2457D6; stroke-width: 1.3; }
+  #main .fx-svg .d2 { stroke: #9AA0A8; stroke-width: 1.3; stroke-dasharray: 4 3; }
+  #main .fx-svg .a { stroke: #D93A3A; stroke-width: 2; }
+  #main .fx-svg text { fill: #2457D6; font: 600 12px system-ui, sans-serif; text-anchor: middle; stroke: none; text-transform: none; letter-spacing: 0; }
+  #main .fx-svg text.ta { fill: #D93A3A; }
+  body.dark #main .fx-svg line, body.dark #main .fx-svg path, body.dark #main .fx-svg circle, body.dark #main .fx-svg rect { stroke: #E5E5EA; }
+  body.dark #main .fx-svg .f { fill: #3a3a3c; }
+  body.dark #main .fx-svg .w { fill: #1c1c1e; }
+  body.dark #main .fx-svg .d { stroke: #6EA0F0; }
+  body.dark #main .fx-svg text { fill: #6EA0F0; }
   #main .fx-card { scroll-margin-top: 70px; margin-bottom: 14px; }
   #main .fx-card.fx-hit .fx-f { background: var(--accent-soft); border-radius: 6px; }
   #main .fx-card .calc-total { margin-bottom: 4px; }
@@ -8072,6 +8097,7 @@ function appStart() {
     if (!k || !st.wrTab || t.tagName === "SELECT") return;
     wrSet(st.wrTab, k, t.value.trim());
     var o = $("wrOut"); if (o) o.innerHTML = wrResult(st.wrTab);
+    var oe = $("wrEx"); if (oe) oe.innerHTML = st.wrTab === "umrechnen" ? wrConvEx() : wrExHtml(st.wrTab);
   });
   document.addEventListener("change", function (ev) {
     var t = ev.target, k = t && t.getAttribute ? t.getAttribute("data-wr") : null;
@@ -11570,9 +11596,9 @@ function appStart() {
       return '<label class="tl ' + cls + (v[4] ? " tl-text" : "") + '"><span>' + esc(v[1]) + '</span><input ' + (v[4] ? "" : 'inputmode="decimal" ') + 'data-fx="' + key + '" value="' + esc(val == null ? "" : val) + '" placeholder="' + esc(String(v[2]).replace(".", ",")) + '" autocomplete="off"></label>';
     }).join("");
     return '<div class="fx-card" id="fxc_' + f.id + '"><div class="sec"><h2>' + esc(f.t) + "</h2></div>" +
-      '<p class="fx-f">' + esc(f.f) + "</p>" +
       '<div class="tform tf-12 wr-form">' + ins + "</div>" +
-      '<div class="calc-total card" id="fx_' + f.id + '">' + fxOut(f) + "</div>" + (f.n ? wrNote(esc(f.n)) : "") + "</div>";
+      '<div class="calc-total card" id="fx_' + f.id + '">' + fxOut(f) + "</div>" + (f.n ? wrNote(esc(f.n)) : "") +
+      exBox("fxe_" + f.id, f.f, fxExHtml(f), SK[f.id] ? SK[f.id]() : "") + "</div>";
   }
   function fxGroupHtml(g) {
     var G = FX_G.filter(function (x) { return x[0] === g; })[0] || FX_G[0];
@@ -11585,6 +11611,7 @@ function appStart() {
     wrSet("fx", k, t.value.trim());
     var f = FX.filter(function (x) { return x.id === k.split(".")[0]; })[0], o = f && $("fx_" + f.id);
     if (o) o.innerHTML = fxOut(f);
+    var oe = f && $("fxe_" + f.id); if (oe) oe.innerHTML = fxExHtml(f);
   });
   document.addEventListener("change", function (ev) {
     var t = ev.target, k = t && t.getAttribute ? t.getAttribute("data-fx") : null;
@@ -11592,11 +11619,150 @@ function appStart() {
     wrSet("fx", k, t.value);
     var f = FX.filter(function (x) { return x.id === k.split(".")[0]; })[0], o = f && $("fx_" + f.id);
     if (o) o.innerHTML = fxOut(f);
+    var oe = f && $("fxe_" + f.id); if (oe) oe.innerHTML = fxExHtml(f);
   });
   // Suche: jede Formelgruppe und jede Formel einzeln auffindbar
   FX_G.forEach(function (g) { FUNCS.push({ key: "w:f:" + g[0], title: g[1], sub: "Werkstattbuch · Formeln", kw: "formel formeln " + nrm(g[1]) + " " + FX.filter(function (f) { return f.g === g[0]; }).map(function (f) { return nrm(f.t); }).join(" ") }); });
   FX.forEach(function (f) { FUNCS.push({ key: "w:f:" + f.g + "#" + f.id, title: f.t, sub: "Werkstattbuch · Formel", kw: "formel " + nrm(f.t) + " " + nrm(f.f).replace(/[^a-z0-9 ]/g, " ") }); });
   FUNCS.push({ key: "w:umrechnen", title: "Umrechnen", sub: "Werkstattbuch", kw: "umrechnen umrechnung einheit einheiten zoll inch mm bar psi kp newton nm ps kw fahrenheit celsius gefaelle prozent grad haerte hrc hv hb rohr dn" });
+  // ---------- Werkstattbuch: Rechenbeispiel mit den eingegebenen Werten und Skizze (zum Ausklappen) ----------
+  function n2(v) { return wrF(v, 2); }
+  function sk(body, h) { return '<svg class="fx-svg" viewBox="0 0 300 ' + (h || 140) + '" aria-hidden="true">' + body + "</svg>"; }
+  function sL(x1, y1, x2, y2, c) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (c ? ' class="' + c + '"' : "") + "/>"; }
+  function sT(x, y, t, c) { return '<text x="' + x + '" y="' + y + '"' + (c ? ' class="' + c + '"' : "") + ">" + t + "</text>"; }
+  function sP(d, c) { return '<path d="' + d + '"' + (c ? ' class="' + c + '"' : "") + "/>"; }
+  function sC(x, y, r, c) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + (c ? ' class="' + c + '"' : "") + "/>"; }
+  function sR(x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (c ? ' class="' + c + '"' : "") + "/>"; }
+  // Maßlinie mit Pfeilspitzen
+  function sD(x1, y1, x2, y2, t, tx, ty) {
+    var a = Math.atan2(y2 - y1, x2 - x1), h = 6, w = 0.45;
+    var tip = function (x, y, d) { return sP("M" + x + " " + y + " L" + (x - d * h * Math.cos(a - w)) + " " + (y - d * h * Math.sin(a - w)) + " M" + x + " " + y + " L" + (x - d * h * Math.cos(a + w)) + " " + (y - d * h * Math.sin(a + w)), "d"); };
+    return sL(x1, y1, x2, y2, "d") + tip(x2, y2, 1) + tip(x1, y1, -1) + (t ? sT(tx == null ? (x1 + x2) / 2 : tx, ty == null ? (y1 + y2) / 2 - 5 : ty, t) : "");
+  }
+  function sArrow(x1, y1, x2, y2, t, tx, ty) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    return sL(x1, y1, x2, y2, "a") + sP("M" + x2 + " " + y2 + " L" + (x2 - 9 * Math.cos(a - 0.45)) + " " + (y2 - 9 * Math.sin(a - 0.45)) + " M" + x2 + " " + y2 + " L" + (x2 - 9 * Math.cos(a + 0.45)) + " " + (y2 - 9 * Math.sin(a + 0.45)), "a") + (t ? sT(tx, ty, t, "ta") : "");
+  }
+  var SK = {
+    kreis: function () { return sk(sC(150, 70, 52) + sD(98, 70, 202, 70, "d") + sT(225, 30, "U = Umfang") + sP("M150 70 m-52 0 a52 52 0 0 1 104 0", "d2")); },
+    kring: function () { return sk(sC(150, 70, 56, "f") + sC(150, 70, 42, "w") + sD(94, 132, 206, 132, "D", 150, 127) + sD(108, 70, 192, 70, "d")); },
+    bogen: function () { return sk(sP("M40 112 Q150 0 260 112") + sD(40, 124, 260, 124, "s (Sehne)", 150, 120) + sD(150, 112, 150, 56, "h", 162, 88) + sT(95, 52, "b (Bogen)") + sL(40, 112, 260, 112, "d2")); },
+    pyth: function () { return sk(sP("M40 115 L260 115 L260 30 Z") + sR(248, 103, 12, 12) + sT(150, 132, "b") + sT(272, 76, "a") + sT(140, 62, "c") + sP("M75 115 A35 35 0 0 0 72 102", "d") + sT(88, 109, "α")); },
+    teil: function () { var o = ""; for (var i = 0; i < 5; i++) o += sR(48 + i * 48, 30, 12, 80, "f"); return sk(sL(20, 30, 20, 110) + sL(280, 30, 280, 110) + o + sD(20, 122, 280, 122, "L", 150, 136) + sD(20, 22, 48, 22, "a", 34, 17) + sD(48, 22, 60, 22, "", 0, 0) + sT(54, 17, "b"), 140); },
+    lochkr: function () { var o = "", n = 6; for (var i = 0; i < n; i++) { var w = i * 2 * Math.PI / n - Math.PI / 2; o += sC(150 + 50 * Math.cos(w), 70 + 50 * Math.sin(w), 6, "f"); } return sk(sC(150, 70, 50, "d2") + o + sD(150, 20, 150 + 50 * Math.cos(-Math.PI / 6), 70 + 50 * Math.sin(-Math.PI / 6), "s", 205, 35) + sT(150, 136, "D = Lochkreis")); },
+    flaeche: function () { return sk(sR(105, 50, 90, 26, "f") + sD(105, 92, 195, 92, "b") + sD(210, 50, 210, 76, "s", 222, 67) + sT(150, 128, "Umfang = 2 · (b + s)")); },
+    treppe: function () { var d = "M30 125", x = 30, y = 125; for (var i = 0; i < 5; i++) { y -= 20; d += " L" + x + " " + y; x += 44; d += " L" + x + " " + y; } return sk(sP(d) + sD(30, 108, 30, 128, "", 0, 0) + sT(18, 120, "h") + sD(74, 118, 118, 118, "a", 96, 114) + sD(260, 125, 260, 25, "H", 272, 78) + sL(30, 125, 250, 125, "d2")); },
+    wange: function () { return sk(sP("M40 120 L250 30") + sP("M40 120 L250 120 L250 30", "d2") + sT(145, 136, "Lauflänge") + sT(268, 78, "H") + sT(130, 62, "Wange")); },
+    gel: function () { var o = ""; for (var i = 0; i < 7; i++) o += sL(62 + i * 30, 35, 62 + i * 30, 115); return sk(sR(30, 25, 10, 100, "f") + sR(260, 25, 10, 100, "f") + sL(30, 30, 270, 30) + sL(40, 115, 260, 115) + o + sD(62, 128, 92, 128, "e", 77, 124) + sD(40, 12, 260, 12, "L", 150, 9)); },
+    balken: function () { return sk(sR(30, 60, 240, 14, "f") + sP("M40 74 L30 92 L50 92 Z") + sP("M260 74 L250 92 L270 92 Z") + sArrow(150, 15, 150, 58, "F", 165, 30) + sP("M40 80 Q150 110 260 80", "d2") + sD(40, 115, 260, 115, "l", 150, 130) + sT(205, 104, "f")); },
+    naht: function () { return sk(sR(30, 95, 240, 14, "f") + sR(143, 20, 14, 75, "f") + sP("M157 95 L190 95 L157 62 Z", "w") + sP("M143 95 L110 95 L143 62 Z", "w") + sD(157, 95, 173, 79, "a", 186, 74) + sT(150, 130, "Kehlnaht: a = Nahtdicke")); },
+    abscher: function () { return sk(sR(40, 50, 140, 16, "f") + sR(120, 66, 140, 16, "f") + sR(144, 40, 12, 52) + sArrow(40, 58, 10, 58, "F", 18, 48) + sArrow(260, 74, 290, 74, "F", 282, 92) + sT(150, 120, "Scherfläche = π · d² ÷ 4")); },
+    knick: function () { return sk(sL(150, 25, 150, 125) + sP("M150 25 Q185 75 150 125", "d2") + sArrow(150, 2, 150, 22, "F", 165, 14) + sP("M135 130 L165 130") + sT(200, 78, "Knicklänge")); },
+    sig: function () { return sk(sR(110, 60, 80, 50, "f") + sArrow(150, 15, 150, 58, "F", 166, 30) + sT(150, 90, "A") + sT(150, 130, "σ = F ÷ A")); },
+    hooke: function () { return sk(sR(40, 55, 170, 18, "f") + sR(40, 55, 190, 18, "d2") + sL(40, 40, 40, 90) + sArrow(230, 64, 280, 64, "F", 262, 54) + sD(210, 95, 230, 95, "Δl", 220, 112) + sD(40, 110, 210, 110, "l", 125, 128)); },
+    waerme: function () { return sk(sR(40, 35, 170, 18, "f") + sT(125, 30, "kalt") + sR(40, 80, 200, 18, "w") + sT(140, 75, "warm") + sD(210, 112, 240, 112, "Δl", 225, 128)); },
+    recken: function () { return sk(sR(30, 50, 60, 40, "f") + sArrow(100, 70, 140, 70) + sR(150, 62, 130, 16, "f") + sT(60, 105, "l₀, A₀") + sT(215, 105, "l₁, A₁")); },
+    stauch: function () { return sk(sR(60, 60, 70, 20, "f") + sArrow(140, 70, 170, 70) + sR(180, 60, 70, 20, "f") + sR(250, 40, 24, 60, "f") + sD(60, 95, 130, 95, "l", 95, 110) + sD(286, 40, 286, 100, "D", 296, 73) + sD(250, 112, 274, 112, "H", 262, 128) + sT(40, 74, "d")); },
+    ringst: function () { return sk(sC(150, 70, 50, "w") + sC(150, 70, 38) + sC(150, 70, 62) + sD(112, 70, 188, 70, "Dᵢ") + sD(188, 105, 212, 105, "s", 200, 122)); },
+    spirale: function () { var d = "M150 70", r = 3; for (var w = 0; w < 6 * Math.PI; w += 0.2) { r = 3 + w * 3; d += " L" + (150 + r * Math.cos(w)).toFixed(1) + " " + (70 + r * Math.sin(w)).toFixed(1); } return sk(sP(d) + sT(150, 136, "Dₐ außen, Dᵢ innen, n Windungen")); },
+    hebel: function () { return sk(sL(30, 70, 270, 70) + sP("M210 72 L198 95 L222 95 Z", "f") + sArrow(40, 25, 40, 66, "F₁", 55, 35) + sArrow(262, 120, 262, 74, "F₂", 278, 110) + sD(40, 108, 210, 108, "l₁", 125, 104) + sD(210, 108, 262, 108, "l₂", 236, 104)); },
+    flasch: function () { return sk(sC(150, 25, 18) + sC(150, 95, 18) + sL(132, 25, 132, 95) + sL(168, 25, 168, 95) + sL(140, 25, 140, 95) + sL(160, 25, 160, 95) + sR(138, 113, 24, 18, "f") + sT(150, 137, "G") + sT(215, 64, "n = 4 Stränge")); },
+    ueber: function () { return sk(sC(70, 70, 24) + sC(220, 70, 50) + sL(70, 46, 220, 20) + sL(70, 94, 220, 120) + sT(70, 74, "d₁") + sT(220, 74, "d₂")); },
+    drehz: function () { return sk(sR(135, 15, 30, 40, "f") + sP("M140 55 L140 110 L150 125 L160 110 L160 55") + sP("M140 70 L160 82 M140 88 L160 100", "d2") + sD(140, 132, 160, 132, "d", 175, 136) + sP("M190 40 A40 14 0 1 1 110 40", "d") + sT(205, 30, "n")); },
+    kern: function () { var d = "M110 30"; for (var i = 0; i < 6; i++) d += " L190 " + (36 + i * 16) + " L110 " + (44 + i * 16); return sk(sP(d, "d2") + sL(110, 25, 110, 125) + sL(190, 25, 190, 125) + sD(110, 132, 190, 132, "d", 150, 128) + sD(205, 36, 205, 52, "P", 216, 48)); },
+    senk: function () { return sk(sP("M30 40 L110 40 L135 65 L135 120 M270 40 L190 40 L165 65 L165 120") + sD(110, 28, 190, 28, "D", 150, 23) + sD(135, 100, 165, 100, "d", 150, 96) + sT(205, 62, "90°")); },
+    hammer: function () { return sk(sR(120, 10, 60, 30, "f") + sD(200, 40, 200, 100, "h", 212, 74) + sR(90, 100, 120, 20, "f") + sArrow(150, 45, 150, 92)); }
+  };
+  SK.radius = SK.bogen; SK.gef = SK.pyth; SK.handl = SK.wange; SK.ring = SK.ringst; SK.vc = SK.drehz; SK.bohrt = SK.drehz; SK.naht2 = SK.naht;
+  var SKW = {
+    gewicht: SK.flaeche, ring: SK.ringst, bohren: SK.drehz, schmieden: SK.recken, scheren: function () { return sk(sR(40, 70, 220, 12, "f") + sP("M60 30 L260 50 L260 66 L60 66 Z") + sP("M40 86 L240 86 L240 110 L40 110 Z") + sT(150, 130, "F = Scherfläche · τ")); },
+    zuschnitt: function () { return sk(sP("M40 20 L40 95 Q40 115 60 115 L260 115") + sP("M52 20 L52 95 Q52 103 60 103 L260 103") + sL(40, 20, 52, 20) + sL(260, 103, 260, 115) + sD(22, 20, 22, 115, "a", 12, 72) + sD(40, 135, 260, 135, "b", 150, 131) + sD(275, 103, 275, 115, "", 0, 0) + sT(287, 113, "s") + sT(72, 96, "r") + sP("M52 58 A45 45 0 0 0 97 103", "d2") + sT(92, 70, "β"), 150); },
+    abkanten: function () { return sk(sP("M60 120 L60 80 L130 80 L150 110 L170 80 L240 80 L240 120 Z", "f") + sP("M135 20 L165 20 L165 55 L150 74 L135 55 Z") + sP("M70 76 L150 92 L230 76") + sD(130, 68, 170, 68, "V", 150, 64) + sArrow(150, 5, 150, 18)); },
+    schweissen: SK.naht,
+    brennen: function () { return sk(sR(30, 85, 240, 18, "f") + sP("M140 20 L160 20 L156 70 L144 70 Z") + sP("M150 72 L150 85", "a") + sArrow(170, 60, 240, 60, "Vorschub", 205, 52) + sT(150, 128, "Schnittlänge · Dicke")); }
+  };
+  // Rechenwege mit den aktuellen Zahlen
+  var FXE = {
+    kreis: function (x) { return ["U = π · d = 3,1416 · " + n2(x.d) + " = " + n2(Math.PI * x.d) + " mm", "A = π · d² ÷ 4 = 3,1416 · " + n2(x.d) + "² ÷ 4 = " + n2(Math.PI * x.d * x.d / 4) + " mm²"]; },
+    kring: function (x) { return ["A = π ÷ 4 · (D² − d²) = 0,7854 · (" + n2(x.D * x.D) + " − " + n2(x.d * x.d) + ") = " + n2(Math.PI / 4 * (x.D * x.D - x.d * x.d)) + " mm²"]; },
+    bogen: function (x) { return ["b = π · r · α ÷ 180 = 3,1416 · " + n2(x.r) + " · " + n2(x.a) + " ÷ 180 = " + n2(Math.PI * x.r * x.a / 180) + " mm", "s = 2 · r · sin(α ÷ 2) = 2 · " + n2(x.r) + " · sin " + n2(x.a / 2) + "° = " + n2(2 * x.r * Math.sin(x.a * RAD / 2)) + " mm"]; },
+    radius: function (x) { return ["r = (s² ÷ 4 + h²) ÷ (2 · h) = (" + n2(x.s * x.s / 4) + " + " + n2(x.h * x.h) + ") ÷ " + n2(2 * x.h) + " = " + n2((x.s * x.s / 4 + x.h * x.h) / (2 * x.h)) + " mm"]; },
+    pyth: function (x) { return ["c = √(a² + b²) = √(" + n2(x.a * x.a) + " + " + n2(x.b * x.b) + ") = " + n2(Math.sqrt(x.a * x.a + x.b * x.b)) + " mm", "α = arctan(a ÷ b) = arctan(" + n2(x.a / x.b) + ") = " + n2(Math.atan2(x.a, x.b) / RAD) + "°"]; },
+    gef: function (x) { return ["p = h ÷ l · 100 = " + n2(x.h) + " ÷ " + n2(x.l) + " · 100 = " + n2(x.h / x.l * 100) + " %", "α = arctan(" + n2(x.h / x.l) + ") = " + n2(Math.atan2(x.h, x.l) / RAD) + "°"]; },
+    lochkr: function (x) { return ["s = D · sin(180° ÷ n) = " + n2(x.D) + " · sin " + n2(180 / x.n) + "° = " + n2(x.D * Math.sin(Math.PI / x.n)) + " mm"]; },
+    teil: function (x) { return ["Abstand = (L − n · b) ÷ (n + 1) = (" + n2(x.L) + " − " + n2(x.n * x.b) + ") ÷ " + n2(x.n + 1) + " = " + n2((x.L - x.n * x.b) / (x.n + 1)) + " mm"]; },
+    flaeche: function (x) { var u = x.form === "rund" ? Math.PI * x.a : 2 * (x.a + x.b); return ["Umfang = " + (x.form === "rund" ? "π · " + n2(x.a) : "2 · (" + n2(x.a) + " + " + n2(x.b) + ")") + " = " + n2(u) + " mm", "Fläche = Umfang · Länge = " + n2(u / 1000) + " m · " + n2(x.L) + " m = " + n2(u * x.L / 1000) + " m²"]; },
+    masse: function (x) { return ["V = A · L = " + n2(x.A) + " · " + n2(x.L) + " = " + n2(x.A * x.L / 1000) + " cm³", "m = V · ρ = " + n2(x.A * x.L / 1000) + " · " + n2(x.rho) + " = " + n2(x.A * x.L / 1e6 * x.rho) + " kg"]; },
+    treppe: function (x) { var n = Math.max(1, Math.round(x.H / x.h)), h = x.H / n, a = 630 - 2 * h; return ["n = H ÷ h = " + n2(x.H) + " ÷ " + n2(x.h) + " = " + n2(x.H / x.h) + " → " + n + " Steigungen", "h = " + n2(x.H) + " ÷ " + n + " = " + n2(h) + " mm", "a = 630 − 2 · h = 630 − " + n2(2 * h) + " = " + n2(a) + " mm", "Lauflänge = (n − 1) · a = " + (n - 1) + " · " + n2(a) + " = " + n2((n - 1) * a) + " mm"]; },
+    wange: function (x) { return ["Länge = √(" + n2(x.l) + "² + " + n2(x.H) + "²) = " + n2(Math.sqrt(x.l * x.l + x.H * x.H)) + " mm"]; },
+    gel: function (x) { var n = Math.max(0, Math.ceil((x.L - x.e) / (x.e + x.d))); return ["n = (L − e) ÷ (e + d) = (" + n2(x.L) + " − " + n2(x.e) + ") ÷ " + n2(x.e + x.d) + " = " + n2((x.L - x.e) / (x.e + x.d)) + " → aufrunden " + n, "Abstand = (L − n · d) ÷ (n + 1) = (" + n2(x.L) + " − " + n2(n * x.d) + ") ÷ " + (n + 1) + " = " + n2((x.L - n * x.d) / (n + 1)) + " mm"]; },
+    handl: function (x) { return ["Länge = " + n2(x.l) + " ÷ cos " + n2(x.w) + "° + " + n2(x.u) + " = " + n2(x.l / Math.cos(x.w * RAD) + x.u) + " mm"]; },
+    sig: function (x) { return ["σ = F ÷ A = " + n2(x.F) + " N ÷ " + n2(x.A) + " mm² = " + n2(x.F / x.A) + " N/mm²"]; },
+    hooke: function (x) { return ["Δl = F · l ÷ (E · A) = " + n2(x.F) + " · " + n2(x.l) + " ÷ (" + n2(x.E) + " · " + n2(x.A) + ") = " + wrF(x.F * x.l / (x.E * x.A), 3) + " mm"]; },
+    balken: function (x) { var F = x.F * 9.81; return ["F = " + n2(x.F) + " kg · 9,81 = " + n2(F) + " N", "M = F · l ÷ 4 = " + n2(F) + " · " + n2(x.l) + " ÷ 4 = " + n2(F * x.l / 4) + " Nmm", x.form === "rect" ? "W = b · h² ÷ 6 = " + n2(x.b) + " · " + n2(x.h) + "² ÷ 6 = " + n2(x.b * x.h * x.h / 6) + " mm³" : "W aus Rund- bzw. Rohrquerschnitt", "σ = M ÷ W, f = F · l³ ÷ (48 · E · I)"]; },
+    naht: function (x) { return ["Σ(a · l) = " + n2(x.a) + " · " + n2(x.l) + " · " + n2(x.n) + " = " + n2(x.a * x.l * x.n) + " mm²", "τ = " + n2(x.F * 9.81) + " N ÷ " + n2(x.a * x.l * x.n) + " = " + n2(x.F * 9.81 / (x.a * x.l * x.n)) + " N/mm²"]; },
+    abscher: function (x) { var A = Math.PI * x.d * x.d / 4; return ["A = π · d² ÷ 4 = " + n2(A) + " mm²", "τ = " + n2(x.F * 9.81) + " N ÷ (" + n2(x.n) + " · " + n2(x.m) + " · " + n2(A) + ") = " + n2(x.F * 9.81 / (x.n * x.m * A)) + " N/mm²"]; },
+    knick: function (x) { return ["i = √(I ÷ A), λ = l ÷ i = " + n2(x.l) + " ÷ i"]; },
+    waerme: function (x) { return ["Δl = α · l · Δt = " + wrF(x.a, 3) + " · " + n2(x.l / 1000) + " m · " + n2(x.dt) + " K = " + n2(x.a * x.l / 1000 * x.dt) + " mm"]; },
+    recken: function (x) { return ["l₁ = l₀ · A₀ ÷ A₁ = " + n2(x.l0) + " · " + n2(x.A0) + " ÷ " + n2(x.A1) + " = " + n2(x.l0 * x.A0 / x.A1) + " mm"]; },
+    stauch: function (x) { var l = x.D * x.D * x.H / (x.d * x.d); return ["l = D² · H ÷ d² = " + n2(x.D * x.D) + " · " + n2(x.H) + " ÷ " + n2(x.d * x.d) + " = " + n2(l) + " mm", "l ÷ d = " + n2(l / x.d) + (l / x.d > 2.5 ? " > 2,5 → in Stufen stauchen" : " ≤ 2,5 → geht in einer Hitze")]; },
+    abbrand: function (x) { return ["m = " + n2(x.m) + " · (1 − " + wrF(x.a / 100, 3) + ")^" + n2(x.n) + " = " + wrF(x.m * Math.pow(1 - x.a / 100, x.n), 3) + " kg"]; },
+    ringst: function (x) { return ["L = π · (Dᵢ + s) · n = 3,1416 · (" + n2(x.di) + " + " + n2(x.s) + ") · " + n2(x.n) + " = " + n2(Math.PI * (x.di + x.s) * x.n) + " mm"]; },
+    spirale: function (x) { return ["L = π · n · (Dₐ + Dᵢ) ÷ 2 = 3,1416 · " + n2(x.n) + " · " + n2((x.da + x.di) / 2) + " = " + n2(Math.PI * x.n * (x.da + x.di) / 2) + " mm"]; },
+    hammer: function (x) { return ["E = m · g · h = " + n2(x.m) + " · 9,81 · " + n2(x.h) + " = " + n2(x.m * 9.81 * x.h) + " J"]; },
+    gluehen: function (x) { return ["Q = m · c · Δt = " + n2(x.m) + " · " + n2(x.c) + " · " + n2(x.dt) + " = " + n2(x.m * x.c * x.dt) + " kJ", "÷ 3600 = " + n2(x.m * x.c * x.dt / 3600) + " kWh"]; },
+    kurz: function () { return ["42CrMo4: 42 ÷ 100 = 0,42 % C · Cr 4 ÷ 4 = 1 % · Mo ohne Zahl = geringer Anteil", "X5CrNi18-10: X = hochlegiert, 5 ÷ 100 = 0,05 % C · 18 % Cr · 10 % Ni"]; },
+    haerte: function (x) { return ["Rm ≈ 3,2 · HV = 3,2 · " + n2(x.hv) + " = " + n2(x.hv * 3.2) + " N/mm²"]; },
+    kgm: function (x) { return ["m′ = A · ρ ÷ 1000 = " + n2(x.A) + " · " + n2(x.rho) + " ÷ 1000 = " + wrF(x.A * x.rho / 1000, 3) + " kg/m"]; },
+    hebel: function (x) { return ["F₂ = F₁ · l₁ ÷ l₂ = " + n2(x.F) + " · " + n2(x.l1) + " ÷ " + n2(x.l2) + " = " + n2(x.F * x.l1 / x.l2) + " kg"]; },
+    flasch: function (x) { return ["F = G ÷ n = " + n2(x.G) + " ÷ " + n2(x.n) + " = " + n2(x.G / x.n) + " kg"]; },
+    moment: function (x) { return ["M = 9550 · P ÷ n = 9550 · " + n2(x.P) + " ÷ " + n2(x.n) + " = " + n2(9550 * x.P / x.n) + " Nm"]; },
+    ueber: function (x) { return ["i = d₂ ÷ d₁ = " + n2(x.d2) + " ÷ " + n2(x.d1) + " = " + n2(x.d2 / x.d1), "n₂ = n₁ ÷ i = " + n2(x.n1) + " ÷ " + n2(x.d2 / x.d1) + " = " + n2(x.n1 * x.d1 / x.d2) + " 1/min"]; },
+    strom: function (x) { var P = x.U * x.I / 1000; return ["P = U · I = " + n2(x.U) + " · " + n2(x.I) + " = " + n2(P) + " kW", "Kosten = " + n2(P) + " kW · " + n2(x.t) + " h · " + n2(x.e) + " € = " + eur2(P * x.t * x.e)]; },
+    schweissP: function (x) { return ["P = U · I ÷ η = " + n2(x.U) + " · " + n2(x.I) + " ÷ " + n2(x.eta) + " = " + n2(x.U * x.I / x.eta / 1000) + " kW"]; },
+    drehz: function (x) { return ["n = vc · 1000 ÷ (π · d) = " + n2(x.vc) + " · 1000 ÷ (3,1416 · " + n2(x.d) + ") = " + wrF(x.vc * 1000 / (Math.PI * x.d), 0) + " 1/min"]; },
+    vc: function (x) { return ["vc = π · d · n ÷ 1000 = 3,1416 · " + n2(x.d) + " · " + n2(x.n) + " ÷ 1000 = " + n2(Math.PI * x.d * x.n / 1000) + " m/min"]; },
+    bohrt: function (x) { return ["t = (L + 0,3 · d) ÷ (n · f) = (" + n2(x.L) + " + " + n2(0.3 * x.d) + ") ÷ (" + n2(x.n) + " · " + n2(x.f) + ") = " + n2((x.L + 0.3 * x.d) / (x.n * x.f)) + " min"]; },
+    kern: function (x) { return ["Kernloch = d − P = " + n2(x.d) + " − " + n2(x.P) + " = " + n2(x.d - x.P) + " mm"]; },
+    senk: function (x) { return ["Tiefe = (D − d) ÷ 2 = (" + n2(x.D) + " − " + n2(x.dl) + ") ÷ 2 = " + n2((x.D - x.dl) / 2) + " mm"]; },
+    lack: function (x) { return ["V = A · d ÷ (FK · 10) · k = " + n2(x.A) + " · " + n2(x.d) + " ÷ (" + n2(x.fk) + " · 10) · " + n2(x.k) + " = " + n2(x.A * x.d / (x.fk * 10) * x.k) + " l"]; },
+    zink: function (x) { return ["Kosten = " + n2(x.kg) + " kg · " + n2(x.e) + " € = " + eur2(x.kg * x.e), "Zink = " + n2(x.A) + " m² · " + n2(x.um) + " µm · 7,14 g = " + n2(x.A * x.um * 7.14 / 1000) + " kg"]; },
+    aufm: function (x) { return ["Marge = " + n2(x.a) + " ÷ (100 + " + n2(x.a) + ") · 100 = " + n2(x.a / (100 + x.a) * 100) + " %", "Beispiel: EK 100 € + " + n2(x.a) + " % = VK " + eur2(100 + x.a) + ", Gewinn " + eur2(x.a) + " = " + n2(x.a / (100 + x.a) * 100) + " % vom VK"]; },
+    brutto: function (x) { return ["Brutto = " + eur2(x.n) + " · " + n2(1 + x.m / 100) + " = " + eur2(x.n * (1 + x.m / 100))]; },
+    rabsk: function (x) { return ["Zahlbetrag = " + eur2(x.p) + " · " + n2(1 - x.r / 100) + " · " + n2(1 - x.s / 100) + " = " + eur2(x.p * (1 - x.r / 100) * (1 - x.s / 100))]; },
+    kmk: function (x) { return ["Fahrzeug = " + n2(x.km) + " km · 2 · " + n2(x.f) + " · " + n2(x.e) + " € = " + eur2(x.km * 2 * x.f * x.e)]; },
+    stdl: function (x) { return ["Satz = " + eur2(x.k) + " · " + n2(1 + x.g / 100) + " ÷ " + n2(x.h) + " h = " + eur2(x.k * (1 + x.g / 100) / x.h)]; }
+  };
+  var WRE = {
+    gewicht: function (r) { return [r.f === "blech" ? "m = Dicke · Dichte · Fläche · Stück = " + n2(r.kg) + " kg" : "m′ = A · ρ ÷ 1000 = " + n2(r.A) + " · " + n2(r.m.rho) + " ÷ 1000 = " + wrF(r.kgm, 3) + " kg/m", r.f === "blech" ? "" : "m = m′ · L · Stück = " + wrF(r.kgm, 3) + " · " + n2(r.L) + " · " + n2(r.n) + " = " + n2(r.kg) + " kg", r.eurkg ? "Preis = " + n2(r.kg) + " kg · " + n2(r.eurkg) + " € = " + eur2(r.eur) : ""]; },
+    zuschnitt: function (r, V) { var ri = wrN(V.r, 3); return ["k = 0,65 + 0,5 · lg(r ÷ s) = 0,65 + 0,5 · lg(" + n2(r.rs) + ") = " + n2(r.k), "v = π · (180 − β) ÷ 180 · (r + s ÷ 2 · k) − 2 · (r + s) = 3,1416 · " + n2(180 - r.beta) + " ÷ 180 · (" + n2(ri) + " + " + n2(r.s / 2 * r.k) + ") − 2 · " + n2(ri + r.s) + " = " + n2(r.v) + " mm", "L = " + r.legs.map(n2).join(" + ") + (r.bends ? " + " + r.bends + " · (" + n2(r.v) + ")" : "") + " = " + n2(r.L) + " mm"]; },
+    ring: function (r, V) { return r.f === "ring" ? ["L = π · (Dᵢ + s) · α ÷ 360 + Zugabe = 3,1416 · " + n2(r.dm) + " · " + n2(wrN(V.w, 360)) + " ÷ 360 + " + n2(wrN(V.z, 0)) + " = " + n2(r.L) + " mm"] : ["b = π · R · α ÷ 180 = 3,1416 · " + n2(r.R) + " · " + n2(wrN(V.w, 90)) + " ÷ 180 = " + n2(r.L) + " mm"]; },
+    abkanten: function (r, V) { var l = wrN(V.l, 1000); return ["F = 1,42 · Rm · s² ÷ V = 1,42 · " + n2(r.m.rm) + " · " + n2(r.s) + "² ÷ " + n2(r.vo) + " = " + n2(r.kNm) + " kN/m", "· " + n2(l / 1000) + " m Biegelänge = " + n2(r.kN) + " kN ÷ 9,81 = " + n2(r.t) + " t", "Werkzeugwinkel = 180 − (180 − Soll) ÷ K = 180 − " + n2(r.over * r.K) + " ÷ " + n2(r.K) + " = " + n2(r.tool) + "°"]; },
+    scheren: function (r) { return ["τ = 0,8 · Rm = " + n2(r.tau) + " N/mm²", "F = A · τ = " + n2(r.A) + " · " + n2(r.tau) + " = " + n2(r.kN * 1000) + " N = " + n2(r.kN) + " kN"]; },
+    schweissen: function (r) { return [r.nt === "kehl" ? "A ≈ 1,1 · a² = 1,1 · " + n2(r.a) + "² = " + n2(r.A) + " mm²" : "A = Fugenquerschnitt + Überhöhung = " + n2(r.A) + " mm²", "Schweißgut = A · ρ = " + n2(r.A) + " · " + n2(r.mpm / r.A) + " = " + n2(r.mpm) + " g/m", "Zusatz = " + n2(r.mpm) + " g/m · " + n2(r.L) + " m ÷ " + n2(r.eta) + " = " + n2(r.kgZus) + " kg",
+      r.own.n ? "Deine Zeit = " + n2(r.own.secPerM / 60) + " min/m · " + n2(r.L) + " m = " + hms(Math.round(r.own.secPerM * r.L)) : "Deine Zeit: noch keine Aufzeichnung mit Nahtlänge"]; },
+    brennen: function (r) { return [r.own.n ? "Deine Zeit = " + n2(r.own.secPerM / 60) + " min/m · " + n2(r.L) + " m = " + hms(Math.round(r.own.secPerM * r.L)) : "Deine Zeit: noch keine Aufzeichnung mit Schnittlänge", "Brennzeit = L ÷ v + Anschnitte · Anwärmzeit = " + n2(r.L * 1000) + " ÷ " + n2(r.v) + " + … = " + n2(r.tAll) + " min", r.p === "autogen" ? "Sauerstoff = " + n2(r.o2h) + " m³/h · " + n2(r.tAll / 60) + " h = " + n2(r.o2 * 1000) + " l" : ""]; },
+    bohren: function (r) { return r.p === "schleifen" ? ["n = vs · 60 000 ÷ (π · d) = " + n2(r.vs) + " · 60 000 ÷ (3,1416 · " + n2(r.d) + ") = " + wrF(r.n, 0) + " 1/min"] : r.p === "band" ? ["Bandgeschwindigkeit = vc = " + n2(r.vc) + " m/min"] : ["n = vc · 1000 ÷ (π · d) = " + n2(r.vc) + " · 1000 ÷ (3,1416 · " + n2(r.d) + ") = " + wrF(r.n, 0) + " 1/min", "Kernloch " + r.thr[0] + " = " + n2(parseFloat(r.thr[0].slice(1))) + " − " + n2(r.thr[1]) + " = " + n2(r.thr[2]) + " mm"]; },
+    schmieden: function (r, V) { return ["L₀ = A_Ziel · L_Ziel · (1 + Abbrand) ÷ A_Ausgang = " + n2(r.Az) + " · " + n2(wrN(V.zl, 300)) + " · " + n2(1 + r.ab) + " ÷ " + n2(r.Aa) + " = " + n2(r.L0) + " mm"]; }
+  };
+  function exLines(a) { return a.filter(Boolean).map(function (t) { return '<div class="ex-l">' + esc(t) + "</div>"; }).join(""); }
+  function exBox(id, formula, lines, svg) {
+    return '<details class="fx-more" data-id="' + id + '"' + (st.fxOpen && st.fxOpen[id] ? " open" : "") + '><summary>Formel, Beispiel und Skizze</summary>' +
+      (formula ? '<div class="ex-h">Formel</div><div class="ex-f">' + esc(formula) + "</div>" : "") +
+      '<div class="ex-h">Rechenweg mit deinen Werten</div><div class="ex-b" id="' + id + '">' + lines + "</div>" + (svg ? '<div class="ex-h">Skizze</div>' + svg : "") + "</details>";
+  }
+  function fxExHtml(f) { var g = FXE[f.id]; var t; try { t = g ? exLines(g(fxNums(f))) : ""; } catch (e) { t = ""; } return t || exLines(f.v.map(function (v) { return v[1] + " = " + fxVal(f.id, v[0], v[2]); })); }
+  function wrExHtml(tab) { var g = WRE[tab], C = WR[tab]; if (!g || !C) return ""; try { var V = wrV(tab); return exLines(g(C.calc(V), V)); } catch (e) { return ""; } }
+  var WR_FORMULA = { gewicht: "m = A · L · ρ", zuschnitt: "L = a + b + … + n · v (DIN 6935)", ring: "L = π · (Dᵢ + s) · α ÷ 360", abkanten: "F = 1,42 · Rm · s² ÷ V", scheren: "F = A · 0,8 · Rm", schweissen: "Zeit = deine Minuten je m · Nahtlänge · Zusatz = A · ρ · L ÷ η", brennen: "Zeit = deine Minuten je m · Schnittlänge", bohren: "n = vc · 1000 ÷ (π · d)", schmieden: "L₀ = A₁ · L₁ · (1 + Abbrand) ÷ A₀" };
+  document.addEventListener("toggle", function (ev) { var t = ev.target; if (t && t.classList && t.classList.contains("fx-more")) { st.fxOpen = st.fxOpen || {}; st.fxOpen[t.getAttribute("data-id")] = t.open; } }, true);
+  function wrConvEx() {
+    var V = wrV("umrechnen"), q = V.q || "laenge", U = UNITS[q] || UNITS.laenge, v = wrN(V.val, 1), from = V.u || U[1][0][0];
+    if (q === "rohr") return exLines(["Rohrgewinde-Zoll ist ein Name, kein Maß: 1\" Rohr hat 33,7 mm Außen-Ø (DN 25)."]);
+    if (q === "temp") return exLines(["°F = °C · 9 ÷ 5 + 32", "K = °C + 273,15", "°C = (°F − 32) · 5 ÷ 9"]);
+    if (q === "gefaelle") return exLines(["Grad = arctan(% ÷ 100)", "% = tan(Grad) · 100", "1 : x → % = 100 ÷ x", "mm je m = % · 10"]);
+    var f = (U[1].filter(function (u) { return u[0] === from; })[0] || U[1][0])[1], base = U[1][0];
+    return exLines([n2(v) + " " + from + " · " + wrF(f, 6) + " = " + wrF(v * f, 6) + " " + base[0], "Andere Einheit: Wert in " + base[0] + " ÷ Faktor der Einheit"]);
+  }
   function wrResult(tab) { if (tab === "umrechnen") return wrConvOut(); var C = WR[tab]; return C ? C.out(C.calc(wrV(tab))) : ""; }
   function werkstattHtml() {
     var tab = st.wrTab, calcRef = st.wrCalc ? load("zeit_calcs", []).filter(function (x) { return x.id === st.wrCalc; })[0] : null;
@@ -11604,7 +11770,7 @@ function appStart() {
     var link = calcRef ? '<p class="kw-meta tf-meta">Übernahme in: <a class="inline-link" data-act="wr-back-calc">' + esc(calcTitleOf(calcRef) || "Kalkulation") + " ›</a></p>" : "";
     var backB = '<button class="back" data-act="wr-tab" data-id="">' + ICO_L + " Werkstattbuch</button>";
     if (tab && tab.indexOf("f:") === 0) return '<div class="wr-page">' + link + fxGroupHtml(tab.slice(2)) + "</div>";
-    if (tab === "umrechnen") return '<div class="wr-page">' + backB + "<h1>Umrechnen</h1>" + link + wrConvHtml() + "</div>";
+    if (tab === "umrechnen") return '<div class="wr-page">' + backB + "<h1>Umrechnen</h1>" + link + wrConvHtml() + exBox("wrEx", "Wert · Faktor = Wert in der Grundeinheit", wrConvEx(), "") + "</div>";
     if (!tab || !WR[tab]) {
       var tile = function (id, t, sub) { return '<button class="card proj" data-act="wr-tab" data-id="' + id + '"><div class="proj-main"><div class="proj-name">' + t + '</div><div class="proj-sub">' + sub + '</div></div><span class="chev">' + ICO_R + "</span></button>"; };
       return '<div class="wr-page">' + "<h1>Werkstattbuch</h1><p class=\"sub\">Formeln, Rechner und Umrechnungen für Schmiede und Metallbau</p>" + link +
@@ -11619,7 +11785,7 @@ function appStart() {
       '<div class="tform tf-12 wr-form">' + C.form(tab) + "</div>" +
       '<div class="sec"><h2>Ergebnis</h2></div><div class="calc-total card" id="wrOut">' + wrResult(tab) + "</div>" +
       (C.lines ? '<button class="sheet-btn wr-take" data-act="wr-to-calc">' + (calcRef ? "In „" + esc(calcTitleOf(calcRef) || "Kalkulation") + "“ übernehmen" : "In Kalkulation übernehmen") + "</button>" : "") +
-      wrNote(C.note) + (C.extra ? C.extra() : "") + "</div>";
+      wrNote(C.note) + (C.extra ? C.extra() : "") + exBox("wrEx", WR_FORMULA[tab], wrExHtml(tab), SKW[tab] ? SKW[tab]() : "") + "</div>";
   }
   function wrAddLines(calcId, lines) {
     save("zeit_calcs", load("zeit_calcs", []).map(function (x) { return x.id === calcId ? Object.assign({}, x, { lines: (x.lines || []).concat(lines), updated: Date.now() }) : x; }));
