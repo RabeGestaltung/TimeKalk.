@@ -272,3 +272,11 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **Hintergrund:** Uhr und Sync-Punkt ruhen im Hintergrund. Bei Rückkehr zeichnet `tickPaint` sofort neu.
   - **Plus-Knopf:** `pageMenus` setzt das erste Hinzufügen als blauen Knopf (`.pm-plus` in `.pm-pair`) neben das Menü. „Nachtragen“ (`manual-entry-for`) hat dabei Vorrang. Die großen Hinzufügen-Felder sind ausgeblendet.
   - **Kachel-Formulare:** `.tform` mit `tfIn`/`tfLab`/`tfSel` für Kunde und Gegenstand. Der Gegenstand passt ohne Scrollen auf den Bildschirm. Neu sind die Händler-Sheets `supForm`, `sup-save`, `sup-edit`.
+- **14.12.2026 – Parameter je Verfahren, Verbrauchsgegenstände → Keywords, Umlaute, kompakte Parameterseite**
+  - **Nur passende Felder:** „Parameter hinzufügen“ und „Weitere Felder“ (`libRender`, `kwExtraParams`) zeigen nur noch Felder des eigenen Verfahrens. `PROC_REL`, `PARAM_GEN` und der Schalter „Alle“ sind entfernt.
+  - **`PROC_FIX8`:** ergänzt fehlende Felder und legt die Reihenfolge je Verfahren fest (Einstellung → Zusatz/Gas → Werkstück → Naht/Länge/Anzahl). Migration `zeit_kw_seed_v8` sortiert Keywords und entfernt Felder fremder Verfahren derselben Gruppe.
+  - **Verbrauchsgegenstand → Keyword:** `CONS_KW` (Muster), `CONS_KW_CAT` (Kategorie engt ein), `consKwTargets`, `consKwSync`. Im Formular stehen Chips „Zur Auswahl bei“. Gespeichert wird `kwUse`, dazu neu `sheet` (Link zum Datenblatt). Beim Speichern, Umbenennen, Löschen und Wiederherstellen werden die Auswahlwerte der Keywords angepasst. `zeit_kw_seed_v9` ordnet vorhandene Gegenstände einmal zu.
+  - **Umlaute:** `kwDisp` zeigt Keywords mit ä/ö/ü/ß an, gespeichert bleibt das Wort unverändert. Die Erkennung läuft weiter über `nrm`.
+  - **`zeit_kw_seed_v10`:** „Anzahl Körnungen“ heißt jetzt „Anzahl Körnerpunkte“.
+  - **Parameterseite kompakt** (`#kwPanel`), eigene Regeln für Höhen bis 720 px. Bei 390×844 passen alle Verfahren ohne Scrollen, bei 375×667 alle außer WIG.
+  - **Nicht umgesetzt (Stufe 2/3):** Shop-Link automatisch auslesen (bräuchte eine Netlify-Funktion wegen CORS) und Datenblatt per KI auswerten.

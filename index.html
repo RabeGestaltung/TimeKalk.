@@ -2337,8 +2337,29 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .tw-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; font-size: 12px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
   .tw-day input { width: 170px !important; flex: 0 0 auto; }
   .qchip.qchip-add { background: #fff !important; color: var(--charcoal, #2A2B2E) !important; border: 1px dashed #C9C9C9 !important; box-shadow: none !important; }
+  .cons-kw { flex: 1 0 100%; flex-wrap: wrap; overflow: visible; padding: 0; }
+  .cons-kw:empty { display: none; }
+  .cons-kw .chip-sub { flex: 1 0 100%; font-size: 11px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
   .kp-chips .chip-sub { flex: 1 0 100%; font-size: 11px; letter-spacing: .08em; color: #8A8A8A; margin: 6px 0 0; text-transform: uppercase; }
   #main #quickTop .quick-panel { margin: 0 0 var(--gap) !important; }
+  /* ===== Parameterseite kompakt: alle Felder ohne Scrollen auf einen Blick ===== */
+  #kwPanel { padding-top: calc(8px + env(safe-area-inset-top, 0px)) !important; }
+  #kwPanel .kp-head { margin-bottom: 6px !important; }
+  #kwPanel .pick-head { margin: 2px 0 0 !important; padding: 0 !important; font-size: 11px !important; }
+  #kwPanel .kp-grid { gap: 8px !important; padding-bottom: 72px !important; }
+  #kwPanel .kp-box { padding: 6px 8px 8px !important; }
+  #kwPanel .kp-box > label:not(.lbl-off), #kwPanel .kp-box.kp-top > label.kp-top-lb { font-size: 10px !important; letter-spacing: .04em !important; line-height: 1.2 !important; margin: 0 0 4px !important; }
+  #kwPanel .kp-box .qty-wheel-wrap { height: 40px !important; }
+  #kwPanel .kp-box .qty-wheel, #kwPanel .kp-box .qty-wheel .qi, #kwPanel .kp-box .qty-lens { height: 38px !important; }
+  #kwPanel .kp-box .qty-wheel-wrap .qty-lens { top: 6px !important; bottom: 6px !important; height: auto !important; }
+  #kwPanel .kp-box .text-input { height: 40px !important; min-height: 40px !important; padding: 4px 8px !important; font-size: 14px !important; }
+  @media (max-height: 720px) {
+    #kwPanel .kp-grid { gap: 6px !important; }
+    #kwPanel .kp-box { padding: 4px 7px 6px !important; }
+    #kwPanel .kp-box > label:not(.lbl-off), #kwPanel .kp-box.kp-top > label.kp-top-lb { margin: 0 0 3px !important; }
+    #kwPanel .kp-box .qty-wheel-wrap, #kwPanel .kp-box .text-input { height: 36px !important; min-height: 36px !important; }
+    #kwPanel .kp-box .qty-wheel, #kwPanel .kp-box .qty-wheel .qi { height: 34px !important; }
+  }
 </style>
 </head>
 <body>
@@ -4437,6 +4458,7 @@ function appStart() {
           (consRateText(x) ? "<br>" + esc(consRateText(x)) : "") +
           (x.stock !== undefined && x.stock !== "" ? "<br>Bestand: " + esc(String(x.stock)) + " " + esc(x.unit) + (consLow(x) ? ' <b class="cons-low">· Nachbestellen</b>' : "") : "") + "</span></button>" +
           (x.link ? '<a class="cons-shop" data-id="' + esc(x.id) + '" href="' + esc(x.link) + '" target="_blank" rel="noopener">Shop ↗</a>' : "") +
+          (x.sheet ? '<a class="cons-shop" href="' + esc(x.sheet) + '" target="_blank" rel="noopener">Datenblatt ↗</a>' : "") +
           (supGeo(x.supplier) && (hasGeo(supGeo(x.supplier)) || supGeo(x.supplier).address) ? '<a class="cons-shop cons-route" href="' + esc(navUrl(supGeo(x.supplier))) + '" target="_blank" rel="noopener">Route</a>' : "") + "</div>";
       }).join("");
     });
@@ -4608,6 +4630,105 @@ function appStart() {
     if (x.rate === undefined || x.rate === "" || x.rate === null) return "";
     return "Verbrauch " + String(x.rate).replace(".", ",") + " " + (x.unit || "") + " je " + (x.rateBase || "Stunde");
   }
+  // ---------- Verbrauchsgegenstand → passender Keyword-Parameter (Auswahlliste) ----------
+  // [Muster auf Kategorie + Bezeichnung, Verfahren, Parameter]
+  var CONS_KW = [
+    [/klebstoff|kleber|kleb|epoxid|sikaflex|cyanacryl|montagekleber/, "Kleben", "Klebstoff"],
+    [/hartlot|silberlot|silberhartlot|messinglot|l-ag|\bag ?\d{2,3}\b|cup ?\d|cuzn|neusilber|phosphorlot/, "Hartlöten", "Hartlot"],
+    [/hartlot|silberlot|silberhartlot|messinglot|l-ag|\bag ?\d{2,3}\b|cup ?\d|cuzn|weichlot|lötzinn|lotdraht|lötdraht|s-sn|\bsn ?\d/, "Löten", "Lot"],
+    [/weichlot|lötzinn|lotdraht|lötdraht|s-sn|\bsn ?\d|zinn/, "Weichlöten", "Weichlot"],
+    [/flussmittel|flux|\bfh ?\d|borax/, "Hartlöten", "Flussmittel"],
+    [/lötwasser|lötfett|lötpaste|kolophonium|weichlot.*flussmittel/, "Weichlöten", "Flussmittel"],
+    [/borax|schweißsand|schweisssand/, "Feuerschweißen", "Flussmittel"],
+    [/stabelektrode|elektrode(?!n?halter)|6013|7018|e ?\d{2} ?\d/, "E-Hand-Schweißen", "Elektrodentyp"],
+    [/wolfram|\bwl ?15|\bwl ?20|\bwc ?20|\bwt ?20|\bwz ?8/, "WIG-Schweißen", "Wolframelektrode"],
+    [/\bwig\b|schweißstab|schweissstab|\ber ?\d|stäbe/, "WIG-Schweißen", "Zusatzart"],
+    [/\bmag\b|g3si|g4si|sg ?[23]|fülldraht|schweißdraht|schweissdraht|drahtrolle|drahtspule/, "MAG-Schweißen", "Zusatzart"],
+    [/\bmig\b|almg|alsi|al ?99|cusi|cual|aluminiumdraht|alu.?draht/, "MIG-Schweißen", "Zusatzart"],
+    [/gasschweißstab|gasschweissstab|\bo ?i{1,3}v?\b|gas-stab/, "Gasschmelzschweißen", "Schweißstab"],
+    [/m2[01]|mischgas|corgon|ar.?co2|co2|kohlendioxid|\bc1\b/, "MAG-Schweißen", "Schutzgasart"],
+    [/argon|\bi[13]\b|helium/, "WIG-Schweißen", "Gasart"],
+    [/argon|\bi[13]\b|helium/, "MIG-Schweißen", "Schutzgasart"],
+    [/formier|\bf ?5\b|\bf ?10\b|stickstoff/, "WIG-Schweißen", "Formiergas"],
+    [/acetylen/, "Gasschmelzschweißen", "Brenngas"],
+    [/acetylen|propan|erdgas/, "Brennschneiden", "Brenngas"],
+    [/trennscheibe|trenn/, "Flexschnitt", "Trennscheibe"],
+    [/fächer|faecher|schruppscheibe|fiberscheibe|lamellen|schleifvlies|vlies|topfbürste|kegelbürste|polierfilz|schleifband/, "Schleifen", "Werkzeug"],
+    [/bohrer(?!futter)|hss|spiralbohrer|stufenbohrer/, "Bohren", "Bohrertyp"],
+    [/bohrer(?!futter)|hss|spiralbohrer/, "Bohren (Kernloch)", "Bohrertyp"],
+    [/schneidöl|schneidoel|bohröl|kühlschmier|emulsion|schneidpaste/, "Bohren", "Kühlschmierstoff"],
+    [/schneidöl|schneidoel|schneidpaste|gewindeschneid/, "Gewindeschneiden", "Schneidöl"],
+    [/grundierung|primer|zinkstaub|haftgrund|rostschutz/, "Grundieren", "Grundierung"],
+    [/pulverlack|pulverbeschicht/, "Pulverbeschichten", "Pulverart"],
+    [/^lack|lack(?!ier)|decklack|lackspray|farbe|spraydose/, "Spritzlackieren", "Lacksystem"],
+    [/patina|brünier|bruenier/, "Patinieren", "Patina"],
+    [/beize|beizmittel|beizpaste|beizgel/, "Beizen", "Beizmittel"],
+    [/reiniger|entfetter|aceton|verdünnung|verduennung|isopropanol/, "Entfetten", "Reinigungsmittel"],
+    [/strahlmittel|korund|glasperl|strahlgut|stahlgrit|strahlkies/, "Strahlen", "Strahlmittel"],
+    [/dübel|duebel|anker|betonschraube/, "Dübelmontage", "Dübelart"],
+    [/mörtel|moertel|injektion|verbundmörtel|schnellzement/, "Einmörteln", "Mörtel"],
+    [/kartusche.*(setz|bolzen|nagel)|setzkartusche|bolzensetz/, "Bolzensetzen", "Kartusche"],
+    [/klebstoff|kleber/, "Kleben", "Klebstoff"]
+  ];
+  // Kategorie engt ein: z. B. Gas nur Gasregeln, Schweißzusatz nur Zusatzregeln
+  var CONS_KW_CAT = { "Gas": ["Schutzgasart", "Gasart", "Formiergas", "Brenngas"], "Schweißzusatz": ["Elektrodentyp", "Wolframelektrode", "Zusatzart", "Schweißstab"],
+    "Lot und Flussmittel": ["Hartlot", "Lot", "Weichlot", "Flussmittel"], "Klebstoff": ["Klebstoff"], "Schleifmittel": ["Trennscheibe", "Werkzeug", "Strahlmittel"],
+    "Bohrer": ["Bohrertyp"], "Lack": ["Grundierung", "Pulverart", "Lacksystem"], "Brünierung": ["Patina"], "Befestigung": ["Dübelart", "Mörtel", "Kartusche"] };
+  function consKwTargets(name, cat) {
+    var t = (String(name || "")).toLowerCase(), allow = CONS_KW_CAT[cat], out = [];
+    if (!t.trim()) return out;
+    if (cat === "Klebstoff") t += " klebstoff";
+    CONS_KW.forEach(function (r) {
+      if (allow && allow.indexOf(r[2]) < 0) return;
+      if (!r[0].test(t)) return;
+      var pr = PROC_LIB.filter(function (x) { return x.name === r[1]; })[0];
+      var lp = pr && pr.params.filter(function (q) { return q.label === r[2]; })[0];
+      if (!lp || lp.type !== "list" || lp.unit) return;
+      var key = r[1] + "|" + r[2];
+      if (out.indexOf(key) < 0) out.push(key);
+    });
+    return out;
+  }
+  // Auswahlwerte der passenden Keywords anpassen: alten Namen entfernen, neuen eintragen
+  function consKwSync(prev, rec) {
+    var oldKeys = prev && Array.isArray(prev.kwUse) ? prev.kwUse : [], newKeys = rec && Array.isArray(rec.kwUse) ? rec.kwUse : [];
+    var oldName = prev ? prev.name : "", newName = rec ? rec.name : "", changed = false;
+    st.keywords.forEach(function (k) {
+      (k.params || []).forEach(function (p) {
+        if (p.type !== "list") return;
+        var key = k.process + "|" + p.label;
+        if (oldName && oldKeys.indexOf(key) >= 0 && (newKeys.indexOf(key) < 0 || oldName !== newName)) {
+          var i = (p.options || []).indexOf(oldName);
+          if (i >= 0) { p.options.splice(i, 1); changed = true; }
+        }
+      });
+      newKeys.forEach(function (key) {
+        var pl = key.split("|");
+        if (k.process !== pl[0] || !newName) return;
+        var p = (k.params || []).filter(function (q) { return q.label === pl[1]; })[0];
+        if (!p) {
+          var pr = PROC_LIB.filter(function (x) { return x.name === pl[0]; })[0];
+          var lp = pr && pr.params.filter(function (q) { return q.label === pl[1]; })[0];
+          if (!lp) return;
+          p = copyParams([lp])[0]; k.params = (k.params || []).concat([p]); changed = true;
+        }
+        if (p.type !== "list") return;
+        p.options = p.options || [];
+        if (p.options.indexOf(newName) < 0) { p.options.unshift(newName); changed = true; }
+      });
+    });
+    if (changed) save(K_KW, st.keywords);
+  }
+  var consKwSel = null;
+  function consKwRender() {
+    var box = $("consKw"); if (!box) return;
+    var keys = consKwTargets($("consName").value, $("consCat").value);
+    consKwSel.cur = keys;
+    box.innerHTML = keys.length ? '<span class="chip-sub">Zur Auswahl bei</span>' + keys.map(function (key) {
+      var pl = key.split("|"), on = consKwSel.off.indexOf(key) < 0;
+      return '<button type="button" class="qchip' + (on ? " on" : "") + '" data-act="cons-kw" data-val="' + esc(key) + '" aria-pressed="' + on + '">' + esc(pl[0].replace(/-Schweißen$/, "") + " · " + pl[1]) + "</button>";
+    }).join("") : "";
+  }
   function consForm(item) {
     var d = item || { id: "", name: "", category: "Sonstiges", unit: "Stk", note: "" };
     var isEdit = !!(item && item.id);
@@ -4628,7 +4749,9 @@ function appStart() {
         '<div id="csSug" class="mb-sug" hidden></div><div id="csGeo" class="mb-geo">' + cfGeoHtml(sgeo && hasGeo(sgeo) ? sgeo : null) + "</div>" +
         '<div class="tf-row">' + tfIn("consLink", "Link zum Produkt", d.link || "", "url") +
           '<button type="button" class="tf-ico" data-act="cons-search" aria-label="Im Web suchen" title="Im Web suchen">' + TF_SEARCH + "</button></div>" +
+        tfIn("consSheet", "Link zum Datenblatt", d.sheet || "", "url") +
         tfIn("consNote", "Notiz", d.note || "") +
+        '<div id="consKw" class="chip-row cons-kw"></div>' +
         (d.priceHist && d.priceHist.length ? '<p class="kw-meta tf-meta">Preisverlauf: ' + d.priceHist.slice().reverse().map(function (h) {
           return esc(fmtWhen(h.until).split(",")[0]) + " bis: " + esc(String(h.net).replace(".", ",")) + " € netto";
         }).join(" · ") + "</p>" : "") +
@@ -4645,6 +4768,12 @@ function appStart() {
     gI.addEventListener("input", calcN);
     vI.addEventListener("input", calcG);
     if (nI.value) calcG();
+    // Vorschlag: bei welchen Keyword-Parametern der Gegenstand zur Auswahl steht
+    var sugg = consKwTargets(d.name, d.category);
+    consKwSel = { off: Array.isArray(d.kwUse) ? sugg.filter(function (k) { return d.kwUse.indexOf(k) < 0; }) : [], cur: [] };
+    consKwRender();
+    $("consName").addEventListener("input", consKwRender);
+    $("consCat").addEventListener("change", consKwRender);
   }
   function trashHtml() {
     trashAutoPurge();
@@ -5216,7 +5345,7 @@ function appStart() {
       save("zeit_costs", cc);
     } else if (it.kind === "consumable") {
       var cl = consList();
-      if (!cl.some(function (x) { return x.id === d.consumable.id; })) save(K_CONS, cl.concat([d.consumable]));
+      if (!cl.some(function (x) { return x.id === d.consumable.id; })) { save(K_CONS, cl.concat([d.consumable])); consKwSync(null, d.consumable); }
     } else if (it.kind === "keyword") {
       if (!st.keywords.some(function (k) { return k.word === d.keyword.word; })) { st.keywords = st.keywords.concat([d.keyword]); save(K_KW, st.keywords); }
     }
@@ -6637,6 +6766,12 @@ function appStart() {
     "cons-new": function () { consForm(null); },
     "cons-tpl": function () { consTplUi.q = ""; consTplMenu(); },
     "cons-tpl-back": function () { consForm(null); },
+    "cons-kw": function (t) {
+      var key = t.getAttribute("data-val"), i = consKwSel ? consKwSel.off.indexOf(key) : -1;
+      if (!consKwSel) return;
+      if (i >= 0) consKwSel.off.splice(i, 1); else consKwSel.off.push(key);
+      consKwRender();
+    },
     "cons-tpl-pick": function (t) {
       var x = CONS_TPL[parseInt(t.getAttribute("data-val"), 10)];
       if (x) consForm({ id: "", name: x[0], category: x[1], unit: x[2], note: x[3] || "" });
@@ -6735,6 +6870,8 @@ function appStart() {
       var vat = parseNum($("consVat").value);
       var rec = { id: id || genId(), name: name, category: $("consCat").value, unit: $("consUnit").value, note: $("consNote").value.trim(), updated: Date.now(),
         supplier: $("consSupplier").value.trim(), link: normLink($("consLink").value), priceNet: parseNum($("consNet").value), vat: vat === "" ? prefVat() : vat };
+      rec.sheet = $("consSheet") && $("consSheet").value.trim() ? normLink($("consSheet").value) : "";
+      rec.kwUse = consKwSel ? consKwSel.cur.filter(function (k) { return consKwSel.off.indexOf(k) < 0; }) : [];
       var stock = parseNum($("consStock").value), minS = parseNum($("consMin").value);
       rec.stock = stock === "" ? "" : stock; rec.minStock = minS === "" ? "" : minS; rec.place = $("consPlace").value.trim();
       var rate = parseNum($("consRate").value);
@@ -6746,6 +6883,7 @@ function appStart() {
         rec.priceHist.push({ until: Date.now(), net: prev.priceNet });
       }
       save(K_CONS, id ? list.map(function (x) { return x.id === id ? rec : x; }) : list.concat([rec]));
+      consKwSync(prev, rec);
       var sa = $("consSupAddr") ? $("consSupAddr").value.trim() : "", gp = geoPick.consSupAddr;
       if (rec.supplier && sa) {
         var sall = supAll(), key = rec.supplier.toLowerCase(), had = sall[key];
@@ -6791,6 +6929,7 @@ function appStart() {
       closeSheet();
       var x = consList().filter(function (y) { return y.id === id; })[0];
       if (x) trashAdd("consumable", x.name, { consumable: x }, x.category);
+      if (x) consKwSync(x, null);
       save(K_CONS, consList().filter(function (y) { return y.id !== id; }));
       renderMain();
     },
@@ -6900,7 +7039,7 @@ function appStart() {
         inp.value = (pre ? pre : "") + (pre ? ins : ins.charAt(0).toUpperCase() + ins.slice(1)) + " ";
         growDesc(inp);
         if (w) { st.kwPhr = st.kwPhr || {}; st.kwPhr[w] = nrm(ins); }
-      } else inp.value = t.getAttribute("data-keep") ? cur.replace(/\s*$/, " ") + w + " " : cur.slice(0, idx) + w + " ";
+      } else inp.value = t.getAttribute("data-keep") ? cur.replace(/\s*$/, " ") + kwDisp(w) + " " : cur.slice(0, idx) + kwDisp(w) + " ";
       if (w) st.kwPicked = (st.kwPicked || []).filter(function (x) { return x !== w; }).concat([w]);
       // Vorschlag wie „Gabelschweißung“ oder „Härten in Öl“: passenden Auswahlwert gleich setzen
       if (ins && w) {
@@ -7585,14 +7724,14 @@ function appStart() {
     procHit = syns.length ? [] : procHit;
     vals = vals.filter(function (x) { return !syns.some(function (y) { return nrm(y.ph) === nrm(x.o); }); });
     box.innerHTML = list.map(function (k) {
-      return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(k.word) + '"><b>' + esc(k.word) + "</b>" +
+      return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(k.word) + '"><b>' + esc(kwDisp(k.word)) + "</b>" +
         (k.process ? "<span>" + esc(k.process) + "</span>" : "") + "</button>";
     }).join("") + syns.map(function (x) {
       return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(x.w) + '" data-ins="' + esc(x.ph) + '"><b>' + esc(x.ph) + "</b><span>" + (x.k ? esc(x.k.process || x.k.word) : "Tätigkeit") + "</span></button>";
     }).join("") + procHit.map(function (k) {
-      return '<button class="kw-sug" data-act="kw-suggest" data-keep="1" data-w="' + esc(k.word) + '"><b>' + esc(k.process) + "</b><span>" + esc(k.word) + "</span></button>";
+      return '<button class="kw-sug" data-act="kw-suggest" data-keep="1" data-w="' + esc(k.word) + '"><b>' + esc(k.process) + "</b><span>" + esc(kwDisp(k.word)) + "</span></button>";
     }).join("") + vals.slice(0, 10).map(function (x) {
-      return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(x.k.word) + '" data-label="' + esc(x.p.label) + '" data-val="' + esc(x.o) + '"><b>' + esc(x.o) + "</b><span>" + esc(x.k.word) + "</span></button>";
+      return '<button class="kw-sug" data-act="kw-suggest" data-w="' + esc(x.k.word) + '" data-label="' + esc(x.p.label) + '" data-val="' + esc(x.o) + '"><b>' + esc(x.o) + "</b><span>" + esc(kwDisp(x.k.word)) + "</span></button>";
     }).join("");
     var full = v.trim().toLowerCase(), titles = [], seenT = {};
     if (full.length >= 2) for (var i = st.entries.length - 1; i >= 0 && titles.length < 4; i--) {
@@ -9262,7 +9401,7 @@ function appStart() {
 
   var PROC_NEW = [
     { name: "Anreißen", group: "Vorbereitung", params: [LST("Anreißwerkzeug", "", ["Reißnadel", "Anreißmesser", "Anreißzirkel", "Anreißlehre"]), R("Anrisslänge", "mm", 1, 3000, 1)] },
-    { name: "Körnen", group: "Vorbereitung", params: [LST("Körnerart", "", ["Anriss-Körner", "Zentrierkörner"]), R("Anzahl Körnungen", "Stk", 1, 100, 1)] },
+    { name: "Körnen", group: "Vorbereitung", params: [LST("Körnerart", "", ["Anriss-Körner", "Zentrierkörner"]), R("Anzahl Körnerpunkte", "Stk", 1, 500, 1)] },
     { name: "Entgraten", group: "Vorbereitung", params: [LST("Werkzeug", "", ["Entgratfeile", "Entgratmesser", "Entgratmaschine"]), R("Fasengröße", "mm", 0, 3, 0.1)] },
     { name: "Fase anarbeiten", group: "Vorbereitung", params: [LST("Fasenwinkel", "°", ["30", "35", "45", "60"]), R("Fasenbreite", "mm", 1, 10, 0.5), LST("Verfahren", "", ["Hobeln", "Schleifen", "Brennen", "Fräsen"])] },
     { name: "Heften", group: "Vorbereitung", params: [R("Heftlänge", "mm", 5, 100, 5), R("Heftabstand", "mm", 20, 1000, 10), R("Anzahl Heftstellen", "Stk", 2, 200, 1)] },
@@ -9676,7 +9815,11 @@ function appStart() {
     var phr = st.kwPhr || {};
     return st.keywords.filter(function (k) { return k.word && picked.indexOf(k.word) >= 0 && (nrm(name).indexOf(nrm(k.word)) >= 0 || (phr[k.word] && nrm(name).indexOf(phr[k.word]) >= 0)); });
   }
-  function cap(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
+  function cap(w) { w = kwDisp(w); return w.charAt(0).toUpperCase() + w.slice(1); }
+  // Anzeige mit Umlauten: „schweissen“ → „schweißen“, „haerten“ → „härten“ (gespeichert bleibt das Wort unverändert)
+  function kwDisp(w) {
+    return String(w || "").replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/(^|[^aeiq])ue(?!ll)/g, "$1ü").replace(/(ei|ie|au|eu)ss/g, "$1ß");
+  }
   function renderParamArea() {
     var area = $("procArea");
     if (!area) return;
@@ -10407,7 +10550,7 @@ function appStart() {
   }
   function kwRowHtml(k) {
     var labels = (k.params || []).map(function (p) { return p.label; }).join(", ");
-    return '<div class="tr kw-tile"><button class="kw-tap" data-act="kw-edit" data-id="' + esc(k.word) + '"><b>' + esc(k.word) + "</b><small>" + esc((k.process ? k.process + " · " : "") + labels) + "</small></button>" +
+    return '<div class="tr kw-tile"><button class="kw-tap" data-act="kw-edit" data-id="' + esc(k.word) + '"><b>' + esc(kwDisp(k.word)) + "</b><small>" + esc((k.process ? k.process + " · " : "") + labels) + "</small></button>" +
       '<button class="kw-x" data-act="kw-del" data-id="' + esc(k.word) + '" aria-label="Löschen">×</button></div>';
   }
   // Sortierleiste + Liste; bei Sortierung nach Verfahrensgruppen je Gruppe ein eigener Rahmen mit Titel
@@ -10592,6 +10735,24 @@ function appStart() {
       k.params = procOrder(k.params.filter(function (q) { return !foreign[q.label + "|" + (q.unit || "")]; }), own);
     });
     save(K_KW, st.keywords);
+  }
+  // v9: vorhandene Verbrauchsgegenstände einmal den passenden Keyword-Parametern zuordnen
+  if (!load("zeit_kw_seed_v9", false)) {
+    setLocal("zeit_kw_seed_v9", true);
+    var cl9 = consList(), ch9 = false;
+    cl9.forEach(function (x) {
+      if (Array.isArray(x.kwUse)) return;
+      x.kwUse = consKwTargets(x.name, x.category); ch9 = true;
+      consKwSync(null, x);
+    });
+    if (ch9) save(K_CONS, cl9);
+  }
+  // v10: Feldname „Anzahl Körnungen“ (Körnung = Schleifkorn) heißt jetzt „Anzahl Körnerpunkte“
+  if (!load("zeit_kw_seed_v10", false)) {
+    setLocal("zeit_kw_seed_v10", true);
+    var ch10 = false;
+    st.keywords.forEach(function (k) { (k.params || []).forEach(function (p) { if (p.label === "Anzahl Körnungen") { p.label = "Anzahl Körnerpunkte"; ch10 = true; } }); });
+    if (ch10) save(K_KW, st.keywords);
   }
   try { dailyBackupCheck(); } catch (e) { /* Sicherung ist optional */ }
   // Startfenster, solange keine Cloud-Verbindung hinterlegt ist
