@@ -2428,6 +2428,8 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body #sheet .cn-st.bad { color: #C62828; } html body #sheet .cn-st.bad .cn-dot { background: #C62828; }
   @keyframes cnPulse { 50% { opacity: .3; } }
   html body #sheet .cn-later { display: block; width: 100%; margin: 4px 0 0; padding: 10px; background: none; border: 0; font: inherit; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #8A8A8A; cursor: pointer; }
+  html body #main .am-mrow.am-alert { border-left: 4px solid #E8890C !important; }
+  html body #main .am-mrow.am-alert .am-mn small { color: #B8650A !important; }
   #main .wr-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
   #main .calc-total .kv small.calc-ek .wr-sw { width: 9px; height: 9px; margin-right: 4px; }
   #main .fx-f { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #2A2B2E; text-transform: none; letter-spacing: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
@@ -4871,8 +4873,8 @@ function appStart() {
   // ---------- Kohle/Koks-Verbrauch je Feuer ----------
   var kohleMigrated = false;
   // ---------- Aufmaß: Materialliste aus Bildunterschriften, Notiz, Skizze und eigenen Zeilen ----------
-  var AM_CATS = ["Stahlprofile", "Rohre", "Bleche", "Edelstahl", "Aluminium", "Bronze und Messing", "Schrauben und Muttern", "Anker und Befestigung", "Mörtel und Verguss",
-    "Dichtung und Dämmung", "Beschichtung", "Glas", "Holz", "Spengler und Dach", "Bau und Mauerwerk", "Beschläge", "Verbrauchsgegenstände", "Gewerke", "Sonstiges"];
+  var AM_CATS = ["Baustelle und Geräte", "Stahlprofile", "Rohre", "Bleche", "Edelstahl", "Aluminium", "Bronze und Messing", "Schrauben und Muttern", "Anker und Befestigung", "Mörtel und Verguss",
+    "Dichtung und Dämmung", "Beschichtung", "Glas", "Holz", "Spengler und Dach", "Bau und Mauerwerk", "Beschläge", "Verbrauchsgegenstände", "Fertigung", "Gewerke", "Sonstiges"];
   // Gewerke anderer Handwerker (eigene Gruppe in der Liste)
   var AM_GEW = [
     [/\b(spengler\w*|klempner\w*|flaschner\w*)\b/, "Spengler"], [/\b(dachdecker\w*)\b/, "Dachdecker"],
@@ -4881,11 +4883,27 @@ function appStart() {
     [/\b(elektriker\w*|elektrofirma)\b/, "Elektriker"], [/\b(installateur\w*|sanitaerfirma|heizungsbauer\w*)\b/, "Installateur"],
     [/\b(fliesenleger\w*)\b/, "Fliesenleger"], [/\b(estrichleger\w*)\b/, "Estrichleger"], [/\b(stuckateur\w*|verputzer\w*|gipser\w*)\b/, "Stuckateur"],
     [/\b(geruestbau\w*)\b/, "Gerüstbauer"], [/\b(steinmetz\w*)\b/, "Steinmetz"], [/\b(gaertner\w*|galabau\w*|landschaftsbau\w*|pflasterer\w*)\b/, "Garten- und Landschaftsbau"],
-    [/\b(kranfirma|autokran|kranwagen)\b/, "Kran"], [/\b(statiker\w*|tragwerksplaner\w*)\b/, "Statiker"], [/\b(architekt\w*|bauleiter\w*|bauleitung)\b/, "Bauleitung"],
+    [/\b(kranfirma|kranunternehmen|kranverleih\w*)\b/, "Kranfirma"], [/\b(statiker\w*|tragwerksplaner\w*)\b/, "Statiker"], [/\b(architekt\w*|bauleiter\w*|bauleitung)\b/, "Bauleitung"],
     [/\b(bodenleger\w*|parkettleger\w*)\b/, "Bodenleger"], [/\b(abbruchfirma)\b/, "Abbruch"]
   ];
   // Wörterbuch: Erkennung, Name ("" = Wort wie geschrieben), Materialart, Art (len = Stablänge, stk = Stück), Querschnitt, Gewerk, Stablänge
   function amD(re, n, c, k, sh, g, bar) { return { re: re, n: n, c: c, k: k || "stk", sh: sh || "", g: g || "", bar: bar || 0 }; }
+  // Baustelle, Leihgeräte und Gebrauchsgegenstände: werden immer erkannt und in der Liste orange markiert
+  var AM_SITE_C = "Baustelle und Geräte";
+  var AM_SITE = [
+    amD(/\b(\w*geruest\w*)\b/, "", AM_SITE_C),
+    amD(/\b(autokran\w*|mobilkran\w*|ladekran\w*|turmdrehkran\w*|raupenkran\w*|minikran\w*|dachkran\w*|kranwagen|kran|krane|kranen|krangestellung|kranstunde\w*)\b/, "", AM_SITE_C),
+    amD(/\b(hubsteiger\w*|steiger|hubarbeitsbuehne\w*|arbeitsbuehne\w*|scherenbuehne\w*|scherenhub\w*|teleskopbuehne\w*|gelenkbuehne\w*|gelenkteleskop\w*|hebebuehne\w*|lkw ?buehne|bauaufzug\w*|materialaufzug\w*|schraegaufzug\w*)\b/, "", AM_SITE_C),
+    amD(/\b(gabelstapler\w*|stapler|teleskoplader\w*|manitou|radlader\w*|minibagger\w*|bagger|dumper|ruettelplatte\w*|ruettler|walze|kompaktlader\w*)\b/, "", AM_SITE_C),
+    amD(/\b(kettenzug\w*|flaschenzug\w*|seilzug\w*|greifzug\w*|hubzug\w*|palettenhubwagen|hubwagen|ameise|sackkarre\w*|vakuumheber\w*|glassauger\w*|saugheber\w*|hebezeug\w*|hebegurt\w*|rundschlinge\w*|anschlagmittel\w*|schaekel|traverse\w*|hebeband\w*|wagenheber\w*|hydraulikheber\w*)\b/, "", AM_SITE_C),
+    amD(/\b(stromaggregat\w*|notstrom\w*|aggregat|generator\w*|baustrom\w*|kabeltrommel\w*|verlaengerungskabel\w*|kompressor\w*|bautrockner\w*|heizkanone\w*|bauheizer\w*|baustrahler\w*|baustellenbeleuchtung|baulampe\w*|kernbohrgeraet\w*|kernbohr\w*|betonmischer\w*|zwangsmischer\w*|stemmhammer\w*|bohrhammer\w*|abbruchhammer\w*|trennschleifer\w*|motorflex|steinsaege\w*|mobilschweissgeraet\w*|schweissgeraet\w*|schweissaggregat\w*|schweisszelt\w*|funkenschutz\w*|schweisserdecke\w*|feuerloescher\w*|brandwache\w*)\b/, "", AM_SITE_C),
+    amD(/\b(absperrung\w*|bauzaun\w*|absperrgitter\w*|verkehrssicherung\w*|halteverbot\w*|strassensperrung\w*|sperrung|beschilderung|warnbake\w*|leitbake\w*|absturzsicherung\w*|auffanggurt\w*|sicherheitsgeschirr\w*|seitenschutz\w*|fangnetz\w*|schutznetz\w*|abdeckplane\w*|plane|planen|staubschutz\w*|schutzfolie\w*|baustellenschild\w*)\b/, "", AM_SITE_C),
+    amD(/\b(container|baucontainer\w*|mulde|mulden|schuttmulde\w*|bauschuttcontainer\w*|schuttrutsche\w*|entsorgung\w*|bauschutt|schrottcontainer\w*|dixi|bautoilette\w*|toilettenkabine\w*|bauwagen\w*|unterkunft)\b/, "", AM_SITE_C),
+    amD(/\b(baustuetze\w*|deckenstuetze\w*|spriess\w*|abstuetzung\w*|montagestuetze\w*|unterstellung\w*)\b/, "", AM_SITE_C),
+    amD(/\b(anhaenger\w*|tieflader\w*|sattelzug\w*|lkw|transporter|pritsche\w*|spedition\w*|schwertransport\w*|sondertransport\w*)\b/, "", AM_SITE_C),
+    amD(/\b(leiter|leitern|stehleiter\w*|anlegeleiter\w*|podestleiter\w*|schiebeleiter\w*|mehrzweckleiter\w*|arbeitsbock|arbeitsboecke|bock|boecke)\b/, "", AM_SITE_C),
+    amD(/\b(genehmigung\w*|sondernutzung\w*|baustelleneinrichtung\w*|anfahrt|zufahrt\w*|parkplatz|parkgenehmigung\w*)\b/, "", AM_SITE_C)
+  ];
   var AM_MAT = [
     amD(/\b(dachrinne\w*|haengerinne\w*|kastenrinne\w*|rinne|rinnen)\b/, "Dachrinne", "Spengler und Dach", "len", "dia", "Spengler", 3000),
     amD(/\b(regenfallrohr\w*|fallrohr\w*|ablaufrohr\w*)\b/, "Fallrohr", "Spengler und Dach", "len", "dia", "Spengler", 3000),
@@ -4941,9 +4959,9 @@ function appStart() {
     amD(/\b(vierkantrohr\w*|quadratrohr\w*|quadrohr\w*|vkt ?rohr|vk ?rohr|qr)\b/, "Vierkantrohr", "Rohre", "len", "eq"),
     amD(/\b(rundrohr\w*|rohr|rohre|gasrohr\w*|siederohr\w*|gelaenderrohr\w*|handlaufrohr\w*|wasserrohr\w*|praezisionsrohr\w*)\b/, "Rundrohr", "Rohre", "len", "dia"),
     amD(/\b(riffelblech\w*|traenenblech\w*|lochblech\w*|streckmetall\w*|gitterrost\w*|blech|bleche|tafel)\b/, "", "Bleche", "stk", "thick"),
-    amD(/\b(t ?profil|t ?stahl|t ?eisen)\b/, "T-Profil", "Stahlprofile", "len", "eq"),
-    amD(/\b(l ?profil|winkel|winkelstahl|winkeleisen)\b/, "Winkel", "Stahlprofile", "len", "eq"),
-    amD(/\b(u ?profil|u ?stahl|u ?eisen)\b/, "U-Profil", "Stahlprofile", "len", "one"),
+    amD(/\b(t ?profil\w*|t ?stahl|t ?eisen)\b/, "T-Profil", "Stahlprofile", "len", "eq"),
+    amD(/\b(l ?profil\w*|winkel(?!schleif|messer|mass|maass)\w*)\b/, "Winkel", "Stahlprofile", "len", "eq"),
+    amD(/\b(u ?profil\w*|u ?stahl|u ?eisen)\b/, "U-Profil", "Stahlprofile", "len", "one"),
     amD(/\b(z ?profil|z ?stahl)\b/, "Z-Profil", "Stahlprofile", "len", "one"),
     amD(/\b(flachstahl|flacheisen|flach|fl|bandstahl|bandeisen|breitflach\w*|wulstflach\w*)\b/, "Flachstahl", "Stahlprofile", "len", "flat"),
     amD(/\b(vierkantstahl|vierkanteisen|vierkant|vk|quadratstahl)\b/, "Vierkantstahl", "Stahlprofile", "len", "eq"),
@@ -4957,7 +4975,7 @@ function appStart() {
     amD(/\b(glasleiste\w*|abdeckleiste\w*|profilleiste\w*|leiste|leisten)\b/, "", "Stahlprofile", "len", ""),
     amD(/\b(gummidichtung\w*|dichtung\w*|epdm|neopren\w*|moosgummi|wollfilz|filz\w*|silikon\w*|kompriband\w*|dichtband\w*|fugenband\w*|acryl|bauschaum|pu ?schaum|daemmung\w*|steinwolle|mineralwolle|trennlage\w*|elastomerlager\w*|gleitlager\w*|kantenschutz\w*)\b/, "", "Dichtung und Dämmung", "len", "", "", -1),
     amD(/\b(handlauftraeger\w*|handlaufhalter\w*|wandhalter\w*|glashalter\w*|glasklemme\w*|punkthalter\w*|scharnier\w*|baender|band|torband\w*|torrolle\w*|laufschiene\w*|fuehrungsschiene\w*|torfeststeller\w*|bodenriegel\w*|riegel|schloss|schloesser|einsteckschloss\w*|tuerdruecker\w*|drueckergarnitur\w*|druecker|griffe?|knauf|kugel\w*|spitze\w*|rosette\w*|zierteil\w*|blaetter|blatt|bluete\w*|kappe\w*|endkappe\w*|abdeckkappe\w*|bodenhuelse\w*|fuesse|fuss|stopper|haken|oese\w*|rollen?)\b/, "", "Beschläge"),
-    amD(/\b(pulverbeschicht\w*|feuerverzink\w*|verzinkung|grundierung\w*|zinkstaub\w*|zinkspray|farbe|lack|eisenglimmer\w*|ral ?\d{4})\b/, "", "Beschichtung", "stk", "", "Maler")
+    amD(/\b(grundierung\w*|zinkstaub\w*|zinkspray|farbe|lack|eisenglimmer\w*|ral ?\d{4})\b/, "", "Beschichtung", "stk", "", "Maler")
   ];
   // Normprofile mit Nummer: IPE 200, HEA 160, „Träger 200“, „U 120“
   var AM_STD = [
@@ -4967,7 +4985,8 @@ function appStart() {
     [/\b(u ?profil|u ?stahl|u ?eisen|u)\s*(\d{2,3})\b/, "UPN"]
   ];
   // Zusätze, die an das Maß angehängt werden
-  var AM_ATTR = [[/\b(feuerverzinkt|verzinkt|fvz)\b/, "verzinkt"], [/\b(pulverbeschichtet|beschichtet)\b/, "beschichtet"], [/\b(a2|a4)\b/, null], [/\b(8\.8|10\.9|12\.9)\b/, null],
+  var AM_ATTR = [[/\b(geliehen\w*|ausgeliehen\w*|leihweise|leihgeraet\w*|gemietet\w*|mieten|miete|mietgeraet\w*|anmieten|ausleihen|leihen)\b/, "Miete"], [/\b(bauseits|bauseitig\w*|vom kunden|kunde stellt)\b/, "bauseits"],
+    [/\b(feuerverzinkt|verzinkt|fvz)\b/, "verzinkt"], [/\b(pulverbeschichtet|beschichtet)\b/, "beschichtet"], [/\b(a2|a4)\b/, null], [/\b(8\.8|10\.9|12\.9)\b/, null],
     [/\b(ral ?\d{4})\b/, null], [/\b(eingeklebt)\b/, "eingeklebt"], [/\b(epoxi\w*|epoxy)\b/, "Epoxid"], [/\b(geschliffen|gebuerstet|poliert)\b/, null]];
   var AM_NUMW = { ein: 1, eins: 1, eine: 1, einen: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6, sieben: 7, siebenmal: 7, acht: 8, achtmal: 8, neun: 9, neunmal: 9, zehn: 10, zehnmal: 10, elf: 11, zwoelf: 12, paar: 2 };
   var AM_BAR = 6000;
@@ -4982,7 +5001,7 @@ function appStart() {
     return amCap(tokN);
   }
   function amPrep(orig) {
-    return " " + nrm(orig).replace(/[×*]/g, "x").replace(/ø|⌀/g, " d").replace(/(\D)-|-(\D)/g, "$1 $2").replace(/[„“”"'()]/g, " ").replace(/\s+/g, " ") + " ";
+    return " " + nrm(orig).replace(/\b(messing|bronze|rotguss|edelstahl|aluminium|alu(?!minium)|corten|titan)(?=[a-z]{4,})/g, "$1 ").replace(/(\d)\.(\d{3})(?!\d)/g, "$1$2").replace(/[=:]/g, " ").replace(/[×*]/g, "x").replace(/ø|⌀/g, " d").replace(/(\D)-|-(\D)/g, "$1 $2").replace(/[„“”"'()]/g, " ").replace(/\s+/g, " ") + " ";
   }
   // Ein Textstück in eine Zeile zerlegen; null = nichts erkannt
   function amParseSeg(raw, force) {
@@ -4996,7 +5015,10 @@ function appStart() {
       var txt = orig.split(/\s+/).filter(function (w) { return nrm(w).replace(/[^a-z0-9]/g, "") !== gw.tok; }).join(" ").replace(/^[\s:,–-]+|[\s:,–-]+$/g, "");
       return { name: gw.name, size: txt, cat: "Gewerke", kind: "task", qty: 1, len: null, gew: gw.name, bar: AM_BAR };
     }
-    var qty = null, len = null, mark = false, attrs = [], thread = "";
+    var qty = null, len = null, mark = false, attrs = [], thread = "", multi = null;
+    var prx = /(^|\s)(\d{1,3})\s*x\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)?(?=\s|$)/g, pm, pairs = [];
+    while ((pm = prx.exec(s))) { var pl = amMm(pm[3], pm[4] || "mm"); if (pm[4] || pl >= 100) pairs.push([+pm[2], pl]); }
+    if (pairs.length > 1) { multi = pairs; qty = 0; pairs.forEach(function (x) { qty += x[0]; }); len = pairs[0][1]; mark = true; s = s.replace(prx, function (m, a, q, v, u) { return u || amMm(v, "mm") >= 100 ? " " : m; }); }
     s = s.replace(/(^|\s)m\s?(\d{1,2})(?:\s*x\s*(\d{1,4}))?(?=\s|$)/, function (m, a, d, l) { thread = "M" + d + (l ? "×" + l : ""); return " "; });
     s = s.replace(/(^|\s)(\d{1,3})\s*x\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\b/, function (m, a, q, v, u) { qty = +q; len = amMm(v, u); mark = true; return " "; });
     if (qty == null) s = s.replace(/(^|\s)(\d{1,3})\s*x\s*(\d{3,5})(?=\s|$)/, function (m, a, q, v) { if (+q > 50) return m; qty = +q; len = +v; mark = true; return " "; });
@@ -5009,13 +5031,13 @@ function appStart() {
       name = (p[1] || r[1].toUpperCase()) + " " + r[2]; cat = "Stahlprofile"; kind = "len"; shape = "std"; s = s.replace(r[0], " "); return true;
     });
     if (!name) {
-      AM_MAT.some(function (d) {
+      AM_SITE.concat(AM_MAT).some(function (d) {
         var r = s.match(d.re); if (!r) return false;
         var w0 = r[0].trim(), i = r.index + r[0].indexOf(w0);
         var pre = s.slice(0, i).match(/[a-z0-9]*$/)[0], post = s.slice(i + w0.length).match(/^[a-z0-9]*/)[0];
         var multi = /\s/.test(w0), tok = multi ? w0 : pre + w0 + post;
         var a0 = multi ? i : i - pre.length, a1 = multi ? i + w0.length : i + w0.length + post.length;
-        def = d; name = d.n || amOrigWord(orig, tok); cat = d.c; kind = d.k; shape = d.sh; gew = d.g; bar = d.bar;
+        def = d; name = d.n || amOrigWord(orig, tok).replace(/^ral ?(\d{4})$/i, "RAL $1"); cat = d.c; kind = d.k; shape = d.sh; gew = d.g; bar = d.bar;
         s = s.slice(0, a0) + " " + s.slice(a1);
         return true;
       });
@@ -5023,13 +5045,15 @@ function appStart() {
     if (!name && thread) { name = "Schraube"; cat = "Schrauben und Muttern"; }
     if (!name && !mark && !force) return null;
     AM_ATTR.forEach(function (a) { var r = s.match(a[0]); if (r && !(def && def.c === "Beschichtung")) { attrs.push(a[1] || r[1].toUpperCase().replace(/^RAL ?/, "RAL ")); s = s.replace(r[0], " "); } });
+    var modM = def && def.c !== "Bronze und Messing" && cat !== AM_SITE_C ? s.match(/\b(messing|bronze|kupfer|rotguss|cortenstahl|corten|titan|zink|blei)\b/) : null;
+    if (modM) { s = s.replace(modM[0], " "); name += " " + amCap(modM[1]); if (/^(messing|bronze|kupfer|rotguss)$/.test(modM[1]) && /^(Stahlprofile|Rohre|Bleche|Sonstiges)$/.test(cat)) cat = "Bronze und Messing"; }
     var modE = /\b(edelstahl|v2a|v4a|niro|nirosta|inox)\b/.test(s), modA = !modE && /\b(alu|aluminium)\b/.test(s);
     s = s.replace(/\b(edelstahl|v2a|v4a|niro|nirosta|inox|alu|aluminium)\b/g, " ");
     // Querschnitt: „30er“ (er = mm), „40x8“, „40x40x4“, „d16“
     var er = s.match(/(^|\s)(\d+(?:[.,]\d+)?)\s*er(?=\s|$)/);
     var dm = s.match(/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)(?:\s*x\s*(\d+(?:[.,]\d+)?))?\s*(mm)?/);
     var dd = s.match(/(^|\s)d\s*(\d+(?:[.,]\d+)?)/);
-    if (dm) { size = [dm[1], dm[2], dm[3]].filter(Boolean).join("×") + " mm"; s = s.replace(dm[0], " "); }
+    if (dm) { size = [dm[1], dm[2], dm[3]].filter(Boolean).join("×") + " mm"; s = s.replace(dm[0], " ").replace(/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)(?:\s*x\s*\d+(?:[.,]\d+)?)?\s*(mm)?/g, " "); }
     else if (er) {
       var b = er[2]; s = s.replace(er[0], " ");
       size = shape === "dia" ? "Ø" + b + " mm" : shape === "eq" ? b + "×" + b + " mm" : b + " mm";
@@ -5060,16 +5084,96 @@ function appStart() {
     }
     if (thread) size = thread + (size ? " · " + size : "");
     if (attrs.length) size = (size ? size + " · " : "") + attrs.join(" · ");
-    return { name: name, size: size, cat: cat || "Sonstiges", kind: len != null ? "len" : "stk", qty: qty == null ? 1 : qty, len: len, gew: gew, bar: bar || AM_BAR };
+    return { name: name, size: size, cat: cat || "Sonstiges", kind: len != null ? "len" : "stk", qty: qty == null ? 1 : qty, len: len, multi: len != null ? multi : null, gew: gew, bar: bar || AM_BAR };
   }
+  // Enthält ein Textstück eine Material-, Geräte- oder Lagerangabe?
+  function amHasMat(part) {
+    var n = amPrep(part);
+    return AM_STD.some(function (p) { return p[0].test(n); }) || AM_SITE.some(function (d) { return d.re.test(n); }) || AM_MAT.some(function (d) { return d.re.test(n); }) || !!amConsOf(part);
+  }
+  // Regel: alles, was in einem Satz steht, gehört zu einem Material, egal in welcher Reihenfolge.
+  // Mehrere Materialien in einem Satz werden an „und“, „oder“, Komma usw. getrennt; Stücke ohne Material (Maße, Längen, Stückzahl) gehören zum Material davor bzw. danach.
   function amSplit(text) {
-    var out = [];
-    String(text || "").split(/\s*(?:,(?=\s|[^\d])|;|\n)\s*/).forEach(function (part) {
-      var n = amPrep(part);
-      if (AM_GEW.some(function (g) { return g[0].test(n); })) { out.push(part.trim()); return; }
-      part.split(/\s+(?:und|sowie|plus|\+|&)\s+/i).forEach(function (x) { out.push(x.trim()); });
+    var out = [], carry = [];
+    // reine Zahlen-/Mengenangabe ohne Wörter (z. B. „10 Stk.“) darf in den nächsten Satz wandern
+    var numOnly = function (t) { return !nrm(t).replace(/\b(stk|stueck|st|mm|cm|m|x|je|ca|lang|laenge|a)\b/g, " ").replace(/[\d\s.,x×*\-–]/g, ""); };
+    String(text || "").split(/\n+|[;!?]\s*|\.(?=\s|$)\s*/).forEach(function (sent) {
+      if (!sent.trim()) return;
+      var frags = [];
+      sent.split(/\s*,(?=\s|[^\d])\s*|:(?=\s)\s*/).forEach(function (part) {
+        var n = amPrep(part);
+        if (AM_GEW.some(function (g) { return g[0].test(n); })) { frags.push({ t: part.trim(), gew: true }); return; }
+        part.split(/\s+(?:und|sowie|plus|oder|bzw\.?|beziehungsweise|\+|&|\/)\s+/i).forEach(function (x) { if (x.trim()) frags.push({ t: x.trim() }); });
+      });
+      frags.forEach(function (f) { f.m = f.gew || amHasMat(f.t); });
+      var lead = carry, cur = null, res = [];
+      carry = [];
+      frags.forEach(function (f) {
+        if (f.gew) { res.push(f); cur = null; return; }
+        if (f.m) { cur = { t: lead.concat([f.t]).join(" ") }; lead = []; res.push(cur); return; }
+        if (cur) cur.t += " " + f.t; else lead.push(f.t);
+      });
+      if (lead.length) { if (!res.length && lead.every(numOnly)) carry = lead; else res.push({ t: lead.join(" ") }); }
+      res.forEach(function (f) { out.push(f.t); });
     });
+    if (carry.length) out.push(carry.join(" "));
     return out.filter(Boolean);
+  }
+  // Verbrauchsgegenstand aus dem Lager im Text erkennen (Bezeichnungsteile, bester Treffer)
+  function amConsOf(part) {
+    var toks = nrm(part).split(/[^a-z0-9,]+/).filter(Boolean), best = null, bs = 0;
+    if (!toks.length) return null;
+    consList().forEach(function (c) {
+      if (!c.name) return;
+      var ct = nrm(c.name).split(/[^a-z0-9,]+/).filter(Boolean), key = ct.filter(function (t) { return /[a-z]/.test(t) && t.length >= 3; }).slice(0, 2);
+      if (!key.length || key.join("").length < 5) return;
+      var has = function (k) { return toks.some(function (t) { return t === k || (k.length >= 4 && t.indexOf(k) === 0) || (t.length >= 5 && k.indexOf(t) === 0); }); };
+      if (!key.every(has)) return;
+      var sc = key.length * 10 + ct.filter(function (t) { return toks.indexOf(t) >= 0; }).length;
+      if (sc > bs) { bs = sc; best = c; }
+    });
+    return best;
+  }
+  function amConsQty(part) {
+    var m = nrm(part).match(/(\d+(?:[.,]\d+)?)\s*(kg|l|liter|dose\w*|rolle\w*|flasche\w*|kartusche\w*|paket\w*|packung\w*|karton\w*|stk\.?|stueck|x|mal|spule\w*|eimer|kanister|sack|saecke)(?=\W|$)/);
+    if (m) return amNum(m[1]);
+    var lead = nrm(part).match(/^\s*(\d{1,4})\s+(?=[a-z])/); if (lead) return +lead[1];
+    var w = nrm(part).match(/(^|\s)(eine?n?|zwei|drei|vier|fuenf|sechs|sieben|acht|neun|zehn|elf|zwoelf|paar)(?=\s)/);
+    return w ? AM_NUMW[w[2]] || 1 : 1;
+  }
+  // Fertigungsverfahren aus dem Text: hinterlegte Verfahren und eigene Keywords, sonst die Verfahrensgruppe
+  var AM_PROC_RX = [
+    [/\b(ver|an|zu|ein|auf|zusammen|durch)?schweiss(en|t|te|ten|ung|naht|naehte)\b/, "Schweißen"], [/\b(ge|aus|an|ver|zu)?schmied(en|et|ete|eten)\b/, "Schmieden"],
+    [/\b(pulverbeschicht\w*)\b/, "Pulverbeschichten"], [/\b(feuerverzink\w*|verzink(en|t|ung))\b/, "Feuerverzinken"], [/\b(lackier\w*|gestrichen|streichen|anstrich)\b/, "Lackieren"],
+    [/\b(grundier(en|t|ung))\b/, "Grundieren"], [/\b(sandstrahl\w*|gestrahlt|strahlen|kugelstrahl\w*)\b/, "Strahlen"], [/\b(biegen|gebogen|abkant\w*|gekantet|kanten|rollen|gerollt|walzen)\b/, "Biegen"],
+    [/\b(bohren|gebohrt|aufbohren|ansenken|gesenkt|senken)\b/, "Bohren"], [/\b(gewindeschneid\w*|gewinde schneiden|gewinde geschnitten)\b/, "Gewindeschneiden"],
+    [/\b(brennschneid\w*|brennen|autogen\w*)\b/, "Brennschneiden"], [/\b(plasma\w*)\b/, "Plasmaschneiden"], [/\b(laser\w*|gelasert)\b/, "Laserschneiden"],
+    [/\b(saegen|gesaegt|absaegen|ablaengen|abgelaengt|zuschnitt|zuschneiden|zugeschnitten)\b/, "Sägen"], [/\b(schleifen|geschliffen|verschleifen|verschliffen)\b/, "Schleifen"],
+    [/\b(polieren|poliert|buersten|gebuerstet)\b/, "Polieren"], [/\b(bruenier\w*)\b/, "Brünieren"], [/\b(patinier\w*)\b/, "Patinieren"], [/\b(verzinn\w*)\b/, "Verzinnen"],
+    [/\b(hartloet\w*|weichloet\w*|loeten|geloetet|verloetet)\b/, "Löten"], [/\b(nieten|genietet|vernietet)\b/, "Nieten"], [/\b(richten|gerichtet)\b/, "Richten"],
+    [/\b(drehen|gedreht|abdrehen)\b/, "Drehen"], [/\b(fraesen|gefraest)\b/, "Fräsen"], [/\b(haerten|gehaertet|anlassen|gluehen|gegluet)\b/, "Wärmebehandlung"],
+    [/\b(montage|montieren|montiert|einbauen|eingebaut|einsetzen|versetzen|einbetonier\w*|einkleben|eingeklebt|einmoerteln)\b/, "Montage"], [/\b(demontage|demontieren|ausbauen|abbauen|abbruch|rueckbau)\b/, "Demontage"],
+    [/\b(aufmass|nachmessen|ausmessen)\b/, null]
+  ];
+  function amProcsOf(text) {
+    var n = amPrep(text), out = [], seen = {};
+    var add = function (nm) { var k = nrm(nm); if (nm && !seen[k]) { seen[k] = 1; out.push(nm); } };
+    var lib = (typeof PROC_LIB !== "undefined" ? PROC_LIB : []).map(function (p) { return p.name; });
+    (st.keywords || []).forEach(function (k) { if (k.word) lib.push(k.process || k.word); });
+    var hits = [];
+    lib.forEach(function (nm) {
+      var full = nrm(nm).replace(/[^a-z0-9]+/g, " ").trim(); if (full.length < 4) return;
+      if (n.indexOf(" " + full + " ") >= 0 || n.indexOf(" " + full.replace(/ /g, "") + " ") >= 0) hits.push(nm);
+    });
+    hits.forEach(add);
+    AM_PROC_RX.forEach(function (p) {
+      if (!p[1] || !p[0].test(n)) return;
+      var g = nrm(p[1]).replace(/en$/, "");
+      if (hits.some(function (h) { return nrm(h).indexOf(g) >= 0; })) return;
+      var lb = lib.filter(function (x) { return nrm(x) === nrm(p[1]); })[0];
+      add(lb || p[1]);
+    });
+    return out;
   }
   // Stäbe ausnutzen: Teile der Länge nach auf Handelslängen verteilen
   function amBars(pieces, bar) {
@@ -5092,12 +5196,26 @@ function appStart() {
         if (y.from.indexOf(src.from) < 0) y.from.push(src.from);
         return;
       }
+      if (!src.force) amProcsOf(src.t).forEach(function (pn) {
+        var pk = nrm("fert|" + pn), z = map[pk];
+        if (!z) { z = map[pk] = { key: pk, name: pn, size: "", cat: "Fertigung", kind: "task", gew: "", barDef: 0, count: 0, total: 0, pieces: [], from: [] }; order.push(pk); }
+        z.count = 1; if (z.from.indexOf(src.from) < 0) z.from.push(src.from);
+      });
       amSplit(src.t).forEach(function (seg) {
+        var cs = amConsOf(seg);
+        if (cs && !AM_SITE.some(function (d2) { return d2.re.test(amPrep(seg)); })) {
+          var ck = nrm("lager|" + cs.name), cy = map[ck];
+          if (!cy) { cy = map[ck] = { key: ck, name: cs.name, size: "", cat: "Verbrauchsgegenstände", kind: "stk", unit: cs.unit || "", gew: "", barDef: 0, count: 0, total: 0, pieces: [], from: [] }; order.push(ck); }
+          cy.count += amConsQty(seg);
+          if (cy.from.indexOf(src.from) < 0) cy.from.push(src.from);
+          return;
+        }
         var r = amParseSeg(seg, src.force); if (!r) return;
         var key = nrm(r.name + "|" + r.size + "|" + r.kind);
         var x = map[key];
         if (!x) { x = map[key] = { key: key, name: r.name, size: r.size, cat: r.cat, kind: r.kind, gew: r.gew || "", barDef: r.bar || AM_BAR, count: 0, total: 0, pieces: [], from: [] }; order.push(key); }
-        if (r.kind === "len") { for (var i = 0; i < r.qty; i++) x.pieces.push(r.len); x.total += r.qty * r.len; }
+        if (r.kind === "len" && r.multi) r.multi.forEach(function (pp) { for (var i = 0; i < pp[0]; i++) x.pieces.push(pp[1]); x.total += pp[0] * pp[1]; });
+        else if (r.kind === "len") { for (var i = 0; i < r.qty; i++) x.pieces.push(r.len); x.total += r.qty * r.len; }
         x.count += r.qty;
         if (x.from.indexOf(src.from) < 0) x.from.push(src.from);
       });
@@ -6501,7 +6619,7 @@ function appStart() {
     return list;
   }
   function amRowHtml(it, ro) {
-    var right = it.cat === "Gewerke" ? "<b>Gewerk</b>"
+    var right = it.cat === "Gewerke" ? "<b>Gewerk</b>" : it.cat === "Fertigung" ? "<b>Verfahren</b>"
       : it.kind === "len"
         ? "<b>" + amFmt(it.total) + " mm</b><small>" + (it.bars ? it.bars + " Stk. à " + amFmt(it.bar) + " mm" : it.bar < 0 ? "Meterware" : it.count + " Teile") + "</small>"
         : "<b>" + amFmt(it.count) + " " + esc(it.unit || "Stk.") + "</b>";
@@ -6510,7 +6628,8 @@ function appStart() {
     if (!ro) sub.push(it.from.join(", ")); if (!ro && it.edited) sub.push("geändert");
     var inner = '<span class="am-mn"><b>' + esc(it.name + (it.size ? " " + it.size : "")) + "</b><small>" + esc(sub.join(" · ")) + "</small></span>" +
       '<span class="am-mv">' + right + "</span>";
-    return ro ? '<div class="am-mrow ro">' + inner + "</div>" : '<button type="button" class="am-mrow" data-act="am-mat-edit" data-id="' + esc(it.key) + '">' + inner + "</button>";
+    var al = it.cat === AM_SITE_C ? " am-alert" : "";
+    return ro ? '<div class="am-mrow ro' + al + '">' + inner + "</div>" : '<button type="button" class="am-mrow' + al + '" data-act="am-mat-edit" data-id="' + esc(it.key) + '">' + inner + "</button>";
   }
   function amMatListHtml() {
     var list = amItems(amDraft());
@@ -6650,7 +6769,7 @@ function appStart() {
   }
   function amMatSheet(key) {
     var d = amDraft(), it = amItems(d, true).filter(function (x) { return x.key === key; })[0]; if (!it) return;
-    var gew = it.cat === "Gewerke";
+    var gew = it.cat === "Gewerke" || it.cat === "Fertigung";
     $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">' + (gew ? "Gewerk ändern" : "Material ändern") + "</div>" +
       '<div class="tform am-esheet" data-key="' + esc(key) + '">' + tfIn("amEN", gew ? "Gewerk" : "Bezeichnung", it.name) + tfIn("amES", gew ? "Aufgabe" : "Maß", it.size, "text", "c3") +
       tfSel("amECat", "Materialart", AM_CATS, it.cat, "c3") +
@@ -6953,7 +7072,14 @@ function appStart() {
       doc.rect(L - 8, y0 - 6, CW + 16, Math.max(yl, yr) - y0 + 6, null, "#DDDDDD");
       y = Math.max(yl, yr) + 8;
       if (d.note) { sec("Notiz"); para(d.note, 10, "#222"); }
-      var mats = its.filter(function (x) { return x.cat !== "Gewerke"; }), gews = its.filter(function (x) { return x.cat === "Gewerke"; });
+      var mats = its.filter(function (x) { return x.cat !== "Gewerke" && x.cat !== "Fertigung" && x.cat !== AM_SITE_C; }), gews = its.filter(function (x) { return x.cat === "Gewerke"; });
+      var site = its.filter(function (x) { return x.cat === AM_SITE_C; }), fert = its.filter(function (x) { return x.cat === "Fertigung"; });
+      if (site.length) {
+        sec("Baustelle und Geräte");
+        site.forEach(function (g) { need(16); var t = g.name + (g.size ? " · " + g.size : "") + "  ·  " + amFmt(g.count) + " " + (g.unit || "Stk."); pdfWrap(t, 10, true, CW - 14).forEach(function (ln, i) { if (i) need(13); doc.rect(L, y + 1, 3, 12, "#E8890C"); doc.text(L + 10, y + 10, ln, 10, true, "#111"); y += 13; }); y += 3; });
+        y += 4;
+      }
+      if (fert.length) { sec("Fertigungsverfahren"); para(fert.map(function (g) { return g.name; }).join(" · "), 10, "#222"); }
       if (mats.length) {
         sec("Materialliste");
         var cols = [[L, 24, "Pos."], [L + 24, 190, "Bezeichnung"], [L + 214, 120, "Maß"], [L + 334, 82, "Menge"], [L + 416, CW - 416, "Bedarf"]];
@@ -11467,7 +11593,7 @@ function appStart() {
       body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Ohne Projekt fragt die App beim Speichern danach. Nach dem Speichern öffnet sich der Projektordner.",
         "Die Kachel „Zeichnung anlegen“ (unter der Notiz, über den Filter ein- und ausblendbar) öffnet ein Blatt in Originalgröße. Unter „Blatt“: A4, A3 oder Endlos (unbegrenzte Fläche bis etwa 150 × 150 m, Start bei 10-mm-Raster, beim Herauszoomen Raster bis 500 mm, 1 m und mehr), Hoch- oder Querformat, kariert, gepunktet oder blanko, Iso-Raster (die Taste schaltet aus → 30° → 45° → aus), Blattfarbe und „Am Raster fangen“. Der Rasterabstand passt sich beim Zoomen an (unten links angezeigt), so lässt sich 1:1 zeichnen. Ein Bild antippen öffnet dasselbe Zeichenmodul auf dem Foto, mit allen Werkzeugen, Fangen und Schraffuren; das Foto ist dann die Zeichenfläche. Unter „Raster“ lässt sich ein Raster über das Foto legen; es ist in „Ebenen“ eine eigene Ebene, die man ausblenden, mit ausgeben oder jederzeit entfernen kann, ohne die Zeichnung zu ändern (bei Skizzen genauso). Werkzeuge: Stift, Formen (Linie, Pfeil, Rechteck, Kreis, Dreieck, Trapez, Raute, Sechseck …; unter „Aufziehen“ wählen: aus der Ecke oder aus der Mitte), Maß, Text, Zeichen (Bohrlochmitte, Bohrung, Gewinde, Senkung, Langloch, Schweißnähte, Oberfläche, Schnitt, Höhenkote, Position, Achse, Nordpfeil), Radierer und Auswahl.",
         "Mit dem Stift frei zeichnen und am Ende kurz halten: Die Form wird erkannt und begradigt, weiter ziehen ändert die Größe. Linien rasten in 10°-Schritten ein; mit Fangen springen Punkte, Maße, Zeichen und Verschiebungen auf das Raster. Doppeltipp auf das Blatt macht den letzten Schritt rückgängig. Auswahl: Linie antippen wählt alle Teile, die sich berühren, zum Verschieben. Am Rechner Doppelklick wählt nur diese eine Linie (Entf löscht sie), am Handy und iPad gedrückt halten löscht sie. In eine von Linien umschlossene Fläche tippen und unter „Füllung“ eine Schraffur nach DIN ISO 128-50 / DIN 1356 wählen (Grundschraffur, feste Stoffe, Metalle, Stahl legiert, Beton, Beton bewehrt, Ziegelmauerwerk, Dämmstoff, Isolierstoff, Kunststoffe, Gummi, Glas, Holz, Hirnholz, Holzwerkstoff, Gipsplatte, Dichtstoff, Boden geschüttet, Erdreich, Kies, Sand). Füllungen lassen sich nicht drehen: Sie passen sich selbst der umschlossenen Fläche an und nehmen sie automatisch ein, wenn der Raum größer wird (z. B. nach dem Wegradieren einer Trennlinie). Dämmstoff legt sich wie im CAD als Schlaufenlinie in Richtung der Schicht, die Schlaufenhöhe entspricht der Dämmdicke. Zeichen mit Bezugspfeil (Bohrung, Gewinde, Senkung, Schweißnaht, Hinweis) haben zwei Griffe: am Text verschieben, dann bleibt die Pfeilspitze stehen und der Pfeil dreht mit; oder an der Pfeilspitze umsetzen. Ecke unten rechts ändert die Größe, der runde Griff oben dreht (mit Fangen in 10°-Schritten). Der Radierer stutzt wie im CAD: Er löscht nur das Stück bis zum nächsten Schnittpunkt, über das man streicht; was an andere Linien anschließt, bleibt als eigener Körper stehen. Über eine Füllung gestrichen nur die Füllung. „Ebenen“: Ebenen anlegen, ein- und ausblenden, umbenennen, löschen. „Export“ oben gibt nur dieses Blatt oder Bild aus: als PDF, JPG oder DXF. Zwei Finger, Strg plus Mausrad oder Mausrad zoomen.",
-        "Die Materialliste liest Bildunterschriften, Notiz und den Text aus Zeichnung und Bildern, z. B. „30er T-Profil 3x3000mm“, „12er Rund“, „M8x40 Sechskantschraube verzinkt“, „Träger 200“, „Maueranker“ oder „Spengler: Rinne anpassen“. Gleiche Teile werden zusammengezählt, nach Materialart sortiert, Stäbe à 6 m gerechnet, Dichtungen als Meterware geführt und andere Gewerke eigens aufgelistet.",
+        "Die Materialliste liest Bildunterschriften, Notiz und den Text aus Zeichnung und Bildern, z. B. „30er T-Profil 3x3000mm“, „12er Rund“, „M8x40 Sechskantschraube verzinkt“, „Träger 200“, „Maueranker“ oder „Spengler: Rinne anpassen“. Gleiche Teile werden zusammengezählt, nach Materialart sortiert, Stäbe à 6 m gerechnet, Dichtungen als Meterware geführt und andere Gewerke eigens aufgelistet. Regel: Alles in einem Satz ergibt ein Material, egal in welcher Reihenfolge. „Messing Winkel 30x40x3 mm 1000 mm lang 10 Stk“ und „1000mm Winkelprofil 30x40x3 Messing“ ergeben dasselbe. Mehrere Materialien in einem Satz werden an „und“, „oder“ und Komma getrennt; „4x 1200 und 2x 800“ zählt als Teile desselben Materials. Werkstoffe wie Messing, Bronze, Edelstahl oder Alu werden an das Material gehängt. Erkannt werden außerdem Gegenstände aus dem Lager (mit Menge, z. B. „5 kg Schweißdraht“), Fertigungsverfahren (Schweißen, Verzinken, Pulverbeschichten, Biegen, Bohren, Montage und die hinterlegten Verfahren) und alles rund um die Baustelle: Gerüst, Kran, Hubsteiger, Stapler, Hebezeug, Strom, Absperrung, Container, Transport, Genehmigungen. Diese Zeilen stehen orange markiert oben und im Protokoll unter „Baustelle und Geräte“, mit „Miete“ bei geliehen oder gemietet und „bauseits“, wenn der Kunde es stellt.",
         "Unter „Material / Verbrauchsgegenstände“ schlägt die App beim Tippen Teile aus dem Lager und bekannte Materialien vor. Eine Zeile antippen zum Ändern.",
         "„Lesen“ in der Zeichnung erkennt handgeschriebenen Text, wenn die App in Claude läuft.",
         "Auf der Projektseite steht unter jedem Aufmaß „Aufmaßprotokoll als PDF“ mit Projekt- und Kundendaten, Materialliste, Zeichnung und Bildern, außerdem „Zeichnung als PDF 1:1“ (A4 oder A3, 300 dpi) und „DXF“ für CAD-Programme wie Fusion 360 (Maße in mm). Die Aufmaßkarte antippen öffnet das Aufmaß; der Pfeil neben dem × klappt die Zeichnung ein und aus. Der Stift auf den Vorschaubildern öffnet Zeichnung und Bilder zum Nachbearbeiten. Logo und Musterseiten werden unter Einstellungen › Kalkulation › Logo und Musterseiten hinterlegt.",
