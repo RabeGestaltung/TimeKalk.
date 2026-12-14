@@ -2444,6 +2444,70 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   #main .calc-total .kv.calc-good b { color: #2E7D32; }
   #main .calc-line .cl-type { grid-column: 1 / -1; }
   #main .calc-line .cl-sum b { color: #2A2B2E; }
+
+  /* ===== Aufmaß: Kacheln wie die Zeiterfassung, Knöpfe oben neben dem Filter ===== */
+  html body #main h1.am-h { display: flex !important; align-items: center; gap: 8px; }
+  html body #main h1.am-h .am-hbtns { margin-left: auto; display: flex; gap: 8px; flex: 0 0 auto; }
+  html body #main .am-hb { width: 38px; height: 38px; flex: 0 0 38px; display: inline-flex; align-items: center; justify-content: center; padding: 0; margin: 0; background: #fff; border: 1px solid #E3E3E8; border-radius: 6px; color: #1C1C1E; box-shadow: 0 1px 2px rgba(0,0,0,.04); cursor: pointer; }
+  html body #main .am-hb.del svg { width: 18px; height: 18px; }
+  html body #main .am-hb.save { color: #2457D6; }
+  html body #main .am-hb.save.on { background: #2457D6; border-color: #2457D6; color: #fff; }
+  html body #main .am-hb.plus { background: #2457D6; border-color: #2457D6; color: #fff; }
+  html body #main .am-hb.filt.open { background: var(--accent-soft, #EAF1FD); color: var(--accent, #2457D6); border-color: transparent; }
+  html body #main .list.am-page { display: flex !important; flex-direction: column !important; gap: 8px !important; margin: 0 0 16px !important; }
+  html body #main .am-page > .tform, html body #main .am-page .am-mat > .tform { margin: 0 !important; }
+  html body #main .am-page .quick-panel { margin: 0 !important; }
+  html body #main .am-qp .chip-wrap + .chip-wrap { margin-top: 8px; }
+  html body #main .am-page .tform .tf, html body #main .am-page .tform textarea.tf { text-transform: none !important; letter-spacing: 0 !important; }
+  html body #main .am-page .tform textarea.am-note { padding-top: 15px !important; overflow: hidden; }
+  html body #main .am-page .tform .tb.am-proj { align-items: flex-start !important; text-align: left; padding: 6px 12px !important; }
+  html body #main .am-page .tform .tb.am-proj b { text-transform: none; letter-spacing: 0; font-size: 15px; }
+  html body #main .am-page .tform .tb.am-addph b { font-size: 13px; }
+  .am-photos { display: flex; flex-direction: column; gap: 8px; }
+  .am-photos.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .am-ph { margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); min-width: 0; }
+  .am-imgw { position: relative; background: #F2F2F4; }
+  .am-imgw img { display: block; width: 100%; height: auto; max-height: 72vh; object-fit: contain; cursor: pointer; border-radius: 0 !important; }
+  .am-photos.two .am-imgw img { aspect-ratio: 1 / 1; height: auto; object-fit: cover; }
+  .am-phx, .am-phd { position: absolute; top: 6px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: rgba(255,255,255,.92); color: #2A2B2E; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .am-phx { right: 6px; } .am-phd { right: 42px; }
+  .am-cap { display: block; width: 100%; box-sizing: border-box; border: 0; border-top: 1px solid #EEEEEE; border-radius: 0; padding: 10px 12px; margin: 0; font: inherit; font-size: 14px; line-height: 1.35; resize: none; min-height: 40px; background: #fff; color: #2A2B2E; outline: none; overflow: hidden; }
+  .am-cap::placeholder { color: #A3A3A3; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
+  .am-mat, .am-mlist, .am-saved, .am-pcard { display: flex; flex-direction: column; gap: 8px; }
+  html body #main .am-mat .tform.am-madd { grid-template-columns: minmax(0, 1fr) 92px 50px !important; }
+  html body #main .am-mat .tform.am-madd > * { grid-column: auto !important; }
+  .am-mplus { width: 50px; height: 50px; padding: 0; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); color: #2457D6; font-size: 24px; line-height: 1; cursor: pointer; }
+  .am-mrow, .am-srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 100%; min-height: 50px; padding: 7px 12px; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); font: inherit; color: #2A2B2E; text-align: left; cursor: pointer; }
+  .am-mrow.ro { cursor: default; }
+  .am-srow.on { border-color: #2457D6; box-shadow: inset 0 0 0 1px #2457D6; }
+  .am-mn, .am-srow > span { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .am-mn b, .am-srow b { font-size: 14px; font-weight: 600; }
+  .am-mn small, .am-mv small, .am-srow small { font-size: 11.5px; color: #8A8A8A; line-height: 1.3; }
+  .am-mv { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+  .am-mv b { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .am-srow svg { flex: 0 0 auto; color: #B0B0B5; }
+  .am-saved { margin-top: 12px; }
+  .am-hint { margin: 2px 2px 0 !important; }
+  .am-pcard { margin-bottom: 14px; }
+  .am-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .am-thumbs img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid #E4E4E4; cursor: pointer; }
+  .am-pnote { margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.4; white-space: pre-wrap; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; color: #2A2B2E; }
+  html body #main .am-psheet { margin-top: 4px !important; }
+  .am-draw { position: fixed; inset: 0; z-index: 10000; background: #111; display: flex; flex-direction: column; touch-action: none; }
+  .am-dbar { display: flex; align-items: center; gap: 6px; padding: max(10px, env(safe-area-inset-top)) 10px 10px; flex-wrap: wrap; }
+  .am-dbar > button { background: #2A2B2E; color: #fff; border: 0; border-radius: 6px; padding: 9px 11px; font: inherit; font-size: 14px; cursor: pointer; }
+  .am-dbar > button.ok { background: #2457D6; }
+  .am-dcols { display: flex; gap: 6px; margin: 0 auto; }
+  .am-dc { width: 26px; height: 26px; padding: 0; border-radius: 50% !important; border: 2px solid #555; cursor: pointer; }
+  .am-dc.on { border-color: #fff; box-shadow: 0 0 0 2px #2457D6; }
+  .am-dstage { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); }
+  .am-dstage canvas { max-width: 100%; max-height: 100%; touch-action: none; background: #222; }
+  body.dark .am-ph, body.dark .am-cap, body.dark .am-mrow, body.dark .am-srow, body.dark .am-pnote, body.dark .am-mplus, body.dark #main .am-hb:not(.plus):not(.save.on) { background: #2C2C2E !important; border-color: #3A3A3C !important; color: #F2F2F7 !important; }
+  body.dark .am-cap { border-top-color: #3A3A3C !important; }
+  html body #main#main > .am-pcard { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+  html body #main .am-mrow b, html body #main .am-mv b, html body #main .am-mv small, html body #main .am-srow b, html body #main .am-pnote, html body #main .am-hint { text-transform: none !important; letter-spacing: 0 !important; }
+  html body #main .am-mn b, html body #main .am-srow b { font-size: 15px; }
+  .am-ph { display: flex; flex-direction: column; } .am-ph .am-cap { flex: 1 1 auto; }
 </style>
 </head>
 <body>
@@ -2789,6 +2853,7 @@ function appStart() {
   function syncKeyList() {
     var ks = SYNC_KEYS.slice();
     if (!imgCloudOff()) (load(K_ENT, []) || []).forEach(function (e) { ks.push(K_IMG + e.id); });
+    if (!imgCloudOff()) (load("zeit_aufmass", []) || []).forEach(function (r) { ks.push("zeit_images_auf_" + r.id); });
     return ks;
   }
   function syncUrl(conf, key) { return conf.url.replace(/\/+$/, "") + "/" + encodeURIComponent(key); }
@@ -4001,7 +4066,7 @@ function appStart() {
   function canCustom(scope) { return scope === "projects" || String(scope).indexOf("folders:") === 0; }
   // Abschnitte der Projektseite: Reihenfolge und Sichtbarkeit
   var K_PSEC = "zeit_projsecs";
-  var PSEC_DEF = ["notiz", "folders", "kunde", "status", "mat", "verb"];
+  var PSEC_DEF = ["notiz", "folders", "auf", "kunde", "status", "mat", "verb"];
   var PSEC_PREF = { notiz: "pjNotiz", kunde: "pjKunde", status: "pjStatus", mat: "pjMat", verb: "pjVerb" };
   function psecOrder() {
     var v = load(K_PSEC, null), out = [];
@@ -4009,7 +4074,7 @@ function appStart() {
     PSEC_DEF.forEach(function (k) { if (out.indexOf(k) < 0) { if (k === "notiz") out.unshift(k); else out.push(k); } });
     return out;
   }
-  function psecVisible(k) { return k === "folders" || pref(PSEC_PREF[k]); }
+  function psecVisible(k) { return k === "folders" || k === "auf" || pref(PSEC_PREF[k]); }
   function sortMode(scope) {
     var v = sortMap()[scope];
     if (v === "time" || v === "created" || v === "createdasc" || v === "custom" || v === "alpha" || v === "alphaDesc" || v === "process" || v === "tat") return v;
@@ -4456,7 +4521,7 @@ function appStart() {
         '<button class="add-row" data-act="proj-cust-open" data-id="' + esc(cu.id) + '">Kundenkontakt öffnen</button></div>'
       : '<div class="card pref-card"><p class="sub">Noch kein Kunde verknüpft. Im Projektmenü über „Zu Kundenprofil hinzufügen“ verknüpfen.</p></div>';
     var blk = { notiz: '<div class="sec"><h2>Notiz</h2></div><div class="card pref-card"><textarea id="pmNote" class="text-input note-area" rows="2" data-name="' + esc(name) + '" placeholder="Notiz zum Projekt …">' + esc((PMETA[name] || {}).note || "") + "</textarea></div>",
-      kunde: '<div class="sec"><h2>Kunde</h2></div>' + custCard, status: projStatusHtml(name), mat: matHtml(name), verb: verbHtml(name) };
+      kunde: '<div class="sec"><h2>Kunde</h2></div>' + custCard, status: projStatusHtml(name), mat: matHtml(name), verb: verbHtml(name), auf: projAufHtml(name) };
     blk.folders = '<div class="sec"><h2>Ordner</h2></div>' +
       '<div class="list">' +
         folderCard(name, "Baugruppen", "open-folders", name, groups.reduce(function (a, g) { return a + g.total; }, 0), groups.length, ["Baugruppe", "Baugruppen"]) +
@@ -4607,29 +4672,326 @@ function appStart() {
   }
   // ---------- Kohle/Koks-Verbrauch je Feuer ----------
   var kohleMigrated = false;
-  var K_AUF = "zeit_aufmass";
+  // ---------- Aufmaß: Materialliste aus Bildunterschriften, Notiz und eigenen Zeilen ----------
+  var AM_CATS = ["Stahlprofile", "Rohre", "Bleche", "Edelstahl", "Aluminium", "Bronze und Messing", "Glas", "Holz", "Befestigung", "Beschläge", "Sonstiges"];
+  // [Erkennung, Name, Materialart, Art (len = Stablänge, stk = Stück), Querschnitt]
+  var AM_MAT = [
+    [/\b(vierkantrohr|quadratrohr|vkt ?rohr|rechteckrohr|profilrohr|vk ?rohr)\b/, "Vierkantrohr", "Rohre", "len", "eq"],
+    [/\b(rundrohr|rohr|gelaenderrohr|handlaufrohr|siederohr)\b/, "Rundrohr", "Rohre", "len", "dia"],
+    [/\b(t ?profil|t ?stahl|t ?eisen)\b/, "T-Profil", "Stahlprofile", "len", "eq"],
+    [/\b(l ?profil|winkel|winkelstahl|winkeleisen)\b/, "Winkel", "Stahlprofile", "len", "eq"],
+    [/\b(u ?profil|u ?stahl|u ?eisen)\b/, "U-Profil", "Stahlprofile", "len", "one"],
+    [/\b(flachstahl|flacheisen|flach|fl|bandstahl|bandeisen)\b/, "Flachstahl", "Stahlprofile", "len", "flat"],
+    [/\b(vierkantstahl|vierkanteisen|vierkant|vk|quadratstahl)\b/, "Vierkantstahl", "Stahlprofile", "len", "eq"],
+    [/\b(rundstahl|rundeisen|rund|rundmaterial)\b/, "Rundstahl", "Stahlprofile", "len", "dia"],
+    [/\b(hea|heb|hem|ipe|ipn|upn|upe)\s*-?\s*\d+/, "", "Stahlprofile", "len", "std"],
+    [/\b(handlauf)\b/, "Handlauf", "Stahlprofile", "len", "one"],
+    [/\b(riffelblech|traenenblech|lochblech|streckmetall|blech|tafel)\b/, "", "Bleche", "stk", "thick"],
+    [/\b(vsg|esg|floatglas|isolierglas|glas|glasscheibe|scheibe glas)\b/, "", "Glas", "stk", "thick"],
+    [/(bronze|messing|kupfer)/, "", "Bronze und Messing", "stk", ""],
+    [/\b(holz|eiche|laerche|douglasie|kiefer|fichte|bohle|brett|kantholz|leimholz)\b/, "", "Holz", "stk", ""],
+    [/\b(schrauben?|duebel|anker|schwerlastanker|verbundanker|muttern?|unterlegscheiben?|gewindestangen?|bolzen|nieten?|blindnieten?|klebeanker)\b/, "", "Befestigung", "stk", ""],
+    [/\b(scharniere?|baender|band|rollen?|schloss|schloesser|griffe?|knauf|kugeln?|spitzen?|rosetten?|zierteile?|blueten?|blaetter|blatt|kappen?|pfostenkappen?|abdeckkappen?|bodenhuelsen?|fuesse|fuss|stopper|riegel|haken)\b/, "", "Beschläge", "stk", ""]
+  ];
+  var AM_NUMW = { ein: 1, eins: 1, eine: 1, einen: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6, sieben: 7, siebenmal: 7, acht: 8, achtmal: 8, neun: 9, neunmal: 9, zehn: 10, zehnmal: 10, zwoelf: 12, paar: 2 };
+  var AM_BAR = 6000;
+  function amNum(s) { return parseFloat(String(s).replace(",", ".")); }
+  function amMm(v, u) { v = amNum(v); return u === "m" ? v * 1000 : u === "cm" ? v * 10 : v; }
+  function amFmt(n) { return (Math.round(n * 10) / 10).toLocaleString("de-DE"); }
+  function amCap(s) { return s.replace(/(^|[\s-])([a-zäöü])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
+  // Ein Textstück („3x3000mm 30er T-Profil“) in eine Materialzeile zerlegen; null = kein Material erkannt
+  function amParseSeg(raw, force) {
+    var orig = String(raw || "").trim(); if (!orig) return null;
+    var s = " " + nrm(orig).replace(/[×*]/g, "x").replace(/ø|⌀/g, " d").replace(/(\D)-|-(\D)/g, "$1 $2").replace(/\s+/g, " ") + " ";
+    var qty = null, len = null, mark = false;
+    // Stückzahl × Länge: „3x3000mm“, „2 x 2,5 m“
+    s = s.replace(/(^|\s)(\d{1,3})\s*x\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\b/, function (m, a, q, v, u) { qty = +q; len = amMm(v, u); mark = true; return " "; });
+    if (qty == null) s = s.replace(/(^|\s)(\d{1,3})\s*x\s*(\d{3,5})(?=\s|$)/, function (m, a, q, v) { if (+q > 50) return m; qty = +q; len = +v; mark = true; return " "; });
+    // Stückzahl: „2x“, „2 stk“, „2 stück“, „3mal“
+    if (qty == null) s = s.replace(/(^|\s)(\d{1,4})\s*(x|stk\.?|stueck|st\.|mal)(?=\s|$)/, function (m, a, q) { qty = +q; mark = true; return " "; });
+    // Zahlwörter: „einmal“, „zwei“
+    if (qty == null) s = s.replace(/(^|\s)(einmal|eins|eine|einen|ein|zweimal|zwei|dreimal|drei|viermal|vier|fuenfmal|fuenf|sechsmal|sechs|siebenmal|sieben|achtmal|acht|neunmal|neun|zehnmal|zehn|zwoelf|paar)(?=\s|$)/, function (m, a, w) { qty = AM_NUMW[w]; mark = true; return " "; });
+    var def = null, mm = null;
+    AM_MAT.some(function (d) { var r = s.match(d[0]); if (r) { def = d; mm = r; return true; } return false; });
+    if (!def && !mark && !force) return null;
+    var cat = def ? def[2] : "Sonstiges", kind = def ? def[3] : "stk", shape = def ? def[4] : "";
+    var name = def && def[1] ? def[1] : "", word = def ? mm[0].trim() : "";
+    if (def && shape !== "std") { var tok = s.slice(0, mm.index).match(/[a-z0-9]*$/)[0] + mm[0].trim() + s.slice(mm.index + mm[0].length).match(/^[a-z0-9]*/)[0]; if (!/\s/.test(tok) && tok.length > word.length && !def[1]) { word = tok; mm = [tok]; mm.index = s.indexOf(tok); def = [new RegExp(tok)].concat(def.slice(1)); } }
+    if (def && !def[1]) name = shape === "std" ? word.replace(/\s|-/g, "").toUpperCase().replace(/(\D+)(\d+)/, "$1 $2") : (word.length <= 3 ? word.toUpperCase() : amCap(word));
+    if (/\b(edelstahl|v2a|v4a|niro|nirosta)\b/.test(s)) { cat = "Edelstahl"; name = (name || "Edelstahl") + (name ? " Edelstahl" : ""); }
+    else if (/\b(alu|aluminium)\b/.test(s)) { cat = "Aluminium"; name = (name || "Aluminium") + (name ? " Alu" : ""); }
+    s = s.replace(/\b(edelstahl|v2a|v4a|niro|nirosta|alu|aluminium)\b/g, " ");
+    if (def && shape !== "std") s = s.replace(def[0], " "); else if (def) s = s.replace(mm[0], " ");
+    // Querschnitt: „30er“, „40x8“, „40x40x4“, „d16“
+    var size = "", er = s.match(/(^|\s)(\d+(?:[.,]\d+)?)\s*er(?=\s|$)/);
+    var dmA = s.match(/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)(?:\s*x\s*(\d+(?:[.,]\d+)?))?\s*(mm)?/);
+    var dd = s.match(/(^|\s)d\s*(\d+(?:[.,]\d+)?)/);
+    var dm = dmA;
+    if (dm) { size = [dm[1], dm[2], dm[3]].filter(Boolean).join("×") + " mm"; s = s.replace(dm[0], " "); }
+    else if (er) {
+      var b = er[2]; s = s.replace(er[0], " ");
+      size = shape === "dia" ? "Ø" + b + " mm" : shape === "eq" ? b + "×" + b + " mm" : b + " mm";
+    } else if (dd) { size = "Ø" + dd[2] + " mm"; s = s.replace(dd[0], " "); }
+    var thr = s.match(/(^|\s)m(\d{1,2})(?=\s|$)/); if (thr) { size = (size ? size + " " : "") + "M" + thr[2]; s = s.replace(thr[0], " "); }
+    // Längen und weitere Maße mit Einheit
+    var withU = [];
+    s = s.replace(/(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\b/g, function (m, v, u) { withU.push(amMm(v, u)); return " "; });
+    if (kind === "len") {
+      if (len == null && withU.length) { len = withU.reduce(function (a, b) { return Math.max(a, b); }, 0); withU.splice(withU.indexOf(len), 1); }
+      if (len == null) { var bare = s.match(/(^|\s)(\d{3,5})(?=\s|$)/); if (bare) { len = +bare[2]; s = s.replace(bare[0], " "); } }
+      if (!size && withU.length) size = withU.map(amFmt).join("×") + " mm";
+      if (!size) { var sm = s.match(/(^|\s)(\d+(?:[.,]\d+)?)(?=\s|$)/); if (sm && amNum(sm[2]) < 200) { size = shape === "dia" ? "Ø" + sm[2] + " mm" : shape === "eq" ? sm[2] + "×" + sm[2] + " mm" : sm[2] + " mm"; s = s.replace(sm[0], " "); } }
+    } else {
+      if (len != null) withU.unshift(len), len = null;
+      if (withU.length) size = withU.map(amFmt).join("×") + " mm" + (size ? " · " + size : "");
+    }
+    if (!name) {
+      var rest = s.replace(/\b(und|mit|je|a|à|fuer|von|der|die|das|den|dem|stk|stueck)\b/g, " ").replace(/[^a-z0-9äöüß\- ]/g, " ").replace(/\s+/g, " ").trim();
+      if (!rest) return null;
+      var ow = orig.split(/\s+/).filter(function (w) { return rest.split(" ").indexOf(nrm(w).replace(/[^a-z0-9\-]/g, "")) >= 0; });
+      name = ow.length ? ow.join(" ") : amCap(rest);
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+    }
+    return { name: name, size: size, cat: cat, kind: len != null || kind === "len" ? (len != null ? "len" : "stk") : "stk", qty: qty == null ? 1 : qty, len: len };
+  }
+  function amSplit(text) {
+    return String(text || "").split(/\s*(?:,(?=\s|[^\d])|;|\n|\s+und\s+|\s+sowie\s+|\s+plus\s+|\s+\+\s+)\s*/i).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  // Stäbe ausnutzen: Teile der Länge nach auf Handelslängen verteilen
+  function amBars(pieces, bar) {
+    var bins = [], extra = 0;
+    pieces.slice().sort(function (a, b) { return b - a; }).forEach(function (p) {
+      if (p > bar) { extra += Math.ceil(p / bar); return; }
+      for (var i = 0; i < bins.length; i++) if (bins[i] + p <= bar) { bins[i] += p; return; }
+      bins.push(p);
+    });
+    return bins.length + extra;
+  }
+  // Alle Quellen zusammenzählen: gleiche Bezeichnung + Maß werden addiert
+  function amCollect(srcs) {
+    var map = {}, order = [];
+    srcs.forEach(function (src) {
+      amSplit(src.t).forEach(function (seg) {
+        var r = amParseSeg(seg, src.force); if (!r) return;
+        var key = nrm(r.name + "|" + r.size + "|" + r.kind);
+        var x = map[key];
+        if (!x) { x = map[key] = { key: key, name: r.name, size: r.size, cat: r.cat, kind: r.kind, count: 0, total: 0, pieces: [], from: [] }; order.push(key); }
+        if (r.kind === "len") { for (var i = 0; i < r.qty; i++) x.pieces.push(r.len); x.total += r.qty * r.len; }
+        x.count += r.qty;
+        if (x.from.indexOf(src.from) < 0) x.from.push(src.from);
+      });
+    });
+    return order.map(function (k) { return map[k]; });
+  }
+  // ---------- Aufmaß: Projekt, Maße, Notiz, Bilder mit Bildunterschrift, Materialliste ----------
+  var K_AUF = "zeit_aufmass", K_AIMG = "zeit_images_auf_";
   function aufList() { return load(K_AUF, []) || []; }
+  function amNew(project) { return { id: null, project: project || "", h: "", b: "", l: "", note: "", manual: [], ov: {}, photos: [], created: null, dirty: false }; }
+  function amFromRec(r) {
+    var d = String(r.dims || "").split(/\s*×\s*/), note = r.note || "";
+    if (r.h == null && (r.name || r.qty)) note = [r.name, r.qty ? "Menge " + r.qty : "", note].filter(Boolean).join(" · ");
+    return { id: r.id, project: r.project && r.project !== "Ohne Projekt" ? r.project : "", h: r.h != null ? r.h : d[0] || "", b: r.b != null ? r.b : d[1] || "", l: r.l != null ? r.l : d[2] || "",
+      note: note, manual: (r.manual || []).slice(), ov: JSON.parse(JSON.stringify(r.ov || {})),
+      photos: (load(K_AIMG + r.id, []) || []).map(function (p) { return { id: p.id || genId(), s: p.s, d: p.d || "" }; }), created: r.created, dirty: false };
+  }
+  function amDraft() { if (!st.am) st.am = amNew(); return st.am; }
+  function amOn(k) { var s = prefs.amShow || {}; return s[k] !== false; }
+  var AM_TILES = [["proj", "Projekt"], ["dims", "Maße"], ["note", "Notiz"], ["photos", "Bilder"], ["mat", "Materialliste"]];
+  function amSources(d) {
+    var out = [];
+    d.photos.forEach(function (p, i) { if (p.d) out.push({ t: p.d, from: "Bild " + (i + 1) }); });
+    if (d.note) out.push({ t: d.note, from: "Notiz" });
+    d.manual.forEach(function (m) { out.push({ t: m.t, from: "Eigene Zeile", force: true }); });
+    return out;
+  }
+  function amItems(d, withHidden) {
+    var list = amCollect(amSources(d)).map(function (x) {
+      var o = d.ov[x.key] || null, it = Object.assign({}, x, { bar: AM_BAR, base: { name: x.name, size: x.size, cat: x.cat, total: x.total, count: x.count } });
+      if (o) {
+        ["name", "size", "cat"].forEach(function (k) { if (o[k] != null && o[k] !== "") it[k] = o[k]; });
+        if (o.bar != null) it.bar = o.bar;
+        if (o.total != null) it.total = o.total;
+        if (o.count != null) it.count = o.count;
+        it.edited = !!(o.name != null || o.size != null || o.cat != null || o.bar != null || o.total != null || o.count != null);
+        it.hide = !!o.hide;
+      }
+      it.bars = it.kind === "len" && it.bar > 0 ? (o && o.total != null ? Math.ceil(it.total / it.bar) : amBars(it.pieces, it.bar)) : 0;
+      return it;
+    }).filter(function (x) { return withHidden || !x.hide; });
+    list.sort(function (a, b) { return AM_CATS.indexOf(a.cat) - AM_CATS.indexOf(b.cat) || a.name.localeCompare(b.name, "de"); });
+    return list;
+  }
+  function amRowHtml(it, ro) {
+    var right = it.kind === "len"
+      ? "<b>" + amFmt(it.total) + " mm</b><small>" + (it.bars ? it.bars + " Stk. à " + amFmt(it.bar) + " mm" : it.count + " Teile") + "</small>"
+      : "<b>" + amFmt(it.count) + " Stk.</b>";
+    var inner = '<span class="am-mn"><b>' + esc(it.name + (it.size ? " " + it.size : "")) + "</b><small>" + esc(it.cat) + (ro ? "" : " · " + it.from.join(", ") + (it.edited ? " · geändert" : "")) + "</small></span>" +
+      '<span class="am-mv">' + right + "</span>";
+    return ro ? '<div class="am-mrow ro">' + inner + "</div>" : '<button type="button" class="am-mrow" data-act="am-mat-edit" data-id="' + esc(it.key) + '">' + inner + "</button>";
+  }
+  function amMatListHtml() {
+    var list = amItems(amDraft());
+    return list.length ? list.map(function (it) { return amRowHtml(it); }).join("")
+      : '<p class="kw-meta am-hint">Noch kein Material. Bildunterschriften und Notiz werden gelesen, z. B. „30er T-Profil 3x3000mm, 2x Schmiedebronze 100mm“.</p>';
+  }
+  function amPhotosHtml(d) {
+    if (!d.photos.length) return "";
+    var two = prefs.amCols === 2;
+    return '<div class="am-photos' + (two ? " two" : "") + '">' + d.photos.map(function (p, i) {
+      return '<figure class="am-ph"><div class="am-imgw"><img src="' + p.s + '" alt="Bild ' + (i + 1) + '" data-act="am-draw" data-id="' + p.id + '">' +
+        '<button type="button" class="am-phx" data-act="am-ph-del" data-id="' + p.id + '" aria-label="Bild entfernen">×</button>' +
+        '<button type="button" class="am-phd" data-act="am-draw" data-id="' + p.id + '" aria-label="In das Bild zeichnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>' +
+        '<textarea class="am-cap" data-id="' + p.id + '" rows="1" placeholder="Bildunterschrift">' + esc(p.d) + "</textarea></figure>";
+    }).join("") + "</div>";
+  }
+  var AM_SAVE_ICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><path d="M7 21v-7h10v7"/></svg>';
   function aufmassHtml() {
-    var list = aufList().slice().sort(function (a, b) { return String(b.created).localeCompare(String(a.created)); });
-    var projs = {};
-    list.forEach(function (r) { projs[r.project || "Ohne Projekt"] = (projs[r.project || "Ohne Projekt"] || []).concat([r]); });
-    var rows = Object.keys(projs).map(function (pn) {
-      return '<div class="sec"><h2>' + esc(pn) + '</h2></div><div class="card pref-card">' + projs[pn].map(function (r) {
-        return '<div class="pref-row"><span><b>' + esc(r.name || "Ohne Bezeichnung") + "</b><br><span class=\"kw-meta\">" +
-          esc([r.dims ? r.dims + " mm" : "", r.qty ? "Menge " + r.qty : "", r.note || ""].filter(Boolean).join(" · ")) + "</span></span>" +
-          '<button class="sheet-btn cancel-red" style="width:auto;padding:6px 10px" data-act="aufmass-del" data-id="' + esc(r.id) + '">Löschen</button></div>';
-      }).join("") + "</div>";
+    var d = amDraft();
+    var btns = '<span class="am-hbtns">' +
+      '<button type="button" class="am-hb del" data-act="am-del" aria-label="Aufmaß löschen" title="Löschen">' + DEL_ICO + "</button>" +
+      '<button type="button" class="am-hb save' + (d.dirty ? " on" : "") + '" data-act="am-save" aria-label="Aufmaß speichern" title="Speichern">' + AM_SAVE_ICO + "</button>" +
+      '<button type="button" class="am-hb plus" data-act="am-new" aria-label="Neues Aufmaß" title="Neues Aufmaß"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>' +
+      '<button type="button" class="am-hb filt' + (st.amFilt ? " open" : "") + '" data-act="am-filt" aria-label="Kacheln ein- und ausblenden" aria-expanded="' + (st.amFilt ? "true" : "false") + '">' + MENU_ICO + "</button></span>";
+    var filt = st.amFilt ? '<div class="quick-panel am-qp"><div class="chip-wrap">' + AM_TILES.map(function (x) {
+      var on = amOn(x[0]);
+      return '<button class="qchip' + (on ? " on" : "") + '" data-act="am-tile" data-key="' + x[0] + '" aria-pressed="' + on + '">' + x[1] + "</button>";
+    }).join("") + '</div><div class="chip-wrap">' +
+      '<button class="qchip' + (prefs.amCols !== 2 ? " on" : "") + '" data-act="am-cols" data-val="1">Bilder groß</button>' +
+      '<button class="qchip' + (prefs.amCols === 2 ? " on" : "") + '" data-act="am-cols" data-val="2">Bilder in 2 Spalten</button></div></div>' : "";
+    var f = "";
+    if (amOn("proj")) f += '<button type="button" class="tb am-proj" data-act="am-proj">' + (d.project ? "<small>Projekt</small><b>" + esc(d.project) + " ›</b>" : "<b>Projekt ›</b>") + "</button>";
+    if (amOn("dims")) f += tfIn("amH", "H in mm", d.h, "text", "c2", ' inputmode="decimal"') + tfIn("amB", "B in mm", d.b, "text", "c2", ' inputmode="decimal"') + tfIn("amL", "L in mm", d.l, "text", "c2", ' inputmode="decimal"');
+    if (amOn("note")) f += '<textarea id="amNote" class="tf am-note" rows="1" placeholder="Notiz">' + esc(d.note) + "</textarea>";
+    if (amOn("photos")) f += '<button type="button" class="tb am-addph" data-act="am-ph-add"><b>+ Bilder hinzufügen</b></button>';
+    var photos = amOn("photos") ? amPhotosHtml(d) : "";
+    var mat = amOn("mat") ? '<div class="am-mat"><div class="tform am-madd">' + tfIn("amMatT", "Material", "", "text", "") + tfIn("amMatQ", "Menge", "", "text", "") +
+      '<button type="button" class="am-mplus" data-act="am-mat-add" aria-label="Material hinzufügen">+</button></div><div id="amMatList" class="am-mlist">' + amMatListHtml() + "</div></div>" : "";
+    var others = aufList().slice().sort(function (a, b) { return String(b.updated || b.created).localeCompare(String(a.updated || a.created)); });
+    var saved = others.length ? '<div class="am-saved">' + others.map(function (r) {
+      var n = (load(K_AIMG + r.id, []) || []).length;
+      return '<button type="button" class="am-srow' + (r.id === d.id ? " on" : "") + '" data-act="am-open" data-id="' + esc(r.id) + '"><span><b>' + esc(r.project && r.project !== "Ohne Projekt" ? r.project : "Ohne Projekt") + "</b><small>Aufmaß vom " +
+        new Date(r.updated || r.created).toLocaleDateString("de-DE") + (n ? " · " + n + (n === 1 ? " Bild" : " Bilder") : "") + "</small></span>" + ICO_R + "</button>";
+    }).join("") + "</div>" : "";
+    var back = st.amBack ? '<button class="back" data-act="am-back">' + ICO_L + " " + esc(st.amBack) + "</button>" : "";
+    return back + '<h1 class="am-h">Aufmaß' + btns + '</h1><p class="sub">' + (d.id ? "Gespeichertes Aufmaß" + (d.dirty ? ", geändert" : "") : "Neues Aufmaß") + "</p>" +
+      '<div class="list am-page">' + filt + '<div class="tform am-form">' + f + "</div>" + photos + mat + saved +
+      '<input type="file" id="amFile" accept="image/*" multiple hidden></div>';
+  }
+  function amDirty() {
+    var d = amDraft(); if (d.dirty) return; d.dirty = true;
+    var b = document.querySelector("#main .am-hb.save"); if (b) b.classList.add("on");
+  }
+  function amRefreshMat() { var el = $("amMatList"); if (el) el.innerHTML = amMatListHtml(); }
+  function amAutoH(t) { t.style.height = "auto"; t.style.height = Math.max(t.classList.contains("am-cap") ? 40 : 50, t.scrollHeight + 2) + "px"; }
+  function amAfterRender() { [].forEach.call(document.querySelectorAll("#main #amNote, #main .am-cap"), amAutoH); }
+  document.addEventListener("input", function (ev) {
+    var t = ev.target; if (!t || st.view !== "aufmass" || !st.am) return;
+    var d = st.am;
+    if (t.id === "amH" || t.id === "amB" || t.id === "amL") { d[t.id.slice(2).toLowerCase()] = t.value; amDirty(); }
+    else if (t.id === "amNote") { d.note = t.value; amDirty(); amAutoH(t); amRefreshMat(); }
+    else if (t.classList.contains("am-cap")) {
+      var p = d.photos.filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
+      if (p) { p.d = t.value; amDirty(); amAutoH(t); amRefreshMat(); }
+    }
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter" && ev.target && (ev.target.id === "amMatT" || ev.target.id === "amMatQ")) { ev.preventDefault(); H["am-mat-add"](); }
+  });
+  document.addEventListener("change", function (ev) {
+    var t = ev.target; if (!t || t.id !== "amFile") return;
+    var files = [].slice.call(t.files || []); t.value = "";
+    if (!files.length) return;
+    Promise.all(files.map(function (f) {
+      return new Promise(function (res) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { res(null); }; r.readAsDataURL(f); })
+        .then(function (src) { return src ? shrinkImage(src, 1600, 0.8) : null; });
+    })).then(function (list) {
+      var d = amDraft();
+      list.filter(Boolean).forEach(function (s) { d.photos.push({ id: genId(), s: s, d: "" }); });
+      if (!amOn("photos")) { prefs.amShow = Object.assign({}, prefs.amShow || {}, { photos: true }); save(K_PREFS, prefs); }
+      d.dirty = true; renderMain();
+    });
+  });
+  function amProjSheet() {
+    var d = amDraft();
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Projekt zuweisen</div>' +
+      '<div class="tform am-psheet">' + tfIn("amNewProj", "Neues Projekt anlegen", "", "text", "c4") + '<button type="button" class="tb tb-blue c2" data-act="am-proj-new"><b>Anlegen</b></button>' +
+      st.projects.map(function (p) { return '<button type="button" class="tb' + (p === d.project ? " on" : "") + '" data-act="am-proj-set" data-val="' + esc(p) + '"><b>' + esc(p) + "</b></button>"; }).join("") +
+      (d.project ? '<button type="button" class="tb" data-act="am-proj-set" data-val=""><b>Ohne Projekt</b></button>' : "") + "</div>" +
+      '<button class="sheet-btn" data-act="sheet-close">Schließen</button>';
+    $("sheet").classList.add("more-sheet");
+    $("sheetOverlay").classList.add("open"); $("sheet").classList.add("open");
+  }
+  function amMatSheet(key) {
+    var d = amDraft(), it = amItems(d, true).filter(function (x) { return x.key === key; })[0]; if (!it) return;
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Material ändern</div>' +
+      '<div class="tform am-esheet" data-key="' + esc(key) + '">' + tfIn("amEN", "Bezeichnung", it.name) + tfIn("amES", "Maß", it.size, "text", "c3") +
+      tfSel("amECat", "Materialart", AM_CATS, it.cat, "c3") +
+      (it.kind === "len" ? tfLab("amET", "Länge gesamt mm", amFmt(it.total), "") + tfLab("amEB", "Stablänge mm", amFmt(it.bar), "") : tfLab("amEC", "Stück", amFmt(it.count), "")) +
+      '<p class="kw-meta tf-meta">Erkannt aus: ' + esc(it.from.join(", ")) + "</p>" +
+      (it.edited ? '<button type="button" class="tb" data-act="am-mat-auto" data-id="' + esc(key) + '"><b>Wieder automatisch rechnen</b></button>' : "") + "</div>" +
+      '<div class="sheet-row"><button class="sheet-btn half cancel-red" data-act="am-mat-rm" data-id="' + esc(key) + '">Entfernen</button>' +
+      '<button class="sheet-btn half ok" data-act="am-mat-ok" data-id="' + esc(key) + '">Übernehmen</button></div>';
+    $("sheetOverlay").classList.add("open"); $("sheet").classList.add("open");
+  }
+  // In ein Bild zeichnen: Finger oder Maus, Farben, Rückgängig
+  function amDrawOpen(pid) {
+    var d = amDraft(), p = d.photos.filter(function (x) { return x.id === pid; })[0]; if (!p) return;
+    var cols = ["#E53935", "#FDD835", "#1E6FE0", "#111111", "#FFFFFF"], col = cols[0], wide = 1, strokes = [], cur = null;
+    var ov = document.createElement("div"); ov.className = "am-draw";
+    ov.innerHTML = '<div class="am-dbar"><button type="button" data-x="cancel">Abbrechen</button><span class="am-dcols">' +
+      cols.map(function (c, i) { return '<button type="button" class="am-dc' + (i ? "" : " on") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Farbe"></button>'; }).join("") +
+      '</span><button type="button" data-x="wide" class="am-dw">Dünn</button><button type="button" data-x="undo" aria-label="Rückgängig">↶</button><button type="button" data-x="ok" class="ok">Fertig</button></div>' +
+      '<div class="am-dstage"><canvas></canvas></div>';
+    document.body.appendChild(ov);
+    var cv = ov.querySelector("canvas"), cx = cv.getContext("2d"), im = new Image();
+    function lw() { return Math.max(2, Math.round(Math.max(cv.width, cv.height) / (wide === 1 ? 220 : wide === 2 ? 120 : 400))); }
+    function redraw() {
+      cx.drawImage(im, 0, 0, cv.width, cv.height);
+      strokes.forEach(function (s) {
+        cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath();
+        s.p.forEach(function (q, i) { if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); });
+        if (s.p.length === 1) cx.lineTo(s.p[0][0] + 0.1, s.p[0][1]);
+        cx.stroke();
+      });
+    }
+    im.onload = function () { var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); redraw(); };
+    im.src = p.s;
+    function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; }
+    cv.addEventListener("pointerdown", function (ev) { ev.preventDefault(); ev.stopPropagation(); cv.setPointerCapture(ev.pointerId); cur = { c: col, w: lw(), p: [pt(ev)] }; strokes.push(cur); redraw(); });
+    cv.addEventListener("pointermove", function (ev) { if (!cur) return; ev.preventDefault(); cur.p.push(pt(ev)); redraw(); });
+    function up() { cur = null; }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    ov.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return; ev.stopPropagation();
+      if (b.hasAttribute("data-c")) { col = b.getAttribute("data-c"); [].forEach.call(ov.querySelectorAll(".am-dc"), function (x) { x.classList.toggle("on", x === b); }); return; }
+      var x = b.getAttribute("data-x");
+      if (x === "wide") { wide = wide === 1 ? 2 : wide === 2 ? 3 : 1; b.textContent = wide === 1 ? "Mittel" : wide === 2 ? "Dick" : "Dünn"; return; }
+      if (x === "undo") { strokes.pop(); redraw(); return; }
+      if (x === "ok" && strokes.length) { p.s = cv.toDataURL("image/jpeg", 0.85); d.dirty = true; }
+      ov.remove(); renderMain();
+    });
+    ov.querySelector(".am-dw").textContent = "Mittel";
+  }
+  function amSaveNow() {
+    var d = amDraft(), now = new Date().toISOString();
+    if (!d.id) { d.id = genId(); d.created = now; }
+    var rec = { id: d.id, project: d.project || "Ohne Projekt", h: d.h, b: d.b, l: d.l, note: d.note, manual: d.manual, ov: d.ov, nPhotos: d.photos.length, created: d.created || now, updated: now };
+    save(K_AUF, aufList().filter(function (r) { return r.id !== d.id; }).concat([rec]));
+    save(K_AIMG + d.id, d.photos);
+    d.dirty = false;
+  }
+  // Aufmaße eines Projekts auf der Projektseite
+  function projAufHtml(name) {
+    var list = aufList().filter(function (r) { return r.project === name; }).sort(function (a, b) { return String(b.updated || b.created).localeCompare(String(a.updated || a.created)); });
+    if (!list.length) return "";
+    return '<div class="sec"><h2>Aufmaß</h2><span>' + list.length + "</span></div>" + list.map(function (r) {
+      var d = amFromRec(r), its = amItems(d), th = d.photos.slice(0, 4);
+      return '<div class="am-pcard"><button type="button" class="am-srow" data-act="am-open" data-id="' + esc(r.id) + '" data-val="' + esc(name) + '"><span><b>Aufmaß vom ' + new Date(r.updated || r.created).toLocaleDateString("de-DE") + "</b><small>" +
+        esc([[d.h, d.b, d.l].filter(Boolean).join(" × ") ? "Maße " + [d.h, d.b, d.l].filter(Boolean).join(" × ") + " mm" : "", d.photos.length ? d.photos.length + (d.photos.length === 1 ? " Bild" : " Bilder") : "", its.length ? its.length + " Materialpositionen" : ""].filter(Boolean).join(" · ") || "Leer") + "</small></span>" + ICO_R + "</button>" +
+        (th.length ? '<div class="am-thumbs">' + th.map(function (p) { return '<img src="' + p.s + '" alt="" data-act="view-img">'; }).join("") + "</div>" : "") +
+        (d.note ? '<p class="am-pnote">' + esc(d.note) + "</p>" : "") +
+        (its.length ? '<div class="am-mlist">' + its.map(function (it) { return amRowHtml(it, true); }).join("") + "</div>" : "") + "</div>";
     }).join("");
-    return "<h1>Aufmaß</h1><p class=\"sub\">Maße je Projekt festhalten</p>" +
-      '<div class="card pref-card kw-pad am-form">' +
-      '<label class="kw-l">Projekt</label><input id="amProj" class="text-input full" list="amProjList" autocomplete="off" placeholder="Projekt wählen oder eintippen">' +
-      '<datalist id="amProjList">' + st.projects.map(function (p) { return '<option value="' + esc(p) + '">'; }).join("") + "</datalist>" +
-      '<label class="kw-l">Bezeichnung</label><input id="amName" class="text-input full" autocomplete="off" placeholder="z. B. Stütze links">' +
-      '<label class="kw-l">Maße H × B × L (mm)</label><div class="dims-row"><input id="amH" class="dims-in" inputmode="decimal" placeholder="H"><span>×</span><input id="amB" class="dims-in" inputmode="decimal" placeholder="B"><span>×</span><input id="amL" class="dims-in" inputmode="decimal" placeholder="L"></div>' +
-      '<label class="kw-l">Menge</label><input id="amQty" class="text-input full" inputmode="numeric" placeholder="1">' +
-      '<label class="kw-l">Notiz</label><input id="amNote" class="text-input full" autocomplete="off" placeholder="optional, z. B. Ecke außen">' +
-      '<button class="sheet-btn ok" data-act="aufmass-save">Aufmaß speichern</button></div>' +
-      (list.length ? rows : '<div class="empty">Noch keine Aufmaße.<button class="empty-add" data-act="am-focus">+ Erstes Aufmaß eintragen</button></div>');
   }
   function kohleList() { return load(K_KOH, []) || []; }
   function kohleAdd(rec) { save(K_KOH, kohleList().concat([rec])); }
@@ -5163,6 +5525,7 @@ function appStart() {
     else html = projectsHtml();
     parkDraft();
     $("main").innerHTML = html;
+    if (st.view === "aufmass") amAfterRender();
     var setView = st.view === "settings" && !(st.searchOpen && st.query.trim());
     $("main").classList.toggle("ios-set", setView);
     document.body.classList.toggle("set-view", setView);
@@ -6131,6 +6494,7 @@ function appStart() {
       st.quickOpen = false;
       st.calcId = null;
       st.wrTab = null;
+      st.amBack = null; st.amFilt = false;
       st.navOpen = false;
       st.detail = null; st.group = null; st.showNew = false; st.showNewGroup = false;
       setDrawer(false); renderMain();
@@ -6322,7 +6686,6 @@ function appStart() {
         })
         .catch(function () { setStatus(out, "Fehler: Worker nicht erreichbar."); testSteps(out, false); });
     },
-    "am-focus": function () { var i = $("amProj"); if (i) { i.scrollIntoView({ block: "center" }); i.focus(); } },
     "draft-delete": function () {
       var snap = draftSnapshot();
       lastTrashId = null; H["dd-ok"]();
@@ -6734,7 +7097,7 @@ function appStart() {
       }
       if (kind === "cons") { closeSearch(false); st.view = "consumables"; st.lagerSub = "cons"; st.kohleOpen = false; st.detail = null; st.entryId = null; renderMain(); var cx = consList().filter(function (y) { return y.id === id; })[0]; if (cx) consForm(cx); return; }
       if (kind === "sup") { closeSearch(false); st.view = "consumables"; st.lagerSub = "sup"; st.kohleOpen = false; st.detail = null; st.entryId = null; renderMain(); H["sup-edit"](t, id); return; }
-      if (kind === "auf") { closeSearch(false); st.view = "aufmass"; st.detail = null; st.entryId = null; renderMain(); return; }
+      if (kind === "auf") { closeSearch(false); var ar = aufList().filter(function (x) { return x.id === id; })[0]; if (ar && !(st.am && st.am.dirty)) st.am = amFromRec(ar); st.view = "aufmass"; st.detail = null; st.entryId = null; renderMain(); return; }
       if (kind === "customer") {
         closeSearch(false);
         st.view = "customers"; st.custEdit = id; st.custPrefill = null; st.custReadOnly = true;
@@ -7234,16 +7597,83 @@ function appStart() {
     "cons-del": function (t, id) {
       askDelete("Wirklich löschen?", "Der Gegenstand wird gelöscht und bleibt 30 Tage im Papierkorb.", "cons-del-ok", id);
     },
-    "aufmass-save": function () {
-      var v = function (id) { var e = $(id); return e ? e.value.trim() : ""; };
-      var dims = [v("amH"), v("amB"), v("amL")].filter(Boolean).join(" × ");
-      if (!v("amName") && !dims) return;
-      var rec = { id: genId(), project: v("amProj") || "Ohne Projekt", name: v("amName"), dims: dims, qty: v("amQty"), note: v("amNote"), created: new Date().toISOString() };
-      save(K_AUF, aufList().concat([rec]));
+    "am-filt": function () { st.amFilt = !st.amFilt; renderMain(); },
+    "am-tile": function (t) { var k = t.getAttribute("data-key"); prefs.amShow = Object.assign({}, prefs.amShow || {}); prefs.amShow[k] = !amOn(k); save(K_PREFS, prefs); renderMain(); },
+    "am-cols": function (t) { prefs.amCols = +t.getAttribute("data-val") === 2 ? 2 : 1; save(K_PREFS, prefs); renderMain(); },
+    "am-proj": function () { amProjSheet(); },
+    "am-proj-set": function (t) { var d = amDraft(); d.project = t.getAttribute("data-val") || ""; d.dirty = true; closeSheet(); renderMain(); },
+    "am-proj-new": function () {
+      var i = $("amNewProj"), n = i ? i.value.trim() : "";
+      if (!n) { if (i) i.focus(); return; }
+      addProject(n); var d = amDraft(); d.project = n; d.dirty = true; closeSheet(); renderMain(); hintToast("Projekt „" + n + "“ angelegt");
+    },
+    "am-ph-add": function () { var f = $("amFile"); if (f) f.click(); },
+    "am-ph-del": function (t, id) {
+      uiConfirm("Bild aus dem Aufmaß entfernen?", "Entfernen", true).then(function (ok) {
+        if (!ok) return; var d = amDraft(); d.photos = d.photos.filter(function (p) { return p.id !== id; }); d.dirty = true; renderMain();
+      });
+    },
+    "am-draw": function (t, id) { amDrawOpen(id); },
+    "am-mat-add": function () {
+      var T = $("amMatT"), Q = $("amMatQ"), tx = T ? T.value.trim() : "", q = Q ? Q.value.trim() : "";
+      if (!tx && !q) { if (T) T.focus(); return; }
+      amDraft().manual.push({ id: genId(), t: /^\d+([.,]\d+)?$/.test(q) ? q + "x " + tx : (tx + " " + q).trim() });
+      amDirty(); if (T) T.value = ""; if (Q) Q.value = ""; amRefreshMat(); if (T) T.focus();
+    },
+    "am-mat-edit": function (t, id) { amMatSheet(id); },
+    "am-mat-ok": function (t, key) {
+      var d = amDraft(), it = amItems(d, true).filter(function (x) { return x.key === key; })[0];
+      if (!it) { closeSheet(); return; }
+      var v = function (id) { var e = $(id); return e ? e.value.trim() : null; };
+      var num = function (x) { return x == null || x === "" ? null : parseFloat(String(x).replace(/\s|mm/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); };
+      var o = {}, n = v("amEN"), sz = v("amES"), c = v("amECat");
+      if (n && n !== it.base.name) o.name = n;
+      if (sz != null && sz !== it.base.size) o.size = sz;
+      if (c && c !== it.base.cat) o.cat = c;
+      if (it.kind === "len") {
+        var tt = num(v("amET")), bb = num(v("amEB"));
+        if (tt != null && !isNaN(tt) && Math.abs(tt - it.base.total) > 0.01) o.total = tt;
+        if (bb != null && !isNaN(bb) && bb > 0 && bb !== AM_BAR) o.bar = bb;
+      } else {
+        var cc = num(v("amEC"));
+        if (cc != null && !isNaN(cc) && cc !== it.base.count) o.count = cc;
+      }
+      if (Object.keys(o).length) d.ov[key] = o; else delete d.ov[key];
+      amDirty(); closeSheet(); amRefreshMat();
+    },
+    "am-mat-auto": function (t, key) { var d = amDraft(); delete d.ov[key]; amDirty(); closeSheet(); amRefreshMat(); },
+    "am-mat-rm": function (t, key) {
+      var d = amDraft(), it = amItems(d, true).filter(function (x) { return x.key === key; })[0];
+      if (it && it.from.length === 1 && it.from[0] === "Eigene Zeile") {
+        d.manual = d.manual.filter(function (m) { return !amCollect([{ t: m.t, force: true, from: "" }]).some(function (x) { return x.key === key; }); });
+      } else d.ov[key] = Object.assign({}, d.ov[key] || {}, { hide: true });
+      amDirty(); closeSheet(); amRefreshMat();
+    },
+    "am-save": function () {
+      amSaveNow(); var d = amDraft();
+      hintToast(d.project ? "Aufmaß im Projekt „" + d.project + "“ gespeichert" : "Aufmaß gespeichert");
       renderMain();
     },
-    "aufmass-del": function (t, id) { askDelete("Wirklich löschen?", "Der Aufmaß-Eintrag wird gelöscht.", "aufmass-del-ok", id); },
-    "aufmass-del-ok": function (t, id) { save(K_AUF, aufList().filter(function (r) { return r.id !== id; })); closeSheet(); renderMain(); },
+    "am-del": function () {
+      var d = amDraft();
+      if (d.id) { askDelete("Aufmaß löschen?", "Das Aufmaß mit Bildern und Materialliste wird gelöscht.", "am-del-ok", d.id); return; }
+      if (!d.dirty) return;
+      uiConfirm("Eingaben verwerfen?", "Verwerfen", true).then(function (ok) { if (ok) { st.am = amNew(); renderMain(); } });
+    },
+    "am-del-ok": function (t, id) { save(K_AUF, aufList().filter(function (r) { return r.id !== id; })); del(K_AIMG + id); st.am = amNew(); closeSheet(); renderMain(); },
+    "am-new": function () {
+      var go = function () { st.am = amNew(); st.amBack = null; renderMain(); window.scrollTo(0, 0); };
+      if (st.am && st.am.dirty) uiConfirm("Nicht gespeicherte Änderungen verwerfen?", "Verwerfen", true).then(function (ok) { if (ok) go(); }); else go();
+    },
+    "am-open": function (t, id) {
+      var back = t.getAttribute("data-val") || null;
+      var go = function () {
+        var r = aufList().filter(function (x) { return x.id === id; })[0]; if (!r) return;
+        st.am = amFromRec(r); st.amBack = back; st.view = "aufmass"; st.detail = null; st.group = null; st.entryId = null; renderMain(); window.scrollTo(0, 0);
+      };
+      if (st.am && st.am.dirty && st.am.id !== id) uiConfirm("Nicht gespeicherte Änderungen verwerfen?", "Verwerfen", true).then(function (ok) { if (ok) go(); }); else go();
+    },
+    "am-back": function () { var n = st.amBack; st.amBack = null; st.view = "projects"; st.detail = n; st.group = null; renderMain(); },
     "cons-del-ok": function (t, id) {
       closeSheet();
       var x = consList().filter(function (y) { return y.id === id; })[0];
@@ -8971,8 +9401,11 @@ function appStart() {
     { id: "kohle", area: "Kunden und Material", title: "Kohle/Koks-Verbrauch", kw: "kohle koks feuer statistik stunde verbrauch",
       body: ["Einschalten unter Einstellungen → Verbrauchsgegenstände. Feuer legst du hier an. Die Statistik zeigt je Feuer den Durchschnitt pro Stunde aus allen Schmiede-Arbeitsschritten."],
       see: ["consumables"], open: "consumables" },
-    { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt bezeichnung",
-      body: ["Hält Maße je Projekt fest: Bezeichnung, H × B × L in mm, Menge und Notiz. Zu finden im Menü und unten links."],
+    { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt fotos bilder bildunterschrift zeichnen materialliste material stahllänge",
+      body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Dazu Maße H × B × L, Notiz und Bilder mit Bildunterschrift.",
+        "Bild antippen öffnet das Zeichnen: Farbe wählen, mit dem Finger einzeichnen, „Fertig“.",
+        "Die Materialliste liest Bildunterschriften und Notiz, z. B. „30er T-Profil 3x3000mm, 2x Schmiedebronze 100mm“, zählt gleiche Teile zusammen, sortiert nach Materialart und rechnet die Stäbe à 6 m. Eigene Zeilen über „Material“ und „Menge“ eintragen. Eine Zeile antippen zum Ändern.",
+        "Oben: Löschen, Speichern, Neues Aufmaß und der Filter, mit dem du Kacheln ein- und ausblendest und die Bilder groß oder in zwei Spalten zeigst. Gespeicherte Aufmaße stehen auch auf der Projektseite."],
       see: [], open: "aufmass" },
     { id: "werkstatt", area: "Kalkulation", title: "Werkstattbuch", kw: "werkstattbuch rechner formel formeln umrechnen einheiten gewicht zuschnitt biegen abkanten scheren schweissen draht gas brennschneiden drehzahl kernloch schmieden gluehfarben treppe gelaender statik",
       body: ["Das Werkstattbuch hat drei Teile: Rechner für Verbrauch und Werte (Materialgewicht, Zuschnitt nach DIN 6935, Ringe, Abkanten, Scheren, Schweißen, Brennschneiden, Drehzahl und Gewinde, Schmieden), Formeln für Schmiede und Metallbau mit kleinem Rechner je Formel (Geometrie, Treppen und Geländer, Statik, Schmieden und Wärme, Werkstoffe, Mechanik und Strom, Zerspanen, Oberfläche, Preise) und Einheiten umrechnen.", "Die Kalkulation rechnet mit deinen aufgezeichneten Zeiten. Beim Schweißen und Brennschneiden zeigt das Werkstattbuch deine eigene Zeit je Meter aus den Aufzeichnungen (dafür beim Erfassen Nahtlänge bzw. Schnittlänge eintragen). Zeiten nach Formel stehen nur aufgeklappt unter „Erweiterte Werte“.", "„In Kalkulation übernehmen“ legt Positionen an: Verbrauch wie Draht, Gas, Sauerstoff, Material, dazu die Arbeit mit deiner eigenen Zeit oder leer zum Eintragen. Alle Werte sind Richtwerte."],
@@ -9464,7 +9897,7 @@ function appStart() {
     var lagerHere = v === "consumables";
     consList().forEach(function (x) { add("cons", "cons", x.id, x.name, [x.category, x.supplier].filter(Boolean).join(" · ") || "Verbrauchsgegenstand", [x.note, x.code, (x.kwUse || []).join(" ")].join(" "), "", lagerHere && st.lagerSub !== "sup"); });
     supList().forEach(function (x) { add("sup", "sup", x.name, x.name, x.address || "Händler", "", "", lagerHere && st.lagerSub !== "cons"); });
-    aufList().forEach(function (r) { add("auf", "auf", r.id || "", r.name || "Ohne Bezeichnung", "Aufmaß · " + (r.project || "Ohne Projekt"), "", "", v === "aufmass"); });
+    aufList().forEach(function (r) { add("auf", "auf", r.id || "", "Aufmaß " + (r.project || "Ohne Projekt"), [r.name, r.note].filter(Boolean).join(" · ").slice(0, 80), "", "", v === "aufmass"); });
     return it;
   }
   var S_SECS = [["project", "Projekte"], ["entry", "Arbeitsschritte"], ["group", "Baugruppen"], ["customer", "Kunden"], ["calc", "Kalkulationen"], ["kw", "Keywords"], ["proc", "Verfahren ohne Keyword"], ["cons", "Verbrauchsgegenstände"], ["sup", "Händler"], ["auf", "Aufmaß"], ["fn", "Funktionen und Einstellungen"]];
