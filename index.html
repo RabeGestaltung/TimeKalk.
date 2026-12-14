@@ -4792,17 +4792,26 @@ function appStart() {
       return '<div class="tr kw-tile cons-doc"><button type="button" class="kw-tap" data-act="cons-doc-open" data-val="' + i + '"><b>' + esc(d.type) + "</b><small>" + esc(d.name) + " · " + esc(fmtSize(d.size)) + "</small></button>" +
         '<button type="button" class="kw-x" data-act="cons-doc-del" data-val="' + i + '" aria-label="Unterlage entfernen">×</button></div>';
     }).join("") +
-      tfSel("consDocType", "Art", DOC_TYPES, consDraft.docType || "Datenblatt", "c3") + tbBtn("cons-doc-add", null, "+ Datei", false, "c3", "PDF oder Foto") +
+      tbBtn("cons-doc-add", null, "+ Unterlage hinzufügen", false, "", "PDF oder Foto, Art wird erkannt") +
       '<input type="file" id="consDocFile" accept="application/pdf,image/*" hidden>';
-    var fi = $("consDocFile"), ts = $("consDocType");
-    if (ts) ts.addEventListener("change", function () { consDraft.docType = ts.value; });
+    var fi = $("consDocFile");
     if (fi) fi.addEventListener("change", function () { consDocRead(fi.files && fi.files[0]); fi.value = ""; });
+  }
+  // Art der Unterlage aus dem Dateinamen erkennen
+  function docGuess(name) {
+    var n = nrm(name);
+    if (/sicherheit|(^|[^a-z])(sdb|sds|msds)([^a-z]|$)|safety/.test(n)) return "Sicherheitsdatenblatt";
+    if (/merkblatt|technical/.test(n)) return "Technisches Merkblatt";
+    if (/leistungserkl|(^|[^a-z])dop([^a-z]|$)|declaration/.test(n)) return "Leistungserklärung";
+    if (/zertifikat|pruefbericht|zeugnis|certificate|cert/.test(n)) return "Zertifikat / Prüfbericht";
+    if (/anwend|anleitung|gebrauch|manual|info/.test(n)) return "Anwenderinfo";
+    return "Datenblatt";
   }
   function fmtSize(n) { n = n || 0; return n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
   function consDocRead(f) {
     if (!f || !consDraft) return;
     if (f.size > 15 * 1048576) { uiAlert("Die Datei ist größer als 15 MB. Bitte eine kleinere Datei wählen."); return; }
-    var type = ($("consDocType") && $("consDocType").value) || "Datenblatt";
+    var type = docGuess(f.name);
     var done = function (data, mime, size) {
       consDraft.docs.push({ id: genId(), type: type, name: f.name || type, mime: mime, size: size, data: data, added: Date.now() });
       consExtraRender();
@@ -4846,10 +4855,9 @@ function appStart() {
         (isEdit ? "" : tbBtn("cons-tpl", null, "Aus Vorlage wählen ›", false, "tb-l", "Vorlage")) +
         tfIn("consName", "Bezeichnung", d.name) +
         tfSel("consCat", "Kategorie", CONS_CATS, d.category, "c3") + tfSel("consUnit", "Einheit", CONS_UNITS, d.unit, "c3") +
-        tfLab("consStock", "Bestand", num(d.stock), "c3") + tfLab("consMin", "Mindest", num(d.minStock), "c3") +
         tfLab("consRate", "Verbrauch", num(d.rate), "c3", ' placeholder="–"') + tfSel("consRateBase", "je", CONS_RATE_BASE, d.rateBase || "Stunde", "c3") +
         tfLab("consNet", "Netto €", num(d.priceNet), "c3") + tfLab("consGross", "Brutto €", "", "c3") +
-        tfIn("consPlace", "Lagerort", d.place || "", "text", "c4") + tfLab("consVat", "MwSt %", num(d.vat === "" || d.vat == null ? prefVat() : d.vat), "c2") +
+        tfIn("consPlace", "Lagerort", d.place || "", "text") +
         tfIn("consSupplier", "Händler", d.supplier || "", "text", "c3") + tfIn("consSupAddr", "Standort", (sgeo || {}).address || "", "text", "c3") +
         '<div id="csSug" class="mb-sug" hidden></div><div id="csGeo" class="mb-geo">' + cfGeoHtml(sgeo && hasGeo(sgeo) ? sgeo : null) + "</div>" +
         '<div class="tf-row">' + tfIn("consLink", "Link zum Produkt", d.link || "", "url") +
@@ -4869,12 +4877,11 @@ function appStart() {
       '<button class="sheet-btn half ok" data-act="cons-save" data-id="' + esc(d.id) + '">Speichern</button></div>';
     $("sheetOverlay").classList.add("open");
     $("sheet").classList.add("open");
-    var nI = $("consNet"), gI = $("consGross"), vI = $("consVat");
-    var calcG = function () { var n = parseNum(nI.value), v = parseNum(vI.value); if (v === "") v = 19; gI.value = n === "" ? "" : (n * (1 + v / 100)).toFixed(2).replace(".", ","); };
-    var calcN = function () { var g = parseNum(gI.value), v = parseNum(vI.value); if (v === "") v = 19; nI.value = g === "" ? "" : (g / (1 + v / 100)).toFixed(2).replace(".", ","); };
+    var nI = $("consNet"), gI = $("consGross"), cVat = d.vat === "" || d.vat == null ? prefVat() : d.vat;
+    var calcG = function () { var n = parseNum(nI.value), v = parseNum(cVat); if (v === "") v = 19; gI.value = n === "" ? "" : (n * (1 + v / 100)).toFixed(2).replace(".", ","); };
+    var calcN = function () { var g = parseNum(gI.value), v = parseNum(cVat); if (v === "") v = 19; nI.value = g === "" ? "" : (g / (1 + v / 100)).toFixed(2).replace(".", ","); };
     nI.addEventListener("input", calcG);
     gI.addEventListener("input", calcN);
-    vI.addEventListener("input", calcG);
     if (nI.value) calcG();
     // Vorschlag: bei welchen Keyword-Parametern der Gegenstand zur Auswahl steht
     var sugg = consKwTargets(d.name, d.category);
@@ -7020,9 +7027,8 @@ function appStart() {
     "cons-save": function (t, id) {
       var name = $("consName").value.trim();
       if (!name) return;
-      var vat = parseNum($("consVat").value);
       var rec = { id: id || genId(), name: name, category: $("consCat").value, unit: $("consUnit").value, note: $("consNote").value.trim(), updated: Date.now(),
-        supplier: $("consSupplier").value.trim(), link: normLink($("consLink").value), priceNet: parseNum($("consNet").value), vat: vat === "" ? prefVat() : vat };
+        supplier: $("consSupplier").value.trim(), link: normLink($("consLink").value), priceNet: parseNum($("consNet").value) };
       rec.sheet = $("consSheet") && $("consSheet").value.trim() ? normLink($("consSheet").value) : "";
       rec.kwUse = consKwSel ? consKwSel.cur.filter(function (k) { return consKwSel.off.indexOf(k) < 0; }) : [];
       if (consDraft) {
@@ -7038,12 +7044,14 @@ function appStart() {
         else if (load(K_CDOC + rec.id, null)) del(K_CDOC + rec.id);
         consDraft = null;
       }
-      var stock = parseNum($("consStock").value), minS = parseNum($("consMin").value);
-      rec.stock = stock === "" ? "" : stock; rec.minStock = minS === "" ? "" : minS; rec.place = $("consPlace").value.trim();
+      rec.place = $("consPlace").value.trim();
       var rate = parseNum($("consRate").value);
       rec.rate = rate === "" ? "" : rate; rec.rateBase = $("consRateBase").value;
       var list = consList(), prev = id ? list.filter(function (x) { return x.id === id; })[0] : null;
       rec.created = prev ? (prev.created || 0) : Date.now();
+      // MwSt, Bestand und Mindestmenge stehen nicht mehr im Formular: bisherige Werte behalten
+      rec.vat = prev && prev.vat !== "" && prev.vat != null ? prev.vat : prefVat();
+      rec.stock = prev && prev.stock != null ? prev.stock : ""; rec.minStock = prev && prev.minStock != null ? prev.minStock : "";
       rec.priceHist = prev && Array.isArray(prev.priceHist) ? prev.priceHist.slice() : [];
       if (prev && prev.priceNet !== "" && prev.priceNet != null && rec.priceNet !== "" && Number(prev.priceNet) !== Number(rec.priceNet)) {
         rec.priceHist.push({ until: Date.now(), net: prev.priceNet });
