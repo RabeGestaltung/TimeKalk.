@@ -2474,7 +2474,8 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .am-cap { display: block; width: 100%; box-sizing: border-box; border: 0; border-top: 1px solid #EEEEEE; border-radius: 0; padding: 10px 12px; margin: 0; font: inherit; font-size: 14px; line-height: 1.35; resize: none; min-height: 40px; background: #fff; color: #2A2B2E; outline: none; overflow: hidden; }
   .am-cap::placeholder { color: #A3A3A3; text-transform: uppercase; font-size: 12px; letter-spacing: .06em; }
   .am-mat, .am-mlist, .am-saved, .am-pcard { display: flex; flex-direction: column; gap: 8px; }
-  html body #main .am-mat .tform.am-madd { grid-template-columns: minmax(0, 1fr) 92px 50px !important; }
+  html body #main .am-mat .tform.am-madd { grid-template-columns: minmax(0, 1fr) 50px !important; }
+  html body #main .am-mat .tform.am-madd > .am-mwrap { grid-column: 1 / -1 !important; }
   html body #main .am-mat .tform.am-madd > * { grid-column: auto !important; }
   .am-mplus { width: 50px; height: 50px; padding: 0; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); color: #2457D6; font-size: 24px; line-height: 1; cursor: pointer; }
   .am-mrow, .am-srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; box-sizing: border-box; width: 100%; min-height: 50px; padding: 7px 12px; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); font: inherit; color: #2A2B2E; text-align: left; cursor: pointer; }
@@ -2508,6 +2509,56 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body #main .am-mrow b, html body #main .am-mv b, html body #main .am-mv small, html body #main .am-srow b, html body #main .am-pnote, html body #main .am-hint { text-transform: none !important; letter-spacing: 0 !important; }
   html body #main .am-mn b, html body #main .am-srow b { font-size: 15px; }
   .am-ph { display: flex; flex-direction: column; } .am-ph .am-cap { flex: 1 1 auto; }
+  .am-mwrap { position: relative; min-width: 0; }
+  .am-mwrap > .tf { width: 100%; }
+  html body #main .am-mwrap .kw-suggest { border-radius: 6px; border: 1px solid #E4E4E4; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.08); z-index: 80; }
+  html body #main .am-mwrap .kw-sug { font-size: 15px; padding: 11px 12px; text-transform: none; letter-spacing: 0; }
+  html body #main .am-page .tform .tb.am-skb { align-items: flex-start !important; text-align: left; padding: 6px 12px !important; }
+  html body #main .am-page .tform .tb.am-skb b, html body #main .am-skb b { font-size: 13px; }
+  html body #main .am-skb { width: 100%; min-height: 50px; }
+  .am-skw .tb.am-skb small { text-transform: none; letter-spacing: 0; }
+  .am-sk { position: relative; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); }
+  .am-skimg { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: #fff; cursor: pointer; }
+  .am-skimg img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border-radius: 0 !important; }
+  .am-sk figcaption { padding: 10px 12px; border-top: 1px solid #EEEEEE; font-size: 14px; line-height: 1.35; white-space: pre-wrap; color: #2A2B2E; }
+  html body #main .am-bottom { margin: 4px 0 0 !important; }
+  .am-pdfb { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin: 0; padding: 0 12px; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); color: #2457D6; font: inherit; cursor: pointer; }
+  .am-pdfb b { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+  .am-sheet-note { margin: 0 2px 10px !important; }
+  .am-draw.sk { background: #1B1B1D; }
+  .am-draw.sk .am-dbar { justify-content: space-between; }
+  .sk-title { color: #fff; font-size: 15px; font-weight: 600; }
+  .sk-tools { display: flex; gap: 4px; padding: 0 8px 6px; }
+  .sk-t span { text-transform: none !important; letter-spacing: 0 !important; white-space: nowrap; }
+  .sk-t { flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: #2A2B2E; color: #DADADF; border: 0; border-radius: 6px; font: inherit; font-size: 10.5px; cursor: pointer; }
+  .sk-t.on { background: #2457D6; color: #fff; }
+  .sk-opts { display: flex; align-items: center; gap: 6px; padding: 0 8px 4px; flex-wrap: wrap; }
+  .sk-opts .am-dcols { margin: 0 4px 0 0; }
+  .sk-o { background: #2A2B2E; color: #fff; border: 0; border-radius: 6px; padding: 7px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .sk-o.on { background: #3B4F7E; }
+  .sk-o:disabled { opacity: .4; cursor: default; }
+  .sk-o.sk-ocr { background: #2457D6; }
+  .sk-o.sk-ocr.off { background: #2A2B2E; color: #9A9AA0; }
+  .am-draw.sk .am-dstage canvas { background: #fff; border-radius: 4px; }
+  .sk-tin { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); display: flex; gap: 6px; padding: 8px; background: #2A2B2E; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.4); z-index: 2; }
+  .sk-tin[hidden] { display: none; }
+  .sk-tin input { width: 220px; max-width: 60vw; height: 40px; padding: 0 10px; border: 0; border-radius: 6px; font: inherit; font-size: 16px; }
+  .sk-tin button { border: 0; border-radius: 6px; padding: 0 12px; background: #444; color: #fff; font: inherit; cursor: pointer; }
+  .sk-tin button.ok { background: #2457D6; }
+  .sk-txt { padding: 0 8px max(8px, env(safe-area-inset-bottom)); }
+  .sk-txt textarea { width: 100%; box-sizing: border-box; border: 0; border-radius: 6px; padding: 10px 12px; font: inherit; font-size: 15px; resize: none; }
+  .sk-msg { position: absolute; left: 50%; bottom: 90px; transform: translateX(-50%); max-width: 86vw; margin: 0; padding: 9px 14px; background: rgba(0,0,0,.82); color: #fff; border-radius: 6px; font-size: 14px; z-index: 3; }
+  .sk-msg[hidden] { display: none; }
+  .ff-logo { grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; min-height: 70px; padding: 10px; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; }
+  .ff-logo img { max-height: 70px; max-width: 70%; object-fit: contain; }
+  .ff-page { grid-column: 1 / -1; position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 44px 6px 6px; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; }
+  .ff-page img { width: 46px; height: 64px; object-fit: cover; border: 1px solid #E4E4E4; border-radius: 4px; cursor: pointer; }
+  .ff-pm { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+  .ff-pm b { font-size: 14px; font-weight: 600; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ff-pm select { height: 32px; border: 1px solid #E4E4E4; border-radius: 6px; font: inherit; font-size: 14px; background: #fff; }
+  .ff-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: #F2F2F4; color: #2A2B2E; font-size: 20px; cursor: pointer; }
+  .firma-head .fh-logo { float: right; max-height: 48px; max-width: 40%; object-fit: contain; margin-left: 10px; }
+  body.dark .am-sk, body.dark .am-sk figcaption, body.dark .am-pdfb, body.dark .ff-logo, body.dark .ff-page { background: #2C2C2E !important; border-color: #3A3A3C !important; color: #F2F2F7 !important; }
 </style>
 </head>
 <body>
@@ -2837,7 +2888,7 @@ function appStart() {
   ];
   // Sortieroptionen der Projektliste
   // ---------- Synchronisation zwischen Geräten (Cloudflare Worker + R2) ----------
-  var SYNC_KEYS = ["zeit_aufmass", "zeit_entries", "zeit_projects", "zeit_groups", "zeit_pmeta", "zeit_customers", "zeit_calcs", "zeit_costs", "zeit_keywords", "zeit_consumables", "zeit_kohle", "zeit_fires", "zeit_firma", "zeit_prefs", "zeit_sort", "zeit_trash", "zeit_devices"];
+  var SYNC_KEYS = ["zeit_aufmass", "zeit_entries", "zeit_projects", "zeit_groups", "zeit_pmeta", "zeit_customers", "zeit_calcs", "zeit_costs", "zeit_keywords", "zeit_consumables", "zeit_kohle", "zeit_fires", "zeit_firma", "zeit_firma_files", "zeit_prefs", "zeit_sort", "zeit_trash", "zeit_devices"];
   // Bildgröße in der Cloud: maximale Kante in Pixel und JPEG-Qualität (Originale bleiben auf dem Gerät)
   var IMG_PRESETS = { hoch: [2048, 0.85], standard: [1600, 0.75], sparsam: [1024, 0.6], minimal: [512, 0.5], original: [0, 1] };
   function imgPreset() {
@@ -2853,7 +2904,7 @@ function appStart() {
   function syncKeyList() {
     var ks = SYNC_KEYS.slice();
     if (!imgCloudOff()) (load(K_ENT, []) || []).forEach(function (e) { ks.push(K_IMG + e.id); });
-    if (!imgCloudOff()) (load("zeit_aufmass", []) || []).forEach(function (r) { ks.push("zeit_images_auf_" + r.id); });
+    if (!imgCloudOff()) (load("zeit_aufmass", []) || []).forEach(function (r) { ks.push("zeit_images_auf_" + r.id); if (r.sketch) ks.push("zeit_images_auf_" + r.id + "_sk"); });
     return ks;
   }
   function syncUrl(conf, key) { return conf.url.replace(/\/+$/, "") + "/" + encodeURIComponent(key); }
@@ -4672,90 +4723,206 @@ function appStart() {
   }
   // ---------- Kohle/Koks-Verbrauch je Feuer ----------
   var kohleMigrated = false;
-  // ---------- Aufmaß: Materialliste aus Bildunterschriften, Notiz und eigenen Zeilen ----------
-  var AM_CATS = ["Stahlprofile", "Rohre", "Bleche", "Edelstahl", "Aluminium", "Bronze und Messing", "Glas", "Holz", "Befestigung", "Beschläge", "Sonstiges"];
-  // [Erkennung, Name, Materialart, Art (len = Stablänge, stk = Stück), Querschnitt]
-  var AM_MAT = [
-    [/\b(vierkantrohr|quadratrohr|vkt ?rohr|rechteckrohr|profilrohr|vk ?rohr)\b/, "Vierkantrohr", "Rohre", "len", "eq"],
-    [/\b(rundrohr|rohr|gelaenderrohr|handlaufrohr|siederohr)\b/, "Rundrohr", "Rohre", "len", "dia"],
-    [/\b(t ?profil|t ?stahl|t ?eisen)\b/, "T-Profil", "Stahlprofile", "len", "eq"],
-    [/\b(l ?profil|winkel|winkelstahl|winkeleisen)\b/, "Winkel", "Stahlprofile", "len", "eq"],
-    [/\b(u ?profil|u ?stahl|u ?eisen)\b/, "U-Profil", "Stahlprofile", "len", "one"],
-    [/\b(flachstahl|flacheisen|flach|fl|bandstahl|bandeisen)\b/, "Flachstahl", "Stahlprofile", "len", "flat"],
-    [/\b(vierkantstahl|vierkanteisen|vierkant|vk|quadratstahl)\b/, "Vierkantstahl", "Stahlprofile", "len", "eq"],
-    [/\b(rundstahl|rundeisen|rund|rundmaterial)\b/, "Rundstahl", "Stahlprofile", "len", "dia"],
-    [/\b(hea|heb|hem|ipe|ipn|upn|upe)\s*-?\s*\d+/, "", "Stahlprofile", "len", "std"],
-    [/\b(handlauf)\b/, "Handlauf", "Stahlprofile", "len", "one"],
-    [/\b(riffelblech|traenenblech|lochblech|streckmetall|blech|tafel)\b/, "", "Bleche", "stk", "thick"],
-    [/\b(vsg|esg|floatglas|isolierglas|glas|glasscheibe|scheibe glas)\b/, "", "Glas", "stk", "thick"],
-    [/(bronze|messing|kupfer)/, "", "Bronze und Messing", "stk", ""],
-    [/\b(holz|eiche|laerche|douglasie|kiefer|fichte|bohle|brett|kantholz|leimholz)\b/, "", "Holz", "stk", ""],
-    [/\b(schrauben?|duebel|anker|schwerlastanker|verbundanker|muttern?|unterlegscheiben?|gewindestangen?|bolzen|nieten?|blindnieten?|klebeanker)\b/, "", "Befestigung", "stk", ""],
-    [/\b(scharniere?|baender|band|rollen?|schloss|schloesser|griffe?|knauf|kugeln?|spitzen?|rosetten?|zierteile?|blueten?|blaetter|blatt|kappen?|pfostenkappen?|abdeckkappen?|bodenhuelsen?|fuesse|fuss|stopper|riegel|haken)\b/, "", "Beschläge", "stk", ""]
+  // ---------- Aufmaß: Materialliste aus Bildunterschriften, Notiz, Skizze und eigenen Zeilen ----------
+  var AM_CATS = ["Stahlprofile", "Rohre", "Bleche", "Edelstahl", "Aluminium", "Bronze und Messing", "Schrauben und Muttern", "Anker und Befestigung", "Mörtel und Verguss",
+    "Dichtung und Dämmung", "Beschichtung", "Glas", "Holz", "Spengler und Dach", "Bau und Mauerwerk", "Beschläge", "Verbrauchsgegenstände", "Gewerke", "Sonstiges"];
+  // Gewerke anderer Handwerker (eigene Gruppe in der Liste)
+  var AM_GEW = [
+    [/\b(spengler\w*|klempner\w*|flaschner\w*)\b/, "Spengler"], [/\b(dachdecker\w*)\b/, "Dachdecker"],
+    [/\b(zimmermann|zimmermaenner|zimmerer|zimmerei|zimmerleute)\b/, "Zimmermann"], [/\b(maurer\w*)\b/, "Maurer"], [/\b(betonbauer\w*)\b/, "Betonbauer"],
+    [/\b(schreiner\w*|tischler\w*)\b/, "Schreiner"], [/\b(glaser\w*)\b/, "Glaser"], [/\b(maler|malerin|malerei|malerfirma|lackierer\w*)\b/, "Maler"],
+    [/\b(elektriker\w*|elektrofirma)\b/, "Elektriker"], [/\b(installateur\w*|sanitaerfirma|heizungsbauer\w*)\b/, "Installateur"],
+    [/\b(fliesenleger\w*)\b/, "Fliesenleger"], [/\b(estrichleger\w*)\b/, "Estrichleger"], [/\b(stuckateur\w*|verputzer\w*|gipser\w*)\b/, "Stuckateur"],
+    [/\b(geruestbau\w*)\b/, "Gerüstbauer"], [/\b(steinmetz\w*)\b/, "Steinmetz"], [/\b(gaertner\w*|galabau\w*|landschaftsbau\w*|pflasterer\w*)\b/, "Garten- und Landschaftsbau"],
+    [/\b(kranfirma|autokran|kranwagen)\b/, "Kran"], [/\b(statiker\w*|tragwerksplaner\w*)\b/, "Statiker"], [/\b(architekt\w*|bauleiter\w*|bauleitung)\b/, "Bauleitung"],
+    [/\b(bodenleger\w*|parkettleger\w*)\b/, "Bodenleger"], [/\b(abbruchfirma)\b/, "Abbruch"]
   ];
-  var AM_NUMW = { ein: 1, eins: 1, eine: 1, einen: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6, sieben: 7, siebenmal: 7, acht: 8, achtmal: 8, neun: 9, neunmal: 9, zehn: 10, zehnmal: 10, zwoelf: 12, paar: 2 };
+  // Wörterbuch: Erkennung, Name ("" = Wort wie geschrieben), Materialart, Art (len = Stablänge, stk = Stück), Querschnitt, Gewerk, Stablänge
+  function amD(re, n, c, k, sh, g, bar) { return { re: re, n: n, c: c, k: k || "stk", sh: sh || "", g: g || "", bar: bar || 0 }; }
+  var AM_MAT = [
+    amD(/\b(dachrinne\w*|haengerinne\w*|kastenrinne\w*|rinne|rinnen)\b/, "Dachrinne", "Spengler und Dach", "len", "dia", "Spengler", 3000),
+    amD(/\b(regenfallrohr\w*|fallrohr\w*|ablaufrohr\w*)\b/, "Fallrohr", "Spengler und Dach", "len", "dia", "Spengler", 3000),
+    amD(/\b(rinnenhaken|rinneisen|rinnenhalter)\b/, "Rinnenhaken", "Spengler und Dach", "stk", "", "Spengler"),
+    amD(/\b(verwahrung\w*|kappleiste\w*|wandanschluss\w*|attika\w*|mauerabdeckung\w*|blechabdeckung\w*|abdeckblech\w*|tropfkante\w*|traufblech\w*|ortgang\w*|kehlblech\w*)\b/, "", "Spengler und Dach", "len", "", "Spengler", 3000),
+    amD(/\b(titanzink\w*|zinkblech\w*|kupferblech\w*|uginox|prefa)\b/, "", "Spengler und Dach", "stk", "thick", "Spengler"),
+    amD(/\b(dachziegel\w*|dachpappe\w*|bitumen\w*|schiefer\w*|konterlattung|dachlatte\w*|lattung|unterspannbahn\w*|dachfolie\w*|dachstein\w*|dachdeckung)\b/, "", "Spengler und Dach", "stk", "", "Dachdecker"),
+    amD(/\b(vsg|esg|tvg|floatglas|isolierglas|glasscheibe\w*|glas|plexiglas|polycarbonat|stegplatte\w*)\b/, "", "Glas", "stk", "thick", "Glaser"),
+    amD(/\b(balken|sparren|pfette\w*|kantholz\w*|leimbinder\w*|bsh|kvh|konstruktionsvollholz)\b/, "", "Holz", "len", "", "Zimmermann"),
+    amD(/\b(holz\w*|eiche|laerche|douglasie|kiefer|fichte|bohle\w*|brett\w*|osb|terrassendiele\w*|diele\w*)\b/, "", "Holz", "stk", ""),
+    amD(/\b(beton|fundament\w*|mauerwerk|kalksandstein\w*|ziegel\w*|ytong|porenbeton|betonstein\w*|schalung\w*)\b/, "", "Bau und Mauerwerk", "stk", "", "Maurer"),
+    amD(/\b(estrich\w*)\b/, "", "Bau und Mauerwerk", "stk", "", "Estrichleger"),
+    amD(/\b(putz|verputz\w*|innenputz|aussenputz)\b/, "", "Bau und Mauerwerk", "stk", "", "Stuckateur"),
+    amD(/\b(fliese\w*)\b/, "", "Bau und Mauerwerk", "stk", "", "Fliesenleger"),
+    amD(/\b(pflaster\w*|randstein\w*|bordstein\w*)\b/, "", "Bau und Mauerwerk", "stk", "", "Garten- und Landschaftsbau"),
+    amD(/\b(naturstein\w*|granit\w*|sandstein\w*|marmor\w*|travertin)\b/, "", "Bau und Mauerwerk", "stk", "", "Steinmetz"),
+    amD(/\b(maueranker\w*)\b/, "Maueranker", "Anker und Befestigung"),
+    amD(/\b(knagge\w*)\b/, "Knagge", "Anker und Befestigung"),
+    amD(/\b(schwerlastanker\w*)\b/, "Schwerlastanker", "Anker und Befestigung"),
+    amD(/\b(klebeanker\w*|verbundanker\w*|injektionsanker\w*)\b/, "Klebeanker", "Anker und Befestigung"),
+    amD(/\b(bolzenanker\w*|ankerbolzen|spreizanker\w*|segmentanker\w*)\b/, "Bolzenanker", "Anker und Befestigung"),
+    amD(/\b(hinterschnittanker\w*)\b/, "Hinterschnittanker", "Anker und Befestigung"),
+    amD(/\b(betonanker\w*)\b/, "Betonanker", "Anker und Befestigung"),
+    amD(/\b(betonschraube\w*|multi ?monti)\b/, "Betonschraube", "Anker und Befestigung"),
+    amD(/\b(ankerschiene\w*|halfenschiene\w*)\b/, "Ankerschiene", "Anker und Befestigung", "len", "", "", 6000),
+    amD(/\b(ankerplatte\w*|fussplatte\w*|kopfplatte\w*|stirnplatte\w*|grundplatte\w*|anschweissplatte\w*)\b/, "", "Anker und Befestigung", "stk", "thick"),
+    amD(/\b(rahmenduebel\w*|duebel\w*)\b/, "", "Anker und Befestigung"),
+    amD(/\b(rohrschelle\w*|einschweissmutter\w*|nietmutter\w*)\b/, "", "Anker und Befestigung"),
+    amD(/\b(blindniet\w*|niet|nieten)\b/, "", "Anker und Befestigung"),
+    amD(/\b(anker)\b/, "Anker", "Anker und Befestigung"),
+    amD(/\b(gewindestange\w*|din 97[56])\b/, "Gewindestange", "Schrauben und Muttern"),
+    amD(/\b(sechskantschraube\w*|sk ?schraube\w*|din 93[13]|iso 401[47])\b/, "Sechskantschraube", "Schrauben und Muttern"),
+    amD(/\b(zylinderkopf\w*|zylinderschraube\w*|inbus\w*|innensechskant\w*|din 912|iso 4762)\b/, "Zylinderschraube", "Schrauben und Muttern"),
+    amD(/\b(senkkopf\w*|senkschraube\w*|din 7991|din 963|iso 10642)\b/, "Senkschraube", "Schrauben und Muttern"),
+    amD(/\b(linsenkopf\w*|flachkopf\w*|iso 7380)\b/, "Linsenkopfschraube", "Schrauben und Muttern"),
+    amD(/\b(schlossschraube\w*|din 603)\b/, "Schlossschraube", "Schrauben und Muttern"),
+    amD(/\b(holzschraube\w*|spanplattenschraube\w*|spax|tellerkopf\w*|din 571)\b/, "Holzschraube", "Schrauben und Muttern"),
+    amD(/\b(bohrschraube\w*|blechschraube\w*|spenglerschraube\w*|fassadenschraube\w*)\b/, "Bohrschraube", "Schrauben und Muttern"),
+    amD(/\b(stockschraube\w*)\b/, "Stockschraube", "Schrauben und Muttern"),
+    amD(/\b(ringschraube\w*|augenschraube\w*|ringmutter\w*)\b/, "", "Schrauben und Muttern"),
+    amD(/\b(madenschraube\w*|gewindestift\w*)\b/, "Gewindestift", "Schrauben und Muttern"),
+    amD(/\b(stoppmutter\w*|sicherungsmutter\w*|din 985)\b/, "Sicherungsmutter", "Schrauben und Muttern"),
+    amD(/\b(hutmutter\w*|din 1587)\b/, "Hutmutter", "Schrauben und Muttern"),
+    amD(/\b(mutter|muttern|din 934|iso 4032)\b/, "Mutter", "Schrauben und Muttern"),
+    amD(/\b(unterlegscheibe\w*|u ?scheibe\w*|karosseriescheibe\w*|scheibe|scheiben|din 125|din 9021)\b/, "Scheibe", "Schrauben und Muttern"),
+    amD(/\b(federring\w*)\b/, "Federring", "Schrauben und Muttern"),
+    amD(/\b(schraube|schrauben)\b/, "Schraube", "Schrauben und Muttern"),
+    amD(/\b(mumpe\w*|moertelbett\w*)\b/, "Mumpe (Mörtelbett)", "Mörtel und Verguss", "stk", "", "Maurer"),
+    amD(/\b(2 ?k|zwei ?komponenten)\s*(moertel|kleber|harz|epoxi\w*)?\b/, "2K-Mörtel", "Mörtel und Verguss"),
+    amD(/\b(epoxi\w*|epoxy|injektionsmoertel\w*|verbundmoertel\w*|klebemoertel\w*|chemisch\w*)\b/, "Injektionsmörtel (Epoxid)", "Mörtel und Verguss"),
+    amD(/\b(vergussmoertel\w*|quellmoertel\w*|pagel|vergussbeton|schnellmoertel\w*|montagemoertel\w*|schnellzement|moertel)\b/, "", "Mörtel und Verguss"),
+    amD(/\b(rechteckrohr\w*|rr|msh\w*|hohlprofil\w*|kastenprofil\w*)\b/, "Rechteckrohr", "Rohre", "len", "eq"),
+    amD(/\b(vierkantrohr\w*|quadratrohr\w*|quadrohr\w*|vkt ?rohr|vk ?rohr|qr)\b/, "Vierkantrohr", "Rohre", "len", "eq"),
+    amD(/\b(rundrohr\w*|rohr|rohre|gasrohr\w*|siederohr\w*|gelaenderrohr\w*|handlaufrohr\w*|wasserrohr\w*|praezisionsrohr\w*)\b/, "Rundrohr", "Rohre", "len", "dia"),
+    amD(/\b(riffelblech\w*|traenenblech\w*|lochblech\w*|streckmetall\w*|gitterrost\w*|blech|bleche|tafel)\b/, "", "Bleche", "stk", "thick"),
+    amD(/\b(t ?profil|t ?stahl|t ?eisen)\b/, "T-Profil", "Stahlprofile", "len", "eq"),
+    amD(/\b(l ?profil|winkel|winkelstahl|winkeleisen)\b/, "Winkel", "Stahlprofile", "len", "eq"),
+    amD(/\b(u ?profil|u ?stahl|u ?eisen)\b/, "U-Profil", "Stahlprofile", "len", "one"),
+    amD(/\b(z ?profil|z ?stahl)\b/, "Z-Profil", "Stahlprofile", "len", "one"),
+    amD(/\b(flachstahl|flacheisen|flach|fl|bandstahl|bandeisen|breitflach\w*|wulstflach\w*)\b/, "Flachstahl", "Stahlprofile", "len", "flat"),
+    amD(/\b(vierkantstahl|vierkanteisen|vierkant|vk|quadratstahl)\b/, "Vierkantstahl", "Stahlprofile", "len", "eq"),
+    amD(/\b(sechskantstahl|sechskant)\b/, "Sechskantstahl", "Stahlprofile", "len", "one"),
+    amD(/\b(halbrundstahl|halbrund)\b/, "Halbrundstahl", "Stahlprofile", "len", "one"),
+    amD(/\b(rundstahl|rundeisen|rund|rundmaterial)\b/, "Rundstahl", "Stahlprofile", "len", "dia"),
+    amD(/\b(betonstahl|bewehrung\w*|baustahlmatte\w*|baustahl)\b/, "Betonstahl", "Stahlprofile", "len", "dia", "Betonbauer"),
+    amD(/\b(handlauf)\b/, "Handlauf", "Stahlprofile", "len", "one"),
+    amD(/\b(traeger|stahltraeger|doppel ?t)\b/, "Träger IPE", "Stahlprofile", "len", "one"),
+    amD(/(bronze|messing|kupfer)/, "", "Bronze und Messing"),
+    amD(/\b(glasleiste\w*|abdeckleiste\w*|profilleiste\w*|leiste|leisten)\b/, "", "Stahlprofile", "len", ""),
+    amD(/\b(gummidichtung\w*|dichtung\w*|epdm|neopren\w*|moosgummi|wollfilz|filz\w*|silikon\w*|kompriband\w*|dichtband\w*|fugenband\w*|acryl|bauschaum|pu ?schaum|daemmung\w*|steinwolle|mineralwolle|trennlage\w*|elastomerlager\w*|gleitlager\w*|kantenschutz\w*)\b/, "", "Dichtung und Dämmung", "len", "", "", -1),
+    amD(/\b(handlauftraeger\w*|handlaufhalter\w*|wandhalter\w*|glashalter\w*|glasklemme\w*|punkthalter\w*|scharnier\w*|baender|band|torband\w*|torrolle\w*|laufschiene\w*|fuehrungsschiene\w*|torfeststeller\w*|bodenriegel\w*|riegel|schloss|schloesser|einsteckschloss\w*|tuerdruecker\w*|drueckergarnitur\w*|druecker|griffe?|knauf|kugel\w*|spitze\w*|rosette\w*|zierteil\w*|blaetter|blatt|bluete\w*|kappe\w*|endkappe\w*|abdeckkappe\w*|bodenhuelse\w*|fuesse|fuss|stopper|haken|oese\w*|rollen?)\b/, "", "Beschläge"),
+    amD(/\b(pulverbeschicht\w*|feuerverzink\w*|verzinkung|grundierung\w*|zinkstaub\w*|zinkspray|farbe|lack|eisenglimmer\w*|ral ?\d{4})\b/, "", "Beschichtung", "stk", "", "Maler")
+  ];
+  // Normprofile mit Nummer: IPE 200, HEA 160, „Träger 200“, „U 120“
+  var AM_STD = [
+    [/\b(ipbl)\s*(\d{2,4})\b/, "HEA"], [/\b(ipbv)\s*(\d{2,4})\b/, "HEM"], [/\b(ipb)\s*(\d{2,4})\b/, "HEB"],
+    [/\b(hea|heb|hem|ipe|ipn|upn|upe|uap|hd|hl)\s*(\d{2,4})\b/, ""],
+    [/\b(i ?traeger|stahltraeger|traeger|doppel ?t|i)\s*(\d{2,3})\b/, "IPE"],
+    [/\b(u ?profil|u ?stahl|u ?eisen|u)\s*(\d{2,3})\b/, "UPN"]
+  ];
+  // Zusätze, die an das Maß angehängt werden
+  var AM_ATTR = [[/\b(feuerverzinkt|verzinkt|fvz)\b/, "verzinkt"], [/\b(pulverbeschichtet|beschichtet)\b/, "beschichtet"], [/\b(a2|a4)\b/, null], [/\b(8\.8|10\.9|12\.9)\b/, null],
+    [/\b(ral ?\d{4})\b/, null], [/\b(eingeklebt)\b/, "eingeklebt"], [/\b(epoxi\w*|epoxy)\b/, "Epoxid"], [/\b(geschliffen|gebuerstet|poliert)\b/, null]];
+  var AM_NUMW = { ein: 1, eins: 1, eine: 1, einen: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fuenf: 5, fuenfmal: 5, sechs: 6, sechsmal: 6, sieben: 7, siebenmal: 7, acht: 8, achtmal: 8, neun: 9, neunmal: 9, zehn: 10, zehnmal: 10, elf: 11, zwoelf: 12, paar: 2 };
   var AM_BAR = 6000;
   function amNum(s) { return parseFloat(String(s).replace(",", ".")); }
   function amMm(v, u) { v = amNum(v); return u === "m" ? v * 1000 : u === "cm" ? v * 10 : v; }
   function amFmt(n) { return (Math.round(n * 10) / 10).toLocaleString("de-DE"); }
   function amCap(s) { return s.replace(/(^|[\s-])([a-zäöü])/g, function (m, a, b) { return a + b.toUpperCase(); }); }
-  // Ein Textstück („3x3000mm 30er T-Profil“) in eine Materialzeile zerlegen; null = kein Material erkannt
+  // Wort so zeigen, wie es geschrieben wurde (mit Umlauten), am Anfang groß
+  function amOrigWord(orig, tokN) {
+    var ws = String(orig).split(/[\s,;:()]+/), i, w, t = tokN.replace(/[^a-z0-9]/g, "");
+    for (i = 0; i < ws.length; i++) { w = ws[i]; if (nrm(w).replace(/[^a-z0-9]/g, "") === t) return t.length <= 3 ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1); }
+    return amCap(tokN);
+  }
+  function amPrep(orig) {
+    return " " + nrm(orig).replace(/[×*]/g, "x").replace(/ø|⌀/g, " d").replace(/(\D)-|-(\D)/g, "$1 $2").replace(/[„“”"'()]/g, " ").replace(/\s+/g, " ") + " ";
+  }
+  // Ein Textstück in eine Zeile zerlegen; null = nichts erkannt
   function amParseSeg(raw, force) {
-    var orig = String(raw || "").trim(); if (!orig) return null;
-    var s = " " + nrm(orig).replace(/[×*]/g, "x").replace(/ø|⌀/g, " d").replace(/(\D)-|-(\D)/g, "$1 $2").replace(/\s+/g, " ") + " ";
-    var qty = null, len = null, mark = false;
-    // Stückzahl × Länge: „3x3000mm“, „2 x 2,5 m“
+    var orig = String(raw || "").trim().replace(/^[-–•*·]+\s*/, "");
+    if (!orig) return null;
+    var s = amPrep(orig);
+    // Gewerk genannt: eigene Zeile „Spengler · Rinne anpassen“
+    var gw = null;
+    AM_GEW.some(function (g) { var r = s.match(g[0]); if (r) { gw = { name: g[1], tok: r[0].replace(/[^a-z0-9]/g, "") }; return true; } return false; });
+    if (gw) {
+      var txt = orig.split(/\s+/).filter(function (w) { return nrm(w).replace(/[^a-z0-9]/g, "") !== gw.tok; }).join(" ").replace(/^[\s:,–-]+|[\s:,–-]+$/g, "");
+      return { name: gw.name, size: txt, cat: "Gewerke", kind: "task", qty: 1, len: null, gew: gw.name, bar: AM_BAR };
+    }
+    var qty = null, len = null, mark = false, attrs = [], thread = "";
+    s = s.replace(/(^|\s)m\s?(\d{1,2})(?:\s*x\s*(\d{1,4}))?(?=\s|$)/, function (m, a, d, l) { thread = "M" + d + (l ? "×" + l : ""); return " "; });
     s = s.replace(/(^|\s)(\d{1,3})\s*x\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\b/, function (m, a, q, v, u) { qty = +q; len = amMm(v, u); mark = true; return " "; });
     if (qty == null) s = s.replace(/(^|\s)(\d{1,3})\s*x\s*(\d{3,5})(?=\s|$)/, function (m, a, q, v) { if (+q > 50) return m; qty = +q; len = +v; mark = true; return " "; });
-    // Stückzahl: „2x“, „2 stk“, „2 stück“, „3mal“
-    if (qty == null) s = s.replace(/(^|\s)(\d{1,4})\s*(x|stk\.?|stueck|st\.|mal)(?=\s|$)/, function (m, a, q) { qty = +q; mark = true; return " "; });
-    // Zahlwörter: „einmal“, „zwei“
-    if (qty == null) s = s.replace(/(^|\s)(einmal|eins|eine|einen|ein|zweimal|zwei|dreimal|drei|viermal|vier|fuenfmal|fuenf|sechsmal|sechs|siebenmal|sieben|achtmal|acht|neunmal|neun|zehnmal|zehn|zwoelf|paar)(?=\s|$)/, function (m, a, w) { qty = AM_NUMW[w]; mark = true; return " "; });
-    var def = null, mm = null;
-    AM_MAT.some(function (d) { var r = s.match(d[0]); if (r) { def = d; mm = r; return true; } return false; });
-    if (!def && !mark && !force) return null;
-    var cat = def ? def[2] : "Sonstiges", kind = def ? def[3] : "stk", shape = def ? def[4] : "";
-    var name = def && def[1] ? def[1] : "", word = def ? mm[0].trim() : "";
-    if (def && shape !== "std") { var tok = s.slice(0, mm.index).match(/[a-z0-9]*$/)[0] + mm[0].trim() + s.slice(mm.index + mm[0].length).match(/^[a-z0-9]*/)[0]; if (!/\s/.test(tok) && tok.length > word.length && !def[1]) { word = tok; mm = [tok]; mm.index = s.indexOf(tok); def = [new RegExp(tok)].concat(def.slice(1)); } }
-    if (def && !def[1]) name = shape === "std" ? word.replace(/\s|-/g, "").toUpperCase().replace(/(\D+)(\d+)/, "$1 $2") : (word.length <= 3 ? word.toUpperCase() : amCap(word));
-    if (/\b(edelstahl|v2a|v4a|niro|nirosta)\b/.test(s)) { cat = "Edelstahl"; name = (name || "Edelstahl") + (name ? " Edelstahl" : ""); }
-    else if (/\b(alu|aluminium)\b/.test(s)) { cat = "Aluminium"; name = (name || "Aluminium") + (name ? " Alu" : ""); }
-    s = s.replace(/\b(edelstahl|v2a|v4a|niro|nirosta|alu|aluminium)\b/g, " ");
-    if (def && shape !== "std") s = s.replace(def[0], " "); else if (def) s = s.replace(mm[0], " ");
-    // Querschnitt: „30er“, „40x8“, „40x40x4“, „d16“
-    var size = "", er = s.match(/(^|\s)(\d+(?:[.,]\d+)?)\s*er(?=\s|$)/);
-    var dmA = s.match(/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)(?:\s*x\s*(\d+(?:[.,]\d+)?))?\s*(mm)?/);
+    if (qty == null) s = s.replace(/(^|\s)(\d{1,4})\s*(x|stk\.?|stueck|st\.|mal|pcs)(?=\s|$)/, function (m, a, q) { qty = +q; mark = true; return " "; });
+    if (qty == null) s = s.replace(/^\s(\d{1,3})\s+(?!(mm|cm|m|er|x)\b)(?=[a-z])/, function (m, q) { qty = +q; mark = true; return " "; });
+    if (qty == null) s = s.replace(/(^|\s)(einmal|eins|eine|einen|ein|zweimal|zwei|dreimal|drei|viermal|vier|fuenfmal|fuenf|sechsmal|sechs|siebenmal|sieben|achtmal|acht|neunmal|neun|zehnmal|zehn|elf|zwoelf|paar)(?=\s|$)/, function (m, a, w) { qty = AM_NUMW[w]; mark = true; return " "; });
+    var name = "", cat = "", kind = "stk", shape = "", gew = "", bar = 0, size = "", def = null;
+    AM_STD.some(function (p) {
+      var r = s.match(p[0]); if (!r) return false;
+      name = (p[1] || r[1].toUpperCase()) + " " + r[2]; cat = "Stahlprofile"; kind = "len"; shape = "std"; s = s.replace(r[0], " "); return true;
+    });
+    if (!name) {
+      AM_MAT.some(function (d) {
+        var r = s.match(d.re); if (!r) return false;
+        var w0 = r[0].trim(), i = r.index + r[0].indexOf(w0);
+        var pre = s.slice(0, i).match(/[a-z0-9]*$/)[0], post = s.slice(i + w0.length).match(/^[a-z0-9]*/)[0];
+        var multi = /\s/.test(w0), tok = multi ? w0 : pre + w0 + post;
+        var a0 = multi ? i : i - pre.length, a1 = multi ? i + w0.length : i + w0.length + post.length;
+        def = d; name = d.n || amOrigWord(orig, tok); cat = d.c; kind = d.k; shape = d.sh; gew = d.g; bar = d.bar;
+        s = s.slice(0, a0) + " " + s.slice(a1);
+        return true;
+      });
+    }
+    if (!name && thread) { name = "Schraube"; cat = "Schrauben und Muttern"; }
+    if (!name && !mark && !force) return null;
+    AM_ATTR.forEach(function (a) { var r = s.match(a[0]); if (r && !(def && def.c === "Beschichtung")) { attrs.push(a[1] || r[1].toUpperCase().replace(/^RAL ?/, "RAL ")); s = s.replace(r[0], " "); } });
+    var modE = /\b(edelstahl|v2a|v4a|niro|nirosta|inox)\b/.test(s), modA = !modE && /\b(alu|aluminium)\b/.test(s);
+    s = s.replace(/\b(edelstahl|v2a|v4a|niro|nirosta|inox|alu|aluminium)\b/g, " ");
+    // Querschnitt: „30er“ (er = mm), „40x8“, „40x40x4“, „d16“
+    var er = s.match(/(^|\s)(\d+(?:[.,]\d+)?)\s*er(?=\s|$)/);
+    var dm = s.match(/(\d+(?:[.,]\d+)?)\s*x\s*(\d+(?:[.,]\d+)?)(?:\s*x\s*(\d+(?:[.,]\d+)?))?\s*(mm)?/);
     var dd = s.match(/(^|\s)d\s*(\d+(?:[.,]\d+)?)/);
-    var dm = dmA;
     if (dm) { size = [dm[1], dm[2], dm[3]].filter(Boolean).join("×") + " mm"; s = s.replace(dm[0], " "); }
     else if (er) {
       var b = er[2]; s = s.replace(er[0], " ");
       size = shape === "dia" ? "Ø" + b + " mm" : shape === "eq" ? b + "×" + b + " mm" : b + " mm";
     } else if (dd) { size = "Ø" + dd[2] + " mm"; s = s.replace(dd[0], " "); }
-    var thr = s.match(/(^|\s)m(\d{1,2})(?=\s|$)/); if (thr) { size = (size ? size + " " : "") + "M" + thr[2]; s = s.replace(thr[0], " "); }
-    // Längen und weitere Maße mit Einheit
     var withU = [];
     s = s.replace(/(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\b/g, function (m, v, u) { withU.push(amMm(v, u)); return " "; });
+    if (!name) {
+      var rest = s.replace(/\b(und|mit|je|a|fuer|von|der|die|das|den|dem|stk|stueck|ca|circa|noch|neu|alt)\b/g, " ").replace(/[^a-z0-9\- ]/g, " ").replace(/\b\d+([.,]\d+)?\b/g, " ").replace(/\s+/g, " ").trim();
+      if (!rest) { if (!withU.length && !size && !modE && !modA) return null; rest = "material"; }
+      var keep = rest.split(" ");
+      var ow = orig.split(/\s+/).filter(function (w) { return keep.indexOf(nrm(w).replace(/[^a-z0-9\-]/g, "")) >= 0; });
+      name = ow.length ? ow.join(" ") : amCap(rest);
+      name = name.charAt(0).toUpperCase() + name.slice(1); cat = "Sonstiges";
+    }
+    if (modE || modA) {
+      if (!/^(Schrauben|Anker|Beschläge|Glas)/.test(cat)) cat = modE ? "Edelstahl" : "Aluminium";
+      if (cat === "Sonstiges") cat = modE ? "Edelstahl" : "Aluminium";
+      name = /^(Material)$/.test(name) ? (modE ? "Edelstahl" : "Aluminium") : name + (modE ? " Edelstahl" : " Alu");
+    }
     if (kind === "len") {
-      if (len == null && withU.length) { len = withU.reduce(function (a, b) { return Math.max(a, b); }, 0); withU.splice(withU.indexOf(len), 1); }
+      if (len == null && withU.length) { len = Math.max.apply(null, withU); withU.splice(withU.indexOf(len), 1); }
       if (len == null) { var bare = s.match(/(^|\s)(\d{3,5})(?=\s|$)/); if (bare) { len = +bare[2]; s = s.replace(bare[0], " "); } }
       if (!size && withU.length) size = withU.map(amFmt).join("×") + " mm";
-      if (!size) { var sm = s.match(/(^|\s)(\d+(?:[.,]\d+)?)(?=\s|$)/); if (sm && amNum(sm[2]) < 200) { size = shape === "dia" ? "Ø" + sm[2] + " mm" : shape === "eq" ? sm[2] + "×" + sm[2] + " mm" : sm[2] + " mm"; s = s.replace(sm[0], " "); } }
+      if (!size && shape !== "std") { var sm = s.match(/(^|\s)(\d+(?:[.,]\d+)?)(?=\s|$)/); if (sm && amNum(sm[2]) < 200) { size = shape === "dia" ? "Ø" + sm[2] + " mm" : shape === "eq" ? sm[2] + "×" + sm[2] + " mm" : sm[2] + " mm"; s = s.replace(sm[0], " "); } }
     } else {
-      if (len != null) withU.unshift(len), len = null;
+      if (len != null) { withU.unshift(len); len = null; }
       if (withU.length) size = withU.map(amFmt).join("×") + " mm" + (size ? " · " + size : "");
     }
-    if (!name) {
-      var rest = s.replace(/\b(und|mit|je|a|à|fuer|von|der|die|das|den|dem|stk|stueck)\b/g, " ").replace(/[^a-z0-9äöüß\- ]/g, " ").replace(/\s+/g, " ").trim();
-      if (!rest) return null;
-      var ow = orig.split(/\s+/).filter(function (w) { return rest.split(" ").indexOf(nrm(w).replace(/[^a-z0-9\-]/g, "")) >= 0; });
-      name = ow.length ? ow.join(" ") : amCap(rest);
-      name = name.charAt(0).toUpperCase() + name.slice(1);
-    }
-    return { name: name, size: size, cat: cat, kind: len != null || kind === "len" ? (len != null ? "len" : "stk") : "stk", qty: qty == null ? 1 : qty, len: len };
+    if (thread) size = thread + (size ? " · " + size : "");
+    if (attrs.length) size = (size ? size + " · " : "") + attrs.join(" · ");
+    return { name: name, size: size, cat: cat || "Sonstiges", kind: len != null ? "len" : "stk", qty: qty == null ? 1 : qty, len: len, gew: gew, bar: bar || AM_BAR };
   }
   function amSplit(text) {
-    return String(text || "").split(/\s*(?:,(?=\s|[^\d])|;|\n|\s+und\s+|\s+sowie\s+|\s+plus\s+|\s+\+\s+)\s*/i).map(function (x) { return x.trim(); }).filter(Boolean);
+    var out = [];
+    String(text || "").split(/\s*(?:,(?=\s|[^\d])|;|\n)\s*/).forEach(function (part) {
+      var n = amPrep(part);
+      if (AM_GEW.some(function (g) { return g[0].test(n); })) { out.push(part.trim()); return; }
+      part.split(/\s+(?:und|sowie|plus|\+|&)\s+/i).forEach(function (x) { out.push(x.trim()); });
+    });
+    return out.filter(Boolean);
   }
   // Stäbe ausnutzen: Teile der Länge nach auf Handelslängen verteilen
   function amBars(pieces, bar) {
@@ -4771,11 +4938,18 @@ function appStart() {
   function amCollect(srcs) {
     var map = {}, order = [];
     srcs.forEach(function (src) {
+      if (src.lager) {
+        var lk = nrm("lager|" + src.lager.name), y = map[lk];
+        if (!y) { y = map[lk] = { key: lk, name: src.lager.name, size: "", cat: "Verbrauchsgegenstände", kind: "stk", unit: src.lager.unit || "", gew: "", barDef: 0, count: 0, total: 0, pieces: [], from: [] }; order.push(lk); }
+        y.count += src.lager.qty || 1;
+        if (y.from.indexOf(src.from) < 0) y.from.push(src.from);
+        return;
+      }
       amSplit(src.t).forEach(function (seg) {
         var r = amParseSeg(seg, src.force); if (!r) return;
         var key = nrm(r.name + "|" + r.size + "|" + r.kind);
         var x = map[key];
-        if (!x) { x = map[key] = { key: key, name: r.name, size: r.size, cat: r.cat, kind: r.kind, count: 0, total: 0, pieces: [], from: [] }; order.push(key); }
+        if (!x) { x = map[key] = { key: key, name: r.name, size: r.size, cat: r.cat, kind: r.kind, gew: r.gew || "", barDef: r.bar || AM_BAR, count: 0, total: 0, pieces: [], from: [] }; order.push(key); }
         if (r.kind === "len") { for (var i = 0; i < r.qty; i++) x.pieces.push(r.len); x.total += r.qty * r.len; }
         x.count += r.qty;
         if (x.from.indexOf(src.from) < 0) x.from.push(src.from);
@@ -4783,30 +4957,337 @@ function appStart() {
     });
     return order.map(function (k) { return map[k]; });
   }
-  // ---------- Aufmaß: Projekt, Maße, Notiz, Bilder mit Bildunterschrift, Materialliste ----------
+  // ---------- Schlaues Zeichenfenster: Skizze und Bilder (Formen glätten, Maße, Pfeile, Text, Handschrift lesen) ----------
+  var SK_COLS = ["#E53935", "#1E6FE0", "#111111", "#2E9D47", "#FDD835", "#FFFFFF"];
+  var SK_IC = {
+    pen: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
+    line: '<path d="M5 19L19 5"/>',
+    rect: '<rect x="4" y="6" width="16" height="12" rx="1"/>',
+    ell: '<circle cx="12" cy="12" r="8"/>',
+    arrow: '<path d="M5 19L19 5M10 5h9v9"/>',
+    dim: '<path d="M3 12h18M3 8v8M21 8v8M6 12l3-2.5M6 12l3 2.5M18 12l-3-2.5M18 12l-3 2.5"/>',
+    text: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+    sel: '<path d="M6 3l12 9-5.5 1.2L15 20l-2.4 1-2.5-6.6L6 18z"/>'
+  };
+  var SK_TOOLS = [["pen", "Stift"], ["line", "Linie"], ["rect", "Rechteck"], ["ell", "Kreis"], ["arrow", "Pfeil"], ["dim", "Maß"], ["text", "Text"], ["sel", "Auswahl"]];
+  var SK_SAMPLE = null;
+  function skSample() {
+    if (!SK_SAMPLE) SK_SAMPLE = (window.claude && typeof window.claude.use === "function") ? Promise.resolve(window.claude.use("sample")).then(function (s) {
+      if (!s) return null;
+      return Promise.resolve(s.limits ? s.limits() : { images: false }).then(function (l) { return l && l.images ? s : null; }, function () { return null; });
+    }, function () { return null; }) : Promise.resolve(null);
+    return SK_SAMPLE;
+  }
+  function skDist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  function skSegD(p, a, b) {
+    var dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy, t = l ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l : 0;
+    t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  }
+  function skRdp(pts, eps) {
+    if (pts.length < 3) return pts.slice();
+    var a = pts[0], b = pts[pts.length - 1], mi = 0, md = 0;
+    for (var i = 1; i < pts.length - 1; i++) { var d = skSegD(pts[i], a, b); if (d > md) { md = d; mi = i; } }
+    if (md <= eps) return [a, b];
+    return skRdp(pts.slice(0, mi + 1), eps).slice(0, -1).concat(skRdp(pts.slice(mi), eps));
+  }
+  // Waagerecht, senkrecht, 45°: in der Nähe einrasten
+  function skSnap(a, b) {
+    var ang = Math.atan2(b[1] - a[1], b[0] - a[0]), L = skDist(a, b), st = Math.PI / 12, r = Math.round(ang / st) * st;
+    if (Math.abs(r - ang) < 0.12) return [a[0] + Math.cos(r) * L, a[1] + Math.sin(r) * L];
+    return b;
+  }
+  // Freihand-Strich erkennen: Linie, Rechteck, Kreis/Ellipse, Vieleck oder geglätteter Strich
+  function skRecog(pts, u) {
+    if (pts.length < 3) return { t: "path", p: pts };
+    var a = pts[0], b = pts[pts.length - 1], L = skDist(a, b), per = 0, i;
+    for (i = 1; i < pts.length; i++) per += skDist(pts[i - 1], pts[i]);
+    var md = 0; pts.forEach(function (p) { md = Math.max(md, skSegD(p, a, b)); });
+    if (L > 14 * u && md < Math.max(4 * u, 0.06 * L)) return { t: "line", a: a, b: skSnap(a, b) };
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
+    var w = x1 - x0, h = y1 - y0, diag = Math.hypot(w, h);
+    if (L < 0.22 * diag && diag > 24 * u && per > 2.2 * Math.max(w, h)) {
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = Math.max(1, w / 2), ry = Math.max(1, h / 2), e = 0, r = 0;
+      pts.forEach(function (p) {
+        e += Math.abs(Math.hypot((p[0] - cx) / rx, (p[1] - cy) / ry) - 1);
+        r += Math.min(Math.abs(p[0] - x0), Math.abs(p[0] - x1), Math.abs(p[1] - y0), Math.abs(p[1] - y1));
+      });
+      e /= pts.length; r = r / pts.length / diag;
+      if (r < 0.03) return { t: "rect", a: [x0, y0], b: [x1, y1] };
+      if (e < 0.13) { if (Math.abs(rx - ry) / Math.max(rx, ry) < 0.18) { var m = (rx + ry) / 2; rx = m; ry = m; } return { t: "ell", c: [cx, cy], rx: rx, ry: ry }; }
+      if (r < 0.06) return { t: "rect", a: [x0, y0], b: [x1, y1] };
+      var pg = skRdp(pts, Math.max(4 * u, 0.05 * diag));
+      if (pg.length <= 7) { pg[pg.length - 1] = pg[0]; return { t: "poly", p: pg }; }
+    }
+    var pl = skRdp(pts, Math.max(3 * u, 0.025 * per));
+    if (pl.length <= 5 && per > 30 * u) return { t: "poly", p: pl };
+    return { t: "path", p: skRdp(pts, 0.8 * u) };
+  }
+  function skMove(el, dx, dy) {
+    var mv = function (p) { return [p[0] + dx, p[1] + dy]; };
+    if (el.p) el.p = el.p.map(mv);
+    if (el.a) el.a = mv(el.a);
+    if (el.b) el.b = mv(el.b);
+    if (el.c) el.c = mv(el.c);
+  }
+  function skFont(el, W) { return Math.round(el.fs || W / 32); }
+  function skHit(ctx, el, p, tol, W) {
+    if (el.t === "path" || el.t === "poly") { for (var i = 1; i < el.p.length; i++) if (skSegD(p, el.p[i - 1], el.p[i]) < tol) return true; return el.p.length === 1 && skDist(p, el.p[0]) < tol; }
+    if (el.t === "line" || el.t === "arrow" || el.t === "dim") return skSegD(p, el.a, el.b) < tol * (el.t === "dim" ? 1.6 : 1);
+    if (el.t === "rect") {
+      var a = el.a, b = el.b, c = [b[0], a[1]], d = [a[0], b[1]];
+      return skSegD(p, a, c) < tol || skSegD(p, c, b) < tol || skSegD(p, b, d) < tol || skSegD(p, d, a) < tol;
+    }
+    if (el.t === "ell") return Math.abs(Math.hypot((p[0] - el.c[0]) / el.rx, (p[1] - el.c[1]) / el.ry) - 1) * Math.min(el.rx, el.ry) < tol;
+    if (el.t === "text") {
+      var fs = skFont(el, W); ctx.font = "600 " + fs + "px -apple-system, Helvetica, Arial, sans-serif";
+      var tw = 0; String(el.s).split("\n").forEach(function (l) { tw = Math.max(tw, ctx.measureText(l).width); });
+      var lines = String(el.s).split("\n").length;
+      return p[0] > el.a[0] - tol && p[0] < el.a[0] + tw + tol && p[1] > el.a[1] - fs - tol && p[1] < el.a[1] + (lines - 1) * fs * 1.2 + tol;
+    }
+    return false;
+  }
+  function skHead(ctx, a, b, sz) {
+    var ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    ctx.beginPath(); ctx.moveTo(b[0], b[1]);
+    ctx.lineTo(b[0] - sz * Math.cos(ang - 0.45), b[1] - sz * Math.sin(ang - 0.45));
+    ctx.lineTo(b[0] - sz * Math.cos(ang + 0.45), b[1] - sz * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+  }
+  function skDrawEl(ctx, el, W, halo) {
+    var u = W / 1000;
+    ctx.strokeStyle = el.c2 || "#E53935"; ctx.fillStyle = el.c2 || "#E53935"; ctx.lineWidth = el.w || 4 * u; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (el.t === "path" || el.t === "poly") {
+      ctx.beginPath(); el.p.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
+      if (el.p.length === 1) ctx.lineTo(el.p[0][0] + 0.1, el.p[0][1]);
+      ctx.stroke();
+    } else if (el.t === "line" || el.t === "arrow") {
+      ctx.beginPath(); ctx.moveTo(el.a[0], el.a[1]); ctx.lineTo(el.b[0], el.b[1]); ctx.stroke();
+      if (el.t === "arrow") skHead(ctx, el.a, el.b, Math.max(14 * u, ctx.lineWidth * 4));
+    } else if (el.t === "rect") {
+      ctx.strokeRect(Math.min(el.a[0], el.b[0]), Math.min(el.a[1], el.b[1]), Math.abs(el.b[0] - el.a[0]), Math.abs(el.b[1] - el.a[1]));
+    } else if (el.t === "ell") {
+      ctx.beginPath(); ctx.ellipse(el.c[0], el.c[1], Math.max(1, el.rx), Math.max(1, el.ry), 0, 0, Math.PI * 2); ctx.stroke();
+    } else if (el.t === "dim") {
+      var a = el.a, b = el.b, ang = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(ang), ny = Math.cos(ang), tk = 9 * u, hs = Math.max(12 * u, ctx.lineWidth * 3.2);
+      ctx.lineWidth = Math.max(2 * u, (el.w || 4 * u) * 0.7);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+      ctx.moveTo(a[0] + nx * tk, a[1] + ny * tk); ctx.lineTo(a[0] - nx * tk, a[1] - ny * tk);
+      ctx.moveTo(b[0] + nx * tk, b[1] + ny * tk); ctx.lineTo(b[0] - nx * tk, b[1] - ny * tk); ctx.stroke();
+      skHead(ctx, b, a, hs); skHead(ctx, a, b, hs);
+      if (el.s) {
+        var fs = Math.round(W / 40), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, rot = ang;
+        if (rot > Math.PI / 2 || rot < -Math.PI / 2) rot += Math.PI;
+        ctx.save(); ctx.translate(mx, my); ctx.rotate(rot);
+        ctx.font = "700 " + fs + "px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+        var tw = ctx.measureText(el.s).width;
+        ctx.fillStyle = "rgba(255,255,255,.88)"; ctx.fillRect(-tw / 2 - 4 * u, -fs - 8 * u, tw + 8 * u, fs + 4 * u);
+        ctx.fillStyle = el.c2 || "#E53935"; ctx.fillText(el.s, 0, -5 * u); ctx.restore();
+      }
+    } else if (el.t === "text") {
+      var f2 = skFont(el, W);
+      ctx.font = "600 " + f2 + "px -apple-system, Helvetica, Arial, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      String(el.s).split("\n").forEach(function (l, i) {
+        var y = el.a[1] + i * f2 * 1.2;
+        if (halo) { ctx.lineWidth = f2 / 5; ctx.strokeStyle = (el.c2 || "").toUpperCase() === "#FFFFFF" ? "rgba(0,0,0,.6)" : "rgba(255,255,255,.9)"; ctx.strokeText(l, el.a[0], y); }
+        ctx.fillStyle = el.c2 || "#E53935"; ctx.fillText(l, el.a[0], y);
+      });
+    }
+  }
+  // opts: { bg: Bild oder null, els, txt, title, textPanel, onDone({els, s, txt}) }
+  function skOpen(opts) {
+    var els = JSON.parse(JSON.stringify(opts.els || [])), hist = [], redo = [], tool = "pen", col = opts.bg ? "#E53935" : "#111111", wi = 2, smart = true, sel = -1, cur = null, drag = null;
+    var ov = document.createElement("div"); ov.className = "am-draw sk";
+    ov.innerHTML = '<div class="am-dbar"><button type="button" data-x="cancel">Abbrechen</button><b class="sk-title">' + esc(opts.title || "Skizze") + '</b><button type="button" data-x="ok" class="ok">Fertig</button></div>' +
+      '<div class="sk-tools">' + SK_TOOLS.map(function (t) {
+        return '<button type="button" class="sk-t' + (t[0] === tool ? " on" : "") + '" data-t="' + t[0] + '" title="' + t[1] + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + SK_IC[t[0]] + "</svg><span>" + t[1] + "</span></button>";
+      }).join("") + "</div>" +
+      '<div class="sk-opts"><span class="am-dcols">' + SK_COLS.map(function (c) { return '<button type="button" class="am-dc' + (c === col ? " on" : "") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Farbe"></button>'; }).join("") + "</span>" +
+      '<button type="button" data-x="wide" class="sk-o">Mittel</button><button type="button" data-x="smart" class="sk-o on">Formen glätten</button>' +
+      '<button type="button" data-x="undo" class="sk-o" aria-label="Rückgängig">↶</button><button type="button" data-x="redo" class="sk-o" aria-label="Wiederholen">↷</button>' +
+      '<button type="button" data-x="del" class="sk-o sk-del" disabled>Löschen</button>' +
+      '<button type="button" data-x="ocr" class="sk-o sk-ocr">Handschrift lesen</button></div>' +
+      '<div class="am-dstage"><canvas></canvas></div>' +
+      '<div class="sk-tin" hidden><input type="text" autocomplete="off"><button type="button" data-x="tin-ok" class="ok">OK</button><button type="button" data-x="tin-x">×</button></div>' +
+      (opts.textPanel ? '<div class="sk-txt"><textarea rows="2" placeholder="Text aus der Skizze für die Materialliste, z. B. 4x 16er Rund 900mm">' + esc(opts.txt || "") + "</textarea></div>" : "") +
+      '<p class="sk-msg" hidden></p>';
+    document.body.appendChild(ov);
+    var cv = ov.querySelector("canvas"), cx = cv.getContext("2d"), im = null, W = 1600, Hh = 1131, u = 1.6;
+    var tin = ov.querySelector(".sk-tin"), tinIn = tin.querySelector("input"), tinCb = null, msg = ov.querySelector(".sk-msg"), txa = ov.querySelector(".sk-txt textarea");
+    function say(t) { msg.textContent = t; msg.hidden = !t; if (t) setTimeout(function () { if (msg.textContent === t) msg.hidden = true; }, 4200); }
+    function lw() { return (wi === 1 ? 2.5 : wi === 2 ? 4.5 : 8) * u; }
+    function render(exp) {
+      cx.setTransform(1, 0, 0, 1, 0, 0);
+      cx.fillStyle = "#fff"; cx.fillRect(0, 0, W, Hh);
+      if (im) cx.drawImage(im, 0, 0, W, Hh);
+      else if (!exp) {
+        cx.strokeStyle = "#EEF0F4"; cx.lineWidth = 1;
+        for (var gx = 40 * u; gx < W; gx += 40 * u) { cx.beginPath(); cx.moveTo(gx, 0); cx.lineTo(gx, Hh); cx.stroke(); }
+        for (var gy = 40 * u; gy < Hh; gy += 40 * u) { cx.beginPath(); cx.moveTo(0, gy); cx.lineTo(W, gy); cx.stroke(); }
+      }
+      els.forEach(function (el, i) {
+        if (!exp && i === sel) { cx.save(); cx.globalAlpha = .35; var g = Object.assign({}, el, { c2: "#2457D6", w: (el.w || 4 * u) + 10 * u }); if (g.t === "text" || g.t === "dim") { g.c2 = "#2457D6"; } skDrawEl(cx, g, W, false); cx.restore(); }
+        skDrawEl(cx, el, W, !!im);
+      });
+      if (cur) skDrawEl(cx, cur, W, !!im);
+      ov.querySelector(".sk-del").disabled = sel < 0;
+    }
+    function push() { hist.push(JSON.stringify(els)); if (hist.length > 60) hist.shift(); redo = []; }
+    function start() {
+      u = W / 1000; cv.width = W; cv.height = Hh; render();
+    }
+    if (opts.bg) { im = new Image(); im.onload = function () { var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)); W = Math.round(im.naturalWidth * k); Hh = Math.round(im.naturalHeight * k); start(); }; im.src = opts.bg; }
+    else start();
+    function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * Hh / r.height]; }
+    function ask(ph, val, mode, cb) {
+      tinIn.value = val || ""; tinIn.placeholder = ph; tinIn.setAttribute("inputmode", mode || "text"); tin.hidden = false; tinCb = cb;
+      setTimeout(function () { tinIn.focus(); tinIn.select(); }, 30);
+    }
+    function tinDone(ok) { var cb = tinCb; tinCb = null; tin.hidden = true; tinIn.blur(); if (cb) cb(ok ? tinIn.value.trim() : null); }
+    tinIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tinDone(true); } else if (e.key === "Escape") tinDone(false); });
+    cv.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault(); ev.stopPropagation(); if (!tin.hidden) tinDone(true);
+      var p = pt(ev); cv.setPointerCapture(ev.pointerId);
+      if (tool === "sel") {
+        var hit = -1; for (var i = els.length - 1; i >= 0; i--) if (skHit(cx, els[i], p, 14 * u + (els[i].w || 0), W)) { hit = i; break; }
+        sel = hit; if (hit >= 0) { push(); drag = { p: p, moved: false }; } render(); return;
+      }
+      if (tool === "text") {
+        sel = -1; render();
+        ask("Text, z. B. 2x 16er Rund", "", "text", function (v) { if (!v) return; push(); els.push({ t: "text", a: p, s: v, c2: col, fs: Math.round(W / (wi === 3 ? 22 : wi === 1 ? 42 : 32)) }); render(); });
+        return;
+      }
+      sel = -1;
+      cur = tool === "pen" ? { t: "path", p: [p], c2: col, w: lw() } : { t: tool, a: p, b: p, c2: col, w: lw() };
+      if (tool === "ell") { cur = { t: "ell", c: p, rx: 1, ry: 1, c2: col, w: lw(), o: p }; }
+      render();
+    });
+    cv.addEventListener("pointermove", function (ev) {
+      if (drag && sel >= 0) { var q = pt(ev); skMove(els[sel], q[0] - drag.p[0], q[1] - drag.p[1]); drag.p = q; drag.moved = true; render(); return; }
+      if (!cur) return; ev.preventDefault();
+      var p = pt(ev);
+      if (cur.t === "path") cur.p.push(p);
+      else if (cur.t === "ell") { cur.c = [(cur.o[0] + p[0]) / 2, (cur.o[1] + p[1]) / 2]; cur.rx = Math.abs(p[0] - cur.o[0]) / 2; cur.ry = Math.abs(p[1] - cur.o[1]) / 2; }
+      else cur.b = (cur.t === "line" || cur.t === "arrow" || cur.t === "dim") && smart ? skSnap(cur.a, p) : p;
+      render();
+    });
+    function up() {
+      if (drag) { if (!drag.moved) hist.pop(); drag = null; return; }
+      if (!cur) return;
+      var el = cur; cur = null;
+      if (el.t === "path") {
+        var r = smart ? skRecog(el.p, u) : { t: "path", p: skRdp(el.p, 0.8 * u) };
+        el = Object.assign(r, { c2: el.c2, w: el.w });
+      } else if (el.t === "ell") { delete el.o; if (el.rx < 3 * u) { render(); return; } }
+      else if (skDist(el.a, el.b) < 6 * u) { render(); return; }
+      push(); els.push(el); render();
+      if (el.t === "dim") {
+        var idx = els.length - 1;
+        ask("Maß, z. B. 3000", "", "decimal", function (v) { if (v == null) { els.splice(idx, 1); hist.pop(); } else els[idx].s = v; render(); });
+      }
+    }
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    cv.addEventListener("dblclick", function (ev) {
+      var p = pt(ev); for (var i = els.length - 1; i >= 0; i--) if ((els[i].t === "text" || els[i].t === "dim") && skHit(cx, els[i], p, 16 * u, W)) {
+        var el = els[i];
+        ask(el.t === "dim" ? "Maß" : "Text", el.s || "", el.t === "dim" ? "decimal" : "text", function (v) { if (v == null) return; push(); el.s = v; render(); });
+        return;
+      }
+    });
+    function exportImg() { var keep = sel; sel = -1; render(true); var out = cv.toDataURL("image/jpeg", 0.85); sel = keep; render(); return out; }
+    function close() { ov.remove(); document.removeEventListener("keydown", onKey, true); }
+    function onKey(e) {
+      if (!tin.hidden) return;
+      if ((e.key === "Delete" || e.key === "Backspace") && sel >= 0 && document.activeElement === document.body) { push(); els.splice(sel, 1); sel = -1; render(); e.preventDefault(); }
+      if ((e.metaKey || e.ctrlKey) && e.key === "z") { e.preventDefault(); ov.querySelector('[data-x="undo"]').click(); }
+    }
+    document.addEventListener("keydown", onKey, true);
+    skSample().then(function (s) { if (!s) ov.querySelector(".sk-ocr").classList.add("off"); });
+    ov.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return; ev.stopPropagation();
+      if (b.hasAttribute("data-t")) { tool = b.getAttribute("data-t"); sel = tool === "sel" ? sel : -1; [].forEach.call(ov.querySelectorAll(".sk-t"), function (x) { x.classList.toggle("on", x === b); }); render(); return; }
+      if (b.hasAttribute("data-c")) {
+        col = b.getAttribute("data-c"); [].forEach.call(ov.querySelectorAll(".am-dc"), function (x) { x.classList.toggle("on", x === b); });
+        if (sel >= 0) { push(); els[sel].c2 = col; render(); }
+        return;
+      }
+      var x = b.getAttribute("data-x");
+      if (x === "wide") { wi = wi === 1 ? 2 : wi === 2 ? 3 : 1; b.textContent = wi === 1 ? "Dünn" : wi === 2 ? "Mittel" : "Dick"; if (sel >= 0 && els[sel].t !== "text") { push(); els[sel].w = lw(); render(); } return; }
+      if (x === "smart") { smart = !smart; b.classList.toggle("on", smart); return; }
+      if (x === "undo") { if (!hist.length) return; redo.push(JSON.stringify(els)); els = JSON.parse(hist.pop()); sel = -1; render(); return; }
+      if (x === "redo") { if (!redo.length) return; hist.push(JSON.stringify(els)); els = JSON.parse(redo.pop()); sel = -1; render(); return; }
+      if (x === "del") { if (sel < 0) return; push(); els.splice(sel, 1); sel = -1; render(); return; }
+      if (x === "tin-ok") { tinDone(true); return; }
+      if (x === "tin-x") { tinDone(false); return; }
+      if (x === "ocr") {
+        if (b.classList.contains("off")) { say("Handschrift lesen geht nur in der Claude-App. Hier Text mit dem Werkzeug „Text“ eintippen."); return; }
+        b.disabled = true; b.textContent = "Lese …";
+        skSample().then(function (s) {
+          if (!s) throw { code: "not_granted" };
+          var keep = sel; sel = -1; render(true);
+          return new Promise(function (res) { cv.toBlob(function (bl) { sel = keep; render(); res(bl); }, "image/jpeg", 0.85); }).then(function (bl) {
+            return s("Das Bild ist eine Skizze oder ein Foto aus einem Aufmaß eines Metallbau- und Schmiedebetriebs. Lies nur den handgeschriebenen oder eingezeichneten Text " +
+              "(Materialien, Maße, Stückzahlen, Gewerke, Hinweise). Gib jede Textzeile so zurück, wie sie dasteht, eine pro Zeile, Zahlen genau übernehmen. " +
+              "Keine Erklärungen, keine Aufzählungszeichen. Wenn kein Text zu sehen ist, antworte mit einer leeren Zeile.", { images: [bl], modelTier: "default" });
+          });
+        }).then(function (r) {
+          var t = String((r && r.text) || "").trim();
+          if (!t) { say("Kein Text erkannt."); return; }
+          if (txa) { txa.value = (txa.value.trim() ? txa.value.trim() + "\n" : "") + t; }
+          else { opts.recog = ((opts.recog || "") + "\n" + t).trim(); }
+          say("Erkannt: " + t.split("\n").join(" · "));
+        }).catch(function (e) {
+          say(e && e.code === "rate_limited" ? "Gerade zu viele Anfragen. Bitte kurz warten." : e && e.code === "not_granted" ? "Handschrift lesen ist nicht freigegeben." : "Text konnte nicht gelesen werden.");
+        }).then(function () { b.disabled = false; b.textContent = "Handschrift lesen"; });
+        return;
+      }
+      if (x === "cancel") {
+        if (hist.length) { uiConfirm("Änderungen an der Zeichnung verwerfen?", "Verwerfen", true).then(function (ok) { if (ok) close(); }); return; }
+        close(); return;
+      }
+      if (x === "ok") {
+        var out = { els: els, s: els.length || !opts.bg ? exportImg() : null, txt: txa ? txa.value : "", recog: opts.recog || "" };
+        close(); opts.onDone(out);
+      }
+    });
+  }
+  // ---------- Aufmaß: Projekt, Notiz, Skizze, Bilder mit Bildunterschrift, Materialliste ----------
   var K_AUF = "zeit_aufmass", K_AIMG = "zeit_images_auf_";
   function aufList() { return load(K_AUF, []) || []; }
-  function amNew(project) { return { id: null, project: project || "", h: "", b: "", l: "", note: "", manual: [], ov: {}, photos: [], created: null, dirty: false }; }
+  function amNew(project) { return { id: null, project: project || "", h: "", b: "", l: "", note: "", manual: [], ov: {}, photos: [], sketch: null, created: null, dirty: false }; }
   function amFromRec(r) {
     var d = String(r.dims || "").split(/\s*×\s*/), note = r.note || "";
     if (r.h == null && (r.name || r.qty)) note = [r.name, r.qty ? "Menge " + r.qty : "", note].filter(Boolean).join(" · ");
+    var sk = r.sketch ? { els: r.sketch.els || [], txt: r.sketch.txt || "", s: load(K_AIMG + r.id + "_sk", null) } : null;
     return { id: r.id, project: r.project && r.project !== "Ohne Projekt" ? r.project : "", h: r.h != null ? r.h : d[0] || "", b: r.b != null ? r.b : d[1] || "", l: r.l != null ? r.l : d[2] || "",
-      note: note, manual: (r.manual || []).slice(), ov: JSON.parse(JSON.stringify(r.ov || {})),
-      photos: (load(K_AIMG + r.id, []) || []).map(function (p) { return { id: p.id || genId(), s: p.s, d: p.d || "" }; }), created: r.created, dirty: false };
+      note: note, manual: (r.manual || []).slice(), ov: JSON.parse(JSON.stringify(r.ov || {})), sketch: sk,
+      photos: (load(K_AIMG + r.id, []) || []).map(function (p) { return { id: p.id || genId(), s: p.s, o: p.o || null, els: p.els || null, d: p.d || "" }; }), created: r.created, dirty: false };
   }
   function amDraft() { if (!st.am) st.am = amNew(); return st.am; }
-  function amOn(k) { var s = prefs.amShow || {}; return s[k] !== false; }
-  var AM_TILES = [["proj", "Projekt"], ["dims", "Maße"], ["note", "Notiz"], ["photos", "Bilder"], ["mat", "Materialliste"]];
+  // Kacheln ein- und ausblenden: Skizze ist am Anfang aus, alles andere an
+  function amOn(k) { var s = prefs.amShow || {}; return k === "sk" ? s[k] === true : s[k] !== false; }
+  var AM_TILES = [["proj", "Projekt"], ["note", "Notiz"], ["sk", "Skizze"], ["photos", "Bilder"], ["mat", "Materialliste"]];
+  function amElTexts(els) { return (els || []).filter(function (e) { return e.t === "text" && e.s; }).map(function (e) { return e.s; }).join("\n"); }
   function amSources(d) {
     var out = [];
-    d.photos.forEach(function (p, i) { if (p.d) out.push({ t: p.d, from: "Bild " + (i + 1) }); });
+    d.photos.forEach(function (p, i) {
+      if (p.d) out.push({ t: p.d, from: "Bild " + (i + 1) });
+      var tx = amElTexts(p.els); if (tx) out.push({ t: tx, from: "Bild " + (i + 1) });
+    });
     if (d.note) out.push({ t: d.note, from: "Notiz" });
-    d.manual.forEach(function (m) { out.push({ t: m.t, from: "Eigene Zeile", force: true }); });
+    if (d.sketch) {
+      if (d.sketch.txt) out.push({ t: d.sketch.txt, from: "Skizze" });
+      var st2 = amElTexts(d.sketch.els); if (st2) out.push({ t: st2, from: "Skizze" });
+    }
+    d.manual.forEach(function (m) {
+      if (m.lager) out.push({ lager: { name: m.lager, qty: m.q || 1, unit: m.u || "" }, from: "Lager" });
+      else out.push({ t: m.t, from: "Eigene Zeile", force: true });
+    });
     return out;
   }
   function amItems(d, withHidden) {
     var list = amCollect(amSources(d)).map(function (x) {
-      var o = d.ov[x.key] || null, it = Object.assign({}, x, { bar: AM_BAR, base: { name: x.name, size: x.size, cat: x.cat, total: x.total, count: x.count } });
+      var o = d.ov[x.key] || null, it = Object.assign({}, x, { bar: x.barDef, base: { name: x.name, size: x.size, cat: x.cat, total: x.total, count: x.count } });
       if (o) {
         ["name", "size", "cat"].forEach(function (k) { if (o[k] != null && o[k] !== "") it[k] = o[k]; });
         if (o.bar != null) it.bar = o.bar;
@@ -4822,18 +5303,43 @@ function appStart() {
     return list;
   }
   function amRowHtml(it, ro) {
-    var right = it.kind === "len"
-      ? "<b>" + amFmt(it.total) + " mm</b><small>" + (it.bars ? it.bars + " Stk. à " + amFmt(it.bar) + " mm" : it.count + " Teile") + "</small>"
-      : "<b>" + amFmt(it.count) + " Stk.</b>";
-    var inner = '<span class="am-mn"><b>' + esc(it.name + (it.size ? " " + it.size : "")) + "</b><small>" + esc(it.cat) + (ro ? "" : " · " + it.from.join(", ") + (it.edited ? " · geändert" : "")) + "</small></span>" +
+    var right = it.cat === "Gewerke" ? "<b>Gewerk</b>"
+      : it.kind === "len"
+        ? "<b>" + amFmt(it.total) + " mm</b><small>" + (it.bars ? it.bars + " Stk. à " + amFmt(it.bar) + " mm" : it.bar < 0 ? "Meterware" : it.count + " Teile") + "</small>"
+        : "<b>" + amFmt(it.count) + " " + esc(it.unit || "Stk.") + "</b>";
+    var sub = [it.cat];
+    if (it.gew && it.cat !== "Gewerke") sub.push("Gewerk " + it.gew);
+    if (!ro) sub.push(it.from.join(", ")); if (!ro && it.edited) sub.push("geändert");
+    var inner = '<span class="am-mn"><b>' + esc(it.name + (it.size ? " " + it.size : "")) + "</b><small>" + esc(sub.join(" · ")) + "</small></span>" +
       '<span class="am-mv">' + right + "</span>";
     return ro ? '<div class="am-mrow ro">' + inner + "</div>" : '<button type="button" class="am-mrow" data-act="am-mat-edit" data-id="' + esc(it.key) + '">' + inner + "</button>";
   }
   function amMatListHtml() {
     var list = amItems(amDraft());
     return list.length ? list.map(function (it) { return amRowHtml(it); }).join("")
-      : '<p class="kw-meta am-hint">Noch kein Material. Bildunterschriften und Notiz werden gelesen, z. B. „30er T-Profil 3x3000mm, 2x Schmiedebronze 100mm“.</p>';
+      : '<p class="kw-meta am-hint">Noch kein Material. Bildunterschriften, Notiz und Skizze werden gelesen, z. B. „30er T-Profil 3x3000mm, 2x Schmiedebronze 100mm“.</p>';
   }
+  // Vorschläge beim Eintippen: zuerst Verbrauchsgegenstände aus dem Lager, dann bekannte Materialien
+  var AM_NAMES = null;
+  function amSugList(q) {
+    var n = nrm(q).trim(); if (n.length < 2) return [];
+    if (!AM_NAMES) { AM_NAMES = []; AM_MAT.forEach(function (m) { if (m.n && AM_NAMES.indexOf(m.n) < 0) AM_NAMES.push(m.n); }); }
+    var out = [], seen = {};
+    function hit(name) { var k = nrm(name); return k.indexOf(n) === 0 ? 2 : k.indexOf(n) > 0 || k.split(/\s+/).some(function (w) { return w.indexOf(n) === 0; }) ? 1 : 0; }
+    consList().forEach(function (c) { var h = c.name && hit(c.name); if (h && !seen[nrm(c.name)]) { seen[nrm(c.name)] = 1; out.push({ n: c.name, u: c.unit || "", lager: true, h: h + 2 }); } });
+    AM_NAMES.forEach(function (m) { var h = hit(m); if (h && !seen[nrm(m)]) { seen[nrm(m)] = 1; out.push({ n: m, h: h }); } });
+    out.sort(function (a, b) { return b.h - a.h || a.n.localeCompare(b.n, "de"); });
+    return out.slice(0, 8);
+  }
+  function amSugShow() {
+    var T = $("amMatT"), box = $("amSug"); if (!T || !box) return;
+    var list = amSugList(T.value);
+    box.innerHTML = list.map(function (x) {
+      return '<button type="button" class="kw-sug" data-act="am-sug" data-val="' + esc(x.n) + '"' + (x.lager ? ' data-lager="1" data-u="' + esc(x.u) + '"' : "") + ">" + esc(x.n) + "<span>" + (x.lager ? "Lager" + (x.u ? " · " + esc(x.u) : "") : "Material") + "</span></button>";
+    }).join("");
+    box.hidden = !list.length;
+  }
+  function amLagerOf(name) { var k = nrm(name).trim(); return consList().filter(function (c) { return c.name && nrm(c.name).trim() === k; })[0] || null; }
   function amPhotosHtml(d) {
     if (!d.photos.length) return "";
     var two = prefs.amCols === 2;
@@ -4843,6 +5349,13 @@ function appStart() {
         '<button type="button" class="am-phd" data-act="am-draw" data-id="' + p.id + '" aria-label="In das Bild zeichnen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>' +
         '<textarea class="am-cap" data-id="' + p.id + '" rows="1" placeholder="Bildunterschrift">' + esc(p.d) + "</textarea></figure>";
     }).join("") + "</div>";
+  }
+  function amSketchHtml(d) {
+    var sk = d.sketch;
+    if (!sk || !sk.s) return '<button type="button" class="tb am-skb" data-act="am-sk"><b>+ Skizze zeichnen</b><small>Formen werden geglättet, Maße und Text gehen in die Materialliste</small></button>';
+    return '<figure class="am-sk"><button type="button" class="am-skimg" data-act="am-sk" aria-label="Skizze bearbeiten"><img src="' + sk.s + '" alt="Skizze"></button>' +
+      '<button type="button" class="am-phx" data-act="am-sk-del" aria-label="Skizze entfernen">×</button>' +
+      (sk.txt ? "<figcaption>" + esc(sk.txt) + "</figcaption>" : "") + "</figure>";
   }
   var AM_SAVE_ICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><path d="M7 21v-7h10v7"/></svg>';
   function aufmassHtml() {
@@ -4860,12 +5373,16 @@ function appStart() {
       '<button class="qchip' + (prefs.amCols === 2 ? " on" : "") + '" data-act="am-cols" data-val="2">Bilder in 2 Spalten</button></div></div>' : "";
     var f = "";
     if (amOn("proj")) f += '<button type="button" class="tb am-proj" data-act="am-proj">' + (d.project ? "<small>Projekt</small><b>" + esc(d.project) + " ›</b>" : "<b>Projekt ›</b>") + "</button>";
-    if (amOn("dims")) f += tfIn("amH", "H in mm", d.h, "text", "c2", ' inputmode="decimal"') + tfIn("amB", "B in mm", d.b, "text", "c2", ' inputmode="decimal"') + tfIn("amL", "L in mm", d.l, "text", "c2", ' inputmode="decimal"');
     if (amOn("note")) f += '<textarea id="amNote" class="tf am-note" rows="1" placeholder="Notiz">' + esc(d.note) + "</textarea>";
-    if (amOn("photos")) f += '<button type="button" class="tb am-addph" data-act="am-ph-add"><b>+ Bilder hinzufügen</b></button>';
-    var photos = amOn("photos") ? amPhotosHtml(d) : "";
-    var mat = amOn("mat") ? '<div class="am-mat"><div class="tform am-madd">' + tfIn("amMatT", "Material", "", "text", "") + tfIn("amMatQ", "Menge", "", "text", "") +
+    var sk = amOn("sk") ? '<div class="am-skw">' + amSketchHtml(d) + "</div>" : "";
+    var ph = amOn("photos") ? '<div class="tform am-form"><button type="button" class="tb am-addph" data-act="am-ph-add"><b>+ Bilder hinzufügen</b></button></div>' + amPhotosHtml(d) : "";
+    var mat = amOn("mat") ? '<div class="am-mat"><div class="tform am-madd"><div class="am-mwrap">' + tfIn("amMatT", "Material / Verbrauchsgegenstände", "", "text", "") +
+      '<div id="amSug" class="kw-suggest" hidden></div></div>' + tfIn("amMatQ", "Menge", "", "text", "") +
       '<button type="button" class="am-mplus" data-act="am-mat-add" aria-label="Material hinzufügen">+</button></div><div id="amMatList" class="am-mlist">' + amMatListHtml() + "</div></div>" : "";
+    var bottom = "";
+    if (d.photos.length >= 6) bottom += tbBtn("am-save", null, "Aufmaß speichern", false, "tb-blue");
+    if (d.id) bottom += tbBtn("am-pdf", d.id, "Aufmaßprotokoll als PDF", false, "");
+    bottom = bottom ? '<div class="tform am-form am-bottom">' + bottom + "</div>" : "";
     var others = aufList().slice().sort(function (a, b) { return String(b.updated || b.created).localeCompare(String(a.updated || a.created)); });
     var saved = others.length ? '<div class="am-saved">' + others.map(function (r) {
       var n = (load(K_AIMG + r.id, []) || []).length;
@@ -4874,7 +5391,7 @@ function appStart() {
     }).join("") + "</div>" : "";
     var back = st.amBack ? '<button class="back" data-act="am-back">' + ICO_L + " " + esc(st.amBack) + "</button>" : "";
     return back + '<h1 class="am-h">Aufmaß' + btns + '</h1><p class="sub">' + (d.id ? "Gespeichertes Aufmaß" + (d.dirty ? ", geändert" : "") : "Neues Aufmaß") + "</p>" +
-      '<div class="list am-page">' + filt + '<div class="tform am-form">' + f + "</div>" + photos + mat + saved +
+      '<div class="list am-page">' + filt + (f ? '<div class="tform am-form">' + f + "</div>" : "") + sk + ph + mat + bottom + saved +
       '<input type="file" id="amFile" accept="image/*" multiple hidden></div>';
   }
   function amDirty() {
@@ -4887,8 +5404,8 @@ function appStart() {
   document.addEventListener("input", function (ev) {
     var t = ev.target; if (!t || st.view !== "aufmass" || !st.am) return;
     var d = st.am;
-    if (t.id === "amH" || t.id === "amB" || t.id === "amL") { d[t.id.slice(2).toLowerCase()] = t.value; amDirty(); }
-    else if (t.id === "amNote") { d.note = t.value; amDirty(); amAutoH(t); amRefreshMat(); }
+    if (t.id === "amNote") { d.note = t.value; amDirty(); amAutoH(t); amRefreshMat(); }
+    else if (t.id === "amMatT") amSugShow();
     else if (t.classList.contains("am-cap")) {
       var p = d.photos.filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
       if (p) { p.d = t.value; amDirty(); amAutoH(t); amRefreshMat(); }
@@ -4896,6 +5413,10 @@ function appStart() {
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Enter" && ev.target && (ev.target.id === "amMatT" || ev.target.id === "amMatQ")) { ev.preventDefault(); H["am-mat-add"](); }
+    if (ev.key === "Escape" && ev.target && ev.target.id === "amMatT") { var b = $("amSug"); if (b) b.hidden = true; }
+  });
+  document.addEventListener("focusout", function (ev) {
+    if (ev.target && ev.target.id === "amMatT") setTimeout(function () { var b = $("amSug"), a = document.activeElement; if (b && !(a && a.closest && a.closest("#amSug"))) b.hidden = true; }, 180);
   });
   document.addEventListener("change", function (ev) {
     var t = ev.target; if (!t || t.id !== "amFile") return;
@@ -4911,87 +5432,354 @@ function appStart() {
       d.dirty = true; renderMain();
     });
   });
-  function amProjSheet() {
-    var d = amDraft();
-    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Projekt zuweisen</div>' +
-      '<div class="tform am-psheet">' + tfIn("amNewProj", "Neues Projekt anlegen", "", "text", "c4") + '<button type="button" class="tb tb-blue c2" data-act="am-proj-new"><b>Anlegen</b></button>' +
-      st.projects.map(function (p) { return '<button type="button" class="tb' + (p === d.project ? " on" : "") + '" data-act="am-proj-set" data-val="' + esc(p) + '"><b>' + esc(p) + "</b></button>"; }).join("") +
-      (d.project ? '<button type="button" class="tb" data-act="am-proj-set" data-val=""><b>Ohne Projekt</b></button>' : "") + "</div>" +
-      '<button class="sheet-btn" data-act="sheet-close">Schließen</button>';
-    $("sheet").classList.add("more-sheet");
+  function amOpenSheet(html) {
+    $("sheet").innerHTML = html; $("sheet").classList.add("more-sheet");
     $("sheetOverlay").classList.add("open"); $("sheet").classList.add("open");
+  }
+  // forSave: Hinweis „Kein Projekt zugewiesen“ beim Speichern, danach wird gespeichert
+  function amProjSheet(forSave) {
+    var d = amDraft(), sfx = forSave ? "-save" : "";
+    amOpenSheet('<div class="grab"></div><div class="sheet-title">' + (forSave ? "Kein Projekt zugewiesen" : "Projekt zuweisen") + "</div>" +
+      (forSave ? '<p class="kw-meta am-sheet-note">Bitte vor dem Speichern ein Projekt wählen oder ein neues anlegen. Das Aufmaß liegt dann im Projektordner.</p>' : "") +
+      '<div class="tform am-psheet">' + tfIn("amNewProj", "Neues Projekt anlegen", "", "text", "c4") + '<button type="button" class="tb tb-blue c2" data-act="am-proj-new' + sfx + '"><b>Anlegen</b></button>' +
+      st.projects.map(function (p) { return '<button type="button" class="tb' + (p === d.project ? " on" : "") + '" data-act="am-proj-set' + sfx + '" data-val="' + esc(p) + '"><b>' + esc(p) + "</b></button>"; }).join("") +
+      (d.project && !forSave ? '<button type="button" class="tb" data-act="am-proj-set" data-val=""><b>Ohne Projekt</b></button>' : "") + "</div>" +
+      '<button class="sheet-btn" data-act="sheet-close">' + (forSave ? "Abbrechen" : "Schließen") + "</button>");
   }
   function amMatSheet(key) {
     var d = amDraft(), it = amItems(d, true).filter(function (x) { return x.key === key; })[0]; if (!it) return;
-    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Material ändern</div>' +
-      '<div class="tform am-esheet" data-key="' + esc(key) + '">' + tfIn("amEN", "Bezeichnung", it.name) + tfIn("amES", "Maß", it.size, "text", "c3") +
+    var gew = it.cat === "Gewerke";
+    $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">' + (gew ? "Gewerk ändern" : "Material ändern") + "</div>" +
+      '<div class="tform am-esheet" data-key="' + esc(key) + '">' + tfIn("amEN", gew ? "Gewerk" : "Bezeichnung", it.name) + tfIn("amES", gew ? "Aufgabe" : "Maß", it.size, "text", "c3") +
       tfSel("amECat", "Materialart", AM_CATS, it.cat, "c3") +
-      (it.kind === "len" ? tfLab("amET", "Länge gesamt mm", amFmt(it.total), "") + tfLab("amEB", "Stablänge mm", amFmt(it.bar), "") : tfLab("amEC", "Stück", amFmt(it.count), "")) +
-      '<p class="kw-meta tf-meta">Erkannt aus: ' + esc(it.from.join(", ")) + "</p>" +
+      (gew ? "" : it.kind === "len" ? tfLab("amET", "Länge gesamt mm", amFmt(it.total), "") + tfLab("amEB", "Stablänge mm", it.bar > 0 ? amFmt(it.bar) : "", "") : tfLab("amEC", it.unit || "Stück", amFmt(it.count), "")) +
+      '<p class="kw-meta tf-meta">Erkannt aus: ' + esc(it.from.join(", ")) + (it.kind === "len" && it.bar < 0 ? " · Meterware ohne Stablänge" : "") + "</p>" +
       (it.edited ? '<button type="button" class="tb" data-act="am-mat-auto" data-id="' + esc(key) + '"><b>Wieder automatisch rechnen</b></button>' : "") + "</div>" +
       '<div class="sheet-row"><button class="sheet-btn half cancel-red" data-act="am-mat-rm" data-id="' + esc(key) + '">Entfernen</button>' +
       '<button class="sheet-btn half ok" data-act="am-mat-ok" data-id="' + esc(key) + '">Übernehmen</button></div>';
     $("sheetOverlay").classList.add("open"); $("sheet").classList.add("open");
   }
-  // In ein Bild zeichnen: Finger oder Maus, Farben, Rückgängig
+  // In ein Bild zeichnen: das schlaue Zeichenfenster mit dem Foto als Hintergrund
   function amDrawOpen(pid) {
-    var d = amDraft(), p = d.photos.filter(function (x) { return x.id === pid; })[0]; if (!p) return;
-    var cols = ["#E53935", "#FDD835", "#1E6FE0", "#111111", "#FFFFFF"], col = cols[0], wide = 1, strokes = [], cur = null;
-    var ov = document.createElement("div"); ov.className = "am-draw";
-    ov.innerHTML = '<div class="am-dbar"><button type="button" data-x="cancel">Abbrechen</button><span class="am-dcols">' +
-      cols.map(function (c, i) { return '<button type="button" class="am-dc' + (i ? "" : " on") + '" data-c="' + c + '" style="background:' + c + '" aria-label="Farbe"></button>'; }).join("") +
-      '</span><button type="button" data-x="wide" class="am-dw">Dünn</button><button type="button" data-x="undo" aria-label="Rückgängig">↶</button><button type="button" data-x="ok" class="ok">Fertig</button></div>' +
-      '<div class="am-dstage"><canvas></canvas></div>';
-    document.body.appendChild(ov);
-    var cv = ov.querySelector("canvas"), cx = cv.getContext("2d"), im = new Image();
-    function lw() { return Math.max(2, Math.round(Math.max(cv.width, cv.height) / (wide === 1 ? 220 : wide === 2 ? 120 : 400))); }
-    function redraw() {
-      cx.drawImage(im, 0, 0, cv.width, cv.height);
-      strokes.forEach(function (s) {
-        cx.strokeStyle = s.c; cx.lineWidth = s.w; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath();
-        s.p.forEach(function (q, i) { if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); });
-        if (s.p.length === 1) cx.lineTo(s.p[0][0] + 0.1, s.p[0][1]);
-        cx.stroke();
-      });
-    }
-    im.onload = function () { var k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)); cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k); redraw(); };
-    im.src = p.s;
-    function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * cv.width / r.width, (ev.clientY - r.top) * cv.height / r.height]; }
-    cv.addEventListener("pointerdown", function (ev) { ev.preventDefault(); ev.stopPropagation(); cv.setPointerCapture(ev.pointerId); cur = { c: col, w: lw(), p: [pt(ev)] }; strokes.push(cur); redraw(); });
-    cv.addEventListener("pointermove", function (ev) { if (!cur) return; ev.preventDefault(); cur.p.push(pt(ev)); redraw(); });
-    function up() { cur = null; }
-    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
-    ov.addEventListener("click", function (ev) {
-      var b = ev.target.closest("button"); if (!b) return; ev.stopPropagation();
-      if (b.hasAttribute("data-c")) { col = b.getAttribute("data-c"); [].forEach.call(ov.querySelectorAll(".am-dc"), function (x) { x.classList.toggle("on", x === b); }); return; }
-      var x = b.getAttribute("data-x");
-      if (x === "wide") { wide = wide === 1 ? 2 : wide === 2 ? 3 : 1; b.textContent = wide === 1 ? "Mittel" : wide === 2 ? "Dick" : "Dünn"; return; }
-      if (x === "undo") { strokes.pop(); redraw(); return; }
-      if (x === "ok" && strokes.length) { p.s = cv.toDataURL("image/jpeg", 0.85); d.dirty = true; }
-      ov.remove(); renderMain();
-    });
-    ov.querySelector(".am-dw").textContent = "Mittel";
+    var d = amDraft(), i = -1, p = d.photos.filter(function (x, k) { if (x.id === pid) i = k; return x.id === pid; })[0]; if (!p) return;
+    skOpen({ bg: p.o || p.s, els: p.els || [], title: "Bild " + (i + 1), onDone: function (out) {
+      if (!p.o) p.o = p.s;
+      p.els = out.els.length ? out.els : null;
+      p.s = out.els.length && out.s ? out.s : p.o;
+      if (!p.els) p.o = null;
+      if (out.recog) p.d = (p.d ? p.d.replace(/\s+$/, "") + "\n" : "") + out.recog;
+      d.dirty = true; renderMain();
+    } });
+  }
+  function amSketchOpen() {
+    var d = amDraft(), sk = d.sketch || {};
+    skOpen({ els: sk.els || [], txt: sk.txt || "", title: "Skizze", textPanel: true, onDone: function (out) {
+      d.sketch = out.els.length || out.txt.trim() ? { els: out.els, txt: out.txt.trim(), s: out.s } : null;
+      d.dirty = true; renderMain();
+    } });
   }
   function amSaveNow() {
     var d = amDraft(), now = new Date().toISOString();
     if (!d.id) { d.id = genId(); d.created = now; }
-    var rec = { id: d.id, project: d.project || "Ohne Projekt", h: d.h, b: d.b, l: d.l, note: d.note, manual: d.manual, ov: d.ov, nPhotos: d.photos.length, created: d.created || now, updated: now };
+    var rec = { id: d.id, project: d.project || "Ohne Projekt", h: d.h, b: d.b, l: d.l, note: d.note, manual: d.manual, ov: d.ov, nPhotos: d.photos.length,
+      sketch: d.sketch ? { els: d.sketch.els, txt: d.sketch.txt } : null, created: d.created || now, updated: now };
     save(K_AUF, aufList().filter(function (r) { return r.id !== d.id; }).concat([rec]));
-    save(K_AIMG + d.id, d.photos);
+    save(K_AIMG + d.id, d.photos.map(function (p) { var o = { id: p.id, s: p.s, d: p.d }; if (p.o) o.o = p.o; if (p.els) o.els = p.els; return o; }));
+    if (d.sketch && d.sketch.s) save(K_AIMG + d.id + "_sk", d.sketch.s); else del(K_AIMG + d.id + "_sk");
     d.dirty = false;
+  }
+  // Speichern und in den Projektordner wechseln
+  function amSaveGo() {
+    var d = amDraft();
+    if (!d.project) { amProjSheet(true); return; }
+    amSaveNow(); closeSheet();
+    var id = d.id, n = d.project;
+    st.amBack = null; st.amFilt = false; st.view = "projects"; st.detail = n; st.group = null; st.entryId = null;
+    renderMain(); window.scrollTo(0, 0);
+    hintToast("Aufmaß im Projekt „" + n + "“ gespeichert");
+    setTimeout(function () { var c = document.querySelector('#main .am-pcard[data-id="' + id + '"]'); if (c) c.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60);
   }
   // Aufmaße eines Projekts auf der Projektseite
   function projAufHtml(name) {
     var list = aufList().filter(function (r) { return r.project === name; }).sort(function (a, b) { return String(b.updated || b.created).localeCompare(String(a.updated || a.created)); });
     if (!list.length) return "";
     return '<div class="sec"><h2>Aufmaß</h2><span>' + list.length + "</span></div>" + list.map(function (r) {
-      var d = amFromRec(r), its = amItems(d), th = d.photos.slice(0, 4);
-      return '<div class="am-pcard"><button type="button" class="am-srow" data-act="am-open" data-id="' + esc(r.id) + '" data-val="' + esc(name) + '"><span><b>Aufmaß vom ' + new Date(r.updated || r.created).toLocaleDateString("de-DE") + "</b><small>" +
-        esc([[d.h, d.b, d.l].filter(Boolean).join(" × ") ? "Maße " + [d.h, d.b, d.l].filter(Boolean).join(" × ") + " mm" : "", d.photos.length ? d.photos.length + (d.photos.length === 1 ? " Bild" : " Bilder") : "", its.length ? its.length + " Materialpositionen" : ""].filter(Boolean).join(" · ") || "Leer") + "</small></span>" + ICO_R + "</button>" +
+      var d = amFromRec(r), its = amItems(d), th = (d.sketch && d.sketch.s ? [{ s: d.sketch.s }] : []).concat(d.photos).slice(0, 4);
+      return '<div class="am-pcard" data-id="' + esc(r.id) + '"><button type="button" class="am-srow" data-act="am-open" data-id="' + esc(r.id) + '" data-val="' + esc(name) + '"><span><b>Aufmaß vom ' + new Date(r.updated || r.created).toLocaleDateString("de-DE") + "</b><small>" +
+        esc([d.photos.length ? d.photos.length + (d.photos.length === 1 ? " Bild" : " Bilder") : "", d.sketch && d.sketch.s ? "Skizze" : "", its.length ? its.length + " Positionen" : ""].filter(Boolean).join(" · ") || "Leer") + "</small></span>" + ICO_R + "</button>" +
         (th.length ? '<div class="am-thumbs">' + th.map(function (p) { return '<img src="' + p.s + '" alt="" data-act="view-img">'; }).join("") + "</div>" : "") +
         (d.note ? '<p class="am-pnote">' + esc(d.note) + "</p>" : "") +
-        (its.length ? '<div class="am-mlist">' + its.map(function (it) { return amRowHtml(it, true); }).join("") + "</div>" : "") + "</div>";
+        (its.length ? '<div class="am-mlist">' + its.map(function (it) { return amRowHtml(it, true); }).join("") + "</div>" : "") +
+        '<button type="button" class="am-pdfb" data-act="am-pdf" data-id="' + esc(r.id) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><b>Aufmaßprotokoll als PDF</b></button></div>';
     }).join("");
+  }
+  // ---------- PDF ohne Fremdbibliothek: Text (Helvetica), Linien, Flächen, JPEG-Bilder ----------
+  var PDF_WIN = { 8364: 128, 8218: 130, 8222: 132, 8230: 133, 8224: 134, 8225: 135, 8240: 137, 352: 138, 8249: 139, 338: 140, 381: 142, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8211: 150, 8212: 151, 8482: 153, 353: 154, 8250: 155, 339: 156, 382: 158, 376: 159 };
+  function pdfEnc(s) {
+    var o = "", i, c;
+    s = String(s == null ? "" : s);
+    for (i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i);
+      var ch = (c >= 32 && c < 127) || (c >= 160 && c <= 255) ? String.fromCharCode(c) : PDF_WIN[c] ? String.fromCharCode(PDF_WIN[c]) : (c === 8201 || c === 8239 || c === 8202) ? " " : c === 8722 ? "-" : "?";
+      if (ch === "\\" || ch === "(" || ch === ")") ch = "\\" + ch;
+      o += ch;
+    }
+    return o;
+  }
+  var PDF_MC = null;
+  function pdfW(s, size, bold) {
+    if (!PDF_MC) PDF_MC = document.createElement("canvas").getContext("2d");
+    PDF_MC.font = (bold ? "bold " : "") + "100px Helvetica, Arial, sans-serif";
+    return PDF_MC.measureText(String(s)).width / 100 * size;
+  }
+  function pdfRgb(hex) { hex = String(hex || "#000").replace("#", ""); if (hex.length === 3) hex = hex.replace(/./g, "$&$&"); return [0, 2, 4].map(function (i) { return (parseInt(hex.substr(i, 2), 16) / 255).toFixed(3); }).join(" "); }
+  function PdfDoc() { this.W = 595.28; this.H = 841.89; this.pages = []; this.imgs = []; this.cur = null; }
+  PdfDoc.prototype.page = function () { this.cur = { ops: [] }; this.pages.push(this.cur); return this.cur; };
+  PdfDoc.prototype.op = function (s) { this.cur.ops.push(s); };
+  PdfDoc.prototype.text = function (x, y, s, size, bold, color, align) {
+    var w = align ? pdfW(s, size, bold) : 0;
+    if (align === "right") x -= w; else if (align === "center") x -= w / 2;
+    this.op("BT /" + (bold ? "F2" : "F1") + " " + size + " Tf " + pdfRgb(color || "#111") + " rg " + x.toFixed(2) + " " + (this.H - y).toFixed(2) + " Td (" + pdfEnc(s) + ") Tj ET");
+  };
+  PdfDoc.prototype.line = function (x1, y1, x2, y2, w, color) {
+    this.op((w || 0.5) + " w " + pdfRgb(color || "#999") + " RG " + x1.toFixed(2) + " " + (this.H - y1).toFixed(2) + " m " + x2.toFixed(2) + " " + (this.H - y2).toFixed(2) + " l S");
+  };
+  PdfDoc.prototype.rect = function (x, y, w, h, fill, stroke) {
+    var s = x.toFixed(2) + " " + (this.H - y - h).toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re ";
+    if (fill) this.op(pdfRgb(fill) + " rg " + s + "f");
+    if (stroke) this.op("0.5 w " + pdfRgb(stroke) + " RG " + s + "S");
+  };
+  PdfDoc.prototype.addImage = function (jpg) { this.imgs.push(jpg); return this.imgs.length - 1; };
+  PdfDoc.prototype.image = function (id, x, y, w, h) {
+    this.cur.usesImg = (this.cur.usesImg || {}); this.cur.usesImg[id] = 1;
+    this.op("q " + w.toFixed(2) + " 0 0 " + h.toFixed(2) + " " + x.toFixed(2) + " " + (this.H - y - h).toFixed(2) + " cm /Im" + id + " Do Q");
+  };
+  // Zeilenumbruch nach Breite
+  function pdfWrap(s, size, bold, maxW) {
+    var out = [];
+    String(s == null ? "" : s).split("\n").forEach(function (para) {
+      var words = para.split(/\s+/), line = "";
+      words.forEach(function (w) {
+        while (pdfW(w, size, bold) > maxW && w.length > 1) {
+          var k = w.length; while (k > 1 && pdfW(w.slice(0, k), size, bold) > maxW) k--;
+          if (line) { out.push(line); line = ""; }
+          out.push(w.slice(0, k)); w = w.slice(k);
+        }
+        var t = line ? line + " " + w : w;
+        if (pdfW(t, size, bold) > maxW && line) { out.push(line); line = w; } else line = t;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  PdfDoc.prototype.build = function () {
+    var self = this, objs = [], n = 0;
+    function add(s) { objs.push(s); return ++n; }
+    add("<< /Type /Catalog /Pages 2 0 R >>");
+    add(null);
+    add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    var imgObj = this.imgs.map(function (im) {
+      return add("<< /Type /XObject /Subtype /Image /Width " + im.w + " /Height " + im.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + im.bin.length + " >>\nstream\n" + im.bin + "\nendstream");
+    });
+    var kids = [];
+    this.pages.forEach(function (pg) {
+      var body = pg.ops.join("\n");
+      var c = add("<< /Length " + body.length + " >>\nstream\n" + body + "\nendstream");
+      var xo = Object.keys(pg.usesImg || {}).map(function (id) { return "/Im" + id + " " + imgObj[id] + " 0 R"; }).join(" ");
+      kids.push(add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + self.W + " " + self.H + "] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>" + (xo ? " /XObject << " + xo + " >>" : "") + " >> /Contents " + c + " 0 R >>"));
+    });
+    objs[1] = "<< /Type /Pages /Kids [" + kids.map(function (k) { return k + " 0 R"; }).join(" ") + "] /Count " + kids.length + " >>";
+    var out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n", offs = [];
+    objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; });
+    var xref = out.length;
+    out += "xref\n0 " + (objs.length + 1) + "\n0000000000 65535 f \n" + offs.map(function (o) { return ("0000000000" + o).slice(-10) + " 00000 n \n"; }).join("");
+    out += "trailer\n<< /Size " + (objs.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+    var bytes = new Uint8Array(out.length);
+    for (var i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+    return new Blob([bytes], { type: "application/pdf" });
+  };
+  // Bild als JPEG (weißer Grund) mit Pixelmaßen für das PDF
+  function pdfJpeg(src, maxSide) {
+    return new Promise(function (res) {
+      if (!src) return res(null);
+      var im = new Image();
+      im.onload = function () {
+        var k = Math.min(1, (maxSide || 1600) / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        var c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, w, h); c.drawImage(im, 0, 0, w, h);
+        var url = cv.toDataURL("image/jpeg", 0.85);
+        res({ bin: atob(url.split(",")[1]), w: w, h: h });
+      };
+      im.onerror = function () { res(null); };
+      im.src = src;
+    });
+  }
+  // ---------- Firmenkopf: Logo und Musterseiten ----------
+  var K_FFILES = "zeit_firma_files";
+  var FF_TYPES = [["angebot", "Angebot"], ["rechnung", "Rechnung"], ["aufmass", "Aufmaßprotokoll"]];
+  function ffLoad() { return load(K_FFILES, {}) || {}; }
+  function ffMuster(type) { return ((ffLoad().pages || []).filter(function (p) { return p.type === type; })[0]) || null; }
+  function ffGuess(name) {
+    var n = nrm(name || "");
+    if (/rechnung|invoice|rg[_ -]/.test(n)) return "rechnung";
+    if (/aufma|protokoll/.test(n)) return "aufmass";
+    if (/angebot|offer|kostenvoranschlag/.test(n)) return "angebot";
+    var used = (ffLoad().pages || []).map(function (p) { return p.type; });
+    var free = FF_TYPES.filter(function (t) { return used.indexOf(t[0]) < 0; })[0];
+    return free ? free[0] : "angebot";
+  }
+  function firmaFilesHtml() {
+    var ff = ffLoad(), pages = ff.pages || [];
+    return '<div class="sec"><h2>Logo und Musterseiten</h2></div><div class="tform ff-form">' +
+      (ff.logo ? '<div class="ff-logo"><img src="' + ff.logo + '" alt="Logo"></div>' + tbBtn("ff-logo-add", null, "Logo ändern", false, "c3") + tbBtn("ff-logo-del", null, "Logo entfernen", false, "c3")
+        : tbBtn("ff-logo-add", null, "+ Logo hinzufügen", false, "", "Erscheint im Firmenkopf auf Angeboten und Protokollen")) +
+      pages.map(function (p) {
+        return '<div class="ff-page"><img src="' + p.s + '" alt="" data-act="view-img"><div class="ff-pm"><b>' + esc(p.name || "Musterseite") + "</b>" +
+          '<select class="ff-type" data-id="' + esc(p.id) + '">' + FF_TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (t[0] === p.type ? " selected" : "") + ">" + t[1] + "</option>"; }).join("") + "</select></div>" +
+          '<button type="button" class="ff-x" data-act="ff-page-del" data-id="' + esc(p.id) + '" aria-label="Musterseite entfernen">×</button></div>';
+      }).join("") +
+      tbBtn("ff-page-add", null, "+ Musterseite hinzufügen", false, "", "Fertige Briefbogen-Seite als Bild, z. B. für Rechnung, Angebot oder Aufmaßprotokoll") +
+      "</div>" +
+      '<input type="file" id="ffLogoIn" accept="image/*" hidden><input type="file" id="ffPageIn" accept="image/*,application/pdf" multiple hidden>';
+  }
+  function ffReadFile(f) {
+    return new Promise(function (res) {
+      var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { res(null); }; r.readAsDataURL(f);
+    }).then(function (src) {
+      if (!src) return null;
+      if (/^data:application\/pdf/.test(src)) {
+        // Manche Browser (Safari) zeigen die erste PDF-Seite als Bild
+        return pdfJpeg(src, 2000).then(function (j) { return j ? "data:image/jpeg;base64," + btoa(j.bin) : null; });
+      }
+      return shrinkImage(src, 2000, 0.85);
+    });
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev.target; if (!t) return;
+    if (t.id === "ffLogoIn" && t.files && t.files[0]) {
+      var f0 = t.files[0]; t.value = "";
+      ffReadFile(f0).then(function (s) {
+        if (!s) { uiAlert("Das Logo konnte nicht gelesen werden. Bitte als Bild (PNG oder JPG) wählen."); return; }
+        return shrinkImage(s, 800, 0.9).then(function (s2) { save(K_FFILES, Object.assign({}, ffLoad(), { logo: s2 })); renderMain(); hintToast("Logo gespeichert"); });
+      });
+    } else if (t.id === "ffPageIn" && t.files && t.files.length) {
+      var fs = [].slice.call(t.files); t.value = "";
+      Promise.all(fs.map(function (f) { return ffReadFile(f).then(function (s) { return { f: f, s: s }; }); })).then(function (list) {
+        var ff = ffLoad(), pages = (ff.pages || []).slice(), bad = 0;
+        list.forEach(function (x) { if (!x.s) { bad++; return; } pages.push({ id: genId(), name: x.f.name.replace(/\.[a-z0-9]+$/i, ""), type: ffGuess(x.f.name), s: x.s }); });
+        save(K_FFILES, Object.assign({}, ff, { pages: pages })); renderMain();
+        if (bad) uiAlert("Eine PDF-Datei konnte dieser Browser nicht als Bild lesen. Bitte die Seite als Bild (JPG oder PNG) speichern, z. B. als Bildschirmfoto, und dann hinzufügen.");
+        else hintToast(list.length === 1 ? "Musterseite gespeichert" : list.length + " Musterseiten gespeichert");
+      });
+    } else if (t.classList && t.classList.contains("ff-type")) {
+      var ff2 = ffLoad();
+      save(K_FFILES, Object.assign({}, ff2, { pages: (ff2.pages || []).map(function (p) { return p.id === t.getAttribute("data-id") ? Object.assign({}, p, { type: t.value }) : p; }) }));
+      hintToast("Als Musterseite für " + FF_TYPES.filter(function (x) { return x[0] === t.value; })[0][1] + " gespeichert");
+    }
+  });
+  // ---------- Aufmaßprotokoll als PDF ----------
+  function amPdf(rec) {
+    var d = amFromRec(rec), its = amItems(d), firm = load(K_FIRMA, {}) || {}, ff = ffLoad(), muster = ffMuster("aufmass");
+    var cu = d.project ? customerOfProject(d.project) : null, meta = PMETA[d.project] || {};
+    var srcs = [muster ? muster.s : null, !muster && ff.logo ? ff.logo : null, d.sketch && d.sketch.s ? d.sketch.s : null].concat(d.photos.map(function (p) { return p.s; }));
+    hintToast("Aufmaßprotokoll wird erstellt …");
+    return Promise.all(srcs.map(function (s, i) { return pdfJpeg(s, i === 0 ? 2000 : 1400); })).then(function (J) {
+      var doc = new PdfDoc(), W = doc.W, H = doc.H, L = 48, R = W - 48, CW = R - L, TOP = muster ? 150 : 48, BOT = H - 62, y = TOP;
+      var bgId = J[0] ? doc.addImage(J[0]) : -1, logoId = J[1] ? doc.addImage(J[1]) : -1, skId = J[2] ? doc.addImage(J[2]) : -1;
+      var phIds = J.slice(3).map(function (j) { return j ? doc.addImage(j) : -1; });
+      function newPage() { doc.page(); if (bgId >= 0) doc.image(bgId, 0, 0, W, H); y = TOP; }
+      function need(h) { if (y + h > BOT) newPage(); }
+      function sec(t) { need(40); y += 10; doc.text(L, y + 11, t, 11, true, "#111"); y += 17; doc.line(L, y, R, y, 0.8, "#2A2B2E"); y += 9; }
+      function para(t, size, color, bold, x0, w0) {
+        pdfWrap(t, size, bold, w0 || CW).forEach(function (ln) { need(size * 1.35); doc.text(x0 || L, y + size, ln, size, bold, color); y += size * 1.35; });
+      }
+      newPage();
+      // Kopf: eigener Firmenkopf, wenn keine Musterseite hinterlegt ist
+      if (!muster) {
+        var hx = L, lh = 0;
+        if (logoId >= 0) { var lj = J[1], lw2 = Math.min(150, lj.w * 54 / lj.h), lh2 = lw2 * lj.h / lj.w; doc.image(logoId, R - lw2, y, lw2, lh2); lh = lh2; }
+        if (firm.name) doc.text(hx, y + 14, firm.name, 14, true, "#111");
+        var fl = [firm.addr, [firm.tel ? "Tel. " + firm.tel : "", firm.mail || ""].filter(Boolean).join(" · "), firm.ust || ""].filter(Boolean);
+        fl.forEach(function (t, i) { doc.text(hx, y + 30 + i * 12, t, 8.5, false, "#555"); });
+        y += Math.max(lh, firm.name || fl.length ? 30 + fl.length * 12 : 0) + 10;
+        if (firm.name || fl.length || lh) { doc.line(L, y, R, y, 0.6, "#BBBBBB"); y += 18; }
+      }
+      doc.text(L, y + 22, "Aufmaßprotokoll", 22, true, "#111"); y += 44;
+      var dt = new Date(rec.updated || rec.created || Date.now());
+      // Angaben zu Projekt und Kunde in zwei Spalten
+      var colL = [["Projekt", d.project || "Ohne Projekt"], ["Datum des Aufmaßes", new Date(rec.created || dt).toLocaleDateString("de-DE")], ["Stand", dt.toLocaleDateString("de-DE") + ", " + dt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr"]];
+      if (meta.due) colL.push(["Liefertermin", new Date(meta.due).toLocaleDateString("de-DE")]);
+      if (firm.name) colL.push(["Aufgenommen von", firm.name]);
+      var colR = cu ? [["Kunde", cu.name || ""], ["Anschrift", cu.address || ""], ["Telefon", cu.phone || ""], ["E-Mail", cu.email || ""]].filter(function (x) { return x[1]; }) : [["Kunde", "Noch kein Kunde verknüpft"]];
+      var half = CW / 2 - 10, y0 = y, yl = y, yr = y;
+      colL.forEach(function (kv) { doc.text(L, yl + 8, kv[0].toUpperCase(), 7, false, "#888"); yl += 10; pdfWrap(kv[1], 10, false, half).forEach(function (ln) { doc.text(L, yl + 10, ln, 10, false, "#111"); yl += 13; }); yl += 5; });
+      colR.forEach(function (kv) { doc.text(L + CW / 2 + 10, yr + 8, kv[0].toUpperCase(), 7, false, "#888"); yr += 10; pdfWrap(kv[1], 10, kv[0] === "Kunde", half).forEach(function (ln) { doc.text(L + CW / 2 + 10, yr + 10, ln, 10, kv[0] === "Kunde", "#111"); yr += 13; }); yr += 5; });
+      doc.rect(L - 8, y0 - 6, CW + 16, Math.max(yl, yr) - y0 + 6, null, "#DDDDDD");
+      y = Math.max(yl, yr) + 8;
+      if (d.note) { sec("Notiz"); para(d.note, 10, "#222"); }
+      var mats = its.filter(function (x) { return x.cat !== "Gewerke"; }), gews = its.filter(function (x) { return x.cat === "Gewerke"; });
+      if (mats.length) {
+        sec("Materialliste");
+        var cols = [[L, 24, "Pos."], [L + 24, 190, "Bezeichnung"], [L + 214, 120, "Maß"], [L + 334, 82, "Menge"], [L + 416, CW - 416, "Bedarf"]];
+        var headRow = function () { need(20); doc.rect(L, y, CW, 16, "#F0F1F3"); cols.forEach(function (c) { doc.text(c[0] + 3, y + 11, c[2], 8, true, "#444"); }); y += 18; };
+        headRow();
+        var lastCat = "", pos = 0;
+        mats.forEach(function (it) {
+          if (it.cat !== lastCat) { need(30); if (y + 34 > BOT) { newPage(); headRow(); } doc.text(L + 3, y + 11, it.cat, 8.5, true, "#2457D6"); y += 15; lastCat = it.cat; }
+          pos++;
+          var menge = it.kind === "len" ? amFmt(it.total) + " mm" : amFmt(it.count) + " Stk.";
+          var bedarf = it.kind === "len" ? (it.bars ? it.bars + " Stäbe à " + amFmt(it.bar) + " mm" : it.bar < 0 ? "Meterware, " + amFmt(it.total / 1000) + " m" : it.count + " Teile") : "";
+          if (it.kind === "len" && it.pieces && it.pieces.length > 1 && !it.edited) bedarf += (bedarf ? ", " : "") + "Teile: " + it.pieces.map(amFmt).join(" + ");
+          if (it.gew) bedarf += (bedarf ? " · " : "") + "Gewerk " + it.gew;
+          var cells = [String(pos), it.name, it.size || "–", menge, bedarf], wr = cells.map(function (t, i) { return pdfWrap(t, 9, i === 1, cols[i][1] - 6); });
+          var rh = Math.max.apply(null, wr.map(function (w) { return w.length; })) * 11.5 + 5;
+          if (y + rh > BOT) { newPage(); headRow(); }
+          wr.forEach(function (lines, i) { lines.forEach(function (ln, k) { doc.text(cols[i][0] + 3, y + 10 + k * 11.5, ln, 9, i === 1, "#111"); }); });
+          y += rh; doc.line(L, y, R, y, 0.3, "#DDDDDD");
+        });
+        y += 4;
+      }
+      if (gews.length) {
+        sec("Andere Gewerke");
+        gews.forEach(function (g) { need(16); doc.text(L, y + 10, g.name, 10, true, "#111"); var gx = L + Math.max(90, pdfW(g.name, 10, true) + 12); pdfWrap(g.size || "", 10, false, R - gx).forEach(function (ln, i) { if (i) need(13); doc.text(gx, y + 10, ln, 10, false, "#222"); y += 13; }); if (!g.size) y += 13; y += 3; });
+      }
+      if (skId >= 0) {
+        var sj = J[2], sw = CW, sh = sw * sj.h / sj.w; if (sh > 360) { sh = 360; sw = sh * sj.w / sj.h; }
+        need(sh + 50); sec("Skizze"); doc.rect(L, y, sw, sh, null, "#DDDDDD"); doc.image(skId, L, y, sw, sh); y += sh + 8;
+        if (d.sketch.txt) para(d.sketch.txt, 9, "#333");
+      }
+      if (d.photos.length) {
+        sec("Fotos");
+        var gw = (CW - 14) / 2, i = 0;
+        while (i < d.photos.length) {
+          var row = [i, i + 1].filter(function (k) { return k < d.photos.length; }), heights = row.map(function (k) { var j = J[3 + k]; return j ? Math.min(230, gw * j.h / j.w) : 0; });
+          var caps = row.map(function (k) { return pdfWrap("Bild " + (k + 1) + (d.photos[k].d ? ": " + d.photos[k].d : ""), 8.5, false, gw); });
+          var rh2 = Math.max.apply(null, heights) + 6 + Math.max.apply(null, caps.map(function (c) { return c.length; })) * 11 + 12;
+          need(rh2);
+          row.forEach(function (k, n) {
+            var x = L + n * (gw + 14), j = J[3 + k], hh = heights[n], ww = j ? hh * j.w / j.h : 0;
+            if (phIds[k] >= 0) { doc.image(phIds[k], x, y, ww, hh); doc.rect(x, y, ww, hh, null, "#DDDDDD"); }
+            caps[n].forEach(function (ln, q) { doc.text(x, y + hh + 14 + q * 11, ln, 8.5, false, "#333"); });
+          });
+          y += rh2; i += 2;
+        }
+      }
+      // Unterschriften
+      need(70); y += 34;
+      doc.line(L, y, L + CW / 2 - 20, y, 0.6, "#555"); doc.line(L + CW / 2 + 20, y, R, y, 0.6, "#555");
+      doc.text(L, y + 11, "Ort, Datum, Unterschrift Aufnehmender", 7.5, false, "#777"); doc.text(L + CW / 2 + 20, y + 11, "Unterschrift Kunde", 7.5, false, "#777");
+      // Fußzeile mit Seitenzahl
+      var np = doc.pages.length;
+      doc.pages.forEach(function (pg, k) {
+        doc.cur = pg;
+        doc.line(L, H - 40, R, H - 40, 0.4, "#CCCCCC");
+        doc.text(L, H - 28, "Aufmaßprotokoll · " + (d.project || "Ohne Projekt") + (firm.name && !muster ? " · " + firm.name : ""), 7.5, false, "#777");
+        doc.text(R, H - 28, "Seite " + (k + 1) + " von " + np, 7.5, false, "#777", "right");
+      });
+      var fn = "Aufmassprotokoll-" + nrm(d.project || "ohne-projekt").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2) + ".pdf";
+      return saveFile(fn, doc.build());
+    });
   }
   function kohleList() { return load(K_KOH, []) || []; }
   function kohleAdd(rec) { save(K_KOH, kohleList().concat([rec])); }
@@ -7607,6 +8395,37 @@ function appStart() {
       if (!n) { if (i) i.focus(); return; }
       addProject(n); var d = amDraft(); d.project = n; d.dirty = true; closeSheet(); renderMain(); hintToast("Projekt „" + n + "“ angelegt");
     },
+    "am-proj-set-save": function (t) { var d = amDraft(); d.project = t.getAttribute("data-val") || ""; if (d.project) amSaveGo(); },
+    "am-proj-new-save": function () {
+      var i = $("amNewProj"), n = i ? i.value.trim() : "";
+      if (!n) { if (i) i.focus(); return; }
+      addProject(n); amDraft().project = n; amSaveGo();
+    },
+    "am-sug": function (t) {
+      var T = $("amMatT"), Q = $("amMatQ"), b = $("amSug"); if (b) b.hidden = true;
+      if (T) T.value = t.getAttribute("data-val");
+      if (Q) { Q.placeholder = t.getAttribute("data-lager") ? "Menge" + (t.getAttribute("data-u") ? " in " + t.getAttribute("data-u") : "") : "Menge"; Q.focus(); }
+    },
+    "am-sk": function () { amSketchOpen(); },
+    "am-sk-del": function () {
+      uiConfirm("Skizze aus dem Aufmaß entfernen?", "Entfernen", true).then(function (ok) { if (!ok) return; var d = amDraft(); d.sketch = null; d.dirty = true; renderMain(); });
+    },
+    "am-pdf": function (t, id) {
+      var d = st.am;
+      if (st.view === "aufmass" && d && d.id === id && d.dirty && d.project) amSaveNow();
+      var r = aufList().filter(function (x) { return x.id === id; })[0]; if (!r) return;
+      amPdf(r).catch(function () { uiAlert("Das PDF konnte nicht erstellt werden."); });
+    },
+    "ff-logo-add": function () { var f = $("ffLogoIn"); if (f) f.click(); },
+    "ff-logo-del": function () {
+      uiConfirm("Logo entfernen?", "Entfernen", true).then(function (ok) { if (!ok) return; var ff = ffLoad(); delete ff.logo; save(K_FFILES, ff); renderMain(); });
+    },
+    "ff-page-add": function () { var f = $("ffPageIn"); if (f) f.click(); },
+    "ff-page-del": function (t, id) {
+      uiConfirm("Musterseite entfernen?", "Entfernen", true).then(function (ok) {
+        if (!ok) return; var ff = ffLoad(); ff.pages = (ff.pages || []).filter(function (p) { return p.id !== id; }); save(K_FFILES, ff); renderMain();
+      });
+    },
     "am-ph-add": function () { var f = $("amFile"); if (f) f.click(); },
     "am-ph-del": function (t, id) {
       uiConfirm("Bild aus dem Aufmaß entfernen?", "Entfernen", true).then(function (ok) {
@@ -7615,10 +8434,12 @@ function appStart() {
     },
     "am-draw": function (t, id) { amDrawOpen(id); },
     "am-mat-add": function () {
-      var T = $("amMatT"), Q = $("amMatQ"), tx = T ? T.value.trim() : "", q = Q ? Q.value.trim() : "";
+      var T = $("amMatT"), Q = $("amMatQ"), tx = T ? T.value.trim() : "", q = Q ? Q.value.trim() : "", lg = tx ? amLagerOf(tx) : null;
       if (!tx && !q) { if (T) T.focus(); return; }
-      amDraft().manual.push({ id: genId(), t: /^\d+([.,]\d+)?$/.test(q) ? q + "x " + tx : (tx + " " + q).trim() });
-      amDirty(); if (T) T.value = ""; if (Q) Q.value = ""; amRefreshMat(); if (T) T.focus();
+      var qn = parseFloat(q.replace(",", "."));
+      if (lg && (!q || /^\d+([.,]\d+)?\s*\D{0,6}$/.test(q))) amDraft().manual.push({ id: genId(), lager: lg.name, q: isNaN(qn) ? 1 : qn, u: lg.unit || "" });
+      else amDraft().manual.push({ id: genId(), t: /^\d+([.,]\d+)?$/.test(q) ? q + "x " + tx : (tx + " " + q).trim() });
+      amDirty(); if (T) T.value = ""; if (Q) { Q.value = ""; Q.placeholder = "Menge"; } var sb = $("amSug"); if (sb) sb.hidden = true; amRefreshMat(); if (T) T.focus();
     },
     "am-mat-edit": function (t, id) { amMatSheet(id); },
     "am-mat-ok": function (t, key) {
@@ -7633,7 +8454,7 @@ function appStart() {
       if (it.kind === "len") {
         var tt = num(v("amET")), bb = num(v("amEB"));
         if (tt != null && !isNaN(tt) && Math.abs(tt - it.base.total) > 0.01) o.total = tt;
-        if (bb != null && !isNaN(bb) && bb > 0 && bb !== AM_BAR) o.bar = bb;
+        if (bb != null && !isNaN(bb) && bb > 0 && bb !== it.barDef) o.bar = bb;
       } else {
         var cc = num(v("amEC"));
         if (cc != null && !isNaN(cc) && cc !== it.base.count) o.count = cc;
@@ -7644,23 +8465,19 @@ function appStart() {
     "am-mat-auto": function (t, key) { var d = amDraft(); delete d.ov[key]; amDirty(); closeSheet(); amRefreshMat(); },
     "am-mat-rm": function (t, key) {
       var d = amDraft(), it = amItems(d, true).filter(function (x) { return x.key === key; })[0];
-      if (it && it.from.length === 1 && it.from[0] === "Eigene Zeile") {
-        d.manual = d.manual.filter(function (m) { return !amCollect([{ t: m.t, force: true, from: "" }]).some(function (x) { return x.key === key; }); });
+      if (it && it.from.length === 1 && (it.from[0] === "Eigene Zeile" || it.from[0] === "Lager")) {
+        d.manual = d.manual.filter(function (m) { return !amCollect([m.lager ? { lager: { name: m.lager, qty: 1 }, from: "" } : { t: m.t, force: true, from: "" }]).some(function (x) { return x.key === key; }); });
       } else d.ov[key] = Object.assign({}, d.ov[key] || {}, { hide: true });
       amDirty(); closeSheet(); amRefreshMat();
     },
-    "am-save": function () {
-      amSaveNow(); var d = amDraft();
-      hintToast(d.project ? "Aufmaß im Projekt „" + d.project + "“ gespeichert" : "Aufmaß gespeichert");
-      renderMain();
-    },
+    "am-save": function () { amSaveGo(); },
     "am-del": function () {
       var d = amDraft();
       if (d.id) { askDelete("Aufmaß löschen?", "Das Aufmaß mit Bildern und Materialliste wird gelöscht.", "am-del-ok", d.id); return; }
       if (!d.dirty) return;
       uiConfirm("Eingaben verwerfen?", "Verwerfen", true).then(function (ok) { if (ok) { st.am = amNew(); renderMain(); } });
     },
-    "am-del-ok": function (t, id) { save(K_AUF, aufList().filter(function (r) { return r.id !== id; })); del(K_AIMG + id); st.am = amNew(); closeSheet(); renderMain(); },
+    "am-del-ok": function (t, id) { save(K_AUF, aufList().filter(function (r) { return r.id !== id; })); del(K_AIMG + id); del(K_AIMG + id + "_sk"); st.am = amNew(); closeSheet(); renderMain(); },
     "am-new": function () {
       var go = function () { st.am = amNew(); st.amBack = null; renderMain(); window.scrollTo(0, 0); };
       if (st.am && st.am.dirty) uiConfirm("Nicht gespeicherte Änderungen verwerfen?", "Verwerfen", true).then(function (ok) { if (ok) go(); }); else go();
@@ -9259,7 +10076,8 @@ function appStart() {
     var kont = [f.tel ? "Tel. " + esc(f.tel) : "", f.mail ? esc(f.mail) : ""].filter(Boolean).join(" · ");
     if (kont) lines.push(kont);
     if (f.ust) lines.push(esc(f.ust));
-    return '<div class="firma-head"><div class="fh-name">' + (f.name ? esc(f.name) : "Firmenname") + "</div>" +
+    var lg = ffLoad().logo;
+    return '<div class="firma-head">' + (lg ? '<img class="fh-logo" src="' + lg + '" alt="Logo">' : "") + '<div class="fh-name">' + (f.name ? esc(f.name) : "Firmenname") + "</div>" +
       (lines.length ? '<div class="fh-sub">' + lines.join("<br>") + "</div>" : '<div class="fh-sub">Noch kein Firmenkopf hinterlegt</div>') + "</div>";
   }
   function firmaPreviewHtml(f) {
@@ -9278,7 +10096,7 @@ function appStart() {
         tfIn("firmaTel", "Telefon", f.tel, "tel", "c3") + tfIn("firmaMail", "E-Mail", f.mail, "email", "c3") +
         tfIn("firmaUst", "USt-IdNr. / Steuernr.", f.ust) +
         tbBtn("firma-preview", null, "Vorschau auf einem Angebot", false, "tb-blue") +
-      "</div>";
+      "</div>" + firmaFilesHtml();
   }
   function generalHtml() {
     var lang = langNow(), en = lang === "en";
@@ -9401,11 +10219,14 @@ function appStart() {
     { id: "kohle", area: "Kunden und Material", title: "Kohle/Koks-Verbrauch", kw: "kohle koks feuer statistik stunde verbrauch",
       body: ["Einschalten unter Einstellungen → Verbrauchsgegenstände. Feuer legst du hier an. Die Statistik zeigt je Feuer den Durchschnitt pro Stunde aus allen Schmiede-Arbeitsschritten."],
       see: ["consumables"], open: "consumables" },
-    { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt fotos bilder bildunterschrift zeichnen materialliste material stahllänge",
-      body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Dazu Maße H × B × L, Notiz und Bilder mit Bildunterschrift.",
-        "Bild antippen öffnet das Zeichnen: Farbe wählen, mit dem Finger einzeichnen, „Fertig“.",
-        "Die Materialliste liest Bildunterschriften und Notiz, z. B. „30er T-Profil 3x3000mm, 2x Schmiedebronze 100mm“, zählt gleiche Teile zusammen, sortiert nach Materialart und rechnet die Stäbe à 6 m. Eigene Zeilen über „Material“ und „Menge“ eintragen. Eine Zeile antippen zum Ändern.",
-        "Oben: Löschen, Speichern, Neues Aufmaß und der Filter, mit dem du Kacheln ein- und ausblendest und die Bilder groß oder in zwei Spalten zeigst. Gespeicherte Aufmaße stehen auch auf der Projektseite."],
+    { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt fotos bilder bildunterschrift zeichnen skizze handschrift materialliste material verbrauchsgegenstände lager stahllänge gewerk pdf aufmaßprotokoll",
+      body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Ohne Projekt fragt die App beim Speichern danach. Nach dem Speichern öffnet sich der Projektordner.",
+        "Bild antippen öffnet das Zeichenfenster: Stift, Linie, Rechteck, Kreis, Pfeil, Maß und Text. „Formen glätten“ macht aus grob gezeichneten Strichen gerade Linien, Rechtecke und Kreise. Über den Filter lässt sich zusätzlich die Kachel „Skizze“ für eine freie Zeichnung einblenden.",
+        "Die Materialliste liest Bildunterschriften, Notiz und den Text aus Skizze und Bildern, z. B. „30er T-Profil 3x3000mm“, „12er Rund“, „M8x40 Sechskantschraube verzinkt“, „Träger 200“, „Maueranker“ oder „Spengler: Rinne anpassen“. Gleiche Teile werden zusammengezählt, nach Materialart sortiert, Stäbe à 6 m gerechnet, Dichtungen als Meterware geführt und andere Gewerke eigens aufgelistet.",
+        "Unter „Material / Verbrauchsgegenstände“ schlägt die App beim Tippen Teile aus dem Lager und bekannte Materialien vor. Eine Zeile antippen zum Ändern.",
+        "„Handschrift lesen“ im Zeichenfenster erkennt handgeschriebenen Text, wenn die App in Claude läuft.",
+        "Auf der Projektseite steht unter jedem Aufmaß „Aufmaßprotokoll als PDF“ mit Projekt- und Kundendaten, Materialliste, Skizze und Bildern. Logo und Musterseiten werden unter Einstellungen › Kalkulation › Logo und Musterseiten hinterlegt.",
+        "Oben: Löschen, Speichern, Neues Aufmaß und der Filter. Ab 6 Bildern steht „Aufmaß speichern“ auch ganz unten."],
       see: [], open: "aufmass" },
     { id: "werkstatt", area: "Kalkulation", title: "Werkstattbuch", kw: "werkstattbuch rechner formel formeln umrechnen einheiten gewicht zuschnitt biegen abkanten scheren schweissen draht gas brennschneiden drehzahl kernloch schmieden gluehfarben treppe gelaender statik",
       body: ["Das Werkstattbuch hat drei Teile: Rechner für Verbrauch und Werte (Materialgewicht, Zuschnitt nach DIN 6935, Ringe, Abkanten, Scheren, Schweißen, Brennschneiden, Drehzahl und Gewinde, Schmieden), Formeln für Schmiede und Metallbau mit kleinem Rechner je Formel (Geometrie, Treppen und Geländer, Statik, Schmieden und Wärme, Werkstoffe, Mechanik und Strom, Zerspanen, Oberfläche, Preise) und Einheiten umrechnen.", "Die Kalkulation rechnet mit deinen aufgezeichneten Zeiten. Beim Schweißen und Brennschneiden zeigt das Werkstattbuch deine eigene Zeit je Meter aus den Aufzeichnungen (dafür beim Erfassen Nahtlänge bzw. Schnittlänge eintragen). Zeiten nach Formel stehen nur aufgeklappt unter „Erweiterte Werte“.", "„In Kalkulation übernehmen“ legt Positionen an: Verbrauch wie Draht, Gas, Sauerstoff, Material, dazu die Arbeit mit deiner eigenen Zeit oder leer zum Eintragen. Alle Werte sind Richtwerte."],
