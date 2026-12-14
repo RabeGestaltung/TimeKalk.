@@ -2393,6 +2393,41 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body :is(#main, #sheet) .tform.tf-12 > .q2 { grid-column: span 4 !important; }
   #main .calc-total .kv.calc-big span, #main .calc-total .kv.calc-big b { font-weight: 700; }
   html body #main .calc-add-row .tb { font-size: 13px !important; white-space: nowrap !important; letter-spacing: .02em !important; }
+  /* Projektseite: Status, Liefertermin, Material, Verbrauch als Kacheln */
+  html body #main .tform .tb.pst b { display: inline-flex; align-items: center; gap: 7px; }
+  html body #main .tform .tb.pst.on.st-offen { border-color: #8E8E93 !important; box-shadow: inset 0 0 0 1px #8E8E93 !important; }
+  html body #main .tform .tb.pst.on.st-arbeit { border-color: #C46A00 !important; box-shadow: inset 0 0 0 1px #C46A00 !important; color: #C46A00 !important; }
+  html body #main .tform .tb.pst.on.st-fertig { border-color: #2457D6 !important; box-shadow: inset 0 0 0 1px #2457D6 !important; color: #2457D6 !important; }
+  html body #main .tform .tb.pst.on.st-geliefert { border-color: #1F8A47 !important; box-shadow: inset 0 0 0 1px #1F8A47 !important; color: #1F8A47 !important; }
+  html body #main .tform .tb.pst.on.st-offen b { color: #3A3A3C !important; }
+  html body #main .tform .tb.pst.on.st-arbeit b { color: #C46A00 !important; }
+  html body #main .tform .tb.pst.on.st-fertig b { color: #2457D6 !important; }
+  html body #main .tform .tb.pst.on.st-geliefert b { color: #1F8A47 !important; }
+  html body #main .tform .tl.pj-due > input { text-align: right !important; text-transform: none !important; }
+  html body #main .tform .tf-row > .tf.pj-qty { flex: 0 0 96px !important; width: 96px !important; }
+  html body #main .tform .tr .mat-src { display: block; font-size: 11px; color: #8A8A8A; text-transform: none; letter-spacing: 0; }
+  html body #main .tform .tr .link-del { flex: 0 0 auto; background: none; border: 0; color: #D7263D; font: inherit; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; padding: 6px 0; }
+  html body #main .tform .tb.pvb { padding: 6px !important; }
+  html body #main .tform .tb.pvb b { font-size: 12px; line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+  html body #main .tform .tb.pvb small { font-size: 10px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body #main .tform .tb.pvb.on { background: #EEF3FF !important; }
+  body.dark #main .tform .tb.pvb.on { background: #1f2a44 !important; }
+  /* Mapbox-Schlüssel */
+  html body #main .tform #mapboxTok { text-transform: none !important; }
+  /* Verbindungsfenster beim Start: Kacheln und eine klare Statuszeile */
+  html body #sheet .conn-box.cn2 { text-align: left; }
+  html body #sheet .cn2 .cn-head { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
+  html body #sheet .cn2 .cn-head .sheet-title { text-align: left; margin: 0; }
+  html body #sheet .cn2 .cn-head .kw-meta { margin: 2px 0 0; text-align: left; }
+  html body #sheet .cn2 .cn-cloud { flex: 0 0 44px; height: 44px; border-radius: 6px; background: #FFF4DB; color: #B7791F; display: flex; align-items: center; justify-content: center; }
+  html body #sheet .cn2 #connUrl, html body #sheet .cn2 #connToken { text-transform: none !important; }
+  html body #sheet .cn-st { grid-column: span 6 !important; display: flex; align-items: center; gap: 8px; min-height: 22px; font-size: 14px; color: #6B6B6B; padding: 2px 2px; }
+  html body #sheet .cn-st .cn-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: #B9B9BE; }
+  html body #sheet .cn-st.busy .cn-dot { background: #2457D6; animation: cnPulse 1s ease-in-out infinite; }
+  html body #sheet .cn-st.ok { color: #1F8A47; font-weight: 600; } html body #sheet .cn-st.ok .cn-dot { background: #1F8A47; }
+  html body #sheet .cn-st.bad { color: #C62828; } html body #sheet .cn-st.bad .cn-dot { background: #C62828; }
+  @keyframes cnPulse { 50% { opacity: .3; } }
+  html body #sheet .cn-later { display: block; width: 100%; margin: 4px 0 0; padding: 10px; background: none; border: 0; font: inherit; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #8A8A8A; cursor: pointer; }
   #main .wr-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
   #main .calc-total .kv small.calc-ek .wr-sw { width: 9px; height: 9px; margin-right: 4px; }
   #main .fx-f { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #2A2B2E; text-transform: none; letter-spacing: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
@@ -2973,13 +3008,35 @@ function appStart() {
     try { return localStorage.getItem("zeitsync_noimg") === "1"; } catch (e) { return false; }
   }
   function syncConf() {
-    try { var c = JSON.parse(localStorage.getItem("zeitsync_conf")); return c && c.url && c.token ? c : null; } catch (e) { return null; }
+    try { var c = JSON.parse(localStorage.getItem("zeitsync_conf")); return c && c.url && c.token ? { url: normSyncUrl(c.url), token: String(c.token).trim() } : null; } catch (e) { return null; }
   }
   function syncKeyList() {
     var ks = SYNC_KEYS.slice();
     if (!imgCloudOff()) (load(K_ENT, []) || []).forEach(function (e) { ks.push(K_IMG + e.id); });
     if (!imgCloudOff()) (load("zeit_aufmass", []) || []).forEach(function (r) { ks.push("zeit_images_auf_" + r.id); if (r.sketch) ks.push("zeit_images_auf_" + r.id + "_sk"); });
     return ks;
+  }
+  // Worker-Adresse: Leerzeichen und Schrägstrich am Ende weg, https:// ergänzen (sonst landet die Anfrage bei der eigenen Seite)
+  function normSyncUrl(u) { u = String(u || "").trim().replace(/\s+/g, "").replace(/\/+$/, ""); if (u && !/^https?:\/\//i.test(u)) u = "https://" + u; return u; }
+  function inPreview() { return /claude|anthropic/i.test(location.hostname) || /^(about|blob|data):/.test(location.protocol); }
+  function netErrTxt() { return inPreview() ? "Fehler: In der Claude-Vorschau ist die Cloud gesperrt. Bitte die veröffentlichte App öffnen." : "Fehler: Worker nicht erreichbar. Adresse und Internet prüfen."; }
+  function syncErrTxt(e) {
+    var m = String(e && e.message || e || "");
+    if (/HTTP 401|HTTP 403/.test(m)) return "Fehler: Schlüssel stimmt nicht.";
+    if (/HTTP 413/.test(m)) return "Fehler: Eine Datei ist zu groß für die Cloud (Bildgröße auf Sparsam stellen).";
+    if (/HTTP \d+/.test(m)) return "Fehler: Der Worker meldet " + m.match(/HTTP \d+/)[0] + ".";
+    return netErrTxt();
+  }
+  // Prüft, ob unter der Adresse wirklich der TimeKalk-Worker antwortet: richtiger Schlüssel 200/404, falscher 401
+  function syncProbe(u, k) {
+    var url = normSyncUrl(u) + "/zeit_verbindungstest";
+    return fetch(url, { headers: { Authorization: "Bearer " + k } }).then(function (r) {
+      if (r.status === 401 || r.status === 403) return "Fehler: Schlüssel stimmt nicht.";
+      if (!(r.ok || r.status === 404)) return "Fehler: Der Worker meldet HTTP " + r.status + ".";
+      return fetch(url, { headers: { Authorization: "Bearer x-falsch-" + Date.now() } }).then(function (r2) {
+        return r2.status === 401 || r2.status === 403 ? "Verbunden." : "Fehler: Unter dieser Adresse antwortet kein Cloud-Worker. Adresse prüfen.";
+      });
+    }, function () { return netErrTxt(); });
   }
   function syncUrl(conf, key) { return conf.url.replace(/\/+$/, "") + "/" + encodeURIComponent(key); }
   function persistMeta(k, v) {
@@ -3234,7 +3291,7 @@ function appStart() {
     var conf = syncConf();
     if (!conf) return Promise.resolve({ pulled: false, pushed: 0, removed: 0, skipped: true });
     touchDevice();
-    var mt = Object.assign({}, MEM.zeit_mt || {}), pulled = false, pushed = 0, removed = 0;
+    var mt = Object.assign({}, MEM.zeit_mt || {}), pulled = false, pushed = 0, removed = 0, fails = [];
     syncProg(1);
     var synced = Object.assign({}, load(K_SYNCED, {}) || {});
     var delChain = Object.keys(tombs()).reduce(function (chain, key) {
@@ -3252,6 +3309,8 @@ function appStart() {
         return chain.then(function () {
           return syncGet(conf, key).then(function (rem) {
             var localT = mt[key] || 0, remT = rem && rem.t ? rem.t : 0;
+            // Daten ohne Zeitstempel (ältere Stände, eingespielte Sicherung) trotzdem hochladen, wenn die Cloud sie nicht hat
+            if (!rem && !localT && Object.prototype.hasOwnProperty.call(MEM, key) && MEM[key] != null) { localT = mt[key] = Date.now(); }
             if (remT > localT && pushOnly) return;   // beim automatischen Hochladen nichts übernehmen
             if (remT > localT && conflictFor(key)) return;   // Konflikt wartet auf Entscheidung
             var localChanged = Object.prototype.hasOwnProperty.call(MEM, key) && localT > (synced[key] || 0);
@@ -3272,6 +3331,9 @@ function appStart() {
                 .then(function (val) { return syncPut(conf, key, { t: localT, v: val }); })
                 .then(function () { pushed++; synced[key] = Date.now(); });
             }
+          }).catch(function (e) {
+            if (/HTTP 40[13]/.test(String(e && e.message))) throw e;   // falscher Schlüssel: abbrechen
+            fails.push(labelOfKey(key) + ": " + (e && e.message || e));
           });
         });
       }, Promise.resolve());
@@ -3284,13 +3346,15 @@ function appStart() {
         var ids = {};
         (MEM.zeit_entries || []).forEach(function (e) { ids[e.id] = true; });
         Object.keys(MEM).forEach(function (k) {
-          if (k.indexOf(K_IMG) === 0 && !ids[k.slice(K_IMG.length)]) { delete MEM[k]; idbWrite(k, undefined); }
+          if (k.indexOf(K_IMG) === 0 && k.indexOf("zeit_images_auf_") !== 0 && !ids[k.slice(K_IMG.length)]) { delete MEM[k]; idbWrite(k, undefined); }
         });
       }
       MEM.zeit_mt = mt;
       persistMeta("zeit_mt", mt);
       setLocal(K_SYNCED, synced);
-      return { pulled: pulled, pushed: pushed, removed: removed, skipped: false };
+      if (fails.length) diag("Nicht abgeglichen: " + fails.join(" · "));
+      if (fails.length && !pulled) { var fe = new Error(fails[0].replace(/^.*?: /, "")); fe.partial = fails.length; throw fe; }
+      return { pulled: pulled, pushed: pushed, removed: removed, skipped: false, fails: fails.length };
     });
   }
   var K_PMETA = "zeit_pmeta";
@@ -4521,33 +4585,34 @@ function appStart() {
   function statusLabel(v) { var f = PSTATUS.filter(function (x) { return x[0] === v; })[0]; return f ? f[1] : ""; }
   function projStatusHtml(name) {
     var m = PMETA[name] || {}, cur = m.status || "";
-    var chips = PSTATUS.map(function (x) {
-      return '<button class="seg-btn st-btn st-' + x[0] + (cur === x[0] ? " on" : "") + '" data-act="pm-status" data-id="' + esc(name) + '" data-val="' + x[0] + '">' + STATUS_ICO[x[0]] + x[1] + "</button>";
+    var tiles = PSTATUS.map(function (x) {
+      return '<button type="button" class="tb c3 pst st-' + x[0] + (cur === x[0] ? " on" : "") + '" data-act="pm-status" data-id="' + esc(name) + '" data-val="' + x[0] + '"><b>' + STATUS_ICO[x[0]] + x[1] + "</b></button>";
     }).join("");
     return '<div class="sec"><h2>Status und Liefertermin</h2></div>' +
-      '<div class="card pref-card"><div class="seg chip-row">' + chips + "</div>" +
-      '<div class="kv"><span>Liefertermin</span><input type="date" id="pmDue" data-name="' + esc(name) + '" class="text-input" value="' + esc(m.due || "") + '"></div></div>';
+      '<div class="tform pj-form">' + tiles +
+      '<label class="tl pj-due"><span>Liefertermin</span><input type="date" id="pmDue" data-name="' + esc(name) + '" value="' + esc(m.due || "") + '"></label></div>';
   }
   function matHtml(name) {
     var list = (PMETA[name] && PMETA[name].materials) || [];
     var rows = list.map(function (it, i) {
-      return '<div class="kv"><span>' + esc(it.name) + (it.qty ? " · " + esc(it.qty) : "") + (it.src ? '<small class="mat-src">aus Zeiterfassung</small>' : "") + '</span><button class="link-del" data-act="pm-mat-del" data-id="' + esc(name) + '" data-val="' + i + '">Entfernen</button></div>';
+      return tRow(esc(it.name) + (it.qty ? " · " + esc(it.qty) : "") + (it.src ? '<small class="mat-src">aus Zeiterfassung</small>' : ""),
+        '<button type="button" class="link-del" data-act="pm-mat-del" data-id="' + esc(name) + '" data-val="' + i + '">Entfernen</button>');
     }).join("");
-    return '<div class="sec"><h2>Materialliste</h2></div><div class="card pref-card">' +
-      (rows || '<p class="sub">Noch kein Material eingetragen.</p>') +
-      '<div class="mat-add"><input id="matName" class="text-input" placeholder="Material" autocomplete="off"><input id="matQty" class="text-input" placeholder="Menge" style="max-width:110px" autocomplete="off"></div>' +
-      '<button class="add-row" data-act="pm-mat-add" data-id="' + esc(name) + '">+ Material hinzufügen</button></div>';
+    return '<div class="sec"><h2>Materialliste</h2></div><div class="tform pj-form">' + rows +
+      '<div class="tf-row"><input id="matName" class="tf" placeholder="Material" autocomplete="off"><input id="matQty" class="tf pj-qty" placeholder="Menge" autocomplete="off">' +
+      '<button type="button" class="tf-ico" data-act="pm-mat-add" data-id="' + esc(name) + '" aria-label="Material hinzufügen" title="Material hinzufügen">' +
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div></div>';
   }
-  // Verbrauchsmaterial dem Projekt zuordnen (Chips antippen)
+  // Verbrauchsmaterial dem Projekt zuordnen (Kacheln antippen)
   function verbHtml(name) {
     var sel = (PMETA[name] && PMETA[name].consumables) || [];
     var all = consList();
-    var chips = all.length ? all.map(function (x) {
+    var tiles = all.map(function (x) {
       var on = sel.indexOf(x.id) >= 0;
-      return '<button class="seg-btn' + (on ? " on" : "") + '" data-act="pm-verb" data-id="' + esc(name) + '" data-val="' + esc(x.id) + '">' + esc(x.name) + "</button>";
-    }).join("") : "";
-    return '<div class="sec"><h2>Verbrauchsmaterial</h2></div><div class="card pref-card">' +
-      (chips ? '<div class="seg chip-row">' + chips + "</div>" : '<p class="sub">Noch keine Verbrauchsgegenstände angelegt.</p>') + "</div>";
+      return '<button type="button" class="tb c2 pvb' + (on ? " on" : "") + '" data-act="pm-verb" data-id="' + esc(name) + '" data-val="' + esc(x.id) + '" title="' + esc(x.name) + '"><b>' + esc(x.name) + "</b>" + (x.category ? "<small>" + esc(x.category) + "</small>" : "") + "</button>";
+    }).join("");
+    return '<div class="sec"><h2>Verbrauchsmaterial</h2></div>' +
+      (tiles ? '<div class="tform pj-form">' + tiles + "</div>" : '<p class="sub">Noch keine Verbrauchsgegenstände angelegt.</p>');
   }
   // Anruf- und Routen-Schnellzugriff für einen Kunden
   // ---------- Mapbox: Adresssuche, Karten, Route mit Koordinaten ----------
@@ -4598,6 +4663,14 @@ function appStart() {
       else if (r.status === 401 || r.status === 403) set("bad", "Schlüssel ungültig oder für diese Web-Adresse nicht freigegeben.");
       else set("bad", "Mapbox antwortet nicht (Fehler " + r.status + ").");
     }).catch(function () { set("bad", "Keine Verbindung zu Mapbox (offline oder in der Claude-Ansicht gesperrt)."); });
+  }
+  // Mapbox-Schlüssel übernehmen (Taste „Bestätigen“, Eingabetaste oder Verlassen des Feldes)
+  function mbSaveTok(quiet) {
+    var t = $("mapboxTok"); if (!t) return;
+    var mt = t.value.trim();
+    if (mt && !/^pk\./.test(mt)) { uiAlert(/^sk\./.test(mt) ? "Das ist ein geheimer Schlüssel (sk.). Bitte nur den öffentlichen Schlüssel eintragen, der mit pk. beginnt." : "Bitte nur einen öffentlichen Schlüssel eintragen, der mit pk. beginnt."); t.value = prefs.mapboxToken || ""; return; }
+    if (quiet && mt === String(prefs.mapboxToken || "")) return;
+    prefs.mapboxToken = mt; save(K_PREFS, prefs); hintToast(mt ? "Mapbox-Schlüssel gespeichert" : "Mapbox-Schlüssel entfernt"); mbCheck();
   }
   var MB_NOKEY = "Mapbox-Schlüssel fehlt: in Einstellungen › Allgemein › Karten eintragen.";
   function hasGeo(c) { return !!c && typeof c.lat === "number" && typeof c.lng === "number" && isFinite(c.lat) && isFinite(c.lng); }
@@ -6540,6 +6613,8 @@ function appStart() {
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Enter" && ev.target && (ev.target.id === "amMatT" || ev.target.id === "amMatQ")) { ev.preventDefault(); H["am-mat-add"](); }
+    if (ev.key === "Enter" && ev.target && ev.target.id === "mapboxTok") { ev.preventDefault(); ev.target.blur(); }
+    if (ev.key === "Enter" && ev.target && (ev.target.id === "matName" || ev.target.id === "matQty")) { ev.preventDefault(); var mb = document.querySelector('[data-act="pm-mat-add"]'); if (mb) mb.click(); }
     if (ev.key === "Escape" && ev.target && ev.target.id === "amMatT") { var b = $("amSug"); if (b) b.hidden = true; }
   });
   document.addEventListener("focusout", function (ev) {
@@ -7247,10 +7322,10 @@ function appStart() {
         (isEdit ? "" : tbBtn("cons-tpl", null, "Aus Vorlage wählen ›", false, "tb-l", "Vorlage")) +
         tfIn("consName", "Bezeichnung", d.name) +
         tfSel("consCat", "Kategorie", CONS_CATS, d.category, "c3") +
-        '<label class="tl tl-rate c3"><input id="consRate" inputmode="decimal" value="' + esc(num(d.rate)) + '" placeholder="Verbrauch" autocomplete="off">' +
-          '<select id="consUnitRate" aria-label="Einheit und Verbrauch je">' + consRateOpts(d.category, d.unit || (CONS_CAT_UNITS[d.category] || CONS_UNITS)[0], d.rateBase || "Stunde") + "</select></label>" +
-        tfLab("consNet", "Netto €", num(d.priceNet), "q") + tfLab("consGross", "Brutto €", "", "q") +
         tfIn("consPlace", "Lagerort", d.place || "", "text", "c3") +
+        '<label class="tl tl-rate"><input id="consRate" inputmode="decimal" value="' + esc(num(d.rate)) + '" placeholder="Verbrauch" autocomplete="off">' +
+          '<select id="consUnitRate" aria-label="Einheit und Verbrauch je">' + consRateOpts(d.category, d.unit || (CONS_CAT_UNITS[d.category] || CONS_UNITS)[0], d.rateBase || "Stunde") + "</select></label>" +
+        tfLab("consNet", "Netto €", num(d.priceNet), "c3") + tfLab("consGross", "Brutto €", "", "c3") +
         tfIn("consSupplier", "Händler", d.supplier || "", "text", "c3") + tfIn("consSupAddr", "Standort", (sgeo || {}).address || "", "text", "c3") +
         '<div id="csSug" class="mb-sug" hidden></div><div id="csGeo" class="mb-geo">' + cfGeoHtml(sgeo && hasGeo(sgeo) ? sgeo : null) + "</div>" +
         '<div class="tf-row">' + tfIn("consLink", "Link zum Produkt", d.link || "", "url") +
@@ -8572,6 +8647,8 @@ function appStart() {
       pmSet(id, { consumables: list.indexOf(v) >= 0 ? list.filter(function (x) { return x !== v; }) : list.concat([v]) });
       renderMain();
     },
+    "mb-save": function () { mbSaveTok(false); },
+    "mb-test": function () { mbCheck(); },
     "pm-status": function (t, id) { pmSet(id, { status: t.getAttribute("data-val") }); renderMain(); },
     "pm-mat-add": function (t, id) {
       var nm = ($("matName") && $("matName").value.trim()) || "";
@@ -8619,20 +8696,18 @@ function appStart() {
       if (st.connOpen) { shakeConnect(); return; }
       closeSheet(); if (st.modal) renderGroupField();
     },
+    "conn-eye": function (t) {
+      var inp = $("connToken"); if (!inp) return;
+      var show = inp.type === "password"; inp.type = show ? "text" : "password"; t.classList.toggle("on", show);
+    },
     "conn-later": function () { st.connOpen = false; closeSheet(); },
     "conn-test": function () {
-      var u = ($("connUrl") ? $("connUrl").value : "").trim().replace(/\/+$/, ""), k = ($("connToken") ? $("connToken").value : "").trim(), out = $("connStatus");
-      if (!u || !k) { if (out) out.textContent = "Bitte Adresse und Schlüssel eingeben."; return; }
-      if (out) out.textContent = "Teste Verbindung …";
-      syncSteps(out, 1);
-      fetch(u + "/zeit_verbindungstest", { headers: { Authorization: "Bearer " + k } })
-        .then(function (r) {
-          var msg = r.status === 401 ? "Fehler: Schlüssel stimmt nicht."
-            : r.status === 404 || r.ok ? "Verbunden."
-            : "Fehler: HTTP " + r.status + ".";
-          setStatus(out, msg); testSteps(out, msg === "Verbunden.");
-        })
-        .catch(function () { setStatus(out, "Fehler: Worker nicht erreichbar."); testSteps(out, false); });
+      var u = normSyncUrl($("connUrl") ? $("connUrl").value : ""), k = ($("connToken") ? $("connToken").value : "").trim(), out = $("connStatus");
+      if (!u || !k) { connState("bad", "Bitte Adresse und Schlüssel eingeben."); return; }
+      $("connUrl").value = u;
+      connState("busy", "Verbindung wird geprüft …");
+      syncProbe(u, k).then(function (msg) { connState(msg === "Verbunden." ? "ok" : "bad", msg === "Verbunden." ? "Verbunden. Jetzt „Verbinden“ tippen." : msg.replace(/^Fehler: /, "")); });
+      void out;
     },
     "draft-delete": function () {
       var snap = draftSnapshot();
@@ -8845,7 +8920,8 @@ function appStart() {
     },
     "calc-proj-new": function () { st.calcNewProj = true; openNewProjSheet(); },
     "sync-save": function () {
-      var u = ($("syncUrl") ? $("syncUrl").value : "").trim(), k = ($("syncToken") ? $("syncToken").value : "").trim();
+      var u = normSyncUrl($("syncUrl") ? $("syncUrl").value : ""), k = ($("syncToken") ? $("syncToken").value : "").trim();
+      if ($("syncUrl")) $("syncUrl").value = u;
       diag("Speichern: Adresse " + (u ? "vorhanden" : "fehlt") + ", Schlüssel " + (k ? "vorhanden (" + k.length + " Zeichen)" : "fehlt"));
       var ok = false;
       try {
@@ -8883,29 +8959,31 @@ function appStart() {
     "sync-test": function () {
       var conf = syncConf(), out = $("syncStatus");
       if (!conf) { diag("Test: keine gespeicherte Verbindung"); if (out) out.textContent = "Bitte zuerst Adresse und Schlüssel speichern."; return; }
-      if (out) out.textContent = "Teste Verbindung …";
+      if (out) { out.className = "conn-status"; out.textContent = "Teste Verbindung …"; }
       syncSteps(out, 1);
-      diag("Test: Anfrage an " + conf.url.replace(/\/+$/, "") + "/zeit_verbindungstest");
-      fetch(conf.url.replace(/\/+$/, "") + "/zeit_verbindungstest", { headers: { Authorization: "Bearer " + conf.token } })
-        .then(function (r) {
-          diag("Test: Antwort HTTP " + r.status);
-          var msg = r.status === 401 ? "Fehler: Schlüssel stimmt nicht."
-            : r.status === 404 || r.ok ? "Verbunden."
-            : "Fehler: HTTP " + r.status + ".";
-          setStatus(out, msg); testSteps(out, msg === "Verbunden.");
-        })
-        .catch(function (e) { diag("Test: Fehler " + (e && e.message || e)); setStatus(out, "Fehler: Worker nicht erreichbar."); testSteps(out, false); });
+      diag("Test: Anfrage an " + conf.url + "/zeit_verbindungstest");
+      syncProbe(conf.url, conf.token).then(function (msg) { diag("Test: " + msg); setStatus(out, msg); testSteps(out, msg === "Verbunden."); });
     },
     "conn-sync": function () {
-      var u = ($("connUrl") ? $("connUrl").value : "").trim(), k = ($("connToken") ? $("connToken").value : "").trim(), out = $("connStatus");
-      if (!u || !k) { if (out) out.textContent = "Bitte Adresse und Schlüssel eingeben."; return; }
-      try { localStorage.setItem("zeitsync_conf", JSON.stringify({ url: u, token: k })); } catch (e) { if (out) out.textContent = "Speichern nicht möglich."; return; }
-      if (out) out.textContent = "Synchronisiere …";
-      syncWithSteps(out).then(function (r) {
-        if (r && r.pulled) { location.reload(); return; }
-        setStatus(out, "Verbunden. Synchronisiert.");
-        setTimeout(function () { st.connOpen = false; closeSheet(); renderMain(); }, 900);
-      }).catch(function () { if (out) out.textContent = "Fehler: Synchronisation fehlgeschlagen."; });
+      var u = normSyncUrl($("connUrl") ? $("connUrl").value : ""), k = ($("connToken") ? $("connToken").value : "").trim();
+      if (!u || !k) { connState("bad", "Bitte Adresse und Schlüssel eingeben."); shakeConnect(); return; }
+      $("connUrl").value = u;
+      connState("busy", "Verbindung wird geprüft …");
+      syncProbe(u, k).then(function (msg) {
+        if (msg !== "Verbunden.") { connState("bad", msg.replace(/^Fehler: /, "")); shakeConnect(); return; }
+        try { localStorage.setItem("zeitsync_conf", JSON.stringify({ url: u, token: k })); } catch (e) { connState("bad", "Speichern auf diesem Gerät nicht möglich."); return; }
+        connState("busy", "Daten werden abgeglichen …");
+        SYNC_PROG = function (i) { connState("busy", ["Verbindung wird geprüft …", "Gelöschtes wird abgeglichen …", "Daten werden abgeglichen …", "Bilder werden vorbereitet …"][i] || "Daten werden abgeglichen …"); };
+        return syncNow().then(function (r) {
+          SYNC_PROG = null; SYNC_ERR = false; paintSyncDot();
+          if (r && r.pulled) { location.reload(); return; }
+          connState("ok", "Verbunden und synchronisiert.");
+          setTimeout(function () { st.connOpen = false; closeSheet(); renderMain(); }, 1100);
+        }, function (e) {
+          SYNC_PROG = null; SYNC_ERR = true; paintSyncDot();
+          connState("bad", e && e.partial ? "Verbunden, aber " + e.partial + " Bereich(e) nicht abgeglichen. " + syncErrTxt(e).replace(/^Fehler: /, "") : syncErrTxt(e).replace(/^Fehler: /, ""));
+        });
+      });
     },
     "sync-now": function () {
       var st2 = $("syncStatus");
@@ -8916,7 +8994,8 @@ function appStart() {
         SYNC_ERR = false; paintSyncDot();
         setStatus($("syncStatus"), "Verbunden. Synchronisiert.");
       }).catch(function (e) {
-        if ($("syncStatus")) $("syncStatus").textContent = "Fehler: Synchronisation fehlgeschlagen.";
+        SYNC_ERR = true; paintSyncDot();
+        setStatus($("syncStatus"), e && e.partial ? "Fehler: " + e.partial + " Bereich(e) nicht abgeglichen. " + syncErrTxt(e).replace(/^Fehler: /, "") : syncErrTxt(e));
       });
     },
     "cost-add": function (t) { openCostSheet(t.getAttribute("data-type"), null); },
@@ -11077,8 +11156,11 @@ function appStart() {
         imgOpts.map(function (o) { return tbBtn("sync-img", o[0], o[1], imgPreset() === o[0], "c2", o[2] + "<br>" + o[3] + " / Bild"); }).join("") +
       "</div>" +
       '<div class="sec"><h2>Karten (Mapbox)</h2></div>' +
-      '<div class="tform"><input id="mapboxTok" class="tf" autocomplete="off" spellcheck="false" placeholder="Öffentlicher Schlüssel pk.…" value="' + esc(prefs.mapboxToken || "") + '">' +
-        '<p class="conn-status" id="mbStatus"></p></div>' + mbCheckSoon();
+      '<div class="tform"><input id="mapboxTok" class="tf" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Öffentlicher Schlüssel pk.…" value="' + esc(prefs.mapboxToken || "") + '">' +
+        '<p class="conn-status" id="mbStatus"></p>' +
+        tbBtn("mb-save", null, "Bestätigen", false, "c3 tb-blue") + tbBtn("mb-test", null, "Testen", false, "c3") +
+        '<a class="kw-meta cf-link" href="https://account.mapbox.com/" target="_blank" rel="noopener">Mapbox-Konto öffnen (Anmeldung) ›</a>' +
+        "</div>" + mbCheckSoon();
   }
   // ---------- Sprache und Farbdarstellung ----------
   var EN = {"Zeiterfassung": "Time tracking", "Projekte": "Projects", "Keywords": "Keywords", "Kunden": "Customers", "Restaurierung": "Restore", "Kalk.": "Calc", "Kalkulation": "Calculation", "Einstellungen": "Settings", "Allgemein": "General", "Zurück": "Back", "Speichern": "Save", "Abbrechen": "Cancel", "Löschen": "Delete", "Bearbeiten": "Edit", "Fertig": "Done", "Start": "Start", "Pause": "Pause", "Stop": "Stop", "Weiter": "Continue", "Neues Projekt": "New project", "Neue Baugruppe": "New group", "Neuer Kunde": "New customer", "Arbeitsschritte": "Work steps", "Arbeitsschritt": "Work step", "Baugruppen": "Groups", "Baugruppe": "Group", "Projekt": "Project", "Bilder": "Images", "Bilder hinzufügen": "Add images", "+ Bilder hinzufügen": "+ Add images", "Stückzahl": "Quantity", "Dauer": "Duration", "Details": "Details", "Keine Bilder": "No images", "Keine Arbeitsschritte in diesem Ordner.": "No work steps in this folder.", "Titel/Beschreibung des Arbeitsschrittes": "Title / description of work step", "Titel eingeben": "Enter title", "Menü": "Menu", "Sprache": "Language", "Farbdarstellung": "Color mode", "Hell": "Light", "Dunkel": "Dark", "System": "System", "Dateien": "Files", "Speicher": "Storage", "Eintrag bearbeiten": "Edit entry", "Zeit erfassen": "Track time", "Eintrag löschen?": "Delete entry?", "Dauerhaft löschen": "Delete permanently", "Ohne Baugruppe": "No group", "Projekt wählen …": "Choose project …", "Umbenennen": "Rename", "Titelbild ändern": "Change cover image", "Name ändern": "Change name", "Titelbild": "Cover image", "Foto aufnehmen": "Take photo", "Aus Mediathek wählen": "Choose from library", "Bild entfernen": "Remove image", "Neues Verfahren": "New process", "Verfahren wählen": "Choose process", "Parameter hinzufügen": "Add parameter", "Deine Projekte auf einen Blick": "Your projects at a glance", "Arbeitszeit mit Bildern erfassen": "Track work time with images", "Wähle, was angezeigt wird": "Choose what is shown", "Was auf den Seiten angezeigt wird": "What is shown on the pages", "Daten bleiben lokal auf diesem Gerät": "Data stays on this device", "Suchen": "Search", "Anwendungen suchen": "Search", "Sortieren nach": "Sort by", "Noch keine Zeit erfasst": "No time recorded yet", "Keine Zeit erfasst": "No time recorded", "Ohne Beschreibung": "No description", "Ohne Projekt": "No project", "Unbenannter Eintrag": "Unnamed entry", "Kunde": "Customer", "Name": "Name", "Telefon": "Phone", "E-Mail": "Email", "Website": "Website", "Anschrift": "Address", "Info": "Info", "Gesamtzeit": "Total time", "Abbrechen ": "Cancel ", "Bestätigen": "Confirm", "Zeitprotokoll": "Time log"};
@@ -11218,9 +11300,7 @@ function appStart() {
       if (v === "" || v < 0 || v > 100) { uiAlert("Bitte einen Wert zwischen 0 und 100 eingeben."); t.value = String(prefVat()).replace(".", ","); return; }
       prefs.vat = v; save(K_PREFS, prefs); hintToast("MwSt gespeichert");
     } else if (t.id === "mapboxTok") {
-      var mt = t.value.trim();
-      if (mt && !/^pk\./.test(mt)) { uiAlert("Bitte nur einen öffentlichen Schlüssel eintragen, der mit pk. beginnt."); t.value = prefs.mapboxToken || ""; return; }
-      prefs.mapboxToken = mt; save(K_PREFS, prefs); hintToast(mt ? "Mapbox-Schlüssel gespeichert" : "Mapbox-Schlüssel entfernt"); mbCheck();
+      mbSaveTok(true);
     } else if (t.id === "defProj" || t.id === "defQty") {
       var pr = "", q = Math.max(1, parseInt($("defQty") ? $("defQty").value : "1", 10) || 1);
       if ($("defQty")) $("defQty").value = q;
@@ -11385,12 +11465,12 @@ function appStart() {
       see: ["consumables"], open: "consumables" },
     { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt fotos bilder bildunterschrift zeichnen skizze handschrift materialliste material verbrauchsgegenstände lager stahllänge gewerk pdf aufmaßprotokoll",
       body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Ohne Projekt fragt die App beim Speichern danach. Nach dem Speichern öffnet sich der Projektordner.",
-        "Die Kachel „Zeichnung anlegen“ (unter der Notiz, über den Filter ein- und ausblendbar) öffnet ein Blatt in Originalgröße. Unter „Blatt“: A4 oder A3, Hoch- oder Querformat, kariert, gepunktet oder blanko, Blattfarbe und „Am Raster fangen“. Der Rasterabstand in mm passt sich beim Zoomen an (unten links angezeigt), so lässt sich 1:1 zeichnen. Ein Bild antippen öffnet dasselbe Zeichenmodul auf dem Foto. Werkzeuge: Stift, Formen (Linie, Pfeil, Rechteck, Kreis, Dreieck, Trapez, Raute, Sechseck …), Maß, Text, Zeichen (Bohrlochmitte, Bohrung, Gewinde, Senkung, Langloch, Schweißnähte, Oberfläche, Schnitt, Höhenkote, Position, Achse, Nordpfeil), Radierer und Auswahl.",
-        "Mit dem Stift frei zeichnen und am Ende kurz halten: Die Form wird erkannt und begradigt, weiter ziehen ändert die Größe. Linien rasten in 10°-Schritten ein; mit Fangen springen Punkte, Maße, Zeichen und Verschiebungen auf das Raster. Doppeltipp auf das Blatt macht den letzten Schritt rückgängig. Auswahl: Linie antippen wählt alle Teile, die sich berühren, zum Verschieben. Am Rechner Doppelklick wählt nur diese eine Linie (Entf löscht sie), am Handy und iPad gedrückt halten löscht sie. In eine von Linien umschlossene Fläche tippen und unter „Füllung“ eine Schraffur nach DIN ISO 128-50 / DIN 1356 wählen (Grundschraffur, feste Stoffe, Metalle, Stahl legiert, Beton, Beton bewehrt, Ziegelmauerwerk, Dämmstoff, Isolierstoff, Kunststoffe, Gummi, Glas, Holz, Hirnholz, Holzwerkstoff, Gipsplatte, Dichtstoff, Boden geschüttet, Erdreich, Kies, Sand). Ecke unten rechts ändert die Größe, der runde Griff oben dreht (mit Fangen in 10°-Schritten). Der Radierer entfernt einzelne Linien; über eine Füllung gestrichen nur die Füllung. „Ebenen“: Ebenen anlegen, ein- und ausblenden, umbenennen, löschen. Zwei Finger, Strg plus Mausrad oder Mausrad zoomen.",
+        "Die Kachel „Zeichnung anlegen“ (unter der Notiz, über den Filter ein- und ausblendbar) öffnet ein Blatt in Originalgröße. Unter „Blatt“: A4, A3 oder Endlos (unbegrenzte Fläche bis etwa 150 × 150 m, Start bei 10-mm-Raster, beim Herauszoomen Raster bis 500 mm, 1 m und mehr), Hoch- oder Querformat, kariert, gepunktet oder blanko, Iso-Raster (die Taste schaltet aus → 30° → 45° → aus), Blattfarbe und „Am Raster fangen“. Der Rasterabstand passt sich beim Zoomen an (unten links angezeigt), so lässt sich 1:1 zeichnen. Ein Bild antippen öffnet dasselbe Zeichenmodul auf dem Foto, mit allen Werkzeugen, Fangen und Schraffuren; das Foto ist dann die Zeichenfläche. Unter „Raster“ lässt sich ein Raster über das Foto legen; es ist in „Ebenen“ eine eigene Ebene, die man ausblenden, mit ausgeben oder jederzeit entfernen kann, ohne die Zeichnung zu ändern (bei Skizzen genauso). Werkzeuge: Stift, Formen (Linie, Pfeil, Rechteck, Kreis, Dreieck, Trapez, Raute, Sechseck …; unter „Aufziehen“ wählen: aus der Ecke oder aus der Mitte), Maß, Text, Zeichen (Bohrlochmitte, Bohrung, Gewinde, Senkung, Langloch, Schweißnähte, Oberfläche, Schnitt, Höhenkote, Position, Achse, Nordpfeil), Radierer und Auswahl.",
+        "Mit dem Stift frei zeichnen und am Ende kurz halten: Die Form wird erkannt und begradigt, weiter ziehen ändert die Größe. Linien rasten in 10°-Schritten ein; mit Fangen springen Punkte, Maße, Zeichen und Verschiebungen auf das Raster. Doppeltipp auf das Blatt macht den letzten Schritt rückgängig. Auswahl: Linie antippen wählt alle Teile, die sich berühren, zum Verschieben. Am Rechner Doppelklick wählt nur diese eine Linie (Entf löscht sie), am Handy und iPad gedrückt halten löscht sie. In eine von Linien umschlossene Fläche tippen und unter „Füllung“ eine Schraffur nach DIN ISO 128-50 / DIN 1356 wählen (Grundschraffur, feste Stoffe, Metalle, Stahl legiert, Beton, Beton bewehrt, Ziegelmauerwerk, Dämmstoff, Isolierstoff, Kunststoffe, Gummi, Glas, Holz, Hirnholz, Holzwerkstoff, Gipsplatte, Dichtstoff, Boden geschüttet, Erdreich, Kies, Sand). Füllungen lassen sich nicht drehen: Sie passen sich selbst der umschlossenen Fläche an und nehmen sie automatisch ein, wenn der Raum größer wird (z. B. nach dem Wegradieren einer Trennlinie). Dämmstoff legt sich wie im CAD als Schlaufenlinie in Richtung der Schicht, die Schlaufenhöhe entspricht der Dämmdicke. Zeichen mit Bezugspfeil (Bohrung, Gewinde, Senkung, Schweißnaht, Hinweis) haben zwei Griffe: am Text verschieben, dann bleibt die Pfeilspitze stehen und der Pfeil dreht mit; oder an der Pfeilspitze umsetzen. Ecke unten rechts ändert die Größe, der runde Griff oben dreht (mit Fangen in 10°-Schritten). Der Radierer stutzt wie im CAD: Er löscht nur das Stück bis zum nächsten Schnittpunkt, über das man streicht; was an andere Linien anschließt, bleibt als eigener Körper stehen. Über eine Füllung gestrichen nur die Füllung. „Ebenen“: Ebenen anlegen, ein- und ausblenden, umbenennen, löschen. „Export“ oben gibt nur dieses Blatt oder Bild aus: als PDF, JPG oder DXF. Zwei Finger, Strg plus Mausrad oder Mausrad zoomen.",
         "Die Materialliste liest Bildunterschriften, Notiz und den Text aus Zeichnung und Bildern, z. B. „30er T-Profil 3x3000mm“, „12er Rund“, „M8x40 Sechskantschraube verzinkt“, „Träger 200“, „Maueranker“ oder „Spengler: Rinne anpassen“. Gleiche Teile werden zusammengezählt, nach Materialart sortiert, Stäbe à 6 m gerechnet, Dichtungen als Meterware geführt und andere Gewerke eigens aufgelistet.",
         "Unter „Material / Verbrauchsgegenstände“ schlägt die App beim Tippen Teile aus dem Lager und bekannte Materialien vor. Eine Zeile antippen zum Ändern.",
         "„Lesen“ in der Zeichnung erkennt handgeschriebenen Text, wenn die App in Claude läuft.",
-        "Auf der Projektseite steht unter jedem Aufmaß „Aufmaßprotokoll als PDF“ mit Projekt- und Kundendaten, Materialliste, Zeichnung und Bildern, außerdem „Zeichnung als PDF 1:1“ (A4 oder A3, 300 dpi). Der Stift auf den Vorschaubildern öffnet Zeichnung und Bilder zum Nachbearbeiten. Logo und Musterseiten werden unter Einstellungen › Kalkulation › Logo und Musterseiten hinterlegt.",
+        "Auf der Projektseite steht unter jedem Aufmaß „Aufmaßprotokoll als PDF“ mit Projekt- und Kundendaten, Materialliste, Zeichnung und Bildern, außerdem „Zeichnung als PDF 1:1“ (A4 oder A3, 300 dpi) und „DXF“ für CAD-Programme wie Fusion 360 (Maße in mm). Die Aufmaßkarte antippen öffnet das Aufmaß; der Pfeil neben dem × klappt die Zeichnung ein und aus. Der Stift auf den Vorschaubildern öffnet Zeichnung und Bilder zum Nachbearbeiten. Logo und Musterseiten werden unter Einstellungen › Kalkulation › Logo und Musterseiten hinterlegt.",
         "Oben: Löschen, Speichern, Neues Aufmaß und der Filter. Ab 6 Bildern steht „Aufmaß speichern“ auch ganz unten."],
       see: [], open: "aufmass" },
     { id: "werkstatt", area: "Kalkulation", title: "Werkstattbuch", kw: "werkstattbuch rechner formel formeln umrechnen einheiten gewicht zuschnitt biegen abkanten scheren schweissen draht gas brennschneiden drehzahl kernloch schmieden gluehfarben treppe gelaender statik",
@@ -15151,19 +15231,28 @@ function appStart() {
     void b.offsetWidth;
     b.classList.add("shake");
   }
+  // Statusanzeige im Verbindungsfenster: ein Punkt und ein Satz
+  function connState(kind, txt) {
+    var el = $("connStatus"); if (!el) return;
+    el.className = "cn-st" + (kind ? " " + kind : "");
+    el.innerHTML = '<i class="cn-dot"></i><span>' + esc(txt) + "</span>";
+  }
   function openConnectSheet() {
     st.connOpen = true;
-    $("sheet").innerHTML = '<div class="conn-box">' +
+    var old = null;
+    try { old = JSON.parse(localStorage.getItem("zeitsync_conf") || "null"); } catch (e) { old = null; }
+    $("sheet").innerHTML = '<div class="conn-box cn2">' +
       '<div class="grab"></div>' +
-      '<div class="conn-warn"><div class="conn-ico"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.19 4.10 L13.81 4.10 A1.40 1.40 0 0 1 15.15 5.91 L13.34 11.82 A1.40 1.40 0 0 1 10.66 11.82 L8.85 5.91 A1.40 1.40 0 0 1 10.19 4.10 Z" fill="none" stroke="#000" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="18.3" r="1.6" fill="none" stroke="#000" stroke-width="1"/></svg></div></div>' +
-      '<div class="sheet-title">Keine Cloud-Synchronisation</div>' +
-      '<p class="kw-meta conn-text">Die App ist noch nicht mit dem Cloudflare-R2-Speicher verbunden. Trage Adresse und Schlüssel ein und synchronisiere.</p>' +
-      '<input type="text" id="connUrl" class="text-input full" inputmode="url" placeholder="https://timecalc.<name>.workers.dev" autocomplete="off">' +
-      '<input type="password" id="connToken" class="text-input full" placeholder="Schlüssel" autocomplete="current-password">' +
-      '<div class="conn-status" id="connStatus"></div>' +
-      '<div class="conn-btns"><button class="conn-btn" data-act="conn-test">Verbindung testen</button>' +
-      '<button class="conn-btn conn-btn-ok" data-act="conn-sync">Speichern und synchronisieren</button>' +
-      '<button class="conn-btn cancel-red" data-act="conn-later">Später verbinden</button></div></div>';
+      '<div class="cn-head"><span class="cn-cloud"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 9.3 4.4 4.4 0 0 0 7 18z"/><path d="M4 4l16 16"/></svg></span>' +
+      '<div><div class="sheet-title">Cloud nicht verbunden</div><p class="kw-meta">Daten liegen nur auf diesem Gerät.</p></div></div>' +
+      '<div class="tform">' +
+        '<input type="text" id="connUrl" class="tf" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="Adresse des Cloud-Workers" value="' + esc(old && old.url || "") + '" autocomplete="off">' +
+        '<div class="tf-row"><input type="password" id="connToken" class="tf" placeholder="Zugangsschlüssel" autocomplete="current-password">' +
+        '<button type="button" class="tf-ico pw-eye" data-act="conn-eye" aria-label="Schlüssel anzeigen"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+        '<div class="cn-st" id="connStatus"><i class="cn-dot"></i><span>Nicht verbunden</span></div>' +
+        tbBtn("conn-test", null, "Testen", false, "c3") + tbBtn("conn-sync", null, "Verbinden", false, "c3 tb-blue") +
+      "</div>" +
+      '<button type="button" class="cn-later" data-act="conn-later">Später verbinden</button></div>';
     $("sheetOverlay").classList.add("open");
     $("sheet").classList.add("open");
   }
