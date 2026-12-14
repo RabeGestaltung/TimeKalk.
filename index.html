@@ -2553,7 +2553,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .sk-pop { position: absolute; z-index: 6; width: min(366px, calc(100vw - 24px)); max-height: 62vh; overflow-y: auto; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px; background: #F2F2F4; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
   .sk-pop[hidden] { display: none; }
   .sk-pop h4 { grid-column: 1 / -1; margin: 2px 2px 0; font-size: 11px; font-weight: 700; color: #8A8A8E; text-transform: uppercase; letter-spacing: .06em; }
-  .sk-pi { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; padding: 6px 3px 7px; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05); font: inherit; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; color: #2A2B2E; text-align: center; cursor: pointer; }
+  .sk-pi { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; min-width: 0; padding: 6px 3px 7px; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05); font: inherit; font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; line-height: 1.15; color: #2A2B2E; text-align: center; cursor: pointer; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: anywhere; }
   .sk-pi.on { border-color: #2457D6; background: #EAF1FD; color: #2457D6; }
   .sk-pi img { width: 100%; max-width: 74px; aspect-ratio: 90 / 66; object-fit: contain; display: block; }
   .sk-pi .sw { width: 30px; height: 30px; margin: 6px 0 2px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); display: block; }
@@ -5051,8 +5051,9 @@ function appStart() {
   var SK_SYMS = [["mitte", "Bohrlochmitte", ""], ["bohr", "Bohrung", "Ø 8,5"], ["gew", "Gewinde", "M8"], ["senk", "Senkung", "Senkung Ø 15 × 90°"], ["lang", "Langloch", "Langloch 10 × 30"],
     ["kehl", "Kehlnaht", "a4"], ["kehlr", "Kehlnaht ringsum", "a4"], ["vnaht", "V-Naht", ""], ["ober", "Oberfläche", "Ra 3,2"], ["schnitt", "Schnitt", "A"],
     ["kote", "Höhenkote", "±0,00"], ["pos", "Position", "1"], ["hinw", "Hinweis", "Hinweis"], ["achse", "Achse", "A"], ["nord", "Nordpfeil", ""]];
-  var SK_FILLS = [["", "Ohne"], ["grau", "Fläche grau"], ["voll", "Vollfläche"], ["metall", "Metall"], ["kreuz", "NE-Metall, Kunststoff"], ["holz", "Holz längs"], ["holzq", "Holz im Schnitt"],
-    ["glas", "Glas"], ["mauer", "Mauerwerk"], ["beton", "Beton"], ["stb", "Stahlbeton"], ["daemm", "Dämmung"], ["erde", "Erdreich"], ["kies", "Kies, Schotter"]];
+  var SK_FILLS = [["", "Ohne"], ["grau", "Fläche grau"], ["voll", "Vollfläche"], ["grund", "Grund\u00adschraffur"], ["fest", "Feste Stoffe allgemein"], ["metall", "Metalle allgemein"], ["stahl", "Stahl legiert"],
+    ["beton", "Beton"], ["stb", "Beton bewehrt"], ["mauer", "Ziegel\u00admauerwerk"], ["daemm", "Dämmstoff"], ["iso", "Isolierstoff"], ["kreuz", "Kunststoffe"], ["gummi", "Gummi"], ["glas", "Glas"],
+    ["holz", "Holz längs"], ["holzq", "Holz (Hirnholz)"], ["holzw", "Holz\u00adwerkstoff"], ["gips", "Gipsplatte"], ["dicht", "Dichtstoff"], ["boden", "Boden geschüttet"], ["erde", "Erdreich"], ["kies", "Kies"], ["sand", "Sand"]];
   var SK_LS = [["", "Volllinie"], ["dash", "Strichlinie"], ["dashdot", "Strichpunkt"]];
   var SK_SAMPLE = null;
   function skSample() {
@@ -5384,47 +5385,73 @@ function appStart() {
   // Schraffuren nach DIN ISO 128 und DIN 1356, vereinfacht
   function skHatch(ctx, k, bx, U, col, minW) {
     var x0 = bx[0] - 2 * U, y0 = bx[1] - 2 * U, x1 = bx[2] + 2 * U, y1 = bx[3] + 2 * U, w = x1 - x0, h = y1 - y0, x, y, i;
-    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = Math.max(1.1 * U, (minW || 0) * 0.8); ctx.setLineDash([]); ctx.lineCap = "butt";
-    function diag(sp, dir) { ctx.beginPath(); for (var t = -h; t < w + h; t += sp) { if (dir > 0) { ctx.moveTo(x0 + t, y1); ctx.lineTo(x0 + t + h, y0); } else { ctx.moveTo(x0 + t, y0); ctx.lineTo(x0 + t + h, y1); } } ctx.stroke(); }
+    var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(w, h) / 2 + 4 * U, s = 12 * U, Q = Math.PI / 4, lw0 = Math.max(1.1 * U, (minW || 0) * 0.8);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw0; ctx.setLineDash([]); ctx.lineCap = "butt"; ctx.lineJoin = "round";
     function rnd(n) { var v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); }
-    var s = 12 * U;
+    // Linienschar: im gedrehten Rahmen waagrechte Linien von -R bis R
+    function fam(ang, sp, fn) { ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang); for (var yy = -R, n = 0; yy <= R; yy += sp, n++) fn(yy, n); ctx.restore(); }
+    function hl(yy, dash, off) { ctx.setLineDash(dash || []); ctx.lineDashOffset = off || 0; ctx.beginPath(); ctx.moveTo(-R, yy); ctx.lineTo(R, yy); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; }
+    function seg(a, b, c, d) { ctx.moveTo(a, b); ctx.lineTo(c, d); }
+    function diag(sp, dir) { fam(dir > 0 ? -Q : Q, sp, function (yy) { hl(yy); }); }
     if (k === "grau") { ctx.globalAlpha = 0.22; ctx.fillRect(x0, y0, w, h); }
     else if (k === "voll") ctx.fillRect(x0, y0, w, h);
-    else if (k === "metall") diag(s, 1);
-    else if (k === "kreuz") { diag(s, 1); diag(s, -1); }
-    else if (k === "holz") {
+    // DIN ISO 128-50 / DIN 1356: Schraffuren für Schnittflächen
+    else if (k === "grund") diag(1.7 * s, 1);
+    else if (k === "fest") diag(s, 1);
+    else if (k === "metall") fam(-Q, 1.25 * s, function (yy) { hl(yy); hl(yy + 0.3 * s); });
+    else if (k === "stahl") fam(-Q, 0.85 * s, function (yy, n) { if (n % 2) hl(yy, [1.6 * s, 0.45 * s, 0.25 * s, 0.45 * s], n * 0.9 * s); else hl(yy); });
+    else if (k === "stb") fam(-Q, 0.95 * s, function (yy, n) { hl(yy, [1.5 * s, 0.8 * s], n * 0.75 * s); });
+    else if (k === "mauer") fam(0, 0.75 * s, function (yy) { hl(yy); });
+    else if (k === "iso") { fam(-Math.PI / 3, 1.5 * s, function (yy) { hl(yy); }); fam(Math.PI / 3, 1.5 * s, function (yy) { hl(yy); }); }
+    else if (k === "kreuz") { diag(0.8 * s, 1); diag(0.8 * s, -1); }
+    else if (k === "gummi") fam(Q, 1.1 * s, function (yy) { hl(yy); ctx.beginPath(); for (var xx = -R; xx < R; xx += 1.1 * s) seg(xx, yy + 0.2 * s, xx + 0.7 * s, yy + 0.9 * s); ctx.stroke(); });
+    else if (k === "holzq") { ctx.save(); ctx.translate(cx, cy); ctx.rotate(-Q); for (y = -R, i = 0; y <= R; i++) { hl(y); y += s * (i % 3 === 2 ? 1.7 + 0.6 * rnd(i) : 0.28 + 0.25 * rnd(i + 3)); } ctx.restore(); }
+    else if (k === "holzw") { ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 2); for (y = -R, i = 0; y <= R; i++) { hl(y); y += s * (0.6 + 0.9 * rnd(i + 11)); } ctx.restore(); }
+    else if (k === "gips") { ctx.lineCap = "round"; ctx.lineWidth = lw0 * 1.1; fam(0, 1.5 * s, function (yy) { hl(yy, [0.001, 0.28 * s]); hl(yy + 0.45 * s, [0.001, 0.28 * s]); }); }
+    else if (k === "dicht") fam(0, 2.6 * s, function (yy) { hl(yy); ctx.lineWidth = lw0 * 3.2; hl(yy, [1.4 * s, 1.4 * s]); ctx.lineWidth = lw0; });
+    else if (k === "daemm") {
+      // Dämmstoff: Schlaufenlinie (gestreckte Zykloide) je Lage
+      var rh = 4 * s, a = 2.6 * s / (2 * Math.PI), bb = a * 2.2, c = rh * 0.45;
+      ctx.beginPath();
+      for (y = y0 + rh / 2; y < y1 + rh / 2; y += rh) {
+        for (var t = (x0 - cx) / a - 7, first = true; a * t - bb + cx < x1 + 2 * s; t += 0.1) {
+          var px = cx + a * t - bb * Math.sin(2 * t), py = y - c * Math.cos(t);
+          if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+    } else if (k === "holz") {
       ctx.beginPath();
       for (y = y0 + 7 * U, i = 0; y < y1 + 10 * U; y += 13 * U, i++) { for (x = x0; x <= x1 + 6 * U; x += 6 * U) { var yy = y + Math.sin(x / (38 * U) + i * 1.7) * 3.5 * U; if (x === x0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy); } }
       ctx.stroke();
-    } else if (k === "holzq") {
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.moveTo(x1, y0); ctx.lineTo(x0, y1); ctx.stroke();
-      ctx.globalAlpha = 0.5; ctx.beginPath(); var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-      for (var rr = 8 * U; rr < Math.max(w, h); rr += 10 * U) { ctx.moveTo(cx + rr, cy); ctx.ellipse(cx, cy, rr, rr * 0.75, 0, 0, Math.PI * 2); }
-      ctx.stroke();
     } else if (k === "glas") {
       ctx.beginPath();
-      for (y = y0, i = 0; y < y1 + 30 * U; y += 34 * U, i++) for (x = x0 + (i % 2) * 17 * U; x < x1 + 30 * U; x += 34 * U) for (var g = 0; g < 3; g++) { ctx.moveTo(x + g * 4 * U, y + 14 * U); ctx.lineTo(x + g * 4 * U + 12 * U, y + 2 * U); }
+      for (y = y0, i = 0; y < y1 + 30 * U; y += 34 * U, i++) for (x = x0 + (i % 2) * 17 * U; x < x1 + 30 * U; x += 34 * U) for (var g = 0; g < 3; g++) seg(x + g * 4 * U, y + 14 * U, x + g * 4 * U + 12 * U, y + 2 * U);
       ctx.stroke();
-    } else if (k === "mauer") {
-      var rh = 14 * U, bl = 34 * U; ctx.beginPath();
-      for (y = y0, i = 0; y < y1; y += rh, i++) { ctx.moveTo(x0, y); ctx.lineTo(x1, y); for (x = x0 + (i % 2) * bl / 2; x < x1; x += bl) { ctx.moveTo(x, y); ctx.lineTo(x, y + rh); } }
-      ctx.stroke();
-    } else if (k === "beton" || k === "stb") {
-      if (k === "stb") diag(9 * U, 1);
+    } else if (k === "beton") {
       for (y = y0, i = 0; y < y1; y += 16 * U) for (x = x0; x < x1; x += 16 * U, i++) {
-        var px = x + rnd(i) * 14 * U, py = y + rnd(i + 99) * 14 * U;
-        if (i % 3 === 0) { ctx.beginPath(); ctx.moveTo(px, py - 3 * U); ctx.lineTo(px + 3 * U, py + 2.5 * U); ctx.lineTo(px - 3 * U, py + 2.5 * U); ctx.closePath(); ctx.stroke(); }
-        else { ctx.beginPath(); ctx.arc(px, py, 1.3 * U, 0, Math.PI * 2); ctx.fill(); }
+        var qx = x + rnd(i) * 14 * U, qy = y + rnd(i + 99) * 14 * U;
+        if (i % 3 === 0) { ctx.beginPath(); ctx.moveTo(qx, qy - 3 * U); ctx.lineTo(qx + 3 * U, qy + 2.5 * U); ctx.lineTo(qx - 3 * U, qy + 2.5 * U); ctx.closePath(); ctx.stroke(); }
+        else { ctx.beginPath(); ctx.arc(qx, qy, 1.3 * U, 0, Math.PI * 2); ctx.fill(); }
       }
-    } else if (k === "daemm") {
-      ctx.beginPath();
-      for (y = y0 + 10 * U; y < y1 + 12 * U; y += 24 * U) { for (x = x0; x <= x1 + 4 * U; x += 3 * U) { var v = y + Math.sin((x - x0) / (5 * U)) * 9 * U; if (x === x0) ctx.moveTo(x, v); else ctx.lineTo(x, v); } }
+    } else if (k === "boden") {
+      // geschütteter Boden: Bündel kurzer Striche in wechselnder Richtung
+      var cs = 2.2 * s; ctx.beginPath();
+      for (y = y0, i = 0; y < y1; y += cs) for (x = x0; x < x1; x += cs, i++) {
+        var an = [0, Math.PI / 2, -Q, Q][Math.floor(rnd(i + 5) * 4)], L = cs * 0.38, mx = x + cs / 2, my = y + cs / 2, co = Math.cos(an), si = Math.sin(an);
+        for (var m = -1; m <= 1; m++) { var ox = -si * m * 0.22 * cs, oy = co * m * 0.22 * cs; seg(mx + ox - co * L, my + oy - si * L, mx + ox + co * L, my + oy + si * L); }
+      }
       ctx.stroke();
     } else if (k === "erde") { ctx.setLineDash([10 * U, 9 * U]); diag(15 * U, 1); ctx.setLineDash([]); diag(45 * U, -1); }
     else if (k === "kies") {
-      ctx.beginPath();
-      for (y = y0, i = 0; y < y1; y += 13 * U) for (x = x0; x < x1; x += 13 * U, i++) { var r3 = (2 + rnd(i) * 2.2) * U, qx = x + rnd(i + 7) * 8 * U, qy = y + rnd(i + 31) * 8 * U; ctx.moveTo(qx + r3, qy); ctx.arc(qx, qy, r3, 0, Math.PI * 2); }
-      ctx.stroke();
+      var r3 = 0.3 * s;
+      for (y = y0 + 0.8 * s, i = 0; y < y1 + s; y += 1.7 * s, i++) for (x = x0 + (i % 2) * 1.3 * s; x < x1 + s; x += 2.6 * s) {
+        ctx.beginPath(); ctx.arc(x, y, r3, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, Math.max(lw0 * 0.8, 0.07 * s), 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); seg(x - 0.7 * s, y + 0.62 * s, x + 0.7 * s, y + 0.62 * s); ctx.stroke();
+      }
+    } else if (k === "sand") {
+      fam(0, 0.85 * s, function (yy, n) { hl(yy); for (var xx = -R + (n % 2) * 0.65 * s; xx < R; xx += 1.3 * s) { ctx.beginPath(); ctx.arc(xx, yy, 0.16 * s, 0, Math.PI * 2); ctx.fill(); } });
     }
     ctx.restore();
   }
@@ -11080,7 +11107,7 @@ function appStart() {
     { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt fotos bilder bildunterschrift zeichnen skizze handschrift materialliste material verbrauchsgegenstände lager stahllänge gewerk pdf aufmaßprotokoll",
       body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Ohne Projekt fragt die App beim Speichern danach. Nach dem Speichern öffnet sich der Projektordner.",
         "Die Kachel „Zeichnung anlegen“ (unter der Notiz, über den Filter ein- und ausblendbar) öffnet ein Blatt in Originalgröße. Unter „Blatt“: A4 oder A3, Hoch- oder Querformat, kariert, gepunktet oder blanko, Blattfarbe und „Am Raster fangen“. Der Rasterabstand in mm passt sich beim Zoomen an (unten links angezeigt), so lässt sich 1:1 zeichnen. Ein Bild antippen öffnet dasselbe Zeichenmodul auf dem Foto. Werkzeuge: Stift, Formen (Linie, Pfeil, Rechteck, Kreis, Dreieck, Trapez, Raute, Sechseck …), Maß, Text, Zeichen (Bohrlochmitte, Bohrung, Gewinde, Senkung, Langloch, Schweißnähte, Oberfläche, Schnitt, Höhenkote, Position, Achse, Nordpfeil), Radierer und Auswahl.",
-        "Mit dem Stift frei zeichnen und am Ende kurz halten: Die Form wird erkannt und begradigt, weiter ziehen ändert die Größe. Linien rasten in 10°-Schritten ein; mit Fangen springen Punkte, Maße, Zeichen und Verschiebungen auf das Raster. Doppeltipp auf das Blatt macht den letzten Schritt rückgängig. Auswahl: Linie antippen wählt alle Teile, die sich berühren, zum Verschieben. Am Rechner Doppelklick wählt nur diese eine Linie (Entf löscht sie), am Handy und iPad gedrückt halten löscht sie. In eine von Linien umschlossene Fläche tippen und unter „Füllung“ eine Schraffur wählen (Metall, Holz, Glas, Mauerwerk, Beton, Dämmung, Erdreich …). Ecke unten rechts ändert die Größe, der runde Griff oben dreht (mit Fangen in 10°-Schritten). Der Radierer entfernt einzelne Linien; über eine Füllung gestrichen nur die Füllung. „Ebenen“: Ebenen anlegen, ein- und ausblenden, umbenennen, löschen. Zwei Finger, Strg plus Mausrad oder Mausrad zoomen.",
+        "Mit dem Stift frei zeichnen und am Ende kurz halten: Die Form wird erkannt und begradigt, weiter ziehen ändert die Größe. Linien rasten in 10°-Schritten ein; mit Fangen springen Punkte, Maße, Zeichen und Verschiebungen auf das Raster. Doppeltipp auf das Blatt macht den letzten Schritt rückgängig. Auswahl: Linie antippen wählt alle Teile, die sich berühren, zum Verschieben. Am Rechner Doppelklick wählt nur diese eine Linie (Entf löscht sie), am Handy und iPad gedrückt halten löscht sie. In eine von Linien umschlossene Fläche tippen und unter „Füllung“ eine Schraffur nach DIN ISO 128-50 / DIN 1356 wählen (Grundschraffur, feste Stoffe, Metalle, Stahl legiert, Beton, Beton bewehrt, Ziegelmauerwerk, Dämmstoff, Isolierstoff, Kunststoffe, Gummi, Glas, Holz, Hirnholz, Holzwerkstoff, Gipsplatte, Dichtstoff, Boden geschüttet, Erdreich, Kies, Sand). Ecke unten rechts ändert die Größe, der runde Griff oben dreht (mit Fangen in 10°-Schritten). Der Radierer entfernt einzelne Linien; über eine Füllung gestrichen nur die Füllung. „Ebenen“: Ebenen anlegen, ein- und ausblenden, umbenennen, löschen. Zwei Finger, Strg plus Mausrad oder Mausrad zoomen.",
         "Die Materialliste liest Bildunterschriften, Notiz und den Text aus Zeichnung und Bildern, z. B. „30er T-Profil 3x3000mm“, „12er Rund“, „M8x40 Sechskantschraube verzinkt“, „Träger 200“, „Maueranker“ oder „Spengler: Rinne anpassen“. Gleiche Teile werden zusammengezählt, nach Materialart sortiert, Stäbe à 6 m gerechnet, Dichtungen als Meterware geführt und andere Gewerke eigens aufgelistet.",
         "Unter „Material / Verbrauchsgegenstände“ schlägt die App beim Tippen Teile aus dem Lager und bekannte Materialien vor. Eine Zeile antippen zum Ändern.",
         "„Lesen“ in der Zeichnung erkennt handgeschriebenen Text, wenn die App in Claude läuft.",
