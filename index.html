@@ -2377,6 +2377,10 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .proc-tile .pt-tx small { font-size: 11px; letter-spacing: .04em; color: #8A8A8A; line-height: 1.2; }
   .proc-tile .pt-ch { flex: 0 0 auto; color: #8A8A8A; font-size: 18px; }
   body.dark .proc-tile .pt-ic { background: #4a4a48; color: #fff; }
+  /* Hauptleiste: aktiver Punkt nur als blaues Symbol, kein breiter Knopf */
+  html body .mbar2 .mb-it, html body .mbar2 .mb-it.on { flex: 1 1 0 !important; width: auto !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
+  html body .mbar2 .mb-it.on .mb-lb { display: none !important; }
+  html body .mbar2 .mb-it.on, html body .mbar2 .mb-it.on .mb-ico, html body.theme-grau .mbar2 .mb-it.on .mb-ico, html body.dark .mbar2 .mb-it.on .mb-ico { color: #2A78D6 !important; }
 </style>
 </head>
 <body>
