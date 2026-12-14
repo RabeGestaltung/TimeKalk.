@@ -2381,6 +2381,9 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body .mbar2 .mb-it, html body .mbar2 .mb-it.on { flex: 1 1 0 !important; width: auto !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
   html body .mbar2 .mb-it.on .mb-lb { display: none !important; }
   html body .mbar2 .mb-it.on, html body .mbar2 .mb-it.on .mb-ico, html body.theme-grau .mbar2 .mb-it.on .mb-ico, html body.dark .mbar2 .mb-it.on .mb-ico { color: #2A78D6 !important; }
+  html body :is(#main, #sheet) .tform .tl.tl-rate { grid-column: 1 / -1 !important; }
+  html body :is(#main, #sheet) .tform .tl.tl-rate > input { flex: 1 1 auto !important; }
+  html body :is(#main, #sheet) .tform .tl.tl-rate > select { flex: 0 0 auto !important; width: auto !important; max-width: 60% !important; padding: 0 0 0 10px !important; border-left: 1px solid #E4E4E4 !important; height: 60% !important; text-transform: none !important; color: #2A78D6 !important; }
 </style>
 </head>
 <body>
@@ -4648,6 +4651,18 @@ function appStart() {
     return /^https?:\/\/\S+$/i.test(v) ? v : "";
   }
   var CONS_RATE_BASE = ["Stunde", "Stück", "Meter", "Kilogramm", "Liter"];
+  // Passende Einheiten je Kategorie (die erste ist der Vorschlag)
+  var CONS_CAT_UNITS = { "Lack": ["l", "Dose", "kg"], "Brünierung": ["l", "Flasche", "Dose"], "Bohrer": ["Stk", "Paket"], "Kohle": ["kg", "Paket"],
+    "Werkzeug": ["Stk", "Paket"], "Schleifmittel": ["Stk", "Paket", "Rolle"], "Schweißzusatz": ["kg", "Rolle", "Stk", "Paket"], "Gas": ["Flasche", "l"],
+    "Lot und Flussmittel": ["kg", "Stk", "Dose", "Paket"], "Befestigung": ["Stk", "Paket"], "Klebstoff": ["Kartusche", "Dose", "l", "kg", "Stk"] };
+  function consUnitsFor(cat, cur) {
+    var u = (CONS_CAT_UNITS[cat] || CONS_UNITS).slice();
+    if (cur && u.indexOf(cur) < 0) u.push(cur);
+    return u;
+  }
+  function consRateOpts(unit, base) {
+    return CONS_RATE_BASE.map(function (b) { return '<option value="' + b + '"' + (b === base ? " selected" : "") + ">" + esc((unit || "Stk") + " je " + b) + "</option>"; }).join("");
+  }
   function consRateText(x) {
     if (x.rate === undefined || x.rate === "" || x.rate === null) return "";
     return "Verbrauch " + String(x.rate).replace(".", ",") + " " + (x.unit || "") + " je " + (x.rateBase || "Stunde");
@@ -4854,15 +4869,15 @@ function appStart() {
       '<div class="tform">' +
         (isEdit ? "" : tbBtn("cons-tpl", null, "Aus Vorlage wählen ›", false, "tb-l", "Vorlage")) +
         tfIn("consName", "Bezeichnung", d.name) +
-        tfSel("consCat", "Kategorie", CONS_CATS, d.category, "c3") + tfSel("consUnit", "Einheit", CONS_UNITS, d.unit, "c3") +
-        tfLab("consRate", "Verbrauch", num(d.rate), "c3", ' placeholder="–"') + tfSel("consRateBase", "je", CONS_RATE_BASE, d.rateBase || "Stunde", "c3") +
+        tfSel("consCat", "Kategorie", CONS_CATS, d.category, "c3") + tfSel("consUnit", "Einheit", consUnitsFor(d.category, d.unit), d.unit, "c3") +
+        '<label class="tl tl-rate"><span>Verbrauch</span><input id="consRate" inputmode="decimal" value="' + esc(num(d.rate)) + '" placeholder="–" autocomplete="off">' +
+          '<select id="consRateBase" aria-label="Verbrauchseinheit">' + consRateOpts(d.unit, d.rateBase || "Stunde") + "</select></label>" +
         tfLab("consNet", "Netto €", num(d.priceNet), "c3") + tfLab("consGross", "Brutto €", "", "c3") +
         tfIn("consPlace", "Lagerort", d.place || "", "text") +
         tfIn("consSupplier", "Händler", d.supplier || "", "text", "c3") + tfIn("consSupAddr", "Standort", (sgeo || {}).address || "", "text", "c3") +
         '<div id="csSug" class="mb-sug" hidden></div><div id="csGeo" class="mb-geo">' + cfGeoHtml(sgeo && hasGeo(sgeo) ? sgeo : null) + "</div>" +
         '<div class="tf-row">' + tfIn("consLink", "Link zum Produkt", d.link || "", "url") +
           '<button type="button" class="tf-ico" data-act="cons-search" aria-label="Im Web suchen" title="Im Web suchen">' + TF_SEARCH + "</button></div>" +
-        tfIn("consSheet", "Link zum Datenblatt", d.sheet || "", "url") +
         tfIn("consNote", "Notiz", d.note || "") +
         '<div id="consCode" class="chip-row cons-kw"></div>' +
         '<div id="consProps" class="chip-row cons-kw"></div>' +
@@ -4889,6 +4904,15 @@ function appStart() {
     consKwRender();
     $("consName").addEventListener("input", consKwRender);
     $("consCat").addEventListener("change", consKwRender);
+    // Einheit passend zur Kategorie, Verbrauch zeigt „Einheit je …“ in einem Feld
+    var uS = $("consUnit"), rS = $("consRateBase");
+    var fillRate = function () { var b = rS.value; rS.innerHTML = consRateOpts(uS.value, b); }, uTouched = isEdit;
+    $("consCat").addEventListener("change", function () {
+      var cat = $("consCat").value, u = (CONS_CAT_UNITS[cat] || CONS_UNITS), cur = uTouched && u.indexOf(uS.value) >= 0 ? uS.value : u[0];
+      uS.innerHTML = u.map(function (o) { return "<option" + (o === cur ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("");
+      fillRate();
+    });
+    uS.addEventListener("change", function () { uTouched = true; fillRate(); });
     consDraft = { props: Object.assign({}, d.props || {}), docs: JSON.parse(JSON.stringify(consDocs(d.id))), docType: "Datenblatt" };
     consExtraRender();
     $("consName").addEventListener("input", function () { consExtraRender(); });
@@ -7029,7 +7053,6 @@ function appStart() {
       if (!name) return;
       var rec = { id: id || genId(), name: name, category: $("consCat").value, unit: $("consUnit").value, note: $("consNote").value.trim(), updated: Date.now(),
         supplier: $("consSupplier").value.trim(), link: normLink($("consLink").value), priceNet: parseNum($("consNet").value) };
-      rec.sheet = $("consSheet") && $("consSheet").value.trim() ? normLink($("consSheet").value) : "";
       rec.kwUse = consKwSel ? consKwSel.cur.filter(function (k) { return consKwSel.off.indexOf(k) < 0; }) : [];
       if (consDraft) {
         rec.props = {};
@@ -7049,6 +7072,7 @@ function appStart() {
       rec.rate = rate === "" ? "" : rate; rec.rateBase = $("consRateBase").value;
       var list = consList(), prev = id ? list.filter(function (x) { return x.id === id; })[0] : null;
       rec.created = prev ? (prev.created || 0) : Date.now();
+      rec.sheet = prev && prev.sheet ? prev.sheet : "";
       // MwSt, Bestand und Mindestmenge stehen nicht mehr im Formular: bisherige Werte behalten
       rec.vat = prev && prev.vat !== "" && prev.vat != null ? prev.vat : prefVat();
       rec.stock = prev && prev.stock != null ? prev.stock : ""; rec.minStock = prev && prev.minStock != null ? prev.minStock : "";
