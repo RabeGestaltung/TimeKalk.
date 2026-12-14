@@ -2390,6 +2390,17 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body :is(#main, #sheet) .tform .tl.tl-rate > input { flex: 1 1 auto !important; text-align: left !important; }
   html body :is(#main, #sheet) .tform .tl.tl-rate > input::placeholder { color: #A3A3A3 !important; font-weight: 300 !important; letter-spacing: .05em !important; }
   html body :is(#main, #sheet) .tform .tl.tl-rate > select { flex: 0 0 auto !important; width: auto !important; max-width: 60% !important; padding: 0 0 0 8px !important; border-left: 1px solid #E4E4E4 !important; height: 60% !important; text-transform: none !important; color: #2A78D6 !important; }
+  html body :is(#main, #sheet) .tform.tf-12 > .q2 { grid-column: span 4 !important; }
+  #main .calc-total .kv.calc-big span, #main .calc-total .kv.calc-big b { font-weight: 700; }
+  html body #main .calc-add-row .tb { font-size: 13px !important; white-space: nowrap !important; letter-spacing: .02em !important; }
+  #main .calc-total .kv { gap: 12px; align-items: center; }
+  #main .calc-total .kv > span { flex: 1 1 auto; min-width: 0; }
+  #main .calc-total .kv > b { flex: 0 0 auto; white-space: nowrap; }
+  #main .calc-total .kv small.calc-ek { display: block; font-size: 11px; color: #A3A3A3; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+  #main .calc-total .kv.calc-bad b { color: #C62828; }
+  #main .calc-total .kv.calc-good b { color: #2E7D32; }
+  #main .calc-line .cl-type { grid-column: 1 / -1; }
+  #main .calc-line .cl-sum b { color: #2A2B2E; }
 </style>
 </head>
 <body>
@@ -6335,6 +6346,36 @@ function appStart() {
       renderMain();
     },
     "calc-save": function () { st.calcId = null; renderMain(); },
+    "calc-pick-cons": function () {
+      var cl = consList().slice().sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "de"); });
+      $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Aus Lager übernehmen</div>' +
+        (cl.length ? '<div class="list">' + cl.map(function (x) {
+          return '<button class="card sr" data-act="calc-cons-add" data-id="' + esc(x.id) + '"><div class="sr-main"><div class="sr-title">' + esc(x.name) + '</div><div class="sr-sub">' + esc([x.category, x.priceNet !== "" && x.priceNet != null ? String(x.priceNet).replace(".", ",") + " € / " + (x.unit || "Stk") : "kein Preis"].filter(Boolean).join(" · ")) + "</div></div></button>";
+        }).join("") + "</div>" : '<div class="empty">Noch keine Verbrauchsgegenstände im Lager.</div>') +
+        '<button class="sheet-btn" data-act="sheet-close">Schließen</button>';
+      $("sheetOverlay").classList.add("open"); $("sheet").classList.add("open");
+    },
+    "calc-cons-add": function (t, id) {
+      var x = consList().filter(function (y) { return y.id === id; })[0];
+      if (!x) return;
+      var type = /schweiss|gas|lot|schleif|kohle|klebstoff|bruenierung|lack/.test(nrm(x.category)) ? "verbrauch" : "material";
+      calcAddLine({ name: x.name, qty: "1", unit: x.unit || "Stk", price: x.priceNet === "" || x.priceNet == null ? "" : String(x.priceNet).replace(".", ","), type: type, consId: x.id });
+    },
+    "calc-pick-mach": function () {
+      var ml = loadCosts().machine;
+      $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Maschine oder Esse</div>' +
+        (ml.length ? '<div class="list">' + ml.map(function (x) {
+          return '<button class="card sr" data-act="calc-mach-add" data-id="' + esc(x.id) + '"><div class="sr-main"><div class="sr-title">' + esc(x.name) + '</div><div class="sr-sub">' + esc((x.value || "0") + " " + (x.unit || "€ / h")) + "</div></div></button>";
+        }).join("") + "</div>" : '<div class="empty">Noch keine Maschinen. Lege sie unter Einstellungen › Kalkulation › Maschinen und Esse an.</div>') +
+        '<button class="sheet-btn" data-act="sheet-close">Schließen</button>';
+      $("sheetOverlay").classList.add("open"); $("sheet").classList.add("open");
+    },
+    "calc-mach-add": function (t, id) {
+      var x = loadCosts().machine.filter(function (y) { return y.id === id; })[0];
+      if (!x) return;
+      calcAddLine({ name: x.name, qty: "1", unit: "h", price: String(x.value || ""), type: "maschine" });
+    },
+    "calc-route": function () { calcRoute(); },
     "calc-line-pass": function (t) {
       var idx = parseInt(t.getAttribute("data-i"), 10);
       var calcs = load("zeit_calcs", []).map(function (x) {
@@ -6522,7 +6563,7 @@ function appStart() {
       closeSheet();
       var c = loadCosts();
       var ci = (c[type] || []).filter(function (x) { return x.id === cid; })[0];
-      if (ci) trashAdd("cost", ci.name || "Kosten", { type: type, item: ci }, type === "fixed" ? "Fixkosten" : "Variable Kosten");
+      if (ci) trashAdd("cost", ci.name || "Kosten", { type: type, item: ci }, type === "fixed" ? "Fixkosten" : type === "machine" ? "Maschinen" : "Variable Kosten");
       c[type] = c[type].filter(function (x) { return x.id !== cid; });
       save("zeit_costs", c);
       renderMain();
@@ -7968,6 +8009,11 @@ function appStart() {
       renderMain();
       return;
     }
+    if (t && t.getAttribute && t.getAttribute("data-cf") && st.calcId) {
+      var cfo = {}; cfo[t.getAttribute("data-cf")] = t.value.trim().replace(",", ".");
+      calcSet(cfo); renderMain();
+      return;
+    }
     if (!t || !t.getAttribute || !t.getAttribute("data-preset")) return;
     var c = loadCosts();
     c.preset = c.preset || {};
@@ -8585,7 +8631,16 @@ function appStart() {
   applyTheme();
   function loadCosts() {
     var c = load("zeit_costs", null);
-    return c && Array.isArray(c.fixed) && Array.isArray(c.variable) ? c : { fixed: [], variable: [] };
+    c = c && Array.isArray(c.fixed) && Array.isArray(c.variable) ? c : { fixed: [], variable: [] };
+    if (!Array.isArray(c.machine)) c.machine = [];
+    // alter „Aufschlag Durchlaufprodukte“ wird zum Gewinnaufschlag Material
+    if (c.preset && c.preset.marge_durchlauf && !c.preset.auf_material) c.preset.auf_material = c.preset.marge_durchlauf;
+    // Stundensatz stand früher als Fixkosten-Eintrag „Stundensatz …“: ins eigene Feld übernehmen
+    if (!(c.preset && c.preset.stundensatz)) {
+      var sf = c.fixed.filter(function (k) { return /stunde|lohn|satz|geselle|meister|arbeit/i.test(k.name || ""); })[0];
+      if (sf && sf.value) { c.preset = c.preset || {}; c.preset.stundensatz = String(sf.value); }
+    }
+    return c;
   }
   function costRows(list, type) {
     if (!list.length) return '<div class="empty">Noch nichts angelegt.</div>';
@@ -8597,7 +8652,9 @@ function appStart() {
   var COST_PRESETS = {
     variable: [["kfz", "KFZ-Kosten je km", "€ / km"]],
     material: [["stahl", "Stahl", "€ / kg"], ["edelstahl", "Edelstahl", "€ / kg"], ["alu", "Aluminium", "€ / kg"], ["material_sonst", "Sonstiges Material", "€"]],
-    durchlauf: [["marge_durchlauf", "Aufschlag Durchlaufprodukte (netto)", "%"]],
+    lohn: [["stundensatz", "Stundensatz", "€ / h"], ["gemein", "Gemeinkostenzuschlag auf Lohn", "%"]],
+    aufschlag: [["auf_material", "Gewinnaufschlag Material", "%"], ["auf_verbrauch", "Gewinnaufschlag Verbrauch", "%"], ["auf_fremd", "Aufschlag Fremdleistung", "%"], ["verschnitt", "Verschnitt Material", "%"], ["wagnis", "Wagnis-Zuschlag (Vorschlag)", "%"]],
+    kond: [["rabatt", "Rabatt (Vorschlag)", "%"], ["skonto", "Skonto (Vorschlag)", "%"]],
     verbrauch: [["kohle", "Kohle", "€ / kg"], ["schleif", "Schleifmittel", "€ / Stk."], ["schweissgas", "Schweißgas", "€ / l"], ["zusatz", "Schweißzusatz", "€ / kg"], ["verbrauch_sonst", "Sonstiges (pauschal)", "€"]]
   };
   function presetRows(list, c) {
@@ -8610,6 +8667,10 @@ function appStart() {
     var c = loadCosts();
     return '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
       "<h1>Kalkulation</h1>" + firmaTilesHtml() +
+      '<div class="sec"><h2>Lohn</h2></div>' + presetRows(COST_PRESETS.lohn, c) +
+      '<div class="sec"><h2>Aufschläge</h2></div>' + presetRows(COST_PRESETS.aufschlag, c) +
+      '<p class="kw-meta set-note">Aufschläge wirken in der Kalkulation auf die Positionen der passenden Art, mit Menge. Die Marge siehst du beim Kalkulieren.</p>' +
+      '<div class="sec"><h2>Rabatt und Skonto</h2></div>' + presetRows(COST_PRESETS.kond, c) +
       '<div class="sec"><h2>Fixkosten</h2></div>' +
       '<button class="add-row" data-act="cost-add" data-type="fixed">+ Fixkosten anlegen</button>' +
       '<div class="calc-list">' + costRows(c.fixed, "fixed") + "</div>" +
@@ -8617,17 +8678,19 @@ function appStart() {
       '<button class="add-row" data-act="cost-add" data-type="variable">+ Variable Kosten anlegen</button>' +
       '<div class="calc-list">' + costRows(c.variable, "variable") + "</div>" +
       '<div class="sec"><h2>Materialkosten</h2></div>' + presetRows(COST_PRESETS.material, c) +
-      '<div class="sec"><h2>Durchlaufprodukte</h2></div>' + presetRows(COST_PRESETS.durchlauf, c) +
+      '<div class="sec"><h2>Maschinen und Esse</h2></div>' +
+      '<button class="add-row" data-act="cost-add" data-type="machine">+ Maschine oder Esse anlegen</button>' +
+      '<div class="calc-list">' + costRows(c.machine, "machine") + "</div>" +
       '<div class="sec"><h2>Verbrauchsmaterial</h2></div>' + presetRows(COST_PRESETS.verbrauch, c);
   }
   function openCostSheet(type, id) {
     var c = loadCosts(), cur = id ? (c[type].filter(function (x) { return x.id === id; })[0] || {}) : {};
-    var label = type === "fixed" ? "Fixkosten" : "Variable Kosten";
+    var label = type === "fixed" ? "Fixkosten" : type === "machine" ? "Maschine oder Esse" : "Variable Kosten";
     $("sheet").innerHTML =
       '<div class="grab"></div><div class="sheet-title">' + (id ? "Bearbeiten" : label + " anlegen") + "</div>" +
-      '<input type="text" id="costName" class="text-input full" placeholder="z. B. Stundensatz Geselle" value="' + esc(cur.name || "") + '" autocomplete="off">' +
+      '<input type="text" id="costName" class="text-input full" placeholder="' + (type === "machine" ? "z. B. Esse (Kohle), Lufthammer" : "z. B. Versicherung") + '" value="' + esc(cur.name || "") + '" autocomplete="off">' +
       '<input type="text" id="costVal" class="text-input full" inputmode="decimal" placeholder="Betrag, z. B. 58" value="' + esc(cur.value || "") + '" autocomplete="off">' +
-      '<input type="text" id="costUnit" class="text-input full" placeholder="Einheit, z. B. € / h" value="' + esc(cur.unit || "") + '" autocomplete="off">' +
+      '<input type="text" id="costUnit" class="text-input full" placeholder="Einheit, z. B. € / h" value="' + esc(cur.unit || (type === "machine" ? "€ / h" : "")) + '" autocomplete="off">' +
       '<input type="hidden" id="costType" value="' + type + '"><input type="hidden" id="costId" value="' + esc(id || "") + '">' +
       '<div class="sheet-row"><button class="sheet-btn half cancel-red" data-act="sheet-close">Abbrechen</button>' +
       '<button class="sheet-btn half ok" data-act="cost-save">Speichern</button></div>' +
@@ -10832,6 +10895,8 @@ function appStart() {
   });
   // Stundensatz: erster Eintrag unter Einstellungen > Kalkulation mit Lohn/Satz/Stunde
   function calcRate() {
+    var pr = calcNum((loadCosts().preset || {}).stundensatz);
+    if (pr) return pr;
     var f = (loadCosts().fixed || []).filter(function (k) { return /stunde|lohn|satz|geselle|meister|arbeit/i.test(k.name || ""); })[0];
     return f ? (parseFloat(String(f.value || "").replace(",", ".")) || 0) : 0;
   }
@@ -10879,15 +10944,97 @@ function appStart() {
     return out;
   }
   function calcNum(v) { var n = parseFloat(String(v || "").replace(",", ".")); return isNaN(n) ? 0 : n; }
-  function calcLineAmount(ln) { return calcNum(ln.qty) * calcNum(ln.price); }
-  function calcTotals(lines) {
-    var hours = 0, cost = 0;
-    lines.forEach(function (ln) {
-      cost += calcLineAmount(ln);
-      if (/^(h|std|stunde|stunden)/i.test(String(ln.unit || "").trim())) hours += calcNum(ln.qty);
-    });
-    return { hours: hours, cost: cost };
+  // ---------- Rechenmodell der Kalkulation ----------
+  var CL_TYPES = [["arbeit", "Arbeit"], ["material", "Material"], ["verbrauch", "Verbrauch"], ["fremd", "Fremdleistung"], ["maschine", "Maschine / Esse"], ["sonst", "Sonstiges"]];
+  function lineType(ln) {
+    if (ln.type) return ln.type;
+    if (/^(h|std|stunde|stunden)/i.test(String(ln.unit || "").trim())) return "arbeit";
+    return ln.pass ? "material" : "sonst";
   }
+  function calcPct(v) { return calcNum(v) / 100; }
+  function calcCond(c, k) { var p = loadCosts().preset || {}; return c && c[k] !== undefined && c[k] !== "" ? calcNum(c[k]) : calcNum(p[k]); }
+  function calcModel(c) {
+    var costs = loadCosts(), P = costs.preset || {}, rate = calcRate();
+    var gk = calcPct(P.gemein), vs = calcPct(P.verschnitt), aM = calcPct(P.auf_material), aV = calcPct(P.auf_verbrauch), aF = calcPct(P.auf_fremd);
+    var m = { rate: rate, lines: [], ek: { arbeit: 0, material: 0, verbrauch: 0, fremd: 0, maschine: 0, sonst: 0 }, vk: { arbeit: 0, material: 0, verbrauch: 0, fremd: 0, maschine: 0, sonst: 0 }, hours: 0, verschnitt: 0 };
+    var addT = function (type, ek, vk) { m.ek[type] += ek; m.vk[type] += vk; };
+    (Array.isArray(c.lines) ? c.lines : []).forEach(function (ln) {
+      var type = lineType(ln), qty = calcNum(ln.qty), price = calcNum(ln.price);
+      if (type === "arbeit" && !String(ln.price || "").trim()) price = rate;
+      if (type === "maschine" && !String(ln.price || "").trim()) {
+        var mc = costs.machine.filter(function (x) { return nrm(x.name) && nrm(ln.name || "").indexOf(nrm(x.name)) >= 0; })[0];
+        if (mc) price = calcNum(mc.value);
+      }
+      var ek = qty * price, vk = ek;
+      if (type === "material") { m.verschnitt += ek * vs; ek = ek * (1 + vs); vk = ek * (1 + aM); }
+      else if (type === "verbrauch") vk = ek * (1 + aV);
+      else if (type === "fremd") vk = ek * (1 + aF);
+      else if (type === "arbeit") { ek = ek * (1 + gk); vk = ek; m.hours += qty; }
+      addT(type, ek, vk);
+      m.lines.push({ ln: ln, type: type, qty: qty, unitVk: qty ? vk / qty : 0, ek: ek, vk: vk });
+    });
+    // Textkalkulation: Zeiten als Arbeit, Material mit Verschnitt und Aufschlag
+    var est = calcEstimate(c.text);
+    m.est = est;
+    if (est.sec) { var le = est.labor * (1 + gk); addT("arbeit", le, le); m.hours += est.sec / 3600; }
+    if (est.material) { var me = est.material * (1 + vs); m.verschnitt += est.material * vs; addT("material", me, me * (1 + aM)); }
+    // Anfahrt: km einfach × 2 × Fahrten × €/km + Fahrzeit einfach × 2 × Fahrten × Stundensatz
+    var trips = Math.max(0, c.trips === undefined || c.trips === "" ? (c.km ? 1 : 0) : calcNum(c.trips));
+    var kmCost = calcNum(c.km) * 2 * trips * calcNum(P.kfz), driveCost = calcNum(c.driveMin) / 60 * 2 * trips * rate;
+    m.trips = trips; m.kmCost = kmCost; m.driveCost = driveCost; m.anfahrt = kmCost + driveCost; m.driveH = calcNum(c.driveMin) / 60 * 2 * trips;
+    var ekSum = 0, vkSum = 0;
+    Object.keys(m.ek).forEach(function (k) { ekSum += m.ek[k]; vkSum += m.vk[k]; });
+    m.ekSum = ekSum + m.anfahrt;
+    m.base = vkSum + m.anfahrt;
+    m.wagnisPct = calcCond(c, "wagnis"); m.wagnis = m.base * m.wagnisPct / 100;
+    m.net = m.base + m.wagnis;                       // das bleibt nach Rabatt und Skonto
+    m.rabattPct = calcCond(c, "rabatt"); m.skontoPct = calcCond(c, "skonto");
+    var fr = 1 - m.rabattPct / 100, fs = 1 - m.skontoPct / 100;
+    m.list = fr > 0 && fs > 0 ? m.net / (fr * fs) : m.net;   // Angebotspreis vor Rabatt und Skonto
+    m.afterRabatt = m.list * fr;
+    // Marge auf Material, Verbrauch und Fremdleistung
+    m.matEk = m.ek.material + m.ek.verbrauch + m.ek.fremd; m.matVk = m.vk.material + m.vk.verbrauch + m.vk.fremd;
+    m.matAuf = m.matVk - m.matEk; m.matMarge = m.matVk ? m.matAuf / m.matVk * 100 : 0;
+    m.gewinn = m.net - m.ekSum; m.marge = m.net ? m.gewinn / m.net * 100 : 0;
+    // Deckungsbeitrag: Verkauf minus variable Kosten (Material, Verbrauch, Fremdleistung, Fahrzeugkosten)
+    m.variable = m.matEk + m.kmCost; m.db = m.net - m.variable;
+    m.sollH = m.hours;
+    // Nachkalkulation: tatsächliche Stunden aus der Zeiterfassung des Projekts
+    m.istH = c.project ? st.entries.filter(function (e) { return e.project === c.project; }).reduce(function (a, e) { return a + (e.duration || 0); }, 0) / 3600 : null;
+    if (m.istH) {
+      m.diffH = m.istH - m.sollH; m.diffPct = m.sollH ? m.diffH / m.sollH * 100 : 0;
+      m.realRate = (m.net - m.matEk - m.ek.maschine - m.kmCost) / (m.istH + m.driveH);
+    }
+    return m;
+  }
+  function calcAddLine(line) {
+    save("zeit_calcs", load("zeit_calcs", []).map(function (x) { return x.id === st.calcId ? Object.assign({}, x, { lines: (x.lines || []).concat([line]), updated: Date.now() }) : x; }));
+    closeSheet(); renderMain();
+  }
+  function calcSet(patch) {
+    save("zeit_calcs", load("zeit_calcs", []).map(function (x) { return x.id === st.calcId ? Object.assign({}, x, patch, { updated: Date.now() }) : x; }));
+  }
+  // Strecke Werkstatt → Kunde: über Mapbox, sonst Luftlinie × 1,3 bei 60 km/h
+  function calcRoute() {
+    var c = load("zeit_calcs", []).filter(function (x) { return x.id === st.calcId; })[0];
+    var f = load(K_FIRMA, {}) || {}, cu = c && c.customerId ? st.customers.filter(function (x) { return x.id === c.customerId; })[0] : null;
+    if (!hasGeo(f)) { uiAlert("Für die Strecke fehlt der Standort deiner Werkstatt (Einstellungen › Kalkulation › Firmenkopf)."); return; }
+    if (!cu || !hasGeo(cu)) { uiAlert("Für die Strecke fehlt ein Kunde mit Anschrift auf der Karte."); return; }
+    var set = function (km, min, how) { calcSet({ km: Math.round(km * 10) / 10, driveMin: Math.round(min) }); renderMain(); hintToast("Strecke " + String(Math.round(km * 10) / 10).replace(".", ",") + " km, " + Math.round(min) + " Min. (" + how + ")"); };
+    var air = function () {
+      var R = 6371, dLa = (cu.lat - f.lat) * Math.PI / 180, dLo = (cu.lng - f.lng) * Math.PI / 180;
+      var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(f.lat * Math.PI / 180) * Math.cos(cu.lat * Math.PI / 180) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+      var km = 2 * R * Math.asin(Math.sqrt(h)) * 1.3;
+      set(km, km, "geschätzt");
+    };
+    if (!mbTok()) { air(); return; }
+    mbFetch("https://api.mapbox.com/directions/v5/mapbox/driving/" + f.lng + "," + f.lat + ";" + cu.lng + "," + cu.lat + "?overview=false&access_token=" + encodeURIComponent(mbTok()))
+      .then(function (res) { return res.json(); })
+      .then(function (j) { var rt = j && j.routes && j.routes[0]; if (rt) set(rt.distance / 1000, rt.duration / 60, "Route"); else air(); })
+      .catch(air);
+  }
+  function eur2(n) { return (Number(n) || 0).toFixed(2).replace(".", ",") + " €"; }
+  function pct1(n) { return (Math.round((Number(n) || 0) * 10) / 10).toString().replace(".", ",") + " %"; }
   var K_TPL = "zeit_calctpl";
   // Angebotsansicht: druckbare Seite aus einer Kalkulation (über Drucken als PDF speicherbar)
   function offerOpen(id) {
@@ -10902,17 +11049,25 @@ function appStart() {
       { name: "Max Mustermann", address: "Musterstraße 1, 12345 Musterstadt" });
   }
   function offerRender(c, cu) {
-    var margeRate = parseFloat(String((loadCosts().preset || {}).marge_durchlauf || "0").replace(",", ".")) || 0;
     var vat = prefVat();
     var eur = function (n) { return Number(n).toFixed(2).replace(".", ",") + " €"; };
+    var M = calcModel(c);
+    // Wagnis, Rabatt und Skonto stecken unsichtbar in den Einzelpreisen
+    var k = M.base ? M.list / M.base : 1;
     var net = 0;
-    var rows = (c.lines || []).map(function (ln) {
-      var unitP = calcNum(ln.price) * (ln.pass ? 1 + margeRate / 100 : 1);
-      var amount = calcNum(ln.qty) * unitP;
-      net += amount;
-      return "<tr><td>" + esc(ln.name || "") + "</td><td class=\"r\">" + esc(ln.qty || "") + "</td><td>" + esc(ln.unit || "") +
+    var tr = function (name, qty, unit, unitP) {
+      var amount = calcNum(qty) * unitP; net += amount;
+      return "<tr><td>" + esc(name || "") + "</td><td class=\"r\">" + esc(qty || "") + "</td><td>" + esc(unit || "") +
         '</td><td class="r">' + eur(unitP) + '</td><td class="r">' + eur(amount) + "</td></tr>";
-    }).join("");
+    };
+    var rows = M.lines.map(function (x) { return tr(x.ln.name, x.ln.qty, x.ln.unit, x.unitVk * k); }).join("");
+    if (M.est && (M.est.sec || M.est.material)) {
+      var estV = (M.base - M.anfahrt - M.lines.reduce(function (a, x) { return a + x.vk; }, 0)) * k;
+      if (estV > 0.004) rows += tr("Arbeiten und Material laut Beschreibung", "1", "pausch.", estV);
+    }
+    if (M.anfahrt) rows += tr("Anfahrt" + (M.trips > 1 ? " (" + M.trips + " Fahrten)" : ""), "1", "pausch.", M.anfahrt * k);
+    var rab = M.rabattPct ? net * M.rabattPct / 100 : 0;
+    var netAfter = net - rab;
     var html = '<div class="offer-bar"><button onclick="window.__offerPrint()">Drucken / als PDF speichern</button> <button data-act="offer-close">Schließen</button></div>' +
       '<div class="offer-sheet">' + (function () { var f = firmaNow(); return (f.name || f.addr || f.tel || f.mail || f.ust) ? '<div class="offer-firma">' + firmaHeadHtml(f) + "</div>" : ""; })() +
       "<h1>Angebot</h1>" +
@@ -10921,9 +11076,11 @@ function appStart() {
       (c.project ? '<p class="offer-meta">Projekt: ' + esc(c.project) + "</p>" : "") +
       '<table class="offer-tbl"><thead><tr><th>Position</th><th class="r">Menge</th><th>Einheit</th><th class="r">Einzelpreis netto</th><th class="r">Betrag netto</th></tr></thead><tbody>' +
       (rows || '<tr><td colspan="5">Keine Positionen</td></tr>') + "</tbody></table>" +
-      '<table class="offer-sum"><tr><td>Netto</td><td class="r">' + eur(net) + "</td></tr>" +
-      "<tr><td>MwSt " + String(vat).replace(".", ",") + " %</td><td class=\"r\">" + eur(net * vat / 100) + "</td></tr>" +
-      "<tr><th>Brutto</th><th class=\"r\">" + eur(net * (1 + vat / 100)) + "</th></tr></table>" +
+      '<table class="offer-sum">' + (rab ? "<tr><td>Summe</td><td class=\"r\">" + eur(net) + "</td></tr><tr><td>abzüglich Rabatt " + String(M.rabattPct).replace(".", ",") + " %</td><td class=\"r\">−" + eur(rab) + "</td></tr>" : "") +
+      '<tr><td>Netto</td><td class="r">' + eur(netAfter) + "</td></tr>" +
+      "<tr><td>MwSt " + String(vat).replace(".", ",") + " %</td><td class=\"r\">" + eur(netAfter * vat / 100) + "</td></tr>" +
+      "<tr><th>Brutto</th><th class=\"r\">" + eur(netAfter * (1 + vat / 100)) + "</th></tr></table>" +
+      (M.skontoPct ? '<p class="offer-meta">Bei Zahlung innerhalb von 10 Tagen ' + String(M.skontoPct).replace(".", ",") + " % Skonto: " + eur(netAfter * (1 + vat / 100) * (1 - M.skontoPct / 100)) + " brutto.</p>" : "") +
       (c.text ? '<h2 class="offer-h2">Leistungsbeschreibung</h2><pre class="offer-text">' + esc(c.text) + "</pre>" : "") +
       "</div>";
     offerShow(html, "");
@@ -10998,13 +11155,7 @@ function appStart() {
     if (!c) { st.calcId = null; return calcHtml(); }
     var cu = c.customerId ? st.customers.filter(function (x) { return x.id === c.customerId; })[0] : null;
     var lines = Array.isArray(c.lines) ? c.lines : [];
-    var t = calcTotals(lines);
-    var est = calcEstimate(c.text);
-    var margeRate = parseFloat(String((loadCosts().preset || {}).marge_durchlauf || "0").replace(",", ".")) || 0;
-    var passCount = lines.filter(function (ln) { return ln.pass; }).length;
-    var saleNet = lines.reduce(function (a, ln) { return a + calcLineAmount(ln) * (ln.pass ? 1 + margeRate / 100 : 1); }, 0);
-    var totSec = t.hours * 3600 + est.sec;
-    var totCost = t.cost + est.labor + est.material;
+    var M = calcModel(c), est = M.est;
     var estRows = est.rows.map(function (r) {
       if (r.money) return '<div class="kv"><span>' + esc(r.text) + '</span><b>' + r.amount.toFixed(2).replace(".", ",") + " €</b></div>";
       return '<div class="kv"><span>' + esc(r.text) + '<small class="calc-est-note"> → ' + esc(r.label) + ": " + r.base + " Stk. = " + hms(r.baseSec) + "</small></span><b class=\"mono\">" + hms(r.sec) + "</b></div>";
@@ -11022,9 +11173,9 @@ function appStart() {
         '<div class="cl-row"><input type="text" inputmode="decimal" class="text-input" data-clf="qty" data-i="' + i + '" placeholder="Menge" value="' + esc(ln.qty || "") + '">' +
         '<input type="text" class="text-input" data-clf="unit" data-i="' + i + '" placeholder="Einheit" value="' + esc(ln.unit || "") + '">' +
         '<input type="text" inputmode="decimal" class="text-input" data-clf="price" data-i="' + i + '" placeholder="€ / Einh." value="' + esc(ln.price || "") + '">' +
-        '<span class="cl-sum">' + calcNum(calcLineAmount(ln)).toFixed(2).replace(".", ",") + ' €</span>' +
-        '<button class="cl-del" data-act="calc-line-del" data-i="' + i + '" aria-label="Löschen">×</button></div>' +
-        '<button class="link-btn cl-pass" data-act="calc-line-pass" data-i="' + i + '">' + (ln.pass ? "✓ Durchlaufprodukt (mit Marge)" : "Als Durchlaufprodukt markieren") + "</button></div>";
+        '<select class="text-input cl-type" data-clf="type" data-i="' + i + '" aria-label="Art">' + CL_TYPES.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === M.lines[i].type ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" +
+        '<span class="cl-sum">' + (Math.abs(M.lines[i].vk - M.lines[i].ek) > 0.004 ? "EK " + eur2(M.lines[i].ek) + " → VK " : M.lines[i].type === "arbeit" && !String(ln.price || "").trim() ? "Stundensatz · " : "") + "<b>" + eur2(M.lines[i].vk) + "</b></span>" +
+        '<button class="cl-del" data-act="calc-line-del" data-i="' + i + '" aria-label="Löschen">×</button></div></div>';
     }).join("") : '<div class="empty">Noch keine Positionen.</div>';
     var dd = st.calcDD;
     var custList = dd === "cust" ? '<div class="calc-dd">' + st.customers.map(function (x) {
@@ -11039,16 +11190,47 @@ function appStart() {
       '<button class="seg-btn calc-chip-del" data-act="calc-del" data-id="' + esc(id) + '">Löschen</button>' +
       '<button class="seg-btn calc-chip-save" data-act="calc-save">Speichern</button></div>' +
       '<div class="calc-assign"><div class="calc-assign-col">' + custList + '</div><div class="calc-assign-col">' + projList + "</div></div>";
+    var kv = function (lab, val, cls) { return '<div class="kv' + (cls ? " " + cls : "") + '"><span>' + lab + "</span><b>" + val + "</b></div>"; };
+    var kvT = function (k, lab) { return M.vk[k] > 0.004 || M.ek[k] > 0.004 ? kv(lab + (M.vk[k] - M.ek[k] > 0.004 ? '<small class="calc-ek">EK ' + eur2(M.ek[k]) + "</small>" : ""), eur2(M.vk[k])) : ""; };
+    var cfv = function (k) { return c[k] === undefined ? "" : String(c[k]).replace(".", ","); };
+    var P = loadCosts().preset || {};
+    var extra = '<div class="sec"><h2>Anfahrt und Zuschläge</h2></div>' +
+      '<div class="tform tf-12 calc-extra">' +
+        tfLab("cfKm", "km", cfv("km"), "q", ' data-cf="km" placeholder="–"') + tfLab("cfMin", "Min.", cfv("driveMin"), "q", ' data-cf="driveMin" placeholder="–"') +
+        tfLab("cfTrips", "Fahrten", cfv("trips"), "q", ' data-cf="trips" placeholder="' + (c.km ? "1" : "–") + '"') +
+        tbBtn("calc-route", null, "Strecke", false, "q", "berechnen") +
+        tfLab("cfWag", "Wagnis %", cfv("wagnis"), "q2", ' data-cf="wagnis" placeholder="' + esc(String(P.wagnis || "0")) + '"') +
+        tfLab("cfRab", "Rabatt %", cfv("rabatt"), "q2", ' data-cf="rabatt" placeholder="' + esc(String(P.rabatt || "0")) + '"') +
+        tfLab("cfSko", "Skonto %", cfv("skonto"), "q2", ' data-cf="skonto" placeholder="' + esc(String(P.skonto || "0")) + '"') +
+      "</div>" + '<p class="kw-meta tf-meta">km und Minuten für die einfache Strecke, Hin- und Rückweg rechnet die App. Graue Werte sind die Vorschläge aus den Einstellungen.</p>';
+    var sum = '<div class="calc-total card">' +
+        kv("Gesamtzeit", '<span class="mono">' + hms(Math.round(M.hours * 3600)) + "</span>") +
+        kvT("arbeit", "Arbeit" + (M.rate ? " (" + eur2(M.rate) + "/h)" : "")) + kvT("material", "Material" + (M.verschnitt > 0.004 ? " inkl. Verschnitt" : "")) +
+        kvT("verbrauch", "Verbrauch") + kvT("fremd", "Fremdleistung") + kvT("maschine", "Maschinen / Esse") + kvT("sonst", "Sonstiges") +
+        (M.anfahrt ? kv("Anfahrt (" + M.trips + "×)", eur2(M.anfahrt)) : "") +
+        (M.wagnis ? kv("Wagnis " + pct1(M.wagnisPct), eur2(M.wagnis)) : "") +
+        kv("Verkaufspreis netto", eur2(M.net), "calc-big") +
+        (M.list - M.net > 0.004 ? kv("Vor Rabatt und Skonto", eur2(M.list)) : "") +
+        (M.rate ? "" : '<p class="sub calc-panel-sub">Kein Stundensatz hinterlegt (Einstellungen › Kalkulation › Lohn).</p>') +
+      "</div>" +
+      '<div class="sec"><h2>Marge und Ertrag</h2></div><div class="calc-total card">' +
+        (M.matVk > 0.004 ? kv("Aufschlag Material", eur2(M.matAuf)) + kv("Marge darauf", pct1(M.matMarge)) : "") +
+        kv("Selbstkosten", eur2(M.ekSum)) +
+        kv("Gewinn" + '<small class="calc-ek">Marge ' + pct1(M.marge) + "</small>", eur2(M.gewinn)) +
+        kv("Deckungsbeitrag" + (M.hours ? '<small class="calc-ek">' + eur2(M.db / M.hours) + " je Stunde</small>" : ""), eur2(M.db)) +
+      "</div>" +
+      (c.project ? '<div class="sec"><h2>Nachkalkulation</h2></div><div class="calc-total card">' +
+        kv("Geplant", '<span class="mono">' + hms(Math.round(M.sollH * 3600)) + "</span>") +
+        (M.istH ? kv("Tatsächlich" + '<small class="calc-ek">' + esc(c.project) + "</small>", '<span class="mono">' + hms(Math.round(M.istH * 3600)) + "</span>") +
+          kv("Abweichung" + (M.sollH ? '<small class="calc-ek">' + (M.diffPct >= 0 ? "+" : "") + pct1(M.diffPct) + "</small>" : ""), (M.diffH >= 0 ? "+" : "−") + hms(Math.round(Math.abs(M.diffH) * 3600)), M.diffH > 0 ? "calc-bad" : "calc-good") +
+          kv("Echter Stundenlohn", eur2(M.realRate), M.rate && M.realRate < M.rate ? "calc-bad" : "calc-good")
+          : '<p class="sub calc-panel-sub">Noch keine Zeiten im Projekt erfasst.</p>') +
+      "</div>" : "");
     return '<h1>Kalkulation</h1>' + topBar + textBlock +
       '<div class="sec"><h2>Positionen</h2></div>' +
       '<div class="calc-lines">' + rows + "</div>" +
-      '<button class="add-row" data-act="calc-line-add">+ Position hinzufügen</button>' +
-      '<div class="calc-total card">' +
-        '<div class="kv"><span>Gesamtzeit</span><b class="mono">' + hms(totSec) + "</b></div>" +
-        '<div class="kv"><span>Gesamtkosten</span><b>' + totCost.toFixed(2).replace(".", ",") + " €</b></div>" +
-        (passCount ? '<div class="kv"><span>Marge Durchlaufprodukte (' + String(margeRate).replace(".", ",") + " %)</span><b>" + (saleNet - t.cost).toFixed(2).replace(".", ",") + " €</b></div>" +
-          '<div class="kv"><span>Verkaufspreis netto</span><b>' + saleNet.toFixed(2).replace(".", ",") + " €</b></div>" : "") +
-      "</div>" +
+      '<div class="tform tf-12 calc-add-row">' + tbBtn("calc-line-add", null, "+ Position", false, "q2", "frei") + tbBtn("calc-pick-cons", null, "+ Lager", false, "q2", "Gegenstand") + tbBtn("calc-pick-mach", null, "+ Maschine", false, "q2", "oder Esse") + "</div>" +
+      extra + sum +
       '<div class="sheet-row"><button class="sheet-btn half" data-act="calc-tpl-save">Als Vorlage speichern</button>' +
       '<button class="sheet-btn half" data-act="calc-tpl-pick">Aus Vorlage übernehmen</button></div>' +
       '<button class="sheet-btn" data-act="offer-open" data-id="' + esc(id) + '">Angebot anzeigen und drucken</button>' +
