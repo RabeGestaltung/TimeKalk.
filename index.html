@@ -2337,6 +2337,12 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .tw-day { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 4px; font-size: 12px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
   .tw-day input { width: 170px !important; flex: 0 0 auto; }
   .qchip.qchip-add { background: #fff !important; color: var(--charcoal, #2A2B2E) !important; border: 1px dashed #C9C9C9 !important; box-shadow: none !important; }
+  .kp-tag { color: #2A78D6; font-weight: 600; letter-spacing: 0; text-transform: none; }
+  .cons-docs { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cons-docs .chip-sub { flex: 1 0 100%; font-size: 11px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
+  .cons-docs .cons-doc { flex: 1 0 100%; }
+  .dl-types { flex-wrap: wrap; overflow: visible; }
+  .cons-code-t { font-size: 13px; line-height: 1.35; flex: 1 0 100%; }
   .cons-kw { flex: 1 0 100%; flex-wrap: wrap; overflow: visible; padding: 0; }
   .cons-kw:empty { display: none; }
   .cons-kw .chip-sub { flex: 1 0 100%; font-size: 11px; letter-spacing: .08em; color: #8A8A8A; text-transform: uppercase; }
@@ -2668,7 +2674,7 @@ function appStart() {
     scheduleSync();
   }
   function del(k) {
-    if (k.indexOf("zeit_images_") === 0) addTomb(k);
+    if (k.indexOf("zeit_images_") === 0 || k.indexOf("zeit_cdoc_") === 0) addTomb(k);
     delete MEM[k];
     if (DBH) idbWrite(k, undefined);
     else { try { localStorage.removeItem(k); } catch (e) {} }
@@ -4455,6 +4461,7 @@ function appStart() {
         return '<div class="pref-row"><button class="kw-tap" data-act="cons-edit" data-id="' + esc(x.id) + '"><b>' + esc(x.name) + '</b><br><span class="kw-meta">' +
           esc(x.unit) + (x.supplier ? " · " + esc(x.supplier) : "") + (consPriceText(x) ? "<br>" + esc(consPriceText(x)) : "") + (x.note ? " · " + esc(x.note) : "") +
           (x.place ? "<br>Lagerort: " + esc(x.place) : "") +
+          (x.docs && x.docs.length ? "<br>Unterlagen: " + esc(x.docs.map(function (d) { return d.type; }).join(", ")) : "") +
           (consRateText(x) ? "<br>" + esc(consRateText(x)) : "") +
           (x.stock !== undefined && x.stock !== "" ? "<br>Bestand: " + esc(String(x.stock)) + " " + esc(x.unit) + (consLow(x) ? ' <b class="cons-low">· Nachbestellen</b>' : "") : "") + "</span></button>" +
           (x.link ? '<a class="cons-shop" data-id="' + esc(x.id) + '" href="' + esc(x.link) + '" target="_blank" rel="noopener">Shop ↗</a>' : "") +
@@ -4729,6 +4736,89 @@ function appStart() {
       return '<button type="button" class="qchip' + (on ? " on" : "") + '" data-act="cons-kw" data-val="' + esc(key) + '" aria-pressed="' + on + '">' + esc(pl[0].replace(/-Schweißen$/, "") + " · " + pl[1]) + "</button>";
     }).join("") : "";
   }
+  // ---------- Verbrauchsgegenstand: Eigenschaften, Code-Erkennung, Unterlagen ----------
+  var CONS_PROPS = [
+    { k: "fluxIn", cat: ["Lot und Flussmittel"], label: "Flussmittel im Lot", rx: /ummantelt|flussmittelgefüllt|flussmittelseele|röhrenlot|„UM“|\bUM\b/ },
+    { k: "noGas", cat: ["Schweißzusatz"], label: "ohne Schutzgas (selbstschützend)", rx: /selbstschützend|gasless|E71T-?(GS|11|8)\b/i }
+  ];
+  var DOC_TYPES = ["Datenblatt", "Sicherheitsdatenblatt", "Technisches Merkblatt", "Anwenderinfo", "Leistungserklärung", "Zertifikat / Prüfbericht", "Sonstiges"];
+  var K_CDOC = "zeit_cdoc_";
+  var consDraft = null;
+  function consCode(name) {
+    var parts = String(name || "").split(/[\s·,;()„“"]+/).filter(Boolean), hit = null;
+    for (var n = 3; n >= 1 && !hit; n--) for (var i = 0; i + n <= parts.length && !hit; i++) {
+      var c = codeInfo(parts.slice(i, i + n).join(n === 3 ? "" : " ")) || (n === 2 ? codeInfo(parts.slice(i, i + 2).join("")) : null);
+      if (c && c.t) hit = c;
+    }
+    return hit;
+  }
+  function consExtraRender() {
+    if (!consDraft) return;
+    var nm = $("consName") ? $("consName").value : "", cat = $("consCat") ? $("consCat").value : "";
+    var pb = $("consProps");
+    if (pb) {
+      var html = "";
+      CONS_PROPS.forEach(function (pr) {
+        if (pr.cat.indexOf(cat) < 0) return;
+        var on = consDraft.props[pr.k];
+        if (on === undefined) on = pr.rx.test(nm + " " + ($("consNote") ? $("consNote").value : ""));
+        html += '<button type="button" class="qchip' + (on ? " on" : "") + '" data-act="cons-prop" data-val="' + pr.k + '" aria-pressed="' + !!on + '">' + esc(pr.label) + "</button>";
+      });
+      pb.innerHTML = html ? '<span class="chip-sub">Eigenschaften</span>' + html : "";
+    }
+    var cb = $("consCode");
+    if (cb) {
+      var ci = consCode(nm);
+      cb.innerHTML = ci ? '<span class="chip-sub">Erkannt</span><span class="cons-code-t"><b>' + esc(ci.c) + "</b> " + esc(ci.t) + "</span>" +
+        ($("consNote") && $("consNote").value.indexOf(ci.t) < 0 ? '<button type="button" class="qchip" data-act="cons-code-note">In Notiz übernehmen</button>' : "") : "";
+    }
+    var db = $("consDocs");
+    if (db) db.innerHTML = '<span class="chip-sub">Unterlagen</span>' + consDraft.docs.map(function (d, i) {
+      return '<div class="tr kw-tile cons-doc"><button type="button" class="kw-tap" data-act="cons-doc-open" data-val="' + i + '"><b>' + esc(d.type) + "</b><small>" + esc(d.name) + " · " + esc(fmtSize(d.size)) + "</small></button>" +
+        '<button type="button" class="kw-x" data-act="cons-doc-del" data-val="' + i + '" aria-label="Unterlage entfernen">×</button></div>';
+    }).join("") +
+      tfSel("consDocType", "Art", DOC_TYPES, consDraft.docType || "Datenblatt", "c3") + tbBtn("cons-doc-add", null, "+ Datei", false, "c3", "PDF oder Foto") +
+      '<input type="file" id="consDocFile" accept="application/pdf,image/*" hidden>';
+    var fi = $("consDocFile"), ts = $("consDocType");
+    if (ts) ts.addEventListener("change", function () { consDraft.docType = ts.value; });
+    if (fi) fi.addEventListener("change", function () { consDocRead(fi.files && fi.files[0]); fi.value = ""; });
+  }
+  function fmtSize(n) { n = n || 0; return n > 1048576 ? (n / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(n / 1024)) + " KB"; }
+  function consDocRead(f) {
+    if (!f || !consDraft) return;
+    if (f.size > 15 * 1048576) { uiAlert("Die Datei ist größer als 15 MB. Bitte eine kleinere Datei wählen."); return; }
+    var type = ($("consDocType") && $("consDocType").value) || "Datenblatt";
+    var done = function (data, mime, size) {
+      consDraft.docs.push({ id: genId(), type: type, name: f.name || type, mime: mime, size: size, data: data, added: Date.now() });
+      consExtraRender();
+    };
+    var r = new FileReader();
+    r.onload = function () {
+      var data = String(r.result);
+      if (/^image\//.test(f.type) && f.size > 1500000) {
+        // große Fotos verkleinern (lange Seite 2000 px)
+        var im = new Image();
+        im.onload = function () {
+          var sc = Math.min(1, 2000 / Math.max(im.width, im.height)), cv = document.createElement("canvas");
+          cv.width = Math.round(im.width * sc); cv.height = Math.round(im.height * sc);
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+          var out = cv.toDataURL("image/jpeg", 0.85);
+          done(out, "image/jpeg", Math.round(out.length * 0.75));
+        };
+        im.onerror = function () { done(data, f.type, f.size); };
+        im.src = data;
+      } else done(data, f.type || "application/pdf", f.size);
+    };
+    r.readAsDataURL(f);
+  }
+  function dataUrlBlob(d) {
+    var m = String(d).match(/^data:([^;,]*)(;base64)?,(.*)$/);
+    if (!m) return new Blob([]);
+    var bin = m[2] ? atob(m[3]) : decodeURIComponent(m[3]), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return new Blob([u], { type: m[1] || "application/octet-stream" });
+  }
+  function consDocs(id) { return id ? (load(K_CDOC + id, []) || []) : []; }
   function consForm(item) {
     var d = item || { id: "", name: "", category: "Sonstiges", unit: "Stk", note: "" };
     var isEdit = !!(item && item.id);
@@ -4751,7 +4841,10 @@ function appStart() {
           '<button type="button" class="tf-ico" data-act="cons-search" aria-label="Im Web suchen" title="Im Web suchen">' + TF_SEARCH + "</button></div>" +
         tfIn("consSheet", "Link zum Datenblatt", d.sheet || "", "url") +
         tfIn("consNote", "Notiz", d.note || "") +
+        '<div id="consCode" class="chip-row cons-kw"></div>' +
+        '<div id="consProps" class="chip-row cons-kw"></div>' +
         '<div id="consKw" class="chip-row cons-kw"></div>' +
+        '<div id="consDocs" class="cons-docs"></div>' +
         (d.priceHist && d.priceHist.length ? '<p class="kw-meta tf-meta">Preisverlauf: ' + d.priceHist.slice().reverse().map(function (h) {
           return esc(fmtWhen(h.until).split(",")[0]) + " bis: " + esc(String(h.net).replace(".", ",")) + " € netto";
         }).join(" · ") + "</p>" : "") +
@@ -4774,6 +4867,10 @@ function appStart() {
     consKwRender();
     $("consName").addEventListener("input", consKwRender);
     $("consCat").addEventListener("change", consKwRender);
+    consDraft = { props: Object.assign({}, d.props || {}), docs: JSON.parse(JSON.stringify(consDocs(d.id))), docType: "Datenblatt" };
+    consExtraRender();
+    $("consName").addEventListener("input", function () { consExtraRender(); });
+    $("consCat").addEventListener("change", function () { consExtraRender(); });
   }
   function trashHtml() {
     trashAutoPurge();
@@ -6673,7 +6770,7 @@ function appStart() {
       openProcSheet(st.procOnly, true);
     },
     "proc-confirm": function () {
-      st.modal.params = st.procTmp || [];
+      st.modal.params = depFinal(st.procTmp || []);
       st.procTmp = null;
       closeSheet();
       closeKwPanel();
@@ -6766,6 +6863,36 @@ function appStart() {
     "cons-new": function () { consForm(null); },
     "cons-tpl": function () { consTplUi.q = ""; consTplMenu(); },
     "cons-tpl-back": function () { consForm(null); },
+    "dl-type": function (t) {
+      var all = DOC_TYPES.filter(function (x) { return dlTypesHave(dlItems())[x]; }), v = t.getAttribute("data-val");
+      var cur = dlUi.types ? dlUi.types.slice() : all.slice(), i = cur.indexOf(v);
+      if (i >= 0) cur.splice(i, 1); else cur.push(v);
+      dlUi.types = cur; renderMain();
+    },
+    "dl-item": function (t, id) { dlUi.off[id] = !dlUi.off[id]; renderMain(); },
+    "dl-cover": function () { dlUi.cover = !dlUi.cover; renderMain(); },
+    "dl-make": function () { if (!dlUi.busy) dlMake(); },
+    "dl-cons": function () { st.settingsPanel = null; st.view = "consumables"; st.lagerSub = "cons"; renderMain(); },
+    "cons-prop": function (t) {
+      if (!consDraft) return;
+      var k = t.getAttribute("data-val"), on = t.classList.contains("on");
+      consDraft.props[k] = !on;
+      consExtraRender();
+    },
+    "cons-code-note": function () {
+      var ci = consCode($("consName").value), n = $("consNote");
+      if (ci && n) { n.value = (n.value.trim() ? n.value.trim() + " · " : "") + ci.t; consExtraRender(); }
+    },
+    "cons-doc-add": function () { var f = $("consDocFile"); if (f) f.click(); },
+    "cons-doc-del": function (t) {
+      if (!consDraft) return;
+      consDraft.docs.splice(parseInt(t.getAttribute("data-val"), 10), 1);
+      consExtraRender();
+    },
+    "cons-doc-open": function (t) {
+      var d = consDraft && consDraft.docs[parseInt(t.getAttribute("data-val"), 10)];
+      if (d) saveFile(d.name, dataUrlBlob(d.data));
+    },
     "cons-kw": function (t) {
       var key = t.getAttribute("data-val"), i = consKwSel ? consKwSel.off.indexOf(key) : -1;
       if (!consKwSel) return;
@@ -6872,6 +6999,19 @@ function appStart() {
         supplier: $("consSupplier").value.trim(), link: normLink($("consLink").value), priceNet: parseNum($("consNet").value), vat: vat === "" ? prefVat() : vat };
       rec.sheet = $("consSheet") && $("consSheet").value.trim() ? normLink($("consSheet").value) : "";
       rec.kwUse = consKwSel ? consKwSel.cur.filter(function (k) { return consKwSel.off.indexOf(k) < 0; }) : [];
+      if (consDraft) {
+        rec.props = {};
+        CONS_PROPS.forEach(function (pr) {
+          if (pr.cat.indexOf(rec.category) < 0) return;
+          var on = consDraft.props[pr.k];
+          if (on === undefined) on = pr.rx.test(rec.name + " " + rec.note);
+          if (on) rec.props[pr.k] = true;
+        });
+        rec.docs = consDraft.docs.map(function (x) { return { type: x.type, name: x.name, size: x.size }; });
+        if (consDraft.docs.length) save(K_CDOC + rec.id, consDraft.docs);
+        else if (load(K_CDOC + rec.id, null)) del(K_CDOC + rec.id);
+        consDraft = null;
+      }
       var stock = parseNum($("consStock").value), minS = parseNum($("consMin").value);
       rec.stock = stock === "" ? "" : stock; rec.minStock = minS === "" ? "" : minS; rec.place = $("consPlace").value.trim();
       var rate = parseNum($("consRate").value);
@@ -8675,6 +8815,7 @@ function appStart() {
   }
 
   var SET_ICO = {
+    doc: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
     grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
     bar: '<rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M8 17h.01M12 17h.01M16 17h.01"/>',
@@ -8702,6 +8843,152 @@ function appStart() {
       '<div class="sec"><h2>Felder</h2></div><div class="card pref-card">' + rows + "</div>" + timeOrderHtml() +
       setTiles("Parameter", [["params", "Keywords", "Verfahren und Parameter", "grid"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]);
   }
+  // ---------- Downloads: Unterlagen der Verbrauchsgegenstände als eine PDF-Datei ----------
+  var dlUi = { types: null, off: {}, cover: true, busy: false };
+  function dlItems() {
+    return consList().filter(function (x) { return x.docs && x.docs.length; }).sort(function (a, b) {
+      return (CONS_CATS.indexOf(a.category) - CONS_CATS.indexOf(b.category)) || String(a.name).localeCompare(String(b.name), "de", { sensitivity: "base" });
+    });
+  }
+  function dlTypesHave(items) {
+    var have = {};
+    items.forEach(function (x) { x.docs.forEach(function (d) { have[d.type] = (have[d.type] || 0) + 1; }); });
+    return have;
+  }
+  function dlPicked() {
+    var items = dlItems(), types = dlUi.types, out = [];
+    items.forEach(function (x) {
+      if (dlUi.off[x.id]) return;
+      consDocs(x.id).forEach(function (d) { if (!types || types.indexOf(d.type) >= 0) out.push({ item: x, doc: d }); });
+    });
+    return out;
+  }
+  function downloadsHtml() {
+    var items = dlItems(), have = dlTypesHave(items);
+    var head = '<button class="back" data-act="settings-back">' + ICO_L + " Einstellungen</button>" +
+      '<h1>Downloads</h1><p class="sub">Datenblätter, Sicherheitsdatenblätter und weitere Unterlagen zu einer PDF-Datei zusammenstellen, zum Drucken oder Weitergeben</p>';
+    if (!items.length) return head + '<div class="empty">Noch keine Unterlagen hinterlegt. Beim Verbrauchsgegenstand unter „Unterlagen“ eine PDF-Datei oder ein Foto hinzufügen.' +
+      '<button class="empty-add" data-act="dl-cons">Zu den Verbrauchsgegenständen</button></div>';
+    var types = DOC_TYPES.filter(function (t) { return have[t]; });
+    var picked = dlPicked();
+    return head +
+      '<div class="sec"><h2>Art der Unterlagen</h2></div><div class="chip-row dl-types">' + types.map(function (t) {
+        var on = !dlUi.types || dlUi.types.indexOf(t) >= 0;
+        return '<button class="qchip' + (on ? " on" : "") + '" data-act="dl-type" data-val="' + esc(t) + '" aria-pressed="' + on + '">' + esc(t) + " (" + have[t] + ")</button>";
+      }).join("") + "</div>" +
+      '<div class="sec"><h2>Verbrauchsgegenstände</h2></div><div class="card pref-card">' + items.map(function (x) {
+        var on = !dlUi.off[x.id];
+        return '<div class="pref-row"><span><b>' + esc(x.name) + '</b><br><span class="kw-meta">' + esc(x.category + " · " + x.docs.map(function (d) { return d.type; }).join(", ")) + "</span></span>" +
+          '<button class="switch' + (on ? " on" : "") + '" role="switch" aria-checked="' + on + '" data-act="dl-item" data-id="' + esc(x.id) + '"></button></div>';
+      }).join("") +
+      '<div class="pref-row"><span>Deckblatt mit Inhaltsverzeichnis</span><button class="switch' + (dlUi.cover ? " on" : "") + '" role="switch" aria-checked="' + dlUi.cover + '" data-act="dl-cover"></button></div></div>' +
+      '<div class="tform">' + tbBtn("dl-make", null, dlUi.busy ? "Wird erstellt …" : "PDF erstellen", false, "tb-blue", picked.length + (picked.length === 1 ? " Unterlage" : " Unterlagen")) + "</div>";
+  }
+  var PDFLIB_P = null;
+  function loadPdfLib() {
+    if (window.PDFLib) return Promise.resolve(window.PDFLib);
+    if (PDFLIB_P) return PDFLIB_P;
+    PDFLIB_P = new Promise(function (res, rej) {
+      var sc = document.createElement("script");
+      sc.src = "vendor/pdf-lib.min.js";
+      sc.onload = function () { if (window.PDFLib) res(window.PDFLib); else rej(new Error("pdf-lib fehlt")); };
+      sc.onerror = function () { rej(new Error("pdf-lib nicht ladbar")); };
+      document.head.appendChild(sc);
+      setTimeout(function () { rej(new Error("Zeitüberschreitung")); }, 15000);
+    });
+    PDFLIB_P.catch(function () { PDFLIB_P = null; });
+    return PDFLIB_P;
+  }
+  function dlDate() { var d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function dlBytes(d) { var b = atob(String(d.data).split(",")[1] || ""), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function dlJpeg(d) {
+    // Bilder in JPEG wandeln, falls nicht JPEG/PNG
+    if (/jpe?g|png/.test(d.mime)) return Promise.resolve(d);
+    return new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { var cv = document.createElement("canvas"); cv.width = im.width; cv.height = im.height; cv.getContext("2d").drawImage(im, 0, 0); res({ mime: "image/jpeg", data: cv.toDataURL("image/jpeg", 0.9) }); };
+      im.onerror = function () { res(null); };
+      im.src = d.data;
+    });
+  }
+  function dlBuildPdf(L, list) {
+    var out, font, bold, toc = [];
+    var A4 = [595.28, 841.89];
+    var safe = function (f, s) { return Array.prototype.map.call(String(s), function (c) { try { f.encodeText(c); return c; } catch (e) { return c === "≈" ? "~" : "?"; } }).join(""); };
+    var fit = function (f, s, size, w) { s = safe(f, s); while (s.length > 3 && f.widthOfTextAtSize(s, size) > w) s = s.slice(0, -2); return s; };
+    var note = function (txt) { var pg = out.addPage(A4); pg.drawText(fit(font, txt, 12, 495), { x: 50, y: 780, size: 12, font: font }); };
+    return L.PDFDocument.create().then(function (doc) {
+      out = doc;
+      return Promise.all([out.embedFont(L.StandardFonts.Helvetica), out.embedFont(L.StandardFonts.HelveticaBold)]);
+    }).then(function (f) {
+      font = f[0]; bold = f[1];
+      return list.reduce(function (ch, it) {
+        return ch.then(function () {
+          var start = out.getPageCount() + 1, d = it.doc;
+          toc.push({ name: it.item.name, type: d.type, page: start });
+          if (/pdf/.test(d.mime)) {
+            return L.PDFDocument.load(dlBytes(d), { ignoreEncryption: true }).then(function (src) {
+              return out.copyPages(src, src.getPageIndices());
+            }).then(function (pages) { pages.forEach(function (pg) { out.addPage(pg); }); })
+              .catch(function () { note("Datei konnte nicht eingebunden werden: " + d.name + " (" + it.item.name + ")"); });
+          }
+          return dlJpeg(d).then(function (j) {
+            if (!j) { note("Bild konnte nicht eingebunden werden: " + d.name); return; }
+            var emb = /png/.test(j.mime) ? out.embedPng(dlBytes(j)) : out.embedJpg(dlBytes(j));
+            return emb.then(function (img) {
+              var pg = out.addPage(A4);
+              pg.drawText(fit(bold, it.item.name + " · " + d.type, 11, 495), { x: 50, y: 805, size: 11, font: bold });
+              var sc = Math.min(495 / img.width, 730 / img.height, 1.5);
+              pg.drawImage(img, { x: 50 + (495 - img.width * sc) / 2, y: 50 + (730 - img.height * sc), width: img.width * sc, height: img.height * sc });
+            });
+          }).catch(function () { note("Bild konnte nicht eingebunden werden: " + d.name); });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      if (!dlUi.cover) return;
+      // Deckblatt mit Inhaltsverzeichnis (Seitenzahlen ab Deckblatt gezählt)
+      var per = 30, covers = Math.max(1, Math.ceil(toc.length / per));
+      for (var c = 0; c < covers; c++) {
+        var pg = out.insertPage(c, A4), y = 780;
+        if (c === 0) {
+          pg.drawText(safe(bold, "Unterlagen Verbrauchsgegenstände"), { x: 50, y: y, size: 20, font: bold }); y -= 26;
+          var firm = (load(K_FIRMA, {}) || {}).name || "";
+          pg.drawText(safe(font, (firm ? firm + " · " : "") + "Stand " + new Date().toLocaleDateString("de-DE")), { x: 50, y: y, size: 11, font: font }); y -= 34;
+          pg.drawText(safe(bold, "Inhalt"), { x: 50, y: y, size: 13, font: bold }); y -= 22;
+        }
+        toc.slice(c * per, (c + 1) * per).forEach(function (t) {
+          pg.drawText(fit(font, t.name, 10.5, 330), { x: 50, y: y, size: 10.5, font: font });
+          pg.drawText(fit(font, t.type, 10.5, 130), { x: 390, y: y, size: 10.5, font: font });
+          var pn = String(t.page + covers);
+          pg.drawText(pn, { x: 545 - font.widthOfTextAtSize(pn, 10.5), y: y, size: 10.5, font: font });
+          y -= 22;
+        });
+      }
+    }).then(function () { return out.save(); });
+  }
+  function dlHtmlFallback(list) {
+    var rows = list.map(function (it) { return "<tr><td>" + esc(it.item.name) + "</td><td>" + esc(it.doc.type) + "</td><td>" + esc(it.doc.name) + "</td></tr>"; }).join("");
+    var imgs = list.filter(function (it) { return /^image\//.test(it.doc.mime); }).map(function (it) {
+      return '<section style="page-break-before:always"><h3>' + esc(it.item.name + " · " + it.doc.type) + '</h3><img src="' + it.doc.data + '" style="max-width:100%;max-height:90vh"></section>';
+    }).join("");
+    return '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Unterlagen</title><style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:24px}td,th{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left}table{border-collapse:collapse;width:100%}</style></head><body>' +
+      "<h1>Unterlagen Verbrauchsgegenstände</h1><p>Stand " + esc(new Date().toLocaleDateString("de-DE")) + '</p><table><tr><th>Gegenstand</th><th>Art</th><th>Datei</th></tr>' + rows + "</table>" +
+      "<p>PDF-Dateien sind in dieser Ansicht nur aufgelistet. Sie lassen sich beim Gegenstand einzeln öffnen.</p>" + imgs + "</body></html>";
+  }
+  function dlMake() {
+    var list = dlPicked();
+    if (!list.length) { uiAlert("Keine Unterlagen ausgewählt."); return; }
+    dlUi.busy = true; renderMain();
+    loadPdfLib().then(function (L) { return dlBuildPdf(L, list); }).then(function (bytes) {
+      dlUi.busy = false; renderMain();
+      return saveFile("Unterlagen-" + dlDate() + ".pdf", new Blob([bytes], { type: "application/pdf" }));
+    }).catch(function () {
+      dlUi.busy = false; renderMain();
+      uiAlert("Die PDF-Datei konnte hier nicht erstellt werden. Es wird eine Übersicht zum Drucken gespeichert.").then(function () {
+        saveFile("Unterlagen-" + dlDate() + ".html", new Blob([dlHtmlFallback(list)], { type: "text/html" }));
+      });
+    });
+  }
   function settingsHtml() {
     if (!st.settingsPanel) {
       return '<button class="back" data-act="settings-back">' + ICO_L + (isMob() ? " Zeiterfassung" : " Startseite") + "</button>" +
@@ -8709,7 +8996,7 @@ function appStart() {
         setTiles("Allgemein", [["general", "Allgemein", "Sprache, Werkstattmodus", "gear"], ["mbar", "Hauptleiste", "Leiste am Handy", "bar"]]) +
         setTiles("Eingabe", [["tset", "Zeiterfassung", "Felder und Reihenfolge", "clock"], ["files", "Projekte", "Suche und Sortierung", "folder"], ["consumables", "Verbrauch", "Kohle, Koks und mehr", "box"]]) +
         setTiles("Berechnen", [["calc", "Kalkulation", "Firmenkopf, MwSt, Kosten", "calc"], ["report", "Auswertung", "Stunden, CSV-Export", "chart"]]) +
-        setTiles("Daten", [["storage", "Speicher", "Sicherung, Cloud, Bilder, Karten", "disk"]]) +
+        setTiles("Daten", [["storage", "Speicher", "Sicherung, Cloud, Bilder, Karten", "disk"], ["downloads", "Downloads", "Datenblätter als PDF", "doc"]]) +
         "<div id=\"deskInstallSlot\"></div>";
     }
     var panel = st.settingsPanel;
@@ -8724,6 +9011,7 @@ function appStart() {
     if (panel === "params") return paramsHtml(true);
     if (panel === "storage") return storageHtml();
     if (panel === "report") return reportHtml();
+    if (panel === "downloads") return downloadsHtml();
     var title = panel === "consumables" ? "Verbrauchsgegenstände" : "Projekte";
     var rows = PREF_ROWS[panel].map(function (r) {
       return '<div class="pref-row"><span>' + r[1] + '</span><button class="switch' + (pref(r[0]) ? " on" : "") +
@@ -9841,6 +10129,7 @@ function appStart() {
       });
       fmDefaults(k, fresh);
     });
+    st.modal.params = depFinal(st.modal.params);
     area.innerHTML = kws.map(function (k) {
       var parts = (k.params || []).map(function (p) {
         var i = findParam(k.word, p.label);
@@ -9859,6 +10148,7 @@ function appStart() {
     var rec = { word: word, label: p.label, unit: p.unit || "", value: value };
     if (i >= 0) st.procTmp[i] = rec; else st.procTmp.push(rec);
     if (!st.fmBuilding && prev !== value) fmApply(word, p.label);
+    if (!st.fmBuilding && prev !== value) depApply(word);
   }
   // ---------- Formeln: ein Feld ändert sich, verwandte Felder werden vorgeschlagen (überschreibbar) ----------
   function fmNum(v) { var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isNaN(n) ? null : n; }
@@ -9874,6 +10164,12 @@ function appStart() {
   var T_HAERT = { C45: 840, C60: 820, C75: 800, "Federstahl": 850, "Werkzeugstahl": 800, "25CrMo4": 860, "42CrMo4": 850, "34CrNiMo6": 850, "51CrV4 (Federstahl)": 850, "Gusseisen": 850 };
   var T_ANL = { C45: 600, C60: 600, "25CrMo4": 600, "42CrMo4": 600, "34CrNiMo6": 600, "51CrV4 (Federstahl)": 500 };
   var DUESE = [[1, "1"], [2, "2"], [4, "3"], [6, "4"], [9, "5"], [14, "6"], [20, "7"]];
+  // Durchmesser aus einer Bezeichnung wie „Ø 1,2 mm“, „1,0 mm“ oder „3,2 x 350“
+  function fmDia(t) {
+    t = String(t || "");
+    var m = t.match(/Ø\s*(\d+(?:[.,]\d+)?)/) || t.match(/\b(\d[.,]\d)\s*mm\b/) || t.match(/\b(\d[.,]\d)\s*[x×]\s*\d{2,3}\b/) || t.match(/\s(\d[.,]\d)\s*$/);
+    return m ? fmNum(m[1]) : null;
+  }
   var FORMULAS = [
     { p: ["Punktschweißen"], from: ["Blechdicke"], to: "Linsendurchmesser", f: function (v) { var s = fmNum(v.Blechdicke); return s ? Math.round(5 * Math.sqrt(s) * 10) / 10 : null; }, why: "d ≈ 5 · √s" },
     { p: ["Tafelscheren", "Scheren"], from: ["Blechdicke", "Werkstoff"], to: "Schneidspalt", f: function (v) { var s = fmNum(v.Blechdicke); if (!s) return null; var q = /Alu|Kupfer|Titanzink/.test(v.Werkstoff || "") ? 0.04 : /Edel/.test(v.Werkstoff || "") ? 0.07 : 0.06; return Math.round(s * q * 100) / 100; }, why: "4–8 % der Blechdicke" },
@@ -9907,7 +10203,13 @@ function appStart() {
     { p: ["MAG-Schweißen"], from: ["Werkstoff"], to: "Schutzgasart", f: function (v) { return /Edel/.test(v.Werkstoff || "") ? "M12 (Ar + 0,5–5 % CO₂, Edelstahl)" : v.Werkstoff ? "M21 (Ar + 15–25 % CO₂)" : null; } },
     { p: ["WIG-Schweißen"], from: ["Werkstoff"], to: "Stromart", f: function (v) { return /Alu/.test(v.Werkstoff || "") ? "Wechselstrom (Aluminium)" : v.Werkstoff ? "Gleichstrom, Minuspol an Elektrode" : null; } },
     { p: ["WIG-Schweißen"], from: ["Werkstoff"], to: "Formiergas", f: function (v) { return /Edel|Titan/.test(v.Werkstoff || "") ? "F2 (Stickstoff + Wasserstoff)" : null; } },
-    { p: ["Dübelmontage"], from: ["Dübelart"], to: "Montageart", f: function (v) { return /Bolzenanker|Schwerlast|Betonschraube|Rahmen/.test(v["Dübelart"] || "") ? "Durchsteckmontage" : v["Dübelart"] ? "Vorsteckmontage" : null; } }
+    { p: ["Dübelmontage"], from: ["Dübelart"], to: "Montageart", f: function (v) { return /Bolzenanker|Schwerlast|Betonschraube|Rahmen/.test(v["Dübelart"] || "") ? "Durchsteckmontage" : v["Dübelart"] ? "Vorsteckmontage" : null; } },
+    { p: ["WIG-Schweißen"], from: ["Werkstoff"], to: "Stromart", f: function (v) { return v.Werkstoff ? (/Alu/.test(v.Werkstoff) ? "Wechselstrom (Aluminium)" : "Gleichstrom, Minuspol an Elektrode") : null; }, why: "Aluminium mit Wechselstrom" },
+    { p: ["Flexschnitt"], from: ["Trennscheibe"], to: "Scheibendurchmesser", f: function (v) { var m = String(v.Trennscheibe || "").match(/(\d{3})\s*[x×]\s*\d/); return m ? parseInt(m[1], 10) : null; }, why: "aus der Scheibe" },
+    { p: ["Flexschnitt"], from: ["Trennscheibe"], to: "Scheibendicke", f: function (v) { var m = String(v.Trennscheibe || "").match(/\d{3}\s*[x×]\s*(\d+(?:[.,]\d+)?)/); return m ? fmNum(m[1]) : null; }, why: "aus der Scheibe" },
+    { p: ["MAG-Schweißen", "MIG-Schweißen"], from: ["Zusatzart"], to: "Drahtdurchmesser", f: function (v) { return fmDia(v.Zusatzart); }, why: "aus dem Draht" },
+    { p: ["WIG-Schweißen"], from: ["Zusatzart"], to: "Zusatz-Durchmesser", f: function (v) { return fmDia(v.Zusatzart); }, why: "aus dem Stab" },
+    { p: ["E-Hand-Schweißen"], from: ["Elektrodentyp"], to: "Elektroden-Durchmesser", f: function (v) { return fmDia(v.Elektrodentyp); }, why: "aus der Elektrode" }
   ];
   // Startwerte: Felder, die nur auf dem ersten Wert stehen, aus den Formeln ableiten (z. B. Lot -> Löttemperatur)
   function fmDefaults(k, fresh) {
@@ -9917,7 +10219,7 @@ function appStart() {
       var p = (k.params || []).filter(function (x) { return x.label === fm.to; })[0];
       if (!p) return;
       var v = {};
-      st.modal.params.forEach(function (r) { if (r.word === k.word) v[r.label] = r.value; });
+      st.modal.params.forEach(function (r) { if (r.word === k.word) v[r.label] = valText(r.value); });
       var res = fm.f(v);
       if (res == null || res === "") return;
       var vals = paramValues(p), out = null;
@@ -9940,7 +10242,7 @@ function appStart() {
       if (fm.p && fm.p.indexOf(k.process) < 0) return;
       if (fm.from.indexOf(label) < 0 || fm.to === label) return;
       var v = {};
-      st.procTmp.forEach(function (r) { if (r.word === word) v[r.label] = r.value; });
+      st.procTmp.forEach(function (r) { if (r.word === word) v[r.label] = valText(r.value); });
       var p = (k.params || []).filter(function (x) { return x.label === fm.to; })[0];
       if (!p || kpHidden(word, p.label)) return;
       var res = fm.f(v);
@@ -9986,6 +10288,70 @@ function appStart() {
     setTimeout(function () { box.classList.remove("fm-hit"); }, 1400);
   }
 
+  // ---------- Abhängige Felder: ein Wert macht andere Felder überflüssig ----------
+  // Text eines Auswahlwerts, ergänzt um Notiz und Eigenschaften des gleichnamigen Verbrauchsgegenstands
+  function valText(v) {
+    var s = String(v == null ? "" : v);
+    var c = consList().filter(function (x) { return x.name === s; })[0];
+    if (c) s += " " + (c.note || "") + (c.props && c.props.fluxIn ? " flussmittelummantelt" : "") + (c.props && c.props.noGas ? " selbstschützend ohne Schutzgas" : "");
+    return s;
+  }
+  var FLUX_IN_RX = /ummantelt|flussmittelgefüllt|flussmittelseele|mit flussmittel|röhrenlot|fluxkern/i;
+  var DEPS = [
+    { p: ["Hartlöten"], from: ["Hartlot"], test: function (t) { return FLUX_IN_RX.test(t) || /„UM“|\bUM\b/.test(t); }, hide: ["Flussmittel"], set: { "Flussmittel": "ohne (Lot ist flussmittelummantelt)" }, tag: "Flussmittel im Lot" },
+    { p: ["Weichlöten"], from: ["Weichlot"], test: function (t) { return FLUX_IN_RX.test(t); }, hide: ["Flussmittel"], set: { "Flussmittel": "ohne (Lotdraht mit Flussmittelseele)" }, tag: "Flussmittel im Lot" },
+    { p: ["MAG-Schweißen", "MIG-Schweißen"], from: ["Zusatzart"], test: function (t) { return /selbstschützend|gasless|ohne schutzgas|E71T-?(GS|11|8)\b/i.test(t); }, hide: ["Schutzgasart", "Schutzgasmenge"], tag: "ohne Schutzgas" },
+    { p: ["Gasschmelzschweißen"], from: ["Brenngas"], test: function (t) { return !/acetylen/i.test(t); }, hide: ["Acetylendruck"] },
+    { p: ["WIG-Schweißen"], from: ["Werkstoff"], test: function (t) { return /aluminium/i.test(t); }, hide: ["Formiergas"] },
+    { p: ["Schleifen"], from: ["Werkzeug"], test: function (t) { return /Fächer|Fiber|Lamellen|Bürste|Vlies|Polierfilz|Bandschleif/i.test(t); }, hide: ["Bindung", "Härtegrad"] },
+    { p: ["Richten"], from: ["Richtverfahren"], test: function (t) { return /Hämmern|Flammrichten/.test(t); }, hide: ["Richtkraft"] },
+    { p: ["Fugenhobeln"], from: ["Verfahren"], test: function (t) { return /Brennfugen/.test(t); }, hide: ["Kohleelektrode", "Strom", "Druckluft"] },
+    { p: ["Fugenhobeln"], from: ["Verfahren"], test: function (t) { return /Plasma/.test(t); }, hide: ["Kohleelektrode"] },
+    { p: ["Entrosten"], from: ["Verfahren"], test: function (t) { return /Rostumwandler|Beizen/.test(t); }, hide: ["Reinheitsgrad"] },
+    { p: ["Schraubverbindung"], from: ["Oberfläche"], test: function (t) { return /Edelstahl A[24]/.test(t); }, hide: ["Festigkeitsklasse"], tag: "Festigkeit nach A2/A4-70" }
+  ];
+  function depState(k, list) {
+    var vals = {}, out = { hide: {}, set: {}, tag: {} };
+    (list || []).forEach(function (r) { if (r.word === k.word) vals[r.label] = r.value; });
+    DEPS.forEach(function (r) {
+      if (r.p.indexOf(k.process) < 0) return;
+      r.from.forEach(function (f) {
+        var v = vals[f];
+        if (v == null || v === "" || !r.test(valText(v))) return;
+        r.hide.forEach(function (h) { out.hide[h] = 1; });
+        Object.keys(r.set || {}).forEach(function (l) { out.set[l] = r.set[l]; });
+        if (r.tag) out.tag[f] = r.tag;
+      });
+    });
+    return out;
+  }
+  // Ausgeblendete Felder: weglassen oder mit dem festen Wert speichern
+  function depFinal(list) {
+    var out = (list || []).slice();
+    st.keywords.forEach(function (k) {
+      if (!out.some(function (r) { return r.word === k.word; })) return;
+      var ds = depState(k, out);
+      out = out.filter(function (r) { return r.word !== k.word || !ds.hide[r.label]; });
+      Object.keys(ds.set).forEach(function (l) {
+        if (!ds.hide[l]) return;
+        var p = (k.params || []).filter(function (x) { return x.label === l; })[0];
+        if (p && (p.type !== "list" || (p.options || []).indexOf(ds.set[l]) >= 0)) out.push({ word: k.word, label: l, unit: p.unit || "", value: ds.set[l] });
+      });
+    });
+    return out;
+  }
+  function depApply(word) {
+    var kp = $("kwPanel"), k = st.keywords.filter(function (x) { return x.word === word; })[0];
+    if (!kp || !k || !st.procTmp) return;
+    var ds = depState(k, st.procTmp);
+    Array.prototype.forEach.call(kp.querySelectorAll(".kp-box[data-w]"), function (b) {
+      if (b.getAttribute("data-w") !== word) return;
+      var l = b.getAttribute("data-l");
+      b.style.display = ds.hide[l] ? "none" : "";
+      var tg = b.querySelector(".kp-tag");
+      if (tg) tg.textContent = ds.tag[l] ? " · " + ds.tag[l] : "";
+    });
+  }
   function kpHidden(word, label) {
     var h = prefs.kpHide && prefs.kpHide[word];
     return Array.isArray(h) && h.indexOf(label) >= 0;
@@ -10020,25 +10386,26 @@ function appStart() {
       right += '<div class="pick-head kp-full">' + esc(cap(k.word)) + "</div>";
       (k.params || []).forEach(function (p) {
         if (kpHidden(k.word, p.label)) return;
-        var lab = esc(p.label) + (p.unit ? " (" + esc(p.unit) + ")" : "");
+        var lab = esc(p.label) + (p.unit ? " (" + esc(p.unit) + ")" : "") + '<span class="kp-tag"></span>';
+        var bx = '<div class="kp-box" data-w="' + esc(k.word) + '" data-l="' + esc(p.label) + '">';
         if (paramKind(p) === "text") {
           var rec = st.procTmp.filter(function (r) { return r.word === k.word && r.label === p.label; })[0];
-          right += '<div class="kp-box"><label>' + lab + '</label><input type="text" class="text-input pt-text" data-w="' +
+          right += bx + '<label>' + lab + '</label><input type="text" class="text-input pt-text" data-w="' +
             esc(k.word) + '" data-l="' + esc(p.label) + '" data-u="' + esc(p.unit || "") + '" value="' +
             esc(rec ? rec.value : "") + '" placeholder="Eingeben" autocomplete="off"></div>';
         } else if (p.type === "list") {
           var srec = st.procTmp.filter(function (r) { return r.word === k.word && r.label === p.label; })[0];
-          right += '<div class="kp-box"><label>' + lab + '</label><select class="text-input pt-text" data-w="' +
+          right += bx + '<label>' + lab + '</label><select class="text-input pt-text" data-w="' +
             esc(k.word) + '" data-l="' + esc(p.label) + '" data-u="' + esc(p.unit || "") + '"><option value="">–</option>' +
             (p.options || []).map(function (o) { return '<option value="' + esc(o) + '"' + (srec && srec.value === o ? " selected" : "") + ">" + esc(o) + "</option>"; }).join("") +
             "</select></div>";
         } else if (p.input === "field" && !paramValues(p).length) {
           var nrec = st.procTmp.filter(function (r) { return r.word === k.word && r.label === p.label; })[0];
-          right += '<div class="kp-box"><label>' + lab + '</label><input type="number" inputmode="decimal" step="any" class="text-input pt-text" data-w="' +
+          right += bx + '<label>' + lab + '</label><input type="number" inputmode="decimal" step="any" class="text-input pt-text" data-w="' +
             esc(k.word) + '" data-l="' + esc(p.label) + '" data-u="' + esc(p.unit || "") + '" value="' +
             esc(nrec ? nrec.value : "") + '" placeholder="Wert" autocomplete="off"></div>';
         } else {
-          right += '<div class="kp-box"><label>' + lab + '</label><div class="qty-wheel-wrap"><div class="qty-wheel pw"></div><div class="qty-lens"></div></div></div>';
+          right += bx + '<label>' + lab + '</label><div class="qty-wheel-wrap"><div class="qty-wheel pw"></div><div class="qty-lens"></div></div></div>';
           pend.push({ word: k.word, p: p });
         }
       });
@@ -10066,6 +10433,7 @@ function appStart() {
       buildValueWheel(w, vals, i0, function (v) { setTmp(it.word, it.p, v); });
     });
     st.fmBuilding = false;
+    kws.forEach(function (k) { depApply(k.word); });
   }
   function paramRows(e) {
     if (!Array.isArray(e.params)) return "";

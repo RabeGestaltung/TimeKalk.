@@ -280,3 +280,24 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
   - **`zeit_kw_seed_v10`:** „Anzahl Körnungen“ heißt jetzt „Anzahl Körnerpunkte“.
   - **Parameterseite kompakt** (`#kwPanel`), eigene Regeln für Höhen bis 720 px. Bei 390×844 passen alle Verfahren ohne Scrollen, bei 375×667 alle außer WIG.
   - **Nicht umgesetzt (Stufe 2/3):** Shop-Link automatisch auslesen (bräuchte eine Netlify-Funktion wegen CORS) und Datenblatt per KI auswerten.
+- **14.12.2026 (2) – Abhängige Felder, Unterlagen, Downloads**
+  - **`DEPS` (Parameterseite):** Ein Wert blendet überflüssige Felder aus. `depApply` blendet live aus, `depFinal` lässt beim Speichern ausgeblendete Felder weg oder setzt einen festen Wert, `.kp-tag` zeigt den Hinweis im Feld. Fälle:
+    - Hartlot oder Weichlot mit Flussmittel → kein Feld „Flussmittel“
+    - selbstschützender Fülldraht → kein Schutzgas
+    - Propan → kein Acetylendruck
+    - WIG Aluminium → kein Formiergas
+    - Fächer- oder Fiberscheibe → keine Bindung oder Härte
+    - Richten von Hand → keine Richtkraft
+    - Fugenhobeln → je Verfahren
+    - Entrosten mit Rostumwandler → kein Reinheitsgrad
+    - Edelstahl A2/A4 → keine Festigkeitsklasse
+  - **`valText`:** Formeln und Abhängigkeiten lesen auch Notiz und Eigenschaften des gleichnamigen Verbrauchsgegenstands, z. B. 650 °C aus der Notiz von Ag 156.
+  - **Neue Formeln** (stehen am Ende, damit sie bei den Startwerten gewinnen):
+    - Durchmesser aus Draht, Stab oder Elektrode (`fmDia`)
+    - Trennscheibe 125×1,0 → Durchmesser und Dicke
+    - WIG Aluminium → Wechselstrom
+  - **Lager:**
+    - Eigenschaften-Chips (`CONS_PROPS`: Flussmittel im Lot, selbstschützend)
+    - „Erkannt“-Zeile über `codeInfo` mit „In Notiz übernehmen“
+    - Unterlagen (`DOC_TYPES`), gespeichert unter `zeit_cdoc_<id>`; `rec.docs` enthält nur die Kurzinfo. Große Fotos werden auf 2000 px verkleinert, Grenze 15 MB.
+  - **Einstellungen → Downloads** (`downloadsHtml`, `dlMake`): Art und Gegenstände wählen, Deckblatt mit Inhaltsverzeichnis, eine PDF-Datei über `vendor/pdf-lib.min.js` (MIT, wird erst bei Bedarf geladen). Ohne pdf-lib wird eine HTML-Übersicht gespeichert.
