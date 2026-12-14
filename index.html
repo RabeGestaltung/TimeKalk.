@@ -6797,7 +6797,6 @@ function appStart() {
     "proc-grp": function (t) { procUi.g = t.getAttribute("data-val") || ""; procMenu(); },
     "proc-sort": function (t) { procUi.sort = t.getAttribute("data-val") || "kat"; procMenu(); },
     "lib-grp": function (t) { libUi.g = t.getAttribute("data-val") || ""; libMenu(); },
-    "lib-all": function (t) { libUi.all = t.getAttribute("data-val") === "1"; libMenu(); },
     "lib-sort": function (t) { libUi.sort = t.getAttribute("data-val") || "kat"; libMenu(); },
     "kw-proc": function (t) {
       captureWord();
@@ -6820,7 +6819,7 @@ function appStart() {
       st.kwDraft.params = [];
       kwEditor();
     },
-    "kw-par-add": function () { captureWord(); libUi.all = false; libUi.q = ""; libMenu(); },
+    "kw-par-add": function () { captureWord(); libUi.q = ""; libMenu(); },
     "kw-lib": function (t) {
       captureWord();
       var p = st.tmpParams[parseInt(t.getAttribute("data-val"), 10)];
@@ -9477,6 +9476,75 @@ function appStart() {
   });
   procExtend();
 
+  // v8: je Verfahren nur passende Felder, fehlende ergänzen und sinnvoll sortieren
+  // (Einstellung/Werkzeug → Zusatz/Gas → Werkstück → Naht, Länge, Anzahl)
+  var FL8 = R("Fläche", "m²", 0.1, 500, 0.1);
+  var PROC_FIX8 = {
+    "Strahlen": { add: [FL8], order: ["Strahlmittel", "Strahldruck", "Reinheitsgrad", "Fläche"] },
+    "Entgraten": { add: [R("Kantenlänge", "mm", 10, 20000, 10)], order: ["Werkzeug", "Fasengröße", "Kantenlänge"] },
+    "Fase anarbeiten": { add: [R("Blechdicke", "mm", 2, 60, 1), R("Fasenlänge", "mm", 10, 20000, 10)], order: ["Verfahren", "Fasenwinkel", "Fasenbreite", "Blechdicke", "Fasenlänge"] },
+    "Heften": { add: [LST("Schweißverfahren", "", ["MAG", "MIG", "WIG", "E-Hand"])], order: ["Schweißverfahren", "Heftlänge", "Heftabstand", "Anzahl Heftstellen"] },
+    "Entfetten": { add: [FL8], order: ["Reinigungsmittel", "Einwirkzeit", "Fläche"] },
+    "Beizen": { order: ["Beizmittel", "Badtemperatur", "Beizzeit"] },
+    "Erwärmen": { add: [LST("Wärmequelle", "", ["Ofen", "Brenner", "Induktion", "Esse"])], order: ["Wärmequelle", "Ofentemperatur", "Haltezeit"] },
+    "Nieten": { add: [R("Anzahl Niete", "Stk", 1, 2000, 1)], order: ["Nietart", "Nietdurchmesser", "Nietlänge", "Anzahl Niete"] },
+    "Schraubverbindung": { order: ["Schraubengröße", "Festigkeitsklasse", "Oberfläche", "Verbindungsart", "Anzugsmoment", "Zugfestigkeit", "Streckgrenze", "Anzahl Schrauben"] },
+    "Löten": { add: [LST("Werkstoff", "", ["Stahl", "Edelstahl", "Kupfer", "Messing", "verzinkter Stahl", "Titanzink"]), R("Lötnahtlänge", "mm", 1, 5000, 10)], order: ["Lot", "Temperatur", "Werkstoff", "Lötnahtlänge"] },
+    "Kleben": { order: ["Klebstoff", "Vorbehandlung", "Klebspalt", "Überlappungslänge", "Pressdruck", "Aushärtezeit", "Aushärtetemperatur"] },
+    "Weichlöten": { order: ["Weichlot", "Flussmittel", "Löttemperatur", "Lötverfahren", "Lötspalt", "Werkstoff", "Lötnahtlänge"] },
+    "Blindnieten": { order: ["Bauart", "Nietdurchmesser", "Werkstoff Hülse/Dorn", "Kopfform", "Klemmlänge", "Bohrlochdurchmesser", "Anzahl"] },
+    "MAG-Schweißen": { order: ["Strom", "Spannung", "Drahtvorschub", "Lichtbogenart", "Zusatzart", "Drahtdurchmesser", "Schutzgasart", "Schutzgasmenge", "Werkstoff", "Blechdicke", "Nahtart", "Schweißposition", "Lage", "a-Maß", "Nahtlänge"] },
+    "MIG-Schweißen": { add: [LST("Lage", "", LAGE)], order: ["Strom", "Spannung", "Drahtvorschub", "Lichtbogenart", "Zusatzart", "Drahtdurchmesser", "Schutzgasart", "Schutzgasmenge", "Werkstoff", "Blechdicke", "Nahtart", "Schweißposition", "Lage", "a-Maß", "Nahtlänge"] },
+    "WIG-Schweißen": { add: [LST("Lage", "", LAGE)], order: ["Strom", "Stromart", "Spannung", "Wolframelektrode", "Wolfram-Durchmesser", "Zusatzart", "Zusatz-Durchmesser", "Gasart", "Gasmenge", "Formiergas", "Werkstoff", "Blechdicke", "Nahtart", "Schweißposition", "Lage", "a-Maß", "Nahtlänge"] },
+    "E-Hand-Schweißen": { add: [LST("Werkstoff", "", ["S235", "S355", "Feinkornbaustahl", "Edelstahl", "Gusseisen"])], order: ["Strom", "Stromart", "Elektrodentyp", "Umhüllung", "Elektroden-Durchmesser", "Elektrodenverbrauch", "Werkstoff", "Blechdicke", "Nahtart", "Schweißposition", "Lage", "a-Maß", "Nahtlänge"] },
+    "Punktschweißen": { add: [LST("Werkstoff", "", ["Baustahl", "verzinkter Stahl", "Edelstahl", "Aluminium"])], order: ["Schweißstrom", "Schweißzeit", "Elektrodenkraft", "Elektrodenwerkstoff", "Werkstoff", "Blechdicke", "Linsendurchmesser", "Punktabstand", "Anzahl Punkte"] },
+    "Bolzenschweißen": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium"]), R("Blechdicke", "mm", 0.5, 30, 0.5)], order: ["Zündart", "Schweißstrom", "Schweißzeit", "Bolzenart", "Bolzendurchmesser", "Werkstoff", "Blechdicke", "Anzahl Bolzen"] },
+    "Gasschmelzschweißen": { add: [R("Nahtlänge", "mm", 10, 5000, 10)], order: ["Brenngas", "Schweißdüse", "Sauerstoffdruck", "Acetylendruck", "Flammeneinstellung", "Schweißrichtung", "Schweißstab", "Blechdicke", "Schweißgeschwindigkeit", "Nahtlänge"] },
+    "Plasmaschweißen": { order: ["Strom", "Plasmagas", "Schutzgas", "Werkstoff", "Blechdicke", "Nahtlänge"] },
+    "Laserstrahlschweißen": { order: ["Laserleistung", "Schweißgeschwindigkeit", "Schutzgas", "Blechdicke", "Nahtlänge"] },
+    "Brennschneiden": { order: ["Brenngas", "Brennerdüse", "Schneidsauerstoffdruck", "Düsenabstand", "Schnittgeschwindigkeit", "Schnittdicke", "Fase", "Schnittlänge"] },
+    "Plasmaschneiden": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium"])], order: ["Strom", "Plasmagas", "Schnittgeschwindigkeit", "Werkstoff", "Schnittdicke", "Schnittlänge"] },
+    "Sägen": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer/Messing", "Gusseisen"]), R("Anzahl Schnitte", "Stk", 1, 2000, 1)], order: ["Sägeblatt", "Zahnteilung", "Schnittgeschwindigkeit", "Werkstoff", "Schnittlänge", "Anzahl Schnitte"] },
+    "Flexschnitt": { order: ["Trennscheibe", "Scheibendurchmesser", "Scheibendicke", "Höchstdrehzahl", "Schnittlänge", "Scheibenverbrauch"] },
+    "Laserschneiden": { order: ["Laserleistung", "Schneidgas", "Schnittgeschwindigkeit", "Schnittdicke", "Schnittlänge"] },
+    "Tafelscheren": { order: ["Werkstoff", "Blechdicke", "Schneidspalt", "Schnittlänge"] },
+    "Scheren": { order: ["Schere", "Werkstoff", "Blechdicke", "Schneidspalt", "Schnittlänge"] },
+    "Bohren": { add: [R("Anzahl Bohrungen", "Stk", 1, 2000, 1)], order: ["Bohrertyp", "Bohrdurchmesser", "Spitzenwinkel", "Werkstoff", "Schnittgeschwindigkeit", "Drehzahl", "Vorschub", "Kühlschmierstoff", "Bohrtiefe", "Anzahl Bohrungen"] },
+    "Fräsen": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer/Messing", "Gusseisen"])], order: ["Fräsverfahren", "Fräserdurchmesser", "Zähnezahl", "Werkstoff", "Drehzahl", "Vorschub", "Schnitttiefe", "Kühlschmierstoff"] },
+    "Schleifen": { order: ["Werkzeug", "Schleifmittel", "Körnung", "Bindung", "Härtegrad", "Scheibendurchmesser", "Drehzahl", "Höchstdrehzahl", "Arbeitshöchstgeschwindigkeit"] },
+    "Drehen": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer/Messing", "Gusseisen"]), R("Durchmesser", "mm", 1, 500, 0.5), R("Schnittgeschwindigkeit", "m/min", 5, 400, 5), LST("Kühlschmierstoff", "", ["Emulsion", "Schneidöl", "trocken"])], order: ["Schneidstoff", "Werkstoff", "Durchmesser", "Schnittgeschwindigkeit", "Drehzahl", "Vorschub", "Schnitttiefe", "Kühlschmierstoff"] },
+    "Bohren (Kernloch)": { order: ["Gewinde", "Kernlochdurchmesser", "Bohrertyp", "Werkstoff", "Schnittgeschwindigkeit", "Drehzahl", "Bohrtiefe"] },
+    "Senken": { add: [R("Anzahl", "Stk", 1, 2000, 1)], order: ["Senkwinkel", "Senkdurchmesser", "Drehzahl", "Anzahl"] },
+    "Reiben": { add: [LST("Passung", "", ["H7", "H8", "H9", "H11"])], order: ["Reibahlendurchmesser", "Passung", "Drehzahl"] },
+    "Gewindeschneiden": { add: [R("Anzahl Gewinde", "Stk", 1, 2000, 1)], order: ["Verfahren", "Gewinde", "Kernlochdurchmesser", "Gewindetiefe", "Schneidöl", "Anzahl Gewinde"] },
+    "Gewinde formen": { order: ["Gewindeformer", "Gewinde", "Drehzahl"] },
+    "Biegen": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer/Messing", "Gusseisen"])], order: ["Werkstoff", "Biegewinkel", "Biegeradius", "Biegelänge", "Biegekraft"] },
+    "Richten": { order: ["Richtverfahren", "Richtkraft"] },
+    "Abkanten": { add: [R("Anzahl Kantungen", "Stk", 1, 500, 1)], order: ["Werkstoff", "Blechdicke", "Gesenkweite (V)", "Innenradius", "Abkantwinkel", "Abkantlänge", "Abkantkraft", "Anzahl Kantungen"] },
+    "Rundbiegen": { add: [LST("Werkstoff", "", ["Baustahl", "Edelstahl", "Aluminium", "Kupfer/Messing", "Gusseisen"])], order: ["Werkstoff", "Blechdicke", "Radius", "Blechlänge"] },
+    "Falzen": { add: [R("Blechdicke", "mm", 0.3, 2, 0.1), R("Falzlänge", "mm", 10, 6000, 10)], order: ["Falzart", "Blechdicke", "Falzbreite", "Falzlänge"] },
+    "Bördeln": { add: [R("Bördellänge", "mm", 10, 6000, 10)], order: ["Blechdicke", "Bördelbreite", "Bördellänge"] },
+    "Flammrichten": { order: ["Werkstoff", "Blechdicke", "Wärmefigur", "Brennereinsatz", "Richttemperatur", "Anzahl Wärmestellen"] },
+    "Durchsetzen": { order: ["Werkzeug", "Blechdicke", "Durchsetzhöhe", "Durchsetzlänge"] },
+    "Flammhärten": { order: ["Stahl", "Brenner", "Härtetemperatur", "Abschreckmittel", "Einhärtetiefe"] },
+    "Verzinken": { add: [LST("Verfahren", "", ["galvanisch", "Feuerverzinken", "Spritzverzinken", "Zinklamellen"]), FL8], order: ["Verfahren", "Zinkschichtdicke", "Fläche"] },
+    "Grundieren": { add: [FL8], order: ["Grundierung", "Schichtdicke", "Trockenzeit", "Fläche"] },
+    "Spritzlackieren": { add: [FL8], order: ["Lacksystem", "Spritzdruck", "Schichtdicke", "Trockenzeit", "Fläche"] },
+    "Pulverbeschichten": { add: [FL8], order: ["Pulverart", "Schichtdicke", "Einbrenntemperatur", "Einbrennzeit", "Fläche"] },
+    "Feuerverzinken": { add: [R("Gewicht", "kg", 1, 5000, 1)], order: ["Zinkbadtemperatur", "Tauchzeit", "Schichtdicke", "Gewicht"] },
+    "Entrosten": { add: [FL8], order: ["Verfahren", "Reinheitsgrad", "Dauer", "Fläche"] },
+    "Schonstrahlen": { add: [FL8], order: ["Strahlmittel", "Strahldruck", "Fläche"] }
+  };
+  function procOrder(list, order) {
+    var ix = function (l) { var i = order.indexOf(l); return i < 0 ? 999 : i; };
+    return list.map(function (p, i) { return { p: p, i: i }; }).sort(function (a, b) { return (ix(a.p.label) - ix(b.p.label)) || (a.i - b.i); }).map(function (o) { return o.p; });
+  }
+  PROC_LIB.forEach(function (pr) {
+    var fx = PROC_FIX8[pr.name]; if (!fx) return;
+    (fx.add || []).forEach(function (np) { if (!pr.params.some(function (p) { return p.label === np.label; })) pr.params.push(JSON.parse(JSON.stringify(np))); });
+    if (fx.order) pr.params = procOrder(pr.params, fx.order);
+  });
+
   // Rang nach Metallbautechniken-Datensatz: erst Verfahrensgruppe (PROC_GROUPS), dann Reihenfolge im Datensatz (PROC_LIB); unbekannt/leer ans Ende
   function procRank(name) {
     if (!name) return 1e9;
@@ -9783,7 +9851,6 @@ function appStart() {
     var pr = PROC_LIB.filter(function (x) { return x.name === k.process; })[0];
     var pool = [];
     if (pr) pool = pool.concat(pr.params || []);
-    PROC_LIB.forEach(function (x) { if (pr && x !== pr && x.group === pr.group) pool = pool.concat(x.params || []); });
     var have = {}, out = [];
     (k.params || []).forEach(function (p) { have[p.label] = 1; });
     pool.forEach(function (p) { if (!have[p.label]) { have[p.label] = 1; out.push(p); } });
@@ -9800,7 +9867,7 @@ function appStart() {
         var on = !kpHidden(k.word, p.label);
         chips += '<button class="qchip' + (on ? " on" : "") + '" data-act="kp-chip" data-w="' + esc(k.word) + '" data-l="' + esc(p.label) + '" aria-pressed="' + on + '">' + esc(p.label) + "</button>";
       });
-      // Weitere wählbare Felder aus der Bibliothek (gleiches Verfahren und gleiche Verfahrensgruppe)
+      // Weitere wählbare Felder aus der Bibliothek (nur dieses Verfahren)
       var ex = kwExtraParams(k);
       if (ex.length) chips += '<span class="chip-sub">Weitere Felder' + (kws.length > 1 ? " · " + esc(cap(k.word)) : "") + "</span>" + ex.map(function (p) {
         return '<button class="qchip qchip-add" data-act="kp-chip-add" data-w="' + esc(k.word) + '" data-l="' + esc(p.label) + '" aria-pressed="false">+ ' + esc(p.label) + "</button>";
@@ -10280,22 +10347,10 @@ function appStart() {
         tbBtn("kw-back", null, "Abbrechen", false, "c3") + '<button type="button" class="tb c3 tb-blue" data-act="kp-save" data-val="' + idx + '"><b>Übernehmen</b></button>' +
       "</div>";
   }
-  // Verwandte Verfahren, deren Felder beim Hinzufügen als „passend“ gelten; aus der übrigen Gruppe nur allgemeine Felder
-  var PROC_REL = {
-    "MAG-Schweißen": ["MIG-Schweißen", "Heften"], "MIG-Schweißen": ["MAG-Schweißen", "Heften"], "WIG-Schweißen": ["Plasmaschweißen", "Heften"], "E-Hand-Schweißen": ["Heften", "Fugenhobeln"],
-    "Plasmaschweißen": ["WIG-Schweißen"], "Gasschmelzschweißen": ["Hartlöten", "Flammrichten"], "Punktschweißen": ["Stumpfschweißen (Widerstand)"],
-    "Weichlöten": ["Löten", "Hartlöten"], "Hartlöten": ["Löten", "Weichlöten"], "Löten": ["Weichlöten", "Hartlöten"],
-    "Bohren": ["Bohren (Kernloch)", "Senken", "Reiben"], "Bohren (Kernloch)": ["Bohren", "Gewindeschneiden"], "Gewindeschneiden": ["Bohren (Kernloch)", "Gewinde formen"],
-    "Tafelscheren": ["Scheren"], "Scheren": ["Tafelscheren"], "Brennschneiden": ["Plasmaschneiden"], "Plasmaschneiden": ["Brennschneiden", "Laserschneiden"], "Laserschneiden": ["Plasmaschneiden"],
-    "Flexschnitt": ["Schleifen"], "Schleifen": ["Flexschnitt"], "Biegen": ["Abkanten", "Rundbiegen"], "Abkanten": ["Biegen"], "Richten": ["Flammrichten"], "Flammrichten": ["Richten"],
-    "Härten": ["Anlassen", "Vergüten"], "Anlassen": ["Härten"], "Vergüten": ["Härten", "Anlassen"], "Flammhärten": ["Härten", "Anlassen"], "Einsatzhärten": ["Härten", "Anlassen"],
-    "Nieten": ["Blindnieten"], "Blindnieten": ["Nieten"], "Dübelmontage": ["Einmörteln", "Bolzensetzen"], "Einmörteln": ["Dübelmontage"], "Schraubverbindung": ["Dübelmontage"]
-  };
-  var PARAM_GEN = ["Blechdicke", "Werkstoff", "Nahtlänge", "Schnittlänge", "Anzahl", "Dauer", "Nahtart", "Schweißposition"];
   function libFit() {
     var chosen = st.kwDraft && st.kwDraft.process ? st.kwDraft.process : "";
     var pr = PROC_LIB.filter(function (x) { return x.name === chosen; })[0];
-    return pr && !libUi.all ? pr : null;
+    return pr || null;
   }
   function libRender() {
     var chosen = st.kwDraft && st.kwDraft.process ? st.kwDraft.process : "";
@@ -10303,19 +10358,17 @@ function appStart() {
     var seen = {}, out = [], fit = libFit();
     (st.kwDraft && st.kwDraft.params || []).forEach(function (p) { if (fit) seen[p.label + "|" + (p.unit || "")] = true; });
     PROC_LIB.forEach(function (pr) {
-      var rel = fit ? (pr.name === fit.name ? 2 : (PROC_REL[fit.name] || []).indexOf(pr.name) >= 0 ? 1 : pr.group === fit.group ? 0 : -1) : 2;
-      if (rel < 0) return;
+      if (fit && pr.name !== fit.name) return;
       if (!fit && libUi.g && pr.group !== libUi.g) return;
       pr.params.forEach(function (p) {
         var key = p.label + "|" + (p.unit || "");
         if (seen[key]) return;
-        if (rel === 0 && PARAM_GEN.indexOf(p.label) < 0) return;
         if (q && (p.label + " " + (p.unit || "") + " " + pr.name + " " + pr.group + " " + paramSummary(p)).toLowerCase().indexOf(q) === -1) return;
         seen[key] = true;
         out.push({ p: p, pr: pr });
       });
     });
-    out.sort(function (a, b) {
+    if (!fit) out.sort(function (a, b) {
       var ca = a.pr.name === chosen ? 0 : 1, cb = b.pr.name === chosen ? 0 : 1;
       if (libUi.sort !== "az" && ca !== cb) return ca - cb;
       if (libUi.sort !== "az") {
@@ -10329,13 +10382,12 @@ function appStart() {
     if (box) box.innerHTML = out.map(function (o, i) {
       return '<div class="tr kw-tile"><button class="kw-tap" data-act="kw-lib" data-val="' + i + '"><b>' + esc(o.p.label) + (o.p.unit ? " (" + esc(o.p.unit) + ")" : "") + "</b>" +
         "<small>" + esc((fit && o.pr.name === fit.name ? "" : o.pr.name + " · ") + paramSummary(o.p)) + "</small></button></div>";
-    }).join("") || tsTile("Parameter", fit ? "Alle passenden Parameter sind schon drin" : "Nichts gefunden", "c6");
+    }).join("") || tsTile("Parameter", fit ? "Alle schon drin" : "Nichts gefunden", "c6");
   }
   function libMenu() {
     var fit = libFit(), chosen = st.kwDraft && st.kwDraft.process ? st.kwDraft.process : "";
     $("sheet").innerHTML = '<div class="grab"></div><div class="sheet-title">Parameter hinzufügen</div>' +
-      '<div class="tform">' + tfIn("libSearch", "Suchen, z. B. Strom, Schichtdicke", libUi.q, "search") +
-        (chosen && PROC_LIB.some(function (x) { return x.name === chosen; }) ? '<div class="tseg">' + tbBtn("lib-all", "0", "Passend zu " + esc(chosen), !libUi.all) + tbBtn("lib-all", "1", "Alle", !!libUi.all) + "</div>" : "") +
+      '<div class="tform">' + tfIn("libSearch", fit ? "In " + chosen + " suchen" : "Suchen, z. B. Strom, Schichtdicke", libUi.q, "search") +
       "</div>" +
       (fit ? "" : groupChips(libUi, "lib-grp") + sortRow(libUi, "lib-sort")) +
       '<div id="libList" class="tform kw-list"></div>' +
@@ -10526,6 +10578,20 @@ function appStart() {
         supplier: "", link: "", priceNet: "", vat: prefVat(), place: "", created: Date.now(), updated: Date.now(), priceHist: [] });
       save(K_CONS, cl);
     }
+  }
+  // v8: Keywords nur mit Feldern ihres Verfahrens, in Bibliotheksreihenfolge
+  if (!load("zeit_kw_seed_v8", false)) {
+    setLocal("zeit_kw_seed_v8", true);
+    st.keywords.forEach(function (k) {
+      var pr = PROC_LIB.filter(function (x) { return x.name === k.process; })[0];
+      if (!pr || !Array.isArray(k.params)) return;
+      var own = pr.params.map(function (x) { return x.label; });
+      // Felder anderer Verfahren derselben Gruppe (früher über „Weitere Felder“ angeboten) wieder entfernen
+      var foreign = {};
+      PROC_LIB.forEach(function (x) { if (x !== pr && x.group === pr.group) x.params.forEach(function (q) { if (own.indexOf(q.label) < 0) foreign[q.label + "|" + (q.unit || "")] = 1; }); });
+      k.params = procOrder(k.params.filter(function (q) { return !foreign[q.label + "|" + (q.unit || "")]; }), own);
+    });
+    save(K_KW, st.keywords);
   }
   try { dailyBackupCheck(); } catch (e) { /* Sicherung ist optional */ }
   // Startfenster, solange keine Cloud-Verbindung hinterlegt ist
