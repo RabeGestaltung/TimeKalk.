@@ -2520,6 +2520,12 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .am-sk { position: relative; margin: 0; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); }
   .am-skimg { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: #fff; cursor: pointer; }
   .am-skimg img { display: block; width: 100%; height: auto; max-height: 60vh; object-fit: contain; border-radius: 0 !important; }
+  .am-sk.fold { min-height: 50px; }
+  .am-skbar { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; width: 100%; min-height: 50px; padding: 6px 90px 6px 14px; margin: 0; border: 0; background: #fff; color: #2A2B2E; font: inherit; text-align: left; cursor: pointer; }
+  .am-skbar b { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; } .am-skbar small { font-size: 11px; color: #8A8A8E; text-transform: none; }
+  .am-sk.fold .am-phx, .am-sk.fold .am-phd { top: 10px; box-shadow: none; border: 1px solid #E4E4E4; }
+  .am-sk.fold figcaption { display: none; }
+  .am-pcard[data-act] { cursor: pointer; }
   .am-sk figcaption { padding: 10px 12px; border-top: 1px solid #EEEEEE; font-size: 14px; line-height: 1.35; white-space: pre-wrap; color: #2A2B2E; }
   html body #main .am-bottom { margin: 4px 0 0 !important; }
   .am-pdfb { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 50px; margin: 0; padding: 0 12px; background: #fff; border: 1px solid #E4E4E4; border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 6px 16px rgba(0,0,0,.04); color: #2457D6; font: inherit; cursor: pointer; }
@@ -2534,6 +2540,8 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .sk-tile[hidden] { display: none; }
   .sk-tile.on { background: #EAF1FD; border-color: #2457D6; color: #2457D6; }
   .sk-tile.blue { background: #2457D6; border-color: #2457D6; color: #fff; }
+  .sk-tile.sk-exp { flex: 0 0 56px; width: 56px; }
+  .sk-side .sk-head .sk-tile.sk-exp { flex: 0 0 56px; }
   .sk-tile.sk-wide { flex: 0 0 auto; padding: 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
   .sk-tile:disabled { opacity: .5; }
   .sk-tile.off { color: #A3A3A8; }
@@ -2560,6 +2568,10 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .sk-pi .sw.sq { border-radius: 4px; width: 28px; height: 38px; }
   .sk-fmt { display: block; margin: 4px 0 2px; border: 2px solid #2A2B2E; border-radius: 2px; }
   .sk-fmt.q { width: 38px; height: 27px; margin-top: 9px; } .sk-fmt.h { width: 27px; height: 38px; }
+  .sk-fmt.e { width: 38px; height: 30px; margin-top: 8px; border-style: dashed; }
+  .sk-fmt.iso { width: 34px; height: 34px; border-color: #A3A3A8; }
+  .sk-fmt.iso.i30 { border-color: #2A2B2E; background-image: repeating-linear-gradient(30deg, transparent 0 6px, #9AA0AC 6px 7px), repeating-linear-gradient(150deg, transparent 0 6px, #9AA0AC 6px 7px); }
+  .sk-fmt.iso.i45 { border-color: #2A2B2E; background-image: repeating-linear-gradient(45deg, transparent 0 6px, #9AA0AC 6px 7px), repeating-linear-gradient(135deg, transparent 0 6px, #9AA0AC 6px 7px); }
   .sk-fmt.h.a4 { width: 23px; height: 32px; margin-top: 10px; }
   .sk-fmt.d { width: 34px; height: 34px; background-image: radial-gradient(#8A8A8E 1.2px, transparent 1.4px); background-size: 8px 8px; background-position: 4px 4px; }
   .sk-fmt.s { width: 34px; height: 34px; background-image: radial-gradient(#2457D6 2.4px, transparent 2.8px), linear-gradient(#C9CBD2 1px, transparent 1px), linear-gradient(90deg, #C9CBD2 1px, transparent 1px); background-size: 34px 34px, 8px 8px, 8px 8px; background-position: 11px 11px, 0 0, 0 0; }
@@ -5022,8 +5034,8 @@ function appStart() {
   // ---------- Zeichenmodul: Blatt A4/A3 in mm, scharf in Bildschirmauflösung, Raster und Fangen, Ebenen, Flächen aus Linien ----------
   var SK_COLS = [["#111111", "Schwarz"], ["#E53935", "Rot"], ["#2457D6", "Blau"], ["#2E9D47", "Grün"], ["#F5A623", "Orange"], ["#8A8A8E", "Grau"], ["#FFFFFF", "Weiß"]];
   var SK_PAPER = [["#FFFFFF", "Weiß"], ["#A3A3A8", "Grau"], ["#1C1C1E", "Schwarz"], ["#2457D6", "Blau"]];
-  var SK_FMT = { A4: [210, 297], A3: [297, 420] };
-  var SK_GRIDS = [1, 2, 5, 10, 20, 50, 100];
+  var SK_FMT = { A4: [210, 297], A3: [297, 420], E: [150000, 150000] };
+  var SK_GRIDS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
   var SK_FONT = "-apple-system, Helvetica, Arial, sans-serif";
   function skSvg(d, s) { return '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>"; }
   var SK_IC = {
@@ -5042,6 +5054,7 @@ function appStart() {
     fill: '<rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12l8-8M4 20L20 4M12 20l8-8"/>',
     ocr: '<path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><path d="M8 15l2.5-6L13 15M9 13h3M15 9v6"/>',
     fit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+    share: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
     eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
     eyeoff: '<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.6 6.7C3.7 8.4 2 12 2 12s3.5 6 10 6c1.6 0 3-.4 4.3-1"/>'
@@ -5218,7 +5231,12 @@ function appStart() {
   function skMeasure(t, fs, w) { if (!SK_MC) SK_MC = document.createElement("canvas").getContext("2d"); SK_MC.font = (w || 600) + " " + fs + "px " + SK_FONT; return SK_MC.measureText(t).width; }
   function skLocalBox(el, U) {
     if (el.t === "text") { var fs = skFont(el, U), tw = 0, ls = String(el.s).split("\n"); ls.forEach(function (l) { tw = Math.max(tw, skMeasure(l, fs)); }); return [0, -fs, tw, (ls.length - 1) * fs * 1.2 + fs * 0.25]; }
-    var r = skSymR(el, U); return [-r, -r * 1.5, r * 2.4, r];
+    var r = skSymR(el, U);
+    if (SK_LEAD[el.k]) {
+      var kn = skKnee(el, U), f2 = Math.max(2.5 * U, r * 0.55), tw2 = (el.s ? skMeasure(el.s, f2) : 0) + r * 1.6, rt = kn[0] >= 0;
+      return [Math.min(-r * 0.7, rt ? kn[0] : kn[0] - tw2), Math.min(-r * 0.7, kn[1] - f2 * 1.4), Math.max(r * 0.7, rt ? kn[0] + tw2 : kn[0]), Math.max(r * 0.7, kn[1] + r * 0.3)];
+    }
+    return [-r, -r * 1.5, r * 2.4, r];
   }
   function skBox(el, U) {
     if (el.t === "text" || el.t === "sym") {
@@ -5234,6 +5252,7 @@ function appStart() {
     if (el.a) el.a = mv(el.a);
     if (el.b) el.b = mv(el.b);
     if (el.c) el.c = mv(el.c);
+    if (el.sp) el.sp = mv(el.sp);
   }
   function skScaled(el, o, kx, ky) {
     var e = skCl(el), uni = e.t === "text" || e.t === "sym" || ((e.t === "ell") && e.rot);
@@ -5244,6 +5263,8 @@ function appStart() {
     if (e.a) e.a = mp(e.a);
     if (e.b) e.b = mp(e.b);
     if (e.c) { e.c = mp(e.c); e.rx *= kx; e.ry *= ky; }
+    if (e.sp) e.sp = mp(e.sp);
+    if (e.lp) e.lp = [e.lp[0] * kx, e.lp[1] * kx];
     if (e.t === "text") e.fs = (el.fs || 10) * kx;
     if (e.t === "sym") e.r = (el.r || 10) * kx;
     return e;
@@ -5254,6 +5275,7 @@ function appStart() {
     if (e.p) e.p = e.p.map(R);
     if (e.a) e.a = R(e.a);
     if (e.b) e.b = R(e.b);
+    if (e.sp) e.sp = R(e.sp);
     if (e.t === "ell") { e.c = R(e.c); e.rot = (e.rot || 0) + a; }
     if (e.t === "text" || e.t === "sym") e.rot = (e.rot || 0) + a;
     return e;
@@ -5274,26 +5296,6 @@ function appStart() {
     return el.p && el.p.length === 1 && skDist(p, el.p[0]) < tol;
   }
   function skInside(el, p) { if (!skIsClosed(el)) return false; var pts = skPts(el); return pts ? skPip(p, pts) : false; }
-  // Einzelne Linie in einem Bauteil: Seite eines Rechtecks oder Vielecks, sonst das ganze Bauteil
-  function skUnitAt(el, p, tol) {
-    if (el.t === "rect" || el.t === "poly") { var s = skSegs(el), bi = -1, bd = tol; s.forEach(function (g, i) { var d = skSegD(p, g[0], g[1]); if (d < bd) { bd = d; bi = i; } }); return bi; }
-    return -2;
-  }
-  // Seite k aus einem Rechteck oder Vieleck entfernen: der Rest bleibt als offener Linienzug stehen
-  function skCutUnit(el, k) {
-    var base = { c2: el.c2, w: el.w, mw: el.mw, ly: el.ly }; if (el.ls) base.ls = el.ls;
-    var p = el.t === "rect" ? skRectPts(el) : el.p.slice(), closed = el.t === "rect" || skIsClosed(el), out = [];
-    if (closed && skDist(p[0], p[p.length - 1]) < 1e-9) p.pop();
-    if (closed) {
-      var n = p.length, q = []; for (var i = 1; i <= n; i++) q.push(p[(k + i) % n]);
-      if (q.length >= 2) out.push(Object.assign({ t: "poly", p: q }, base));
-    } else {
-      var A = p.slice(0, k + 1), B = p.slice(k + 1);
-      if (A.length >= 2) out.push(Object.assign({ t: "poly", p: A }, base));
-      if (B.length >= 2) out.push(Object.assign({ t: "poly", p: B }, base));
-    }
-    return out;
-  }
   function skSegSegD(a, b, c, d) {
     var den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]);
     if (Math.abs(den) > 1e-12) {
@@ -5383,7 +5385,7 @@ function appStart() {
     else ctx.setLineDash([]);
   }
   // Schraffuren nach DIN ISO 128 und DIN 1356, vereinfacht
-  function skHatch(ctx, k, bx, U, col, minW) {
+  function skHatch(ctx, k, bx, U, col, minW, poly) {
     var x0 = bx[0] - 2 * U, y0 = bx[1] - 2 * U, x1 = bx[2] + 2 * U, y1 = bx[3] + 2 * U, w = x1 - x0, h = y1 - y0, x, y, i;
     var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(w, h) / 2 + 4 * U, s = 12 * U, Q = Math.PI / 4, lw0 = Math.max(1.1 * U, (minW || 0) * 0.8);
     ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw0; ctx.setLineDash([]); ctx.lineCap = "butt"; ctx.lineJoin = "round";
@@ -5410,16 +5412,16 @@ function appStart() {
     else if (k === "gips") { ctx.lineCap = "round"; ctx.lineWidth = lw0 * 1.1; fam(0, 1.5 * s, function (yy) { hl(yy, [0.001, 0.28 * s]); hl(yy + 0.45 * s, [0.001, 0.28 * s]); }); }
     else if (k === "dicht") fam(0, 2.6 * s, function (yy) { hl(yy); ctx.lineWidth = lw0 * 3.2; hl(yy, [1.4 * s, 1.4 * s]); ctx.lineWidth = lw0; });
     else if (k === "daemm") {
-      // Dämmstoff: Schlaufenlinie (gestreckte Zykloide) je Lage
-      var rh = 4 * s, a = 2.6 * s / (2 * Math.PI), bb = a * 2.2, c = rh * 0.45;
-      ctx.beginPath();
-      for (y = y0 + rh / 2; y < y1 + rh / 2; y += rh) {
-        for (var t = (x0 - cx) / a - 7, first = true; a * t - bb + cx < x1 + 2 * s; t += 0.1) {
-          var px = cx + a * t - bb * Math.sin(2 * t), py = y - c * Math.cos(t);
-          if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
-        }
+      // Dämmstoff wie im CAD: eine Schlaufenlinie entlang der Fläche, Höhe = Dicke der Dämmlage
+      var mr = poly && poly.length > 2 ? skMinRect(poly) : null;
+      if (!mr) mr = w >= h ? { an: 0, w: w, h: h, c: [cx, cy] } : { an: Math.PI / 2, w: h, h: w, c: [cx, cy] };
+      var T = Math.max(mr.h, 2 * U), a = T * 0.62 / (2 * Math.PI), bb = a * 2.2, c = T * 0.46, ext = mr.w / 2 + T;
+      ctx.save(); ctx.translate(mr.c[0], mr.c[1]); ctx.rotate(mr.an); ctx.beginPath();
+      for (var t = -ext / a - 6, first = true; a * t - bb < ext; t += 0.08) {
+        var px = a * t - bb * Math.sin(2 * t), py = -c * Math.cos(t);
+        if (first) { ctx.moveTo(px, py); first = false; } else ctx.lineTo(px, py);
       }
-      ctx.stroke();
+      ctx.stroke(); ctx.restore();
     } else if (k === "holz") {
       ctx.beginPath();
       for (y = y0 + 7 * U, i = 0; y < y1 + 10 * U; y += 13 * U, i++) { for (x = x0; x <= x1 + 6 * U; x += 6 * U) { var yy = y + Math.sin(x / (38 * U) + i * 1.7) * 3.5 * U; if (x === x0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy); } }
@@ -5465,13 +5467,17 @@ function appStart() {
     function T(t, tx, ty, al, bl) { if (!t) return; ctx.font = "600 " + fs + "px " + SK_FONT; ctx.textAlign = al || "left"; ctx.textBaseline = bl || "alphabetic"; ctx.fillText(t, tx, ty); }
     function TW(t) { return t ? skMeasure(t, fs) : 0; }
     function cross(ext) { L(x - ext, y, x + ext, y, thin, dd); L(x, y - ext, x, y + ext, thin, dd); }
-    function leader(rr, t) { var ex = x + r * 1.25, ey = y - r * 1.25; L(x + rr * 0.707, y - rr * 0.707, ex, ey, thin); L(ex, ey, ex + TW(t) + 2 * U, ey, thin); T(t, ex + U, ey - 1.5 * U); }
+    function leader(rr, t) {
+      var kn = skKnee(el, U), ex = kn[0], ey = kn[1], dl = Math.hypot(ex, ey) || 1, tw = TW(t) + 2 * U, rt = ex >= 0;
+      if (dl > rr) L(ex / dl * rr, ey / dl * rr, ex, ey, thin);
+      L(ex, ey, rt ? ex + tw : ex - tw, ey, thin); T(t, rt ? ex + U : ex - U, ey - 1.5 * U, rt ? "left" : "right");
+    }
     function weld(kind) {
-      var ex = x + r, ey = y - r, rl = Math.max(r * 2.2, TW(s) + r * 1.4), m = ex + r * 0.9;
+      var kn = skKnee(el, U), ex = kn[0], ey = kn[1], sg = ex >= 0 ? 1 : -1, rl = Math.max(r * 2.2, TW(s) + r * 1.4), m = ex + sg * r * 0.9;
       L(x, y, ex, ey, thin); ctx.lineWidth = thin; skHead(ctx, [ex, ey], [x, y], Math.max(2.5 * U, r * 0.35));
-      L(ex, ey, ex + rl, ey, thin);
-      if (kind === "v") { L(m - r * 0.3, ey - r * 0.55, m, ey, thin); L(m, ey, m + r * 0.3, ey - r * 0.55, thin); T(s, m + r * 0.45, ey - 1.5 * U); }
-      else { ctx.lineWidth = thin; ctx.beginPath(); ctx.moveTo(m, ey); ctx.lineTo(m, ey - r * 0.55); ctx.lineTo(m + r * 0.55, ey); ctx.closePath(); ctx.stroke(); T(s, m - U, ey - 1.5 * U, "right"); }
+      L(ex, ey, ex + sg * rl, ey, thin);
+      if (kind === "v") { L(m - r * 0.3, ey - r * 0.55, m, ey, thin); L(m, ey, m + r * 0.3, ey - r * 0.55, thin); T(s, m + sg * r * 0.45, ey - 1.5 * U, sg > 0 ? "left" : "right"); }
+      else { ctx.lineWidth = thin; ctx.beginPath(); ctx.moveTo(m, ey); ctx.lineTo(m, ey - r * 0.55); ctx.lineTo(m + sg * r * 0.55, ey); ctx.closePath(); ctx.stroke(); T(s, m - sg * U, ey - 1.5 * U, sg > 0 ? "right" : "left"); }
       if (kind === "r") C(ex, ey, r * 0.18, thin);
     }
     switch (el.k) {
@@ -5491,7 +5497,7 @@ function appStart() {
       case "schnitt": L(x, y - r * 0.7, x, y + r * 0.7, lw * 2.2); L(x, y - r * 0.7, x + r * 0.9, y - r * 0.7, thin); ctx.lineWidth = thin; skHead(ctx, [x, y - r * 0.7], [x + r * 0.9, y - r * 0.7], Math.max(2.5 * U, r * 0.32)); T(s, x + r * 1.05, y - r * 0.55, "left", "middle"); break;
       case "kote": L(x - r * 0.7, y, x + r * 0.7 + TW(s) + r * 0.4, y, thin); ctx.lineWidth = thin; ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - r * 0.3, y - r * 0.5); ctx.lineTo(x + r * 0.3, y - r * 0.5); ctx.closePath(); ctx.stroke(); T(s, x + r * 0.5, y - 1.5 * U); break;
       case "pos": C(x, y, r * 0.55); T(s, x, y, "center", "middle"); break;
-      case "hinw": { var tw2 = TW(s); ctx.beginPath(); ctx.arc(x, y, Math.max(lw, r * 0.08), 0, Math.PI * 2); ctx.fill(); L(x, y, x + r, y - r, thin); L(x + r, y - r, x + r + tw2 + 2 * U, y - r, thin); T(s, x + r + U, y - r - 1.5 * U); break; }
+      case "hinw": { var tw2 = TW(s) + 2 * U, hk = skKnee(el, U), hR = hk[0] >= 0; ctx.beginPath(); ctx.arc(x, y, Math.max(lw, r * 0.08), 0, Math.PI * 2); ctx.fill(); L(x, y, hk[0], hk[1], thin); L(hk[0], hk[1], hR ? hk[0] + tw2 : hk[0] - tw2, hk[1], thin); T(s, hR ? hk[0] + U : hk[0] - U, hk[1] - 1.5 * U, hR ? "left" : "right"); break; }
       case "achse": C(x, y, r * 0.5, thin); T(s, x, y, "center", "middle"); L(x, y + r * 0.5, x, y + r * 2.4, thin, dd); break;
       case "nord": C(x, y, r * 0.6, thin); L(x, y + r * 0.45, x, y - r * 0.2, lw); ctx.lineWidth = lw; skHead(ctx, [x, y + r * 0.45], [x, y - r * 0.5], r * 0.4); T("N", x, y - r * 0.68, "center", "bottom"); break;
     }
@@ -5511,11 +5517,12 @@ function appStart() {
   // env: { px: Zeicheneinheit je Bildschirmpunkt (für Mindest-Strichstärke), segs: Strecken für Maßzahlen }
   function skDrawEl(ctx, el, U, env) {
     env = env || {};
+    if (el.z) U *= el.z;
     var col = el.c2 || "#E53935", px = env.px || 0, lw = Math.max(el.w || 4 * U, px * (el.mw || 1.2));
     ctx.save();
     ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    if (el.t === "fill") { skShapePath(ctx, el); ctx.save(); ctx.clip(); skHatch(ctx, el.k, skBoxOf(el.p), U, col, px); ctx.restore(); ctx.restore(); return; }
-    if (el.fill && skIsClosed(el)) { ctx.save(); skShapePath(ctx, el); ctx.clip(); skHatch(ctx, el.fill, skBox(el, U), U, col, px); ctx.restore(); }
+    if (el.t === "fill") { skShapePath(ctx, el); ctx.save(); ctx.clip(); skHatch(ctx, el.k, skBoxOf(el.p), U, col, px, el.p); ctx.restore(); ctx.restore(); return; }
+    if (el.fill && skIsClosed(el)) { ctx.save(); skShapePath(ctx, el); ctx.clip(); skHatch(ctx, el.fill, skBox(el, U), U, col, px, skPts(el)); ctx.restore(); }
     skDash(ctx, el.ls, lw, U);
     if (el.t === "path" || el.t === "poly") {
       skShapePath(ctx, el);
@@ -5554,7 +5561,7 @@ function appStart() {
     if (p.grid === true) p.grid = "kar"; if (p.grid === false) p.grid = "none";
     return p;
   }
-  function skPaperWH(p) { var f = SK_FMT[p.f] || SK_FMT.A3; return p.o === "q" ? [f[1], f[0]] : [f[0], f[1]]; }
+  function skPaperWH(p) { if (p.f === "E") return SK_FMT.E.slice(); var f = SK_FMT[p.f] || SK_FMT.A3; return p.o === "q" ? [f[1], f[0]] : [f[0], f[1]]; }
   // Alte Zeichnungen (Bildpunkte, 1600 breit) auf Millimeter umrechnen
   function skMigrate(els, paper) {
     if (paper && paper.mm) return els;
@@ -5586,10 +5593,46 @@ function appStart() {
     var paper = skPaperDef(sk.paper), wh = skPaperWH(paper);
     return { els: skMigrate(sk.els || [], sk.paper), layers: skLayers(sk), paper: paper, W: wh[0], H: wh[1], U: 0.25 };
   }
+  // Raster: kariert, gepunktet oder isometrisch (30°/45°), auf dem Bildschirm und im Export
+  var SK_GC = {
+    white: ["#E6E8EE", "#CBD0DA", "#B4BAC6", "#7E8594"], tint: ["rgba(0,0,0,.13)", "rgba(0,0,0,.24)", "rgba(0,0,0,.3)", "rgba(0,0,0,.5)"],
+    dark: ["rgba(255,255,255,.12)", "rgba(255,255,255,.24)", "rgba(255,255,255,.28)", "rgba(255,255,255,.5)"], photo: ["rgba(255,255,255,.5)", "rgba(255,255,255,.78)", "rgba(255,255,255,.7)", "rgba(255,255,255,.95)"],
+    print: ["#D2D5DC", "#AEB3BE", "#A6ACB8", "#7E8594"]
+  };
+  function skGrid(cx, paper, g, r, lw, rd, C) {
+    var x0 = r[0], y0 = r[1], x1 = r[2], y1 = r[3], gx0 = Math.ceil(x0 / g) * g, gy0 = Math.ceil(y0 / g) * g, maj = g < 10 ? 10 : g * 5;
+    var isMaj = function (v) { return Math.abs(v / maj - Math.round(v / maj)) < 1e-6; };
+    if (paper.iso) {
+      var th = paper.iso * Math.PI / 180, gxs = g * Math.cos(th), gys = g * Math.sin(th), tn = Math.tan(th);
+      if (paper.grid === "dot") {
+        cx.fillStyle = C[2];
+        for (var mI = Math.ceil(x0 / gxs); mI * gxs <= x1; mI++) for (var nI = Math.ceil(y0 / gys); nI * gys <= y1; nI++) if (((mI + nI) % 2 + 2) % 2 === 0) cx.fillRect(mI * gxs - rd, nI * gys - rd, rd * 2, rd * 2);
+      } else {
+        cx.beginPath(); cx.strokeStyle = C[0]; cx.lineWidth = lw;
+        for (var vx = Math.ceil(x0 / gxs) * gxs; vx <= x1; vx += gxs) { cx.moveTo(vx, y0); cx.lineTo(vx, y1); }
+        var sp2 = 2 * gys;
+        for (var c1 = Math.floor((y0 - tn * x1) / sp2) * sp2; c1 <= y1 - tn * x0; c1 += sp2) { cx.moveTo(x0, tn * x0 + c1); cx.lineTo(x1, tn * x1 + c1); }
+        for (var c2 = Math.floor((y0 + tn * x0) / sp2) * sp2; c2 <= y1 + tn * x1; c2 += sp2) { cx.moveTo(x0, -tn * x0 + c2); cx.lineTo(x1, -tn * x1 + c2); }
+        cx.stroke();
+      }
+    } else if (paper.grid === "kar") {
+      [false, true].forEach(function (major) {
+        cx.beginPath(); cx.strokeStyle = major ? C[1] : C[0]; cx.lineWidth = lw;
+        for (var x = gx0; x <= x1; x += g) if (isMaj(x) === major) { cx.moveTo(x, y0); cx.lineTo(x, y1); }
+        for (var y = gy0; y <= y1; y += g) if (isMaj(y) === major) { cx.moveTo(x0, y); cx.lineTo(x1, y); }
+        cx.stroke();
+      });
+    } else if (paper.grid === "dot") {
+      for (var x2 = gx0; x2 <= x1; x2 += g) for (var y2 = gy0; y2 <= y1; y2 += g) { cx.fillStyle = isMaj(x2) && isMaj(y2) ? C[3] : C[2]; cx.fillRect(x2 - rd, y2 - rd, rd * 2, rd * 2); }
+    }
+  }
+  function skGridOn(paper) { return (paper.grid !== "none" || !!paper.iso); }
   function skRenderJpeg(sc, S, y0, hpx, q) {
     var cv = document.createElement("canvas"); cv.width = Math.round(sc.W * S); cv.height = hpx;
     var c = cv.getContext("2d"); c.fillStyle = sc.paper.c; c.fillRect(0, 0, cv.width, cv.height);
-    c.setTransform(S, 0, 0, S, 0, -y0 * S); skPaint(c, sc, { px: 0 });
+    c.setTransform(S, 0, 0, S, 0, -y0 * S);
+    if (sc.paper.gp && skGridOn(sc.paper)) skGrid(c, sc.paper, sc.paper.iso ? 10 : 5, [0, y0, sc.W, y0 + hpx / S], 0.12, 0.3, SK_GC.print);
+    skPaint(c, sc, { px: 0 });
     var url = cv.toDataURL("image/jpeg", q || 0.92); cv.width = cv.height = 1;
     return { bin: atob(url.split(",")[1]), w: Math.round(sc.W * S), h: hpx };
   }
@@ -5607,27 +5650,155 @@ function appStart() {
     var x = c.getContext("2d"); x.scale(2, 2); if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
     skDrawEl(x, el, pu || 0.14, { px: 0 }); return c.toDataURL("image/png");
   }
+  // ---- Zeichen mit Bezugspfeil: Knickpunkt (Text) und Spitze getrennt verschiebbar ----
+  var SK_LEAD = { bohr: 1, gew: 1, senk: 1, kehl: 1, kehlr: 1, vnaht: 1, hinw: 1 };
+  function skKnee(el, U) { if (el.lp) return el.lp; var r = skSymR(el, U); return el.k === "bohr" || el.k === "gew" || el.k === "senk" ? [r * 1.25, -r * 1.25] : [r, -r]; }
+  function skLeadW(el, U) { var k = skRot(skKnee(el, U), [0, 0], el.rot || 0); return [el.a[0] + k[0], el.a[1] + k[1]]; }
+  // ---- Stutzen: nur das Stück zwischen den nächsten Schnittpunkten oder Ecken entfernen ----
+  function skPolyOf(el) {
+    if (el.t === "line" || el.t === "arrow") return { pts: [el.a, el.b], closed: false, brk: false };
+    if (el.t === "rect") return { pts: skRectPts(el), closed: true, brk: true };
+    if (el.t === "ell") return { pts: skEllPts(el, 96), closed: true, brk: false };
+    if ((el.t === "poly" || el.t === "path") && el.p && el.p.length > 1) {
+      var p = el.p.slice(), c = skIsClosed(el); if (c && p.length > 2 && skDist(p[0], p[p.length - 1]) < 1e-9) p.pop();
+      return { pts: p, closed: c, brk: el.t === "poly" };
+    }
+    return null;
+  }
+  function skTrim(els, i, p, tol, ok) {
+    var e = els[i], P = skPolyOf(e); if (!P) return { rm: null, repl: [] };
+    var pts = P.pts.slice(); if (P.closed) pts.push(pts[0]);
+    var n = pts.length - 1, cum = [0], k;
+    for (k = 0; k < n; k++) cum.push(cum[k] + skDist(pts[k], pts[k + 1]));
+    var L = cum[n]; if (L <= 0) return { rm: null, repl: [] };
+    var sh = 0, bd = Infinity;
+    for (k = 0; k < n; k++) {
+      var A = pts[k], B = pts[k + 1], dx = B[0] - A[0], dy = B[1] - A[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((p[0] - A[0]) * dx + (p[1] - A[1]) * dy) / l2)) : 0, d = Math.hypot(p[0] - A[0] - t * dx, p[1] - A[1] - t * dy);
+      if (d < bd) { bd = d; sh = cum[k] + t * (cum[k + 1] - cum[k]); }
+    }
+    var br = [], eps = tol * 0.3, eb = skBoxOf(pts);
+    if (P.brk) for (k = P.closed ? 0 : 1; k < n; k++) br.push(cum[k]);
+    els.forEach(function (o, m) {
+      if (m === i || !ok(o)) return;
+      var ob = skBox(o, 1); if (ob[0] > eb[2] + tol || eb[0] > ob[2] + tol || ob[1] > eb[3] + tol || eb[1] > ob[3] + tol) return;
+      skSegs(o).forEach(function (s) {
+        for (var q = 0; q < n; q++) {
+          var a = pts[q], b = pts[q + 1], c = s[0], d = s[1], r1x = b[0] - a[0], r1y = b[1] - a[1], r2x = d[0] - c[0], r2y = d[1] - c[1], den = r1x * r2y - r1y * r2x, la = Math.hypot(r1x, r1y), lc = Math.hypot(r2x, r2y);
+          if (!la || !lc || Math.abs(den) < 1e-9 * la * lc) continue;
+          var tt = ((c[0] - a[0]) * r2y - (c[1] - a[1]) * r2x) / den, uu = ((c[0] - a[0]) * r1y - (c[1] - a[1]) * r1x) / den;
+          if (tt >= -eps / la && tt <= 1 + eps / la && uu >= -eps / lc && uu <= 1 + eps / lc) br.push(cum[q] + Math.max(0, Math.min(1, tt)) * (cum[q + 1] - cum[q]));
+        }
+      });
+    });
+    var m0 = Math.max(1e-6, eps * 0.2), s0 = null, s1 = null;
+    br.forEach(function (b) { if (b < sh - m0 && (s0 === null || b > s0)) s0 = b; if (b > sh + m0 && (s1 === null || b < s1)) s1 = b; });
+    function at(s) {
+      s = P.closed ? ((s % L) + L) % L : Math.max(0, Math.min(L, s));
+      for (var q = 0; q < n; q++) if (s <= cum[q + 1]) { var f = cum[q + 1] - cum[q] ? (s - cum[q]) / (cum[q + 1] - cum[q]) : 0; return [pts[q][0] + (pts[q + 1][0] - pts[q][0]) * f, pts[q][1] + (pts[q + 1][1] - pts[q][1]) * f]; }
+      return pts[n].slice();
+    }
+    function sub(a, b) {
+      var out = [at(a)], offs = P.closed ? [-L, 0, L] : [0];
+      offs.forEach(function (off) { for (var q = 1; q <= n; q++) { var s = cum[q] + off; if (s > a + 1e-9 && s < b - 1e-9) out.push(pts[q].slice()); } });
+      out.push(at(b)); return out;
+    }
+    if (P.closed) {
+      if (!br.length) return { rm: pts, repl: [] };
+      if (s0 === null) { br.forEach(function (b) { if (s0 === null || b > s0) s0 = b; }); s0 -= L; }
+      if (s1 === null) { br.forEach(function (b) { if (s1 === null || b < s1) s1 = b; }); s1 += L; }
+      if (s1 - s0 >= L - m0) return { rm: pts, repl: [] };
+    } else { if (s0 === null) s0 = 0; if (s1 === null) s1 = L; }
+    var base = { c2: e.c2, w: e.w, mw: e.mw, ly: e.ly }; if (e.ls) base.ls = e.ls; if (e.z) base.z = e.z;
+    function mk(q, end) {
+      if (q.length < 2 || skDist(q[0], q[q.length - 1]) + (q.length > 2 ? 1 : 0) < 1e-6) return null;
+      if (e.t === "line" || e.t === "arrow") return Object.assign({ t: e.t === "arrow" && end ? "arrow" : "line", a: q[0], b: q[q.length - 1] }, base);
+      return Object.assign({ t: P.brk ? "poly" : "path", p: q }, base);
+    }
+    var repl = [], r0;
+    if (P.closed) { r0 = mk(sub(s1, s0 + L), false); if (r0) repl.push(r0); }
+    else {
+      if (s0 > m0) { r0 = mk(sub(0, s0), false); if (r0) repl.push(r0); }
+      if (s1 < L - m0) { r0 = mk(sub(s1, L), true); if (r0) repl.push(r0); }
+    }
+    return { rm: sub(s0, s1), repl: repl };
+  }
+  function skArea(p) { var A = 0; for (var i = 0; i < p.length; i++) { var a = p[i], b = p[(i + 1) % p.length]; A += a[0] * b[1] - b[0] * a[1]; } return Math.abs(A) / 2; }
+  // kleinstes umschließendes Rechteck: Richtung und Dicke einer Fläche (für Dämmstoff)
+  function skMinRect(pts) {
+    var P = pts.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), H = [], i;
+    var cr = function (o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); };
+    P.forEach(function (p) { while (H.length >= 2 && cr(H[H.length - 2], H[H.length - 1], p) <= 0) H.pop(); H.push(p); });
+    var lo = H.length + 1;
+    for (i = P.length - 2; i >= 0; i--) { while (H.length >= lo && cr(H[H.length - 2], H[H.length - 1], P[i]) <= 0) H.pop(); H.push(P[i]); }
+    H.pop(); if (H.length < 3) return null;
+    var best = null;
+    for (var k = 0; k < H.length; k++) {
+      var a = H[k], b = H[(k + 1) % H.length], an = Math.atan2(b[1] - a[1], b[0] - a[0]), c = Math.cos(an), s = Math.sin(an), x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      H.forEach(function (q) { var x = q[0] * c + q[1] * s, y = -q[0] * s + q[1] * c; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); });
+      var Ar = (x1 - x0) * (y1 - y0);
+      if (!best || Ar < best.A - 1e-9) { var mx = (x0 + x1) / 2, my = (y0 + y1) / 2; best = { A: Ar, an: an, w: x1 - x0, h: y1 - y0, c: [mx * c - my * s, mx * s + my * c] }; }
+    }
+    if (best.h > best.w) { best.an += Math.PI / 2; var t = best.w; best.w = best.h; best.h = t; }
+    return best;
+  }
+  // DXF (R12) für CAD-Programme wie Fusion 360: Linien, Polylinien, Kreise, Maße und Text, in mm
+  function skDxf(sk) {
+    var sc = skSceneOf(sk), E = sc.paper.f === "E", els = sc.els.filter(function (e) { return skLayerVis(sc, e); }), bb = null;
+    els.forEach(function (e) { if (e.t === "fill") return; var b = skBox(e, sc.U); bb = bb ? [Math.min(bb[0], b[0]), Math.min(bb[1], b[1]), Math.max(bb[2], b[2]), Math.max(bb[3], b[3])] : b; });
+    var ox = E && bb ? bb[0] : 0, oy = E && bb ? bb[3] : sc.H;
+    var f = function (v) { return String(Math.round(v * 1000) / 1000); }, X = function (p) { return f(p[0] - ox); }, Y = function (p) { return f(oy - p[1]); };
+    var uml = function (s) { return String(s).replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss"); };
+    var lyName = {}, names = [];
+    sc.layers.forEach(function (L, i) { var nm = uml(L.name || "Ebene " + (i + 1)).toUpperCase().replace(/[^A-Z0-9_-]+/g, "_") || "EBENE_" + (i + 1); lyName[L.id] = nm; if (names.indexOf(nm) < 0) names.push(nm); });
+    ["MASSE", "TEXT"].forEach(function (nm) { if (names.indexOf(nm) < 0) names.push(nm); });
+    var o = [], g = function (c, v) { o.push(String(c), String(v)); };
+    var txt = function (s) { return String(s).replace(/[^\x20-\x7e]/g, function (ch) { return "\\U+" + ("000" + ch.charCodeAt(0).toString(16).toUpperCase()).slice(-4); }); };
+    var ly = function (e) { return lyName[e.ly || sc.layers[0].id] || names[0]; };
+    function line(a, b, L) { g(0, "LINE"); g(8, L); g(10, X(a)); g(20, Y(a)); g(30, 0); g(11, X(b)); g(21, Y(b)); g(31, 0); }
+    function pl(pts, closed, L) { g(0, "POLYLINE"); g(8, L); g(66, 1); g(10, 0); g(20, 0); g(30, 0); g(70, closed ? 1 : 0); pts.forEach(function (p) { g(0, "VERTEX"); g(8, L); g(10, X(p)); g(20, Y(p)); g(30, 0); }); g(0, "SEQEND"); g(8, L); }
+    function text(p, h, s, rot, L) { g(0, "TEXT"); g(8, L); g(10, X(p)); g(20, Y(p)); g(30, 0); g(40, f(h)); g(1, txt(s)); if (rot) g(50, f(-rot * 180 / Math.PI)); }
+    els.forEach(function (e) {
+      var L = ly(e);
+      if (e.t === "line" || e.t === "arrow") line(e.a, e.b, L);
+      else if (e.t === "rect") pl(skRectPts(e), true, L);
+      else if (e.t === "poly" || e.t === "path") { var c = skIsClosed(e), p = e.p.slice(); if (c && p.length > 2 && skDist(p[0], p[p.length - 1]) < 1e-9) p.pop(); if (p.length > 1) pl(p, c, L); }
+      else if (e.t === "ell") { if (Math.abs(e.rx - e.ry) < 1e-6) { g(0, "CIRCLE"); g(8, L); g(10, X(e.c)); g(20, Y(e.c)); g(30, 0); g(40, f(e.rx)); } else pl(skEllPts(e, 96), true, L); }
+      else if (e.t === "dim") {
+        line(e.a, e.b, "MASSE");
+        if (e.s) { var an = Math.atan2(e.b[1] - e.a[1], e.b[0] - e.a[0]); if (an > Math.PI / 2 || an < -Math.PI / 2) an += Math.PI; var hgt = e.fs || 3.5, nx = Math.sin(an) * hgt * 0.4, ny = -Math.cos(an) * hgt * 0.4, tw = skMeasure(e.s, hgt, 700) / 2; text([(e.a[0] + e.b[0]) / 2 - Math.cos(an) * tw + nx, (e.a[1] + e.b[1]) / 2 - Math.sin(an) * tw + ny], hgt, e.s, an, "MASSE"); }
+      } else if (e.t === "text") String(e.s).split("\n").forEach(function (s, i) { var fs = e.fs || 5; text(skRot([e.a[0], e.a[1] + i * fs * 1.2], e.a, e.rot || 0), fs, s, e.rot, "TEXT"); });
+    });
+    var W = E && bb ? bb[2] - bb[0] : sc.W, Hh = E && bb ? bb[3] - bb[1] : sc.H, h = [];
+    var G = function (c, v) { h.push(String(c), String(v)); };
+    G(0, "SECTION"); G(2, "HEADER"); G(9, "$ACADVER"); G(1, "AC1009"); G(9, "$INSUNITS"); G(70, 4); G(9, "$EXTMIN"); G(10, 0); G(20, 0); G(30, 0); G(9, "$EXTMAX"); G(10, f(W)); G(20, f(Hh)); G(30, 0); G(0, "ENDSEC");
+    G(0, "SECTION"); G(2, "TABLES");
+    G(0, "TABLE"); G(2, "LTYPE"); G(70, 1); G(0, "LTYPE"); G(2, "CONTINUOUS"); G(70, 0); G(3, "Solid line"); G(72, 65); G(73, 0); G(40, "0.0"); G(0, "ENDTAB");
+    G(0, "TABLE"); G(2, "LAYER"); G(70, names.length); names.forEach(function (nm) { G(0, "LAYER"); G(2, nm); G(70, 0); G(62, 7); G(6, "CONTINUOUS"); }); G(0, "ENDTAB");
+    G(0, "ENDSEC");
+    G(0, "SECTION"); G(2, "ENTITIES");
+    return h.concat(o, ["0", "ENDSEC", "0", "EOF"]).join("\r\n") + "\r\n";
+  }
   // ---- Zeichenfenster ----
   // opts: { bg: Foto oder null, els, layers, txt, title, textPanel, ocr, paper, onDone({els, layers, s, txt, recog, paper}) }
   function skOpen(opts) {
-    var photo = !!opts.bg, paper = skPaperDef(opts.paper), layers = skLayers(opts), active = layers[layers.length - 1].id;
+    var photo = !!opts.bg, paper = skPaperDef(photo ? Object.assign({ grid: "none" }, opts.paper || {}) : opts.paper), layers = skLayers(opts), active = layers[layers.length - 1].id;
     var els = photo ? skCl(opts.els || []) : skMigrate(opts.els || [], opts.paper);
     paper.mm = true;
-    var hist = [], redo = [], tool = "pen", shapeK = "rect", symK = "bohr", wi = 2, ls = "", sel = null, cur = null, drag = null, hold = null, snapped = null, erased = false;
+    var shapeC = !!prefs.skShapeC, hist = [], redo = [], tool = "pen", shapeK = "rect", symK = "bohr", wi = 2, ls = "", sel = null, cur = null, drag = null, hold = null, snapped = null, erased = false;
     var isDark = function () { return !photo && (paper.c === "#1C1C1E" || paper.c === "#2457D6"); };
     var col = photo ? "#E53935" : isDark() ? "#FFFFFF" : "#111111";
     var W = 1600, Hh = 1131, U = photo ? 1.6 : 0.25, im = null;
     if (!photo) { var wh0 = skPaperWH(paper); W = wh0[0]; Hh = wh0[1]; }
     var ov = document.createElement("div"); ov.className = "am-draw sk";
     var T = function (x, ic, lab, cls, attr) { return '<button type="button" class="sk-tile' + (cls ? " " + cls : "") + '" data-x="' + x + '"' + (attr || "") + ">" + (ic ? skSvg(SK_IC[ic] || ic) : "") + "<span>" + lab + "</span></button>"; };
-    ov.innerHTML = '<div class="sk-side"><div class="sk-head">' + T("cancel", "", "Abbrechen", "sk-wide") + '<b class="sk-title">' + esc(opts.title || "Zeichnung") + "</b>" + T("ok", "", "Fertig", "blue sk-wide") + "</div>" +
+    ov.innerHTML = '<div class="sk-side"><div class="sk-head">' + T("cancel", "", "Abbrechen", "sk-wide") + '<b class="sk-title">' + esc(opts.title || "Zeichnung") + "</b>" + T("exp", "share", "Export", "sk-exp dd") + T("ok", "", "Fertig", "blue sk-wide") + "</div>" +
       '<div class="sk-bars"><div class="sk-row tools">' + SK_TOOLS.map(function (t) { return '<button type="button" class="sk-tile' + (t[0] === tool ? " on" : "") + (t[0] === "shape" || t[0] === "sym" ? " dd" : "") + '" data-t="' + t[0] + '">' + skSvg(SK_IC[t[0]]) + "<span>" + t[1] + "</span></button>"; }).join("") + "</div>" +
       '<div class="sk-row opts">' +
         '<button type="button" class="sk-tile dd" data-x="col"><i class="sk-sw"></i><span>Farbe</span></button>' +
         '<button type="button" class="sk-tile" data-x="wide"><i class="sk-lw"></i><span>Mittel</span></button>' +
         '<button type="button" class="sk-tile dd" data-x="ls"><i class="sk-lsi"></i><span>Linie</span></button>' +
         T("fill", "fill", "Füllung", "dd", " hidden") + T("edit", "edit", "Ändern", "", " hidden") + T("del", "del", "Löschen", "", " hidden") +
-        (photo ? "" : T("paper", "paper", "Blatt", "dd")) + T("layers", "layers", "Ebenen", "dd") +
+        T("paper", "paper", photo ? "Raster" : "Blatt", "dd") + T("layers", "layers", "Ebenen", "dd") +
         T("undo", "undo", "Zurück") + T("redo", "redo", "Vor") + "</div></div>" +
       (opts.textPanel ? '<div class="sk-txt"><textarea rows="2" placeholder="Text für die Materialliste, z. B. 4x 16er Rund 900mm">' + esc(opts.txt || "") + "</textarea>" + (opts.ocr ? T("ocr", "ocr", "Lesen") : "") + "</div>" : "") + "</div>" +
       '<div class="sk-stage"><canvas></canvas><span class="sk-gl"></span>' + T("fit", "fit", "Einpassen", "sk-fitb", " hidden") + "</div>" +
@@ -5639,13 +5810,21 @@ function appStart() {
     var pop = ov.querySelector(".sk-pop"), tin = ov.querySelector(".sk-tin"), tinIn = tin.querySelector("input"), tinCb = null, msg = ov.querySelector(".sk-msg"), txa = ov.querySelector(".sk-txt textarea");
     var S = 1, OX = 0, OY = 0, fitS = 1, cw = 0, ch = 0, dpr = 1;
     function say(t, ms) { msg.textContent = t; msg.hidden = !t; if (t) setTimeout(function () { if (msg.textContent === t) msg.hidden = true; }, ms || 3800); }
-    function lw() { return photo ? [2.5, 4.5, 8][wi - 1] * U : [0.25, 0.5, 1.0][wi - 1]; }
+    function endless() { return !photo && paper.f === "E"; }
+    // Endlos: neue Teile so groß, wie sie gerade auf dem Bildschirm wirken (Text, Maße, Schraffur)
+    function zf() { return endless() ? Math.max(1, 1.25 / S) : 1; }
+    function lw() { return photo ? [2.5, 4.5, 8][wi - 1] * U : [0.25, 0.5, 1.0][wi - 1] * zf(); }
     function mw() { return [1, 1.6, 2.6][wi - 1]; }
     function px() { return 1 / S; }
     function sc() { return { els: els, layers: layers, U: U }; }
-    function gridStep() { var min = paper.grid === "dot" ? 14 : 12; for (var i = 0; i < SK_GRIDS.length; i++) if (SK_GRIDS[i] * S >= min) return SK_GRIDS[i]; return 100; }
-    function snapOn() { return !photo && paper.snap; }
-    function gsnap(p) { if (!snapOn()) return p; var g = gridStep(); return [Math.round(p[0] / g) * g, Math.round(p[1] / g) * g]; }
+    function gridStep() { var min = paper.grid === "dot" || paper.iso ? 14 : 12; for (var i = 0; i < SK_GRIDS.length; i++) if (SK_GRIDS[i] * S >= min) return SK_GRIDS[i]; return SK_GRIDS[SK_GRIDS.length - 1]; }
+    function snapOn() { return !!paper.snap; }
+    function gridVis() { return paper.gv !== false && skGridOn(paper); }
+    function gsnap(p) {
+      if (!snapOn()) return p; var g = gridStep();
+      if (paper.iso) { var th = paper.iso * Math.PI / 180, gx = g * Math.cos(th), gy = g * Math.sin(th), u = p[0] / gx, v = p[1] / gy, i = Math.round((u + v) / 2), j = Math.round((u - v) / 2); return [(i + j) * gx, (i - j) * gy]; }
+      return [Math.round(p[0] / g) * g, Math.round(p[1] / g) * g];
+    }
     function visEls() { return els.filter(function (e) { return skLayerVis(sc(), e); }); }
     // Fangpunkte: Enden und Ecken vorhandener Linien
     function vsnap(p, skip) {
@@ -5670,39 +5849,47 @@ function appStart() {
       var maxPx = 16e6, k = Math.min(1, Math.sqrt(maxPx / (cw * ch * dpr * dpr))); dpr *= k;
       cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + "px"; cv.style.height = ch + "px";
     }
-    function fit() { resize(); var m = 14; fitS = Math.max(0.01, Math.min((cw - 2 * m) / W, (ch - 2 * m) / Hh)); S = fitS; OX = (cw - W * S) / 2; OY = (ch - Hh * S) / 2; render(); }
-    function zoomAt(m, nS) { nS = Math.max(fitS * 0.4, Math.min(fitS * 80, nS)); var lx = (m[0] - OX) / S, ly = (m[1] - OY) / S; S = nS; OX = m[0] - lx * S; OY = m[1] - ly * S; render(); }
+    function contentBox() { var b = null; els.forEach(function (e) { var x = skBox(e, U); b = b ? [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])] : x; }); return b; }
+    function minS() { return endless() ? Math.min(cw, ch) / W * 0.9 : fitS * 0.4; }
+    function maxS() { return endless() ? 60 : fitS * 80; }
+    function fit() {
+      resize(); var m = 14;
+      if (endless()) {
+        var bb = contentBox();
+        if (bb) { S = Math.max(Math.min(cw, ch) / W * 0.9, Math.min(4, (cw - 2 * m) / (bb[2] - bb[0] + 20), (ch - 2 * m) / (bb[3] - bb[1] + 20))); OX = cw / 2 - (bb[0] + bb[2]) / 2 * S; OY = ch / 2 - (bb[1] + bb[3]) / 2 * S; }
+        else { S = 1.25; OX = cw / 2 - W / 2 * S; OY = ch / 2 - Hh / 2 * S; }
+        fitS = S; render(); return;
+      }
+      fitS = Math.max(0.01, Math.min((cw - 2 * m) / W, (ch - 2 * m) / Hh)); S = fitS; OX = (cw - W * S) / 2; OY = (ch - Hh * S) / 2; render();
+    }
+    function zoomAt(m, nS) { nS = Math.max(minS(), Math.min(maxS(), nS)); var lx = (m[0] - OX) / S, ly = (m[1] - OY) / S; S = nS; OX = m[0] - lx * S; OY = m[1] - ly * S; render(); }
     function selIds() { return sel && sel.ids ? sel.ids : []; }
     function selBox() { var b = null; selIds().forEach(function (i) { var x = skBox(els[i], U); b = b ? [Math.min(b[0], x[0]), Math.min(b[1], x[1]), Math.max(b[2], x[2]), Math.max(b[3], x[3])] : x; }); return b; }
-    function handles() { var b = selBox(); if (!b) return null; var p = px(), pad = 7 * p; return { b: b, pad: pad, sc: [b[2] + pad, b[3] + pad], rt: [(b[0] + b[2]) / 2, b[1] - pad - 30 * p], c: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] }; }
+    function leadSel() { var ids = selIds(), e = ids.length === 1 ? els[ids[0]] : null; return e && e.t === "sym" && SK_LEAD[e.k] ? e : null; }
+    function handles() {
+      if (leadSel() || (selIds().length && selIds().every(function (i) { return els[i].t === "fill"; }))) return null;
+      var b = selBox(); if (!b) return null; var p = px(), pad = 7 * p; return { b: b, pad: pad, sc: [b[2] + pad, b[3] + pad], rt: [(b[0] + b[2]) / 2, b[1] - pad - 30 * p], c: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] }; }
     function render(exp) {
       cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height);
       cx.setTransform(dpr * S, 0, 0, dpr * S, dpr * OX, dpr * OY);
-      cx.save(); cx.shadowColor = "rgba(0,0,0,.18)"; cx.shadowBlur = 14 * dpr; cx.shadowOffsetY = 2 * dpr; cx.fillStyle = photo ? "#fff" : paper.c; cx.fillRect(0, 0, W, Hh); cx.restore();
+      cx.save(); if (!endless()) { cx.shadowColor = "rgba(0,0,0,.18)"; cx.shadowBlur = 14 * dpr; cx.shadowOffsetY = 2 * dpr; } cx.fillStyle = photo ? "#fff" : paper.c; cx.fillRect(0, 0, W, Hh); cx.restore();
       if (im) cx.drawImage(im, 0, 0, W, Hh);
       var g = gridStep();
-      if (!photo && paper.grid !== "none") {
-        var x0 = Math.max(0, -OX / S), x1 = Math.min(W, (cw - OX) / S), y0 = Math.max(0, -OY / S), y1 = Math.min(Hh, (ch - OY) / S), p1 = 1 / (S * dpr), dark = isDark();
-        var cMin = dark ? "rgba(255,255,255,.12)" : paper.c === "#FFFFFF" ? "#E6E8EE" : "rgba(0,0,0,.13)", cMaj = dark ? "rgba(255,255,255,.24)" : paper.c === "#FFFFFF" ? "#CBD0DA" : "rgba(0,0,0,.24)";
-        var gx0 = Math.ceil(x0 / g) * g, gy0 = Math.ceil(y0 / g) * g, maj = g < 10 ? 10 : g * 5;
-        if (paper.grid === "kar") {
-          [false, true].forEach(function (major) {
-            cx.beginPath(); cx.strokeStyle = major ? cMaj : cMin; cx.lineWidth = p1;
-            for (var x = gx0; x <= x1; x += g) { var isM = Math.abs(x / maj - Math.round(x / maj)) < 1e-6; if (isM === major) { cx.moveTo(x, y0); cx.lineTo(x, y1); } }
-            for (var y = gy0; y <= y1; y += g) { var isM2 = Math.abs(y / maj - Math.round(y / maj)) < 1e-6; if (isM2 === major) { cx.moveTo(x0, y); cx.lineTo(x1, y); } }
-            cx.stroke();
-          });
-        } else {
-          var r = 1.1 / S, rM = 1.7 / S; cx.fillStyle = cMaj;
-          for (var x2 = gx0; x2 <= x1; x2 += g) for (var y2 = gy0; y2 <= y1; y2 += g) { var mj = Math.abs(x2 / maj - Math.round(x2 / maj)) < 1e-6 && Math.abs(y2 / maj - Math.round(y2 / maj)) < 1e-6, rr = mj ? rM : r; cx.fillRect(x2 - rr, y2 - rr, rr * 2, rr * 2); }
-        }
+      if (gridVis()) {
+        var dark = isDark();
+        skGrid(cx, paper, g, [Math.max(0, -OX / S), Math.max(0, -OY / S), Math.min(W, (cw - OX) / S), Math.min(Hh, (ch - OY) / S)], 1 / (S * dpr), 1.1 / S, photo ? SK_GC.photo : dark ? SK_GC.dark : paper.c === "#FFFFFF" ? SK_GC.white : SK_GC.tint);
       }
       skPaint(cx, sc(), { px: px() });
       if (cur) skDrawEl(cx, cur, U, { px: px() });
       if (!exp) {
         var p = px();
         if (sel && sel.region) { cx.save(); cx.beginPath(); sel.region.forEach(function (q, i) { if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.closePath(); cx.fillStyle = "rgba(36,87,214,.16)"; cx.fill(); cx.strokeStyle = "#2457D6"; cx.lineWidth = 2 * p; cx.setLineDash([6 * p, 4 * p]); cx.stroke(); cx.restore(); }
-        if (sel && sel.unit) { var e = els[sel.unit.i], sg = sel.unit.k >= 0 ? [skSegs(e)[sel.unit.k]] : skSegs(e); cx.save(); cx.strokeStyle = "rgba(36,87,214,.55)"; cx.lineWidth = 7 * p; cx.lineCap = "round"; cx.beginPath(); sg.forEach(function (s) { cx.moveTo(s[0][0], s[0][1]); cx.lineTo(s[1][0], s[1][1]); }); cx.stroke(); cx.restore(); }
+        if (sel && sel.unit && els[sel.unit.i]) { var rmv = trimAt(sel.unit.i, sel.unit.p).rm; if (rmv) { cx.save(); cx.strokeStyle = "rgba(36,87,214,.55)"; cx.lineWidth = 7 * p; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath(); rmv.forEach(function (q, k) { if (k) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.stroke(); cx.restore(); } }
+        var lsl = leadSel();
+        if (lsl) {
+          cx.save(); cx.globalAlpha = 0.35; skDrawEl(cx, Object.assign({}, lsl, { c2: "#2457D6", mw: (lsl.mw || 1.2) + 4 }), U, { px: p }); cx.restore();
+          cx.save(); [lsl.a, skLeadW(lsl, U)].forEach(function (q) { cx.beginPath(); cx.arc(q[0], q[1], 7 * p, 0, Math.PI * 2); cx.fillStyle = "#fff"; cx.fill(); cx.strokeStyle = "#2457D6"; cx.lineWidth = 1.8 * p; cx.stroke(); }); cx.restore();
+        }
         var hd = handles();
         if (hd) {
           cx.save(); cx.globalAlpha = 0.35;
@@ -5719,8 +5906,9 @@ function appStart() {
           cx.restore();
         }
       }
-      if (!photo) gl.textContent = (paper.f) + " · Raster " + g + " mm" + (paper.snap ? " · Fangen" : "") + (drag && drag.mode === "rot" ? " · " + Math.round(drag.ang * 180 / Math.PI) + "°" : "");
-      gl.hidden = photo;
+      if (photo) gl.textContent = "Foto" + (gridVis() ? " · Raster" + (paper.iso ? " Iso " + paper.iso + "°" : "") : "") + (paper.snap ? " · Fangen" : "");
+      else gl.textContent = (paper.f === "E" ? "Endlos" : paper.f) + (paper.iso ? " · Iso " + paper.iso + "°" : "") + " · Raster " + (g >= 1000 ? (g / 1000).toLocaleString("de-DE") + " m" : g + " mm") + (paper.snap ? " · Fangen" : "") + (drag && drag.mode === "rot" ? " · " + Math.round(drag.ang * 180 / Math.PI) + "°" : "");
+      gl.hidden = photo && !gridVis() && !paper.snap;
       ov.querySelector(".sk-fitb").hidden = Math.abs(S / fitS - 1) < 0.02 && Math.abs(OX - (cw - W * S) / 2) < 2;
     }
     function startImg() {
@@ -5739,7 +5927,7 @@ function appStart() {
     function setSnap(s) { var o = JSON.parse(s); els = o.e; layers = o.l; active = o.a; }
     function push() { hist.push(snap()); if (hist.length > 120) hist.shift(); redo = []; }
     function undo() { if (!hist.length) { say("Nichts mehr rückgängig zu machen", 1500); return false; } redo.push(snap()); setSnap(hist.pop()); sel = null; render(); updOpts(); return true; }
-    function newEl(e) { e.ly = active; return e; }
+    function newEl(e) { e.ly = active; var z = zf(); if (z > 1) e.z = Math.round(z * 1000) / 1000; return e; }
     function updOpts() {
       var q = function (x) { return ov.querySelector('[data-x="' + x + '"]'); }, ids = selIds(), one = ids.length === 1 ? els[ids[0]] : null, any = !!sel;
       var onlyTS = ids.length && ids.every(function (i) { return /text|sym|fill/.test(els[i].t); });
@@ -5773,21 +5961,33 @@ function appStart() {
     }
     function hitAt(p) { var tol = 11 * px(); for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (skLayerVis(sc(), e) && skHit(e, p, tol + (e.w || 0) / 2, U)) return i; } return -1; }
     function fillAt(p) { for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (skLayerVis(sc(), e) && (e.t === "fill" || (e.fill && skIsClosed(e))) && skInside(e, p)) return i; } return -1; }
+    function trimAt(i, p) { return skTrim(els, i, p, 6 * px(), function (o) { return skGeom(o) && skLayerVis(sc(), o); }); }
+    // nur das Stück zwischen den Schnittpunkten löschen, der Rest bleibt als eigenes Teil stehen
     function deleteUnit(i, p) {
-      var e = els[i], k = p ? skUnitAt(e, p, 14 * px() + (e.w || 0) / 2) : -2;
-      if (k >= 0) {
-        var extra = []; if (e.fill) extra.push({ t: "fill", p: skPts(e).map(function (q) { return q.slice(); }), k: e.fill, c2: e.c2, ly: e.ly });
-        var parts = skCutUnit(e, k); els.splice.apply(els, [i, 1].concat(extra, parts));
-      } else els.splice(i, 1);
+      var e = els[i], r = trimAt(i, p), extra = [];
+      if (e.fill && skIsClosed(e)) { var fp = skPts(e).map(function (q) { return q.slice(); }); extra.push({ t: "fill", p: fp, k: e.fill, c2: e.c2, ly: e.ly, sp: skMean(fp), ft: 6 * px() }); }
+      els.splice.apply(els, [i, 1].concat(extra, r.repl));
+    }
+    // Füllungen folgen ihrem Rahmen: wird die Fläche größer oder verändert, füllt die Schraffur sie neu aus
+    function refill() {
+      var geo = null;
+      els.forEach(function (e) {
+        if (e.t !== "fill" || !e.sp) return;
+        if (!geo) geo = visEls().filter(skGeom);
+        var tol = e.ft || 6 * px(), rg = skRegionAt(geo, e.sp, tol); if (!rg) return;
+        var segs = [].concat.apply([], geo.map(skSegs)), intact = e.p.every(function (q, k) { var q2 = e.p[(k + 1) % e.p.length], m = [(q[0] + q2[0]) / 2, (q[1] + q2[1]) / 2]; return segs.some(function (sg) { return skSegD(m, sg[0], sg[1]) < tol * 1.5; }); });
+        if (!intact || skArea(rg) > skArea(e.p) * 1.001) e.p = rg;
+      });
     }
     function deleteSel() {
-      if (sel && sel.unit) { push(); var u = sel.unit, e = els[u.i]; if (u.k >= 0) { var mid = skSegs(e)[u.k]; deleteUnit(u.i, [(mid[0][0] + mid[1][0]) / 2, (mid[0][1] + mid[1][1]) / 2]); } else els.splice(u.i, 1); }
+      if (sel && sel.unit) { push(); deleteUnit(sel.unit.i, sel.unit.p); }
       else if (selIds().length) { push(); selIds().slice().sort(function (a, b) { return b - a; }).forEach(function (i) { els.splice(i, 1); }); }
-      sel = null; render(); updOpts();
+      sel = null; refill(); render(); updOpts();
     }
     function eraseAt(p) {
       var tol = 14 * px();
-      for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (!skLayerVis(sc(), e) || e.t === "fill") continue; if (skHit(e, p, tol + (e.w || 0) / 2, U)) { deleteUnit(i, p); erased = true; render(); return; } }
+      for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (!skLayerVis(sc(), e) || e.t === "fill") continue; if (skHit(e, p, tol + (e.w || 0) / 2, U)) { deleteUnit(i, p); erased = true; if (drag) drag.line = true; refill(); render(); return; } }
+      if (drag && drag.line) return;
       var f = fillAt(p); if (f >= 0) { if (els[f].t === "fill") els.splice(f, 1); else delete els[f].fill; erased = true; render(); }
     }
     function startHold(p) {
@@ -5809,19 +6009,24 @@ function appStart() {
         var hd = handles();
         if (hd && skDist(p, hd.rt) < 16 * px()) { push(); drag = { mode: "rot", o: selIds().map(function (i) { return skCl(els[i]); }), c: hd.c, a0: Math.atan2(p[1] - hd.c[1], p[0] - hd.c[0]), ang: 0, moved: true }; return; }
         if (hd && skDist(p, hd.sc) < 20 * px()) { push(); var bx = hd.b; drag = { mode: "scale", o: selIds().map(function (i) { return skCl(els[i]); }), org: [bx[0], bx[1]], w: Math.max(1e-6, bx[2] - bx[0]), h: Math.max(1e-6, bx[3] - bx[1]), moved: true }; return; }
-        var i = hitAt(p);
+        var i = hitAt(p), le = i >= 0 && els[i].t === "sym" && SK_LEAD[els[i].k] ? els[i] : null;
+        if (le) {
+          sel = { ids: [i] }; push();
+          drag = { mode: skDist(p, le.a) < Math.max(16 * px(), skSymR(le, U) * 0.7) ? "tip" : "knee", i: i, p0: p, a0: le.a.slice(), kw0: skLeadW(le, U), moved: false };
+          render(); updOpts(); return;
+        }
         if (hd && i >= 0 && selIds().indexOf(i) >= 0) { push(); drag = { mode: "move", p0: p, o: selIds().map(function (k) { return skCl(els[k]); }), ref: [hd.b[0], hd.b[1]], moved: false }; }
         else if (i >= 0) { sel = { ids: groupOf(i) }; push(); drag = { mode: "move", p0: p, o: selIds().map(function (k) { return skCl(els[k]); }), ref: selBox().slice(0, 2), moved: false }; }
         else {
           var f = fillAt(p);
-          if (f >= 0) { sel = { ids: [f] }; push(); drag = { mode: "move", p0: p, o: [skCl(els[f])], ref: selBox().slice(0, 2), moved: false }; }
+          if (f >= 0) sel = { ids: [f] };
           else if (hd && p[0] > hd.b[0] - hd.pad && p[0] < hd.b[2] + hd.pad && p[1] > hd.b[1] - hd.pad && p[1] < hd.b[3] + hd.pad) { push(); drag = { mode: "move", p0: p, o: selIds().map(function (k) { return skCl(els[k]); }), ref: [hd.b[0], hd.b[1]], moved: false }; }
-          else { var had = !!sel, rg = skRegionAt(visEls().filter(skGeom), p, 6 * px()); sel = rg ? { region: rg } : null; if (!rg && !had && visEls().some(skGeom)) say("Keine geschlossene Fläche getroffen", 1600); }
+          else { var had = !!sel, rg = skRegionAt(visEls().filter(skGeom), p, 6 * px()); sel = rg ? { region: rg, sp: p, ft: 6 * px() } : null; if (!rg && !had && visEls().some(skGeom)) say("Keine geschlossene Fläche getroffen", 1600); }
         }
         if (touch && i >= 0) {
           lp = setTimeout(function () {
             lp = null; if (!drag || drag.moved) return;
-            hist.pop(); push(); deleteUnit(i, p); sel = null; drag = null; swallow = true; render(); updOpts();
+            hist.pop(); push(); deleteUnit(i, p); refill(); sel = null; drag = null; swallow = true; render(); updOpts();
             if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) { /* */ }
             say("Linie gelöscht · Doppeltipp macht es rückgängig", 2200);
           }, 560);
@@ -5831,18 +6036,18 @@ function appStart() {
       sel = null; updOpts();
       if (tool === "erase") { push(); erased = false; drag = { mode: "erase" }; eraseAt(p); return; }
       if (tool === "text") {
-        var tp = snapPt(p); render();
-        ask("Text, z. B. 2x 16er Rund 900mm", "", "text", function (v) { if (!v) return; push(); els.push(newEl({ t: "text", a: tp, s: v, c2: col, fs: photo ? [24, 31, 46][wi - 1] * U : [3.5, 5, 7][wi - 1] })); render(); });
+        var tp = snapPt(p), tz = zf(); render();
+        ask("Text, z. B. 2x 16er Rund 900mm", "", "text", function (v) { if (!v) return; push(); els.push(newEl({ t: "text", a: tp, s: v, c2: col, fs: photo ? [24, 31, 46][wi - 1] * U : [3.5, 5, 7][wi - 1] * tz })); render(); });
         return;
       }
       if (tool === "sym") {
-        var def = SK_SYMS.filter(function (s) { return s[0] === symK; })[0], el = newEl({ t: "sym", k: symK, a: snapPt(p), r: photo ? [28, 40, 56][wi - 1] * U : [6, 8, 12][wi - 1], s: def[2], c2: col, w: lw(), mw: mw() });
+        var def = SK_SYMS.filter(function (s) { return s[0] === symK; })[0], el = newEl({ t: "sym", k: symK, a: snapPt(p), r: photo ? [28, 40, 56][wi - 1] * U : [6, 8, 12][wi - 1] * zf(), s: def[2], c2: col, w: lw(), mw: mw() });
         push(); els.push(el); render();
         if (def[2]) ask(def[1] + ", z. B. " + def[2], def[2], "text", function (v) { if (v != null && v !== "") { el.s = v; render(); } });
         return;
       }
       var sp = snapPt(p);
-      if (tool === "dim") { cur = { t: "dim", a: sp, b: sp, c2: col, w: lw(), mw: mw(), fs: photo ? 25 * U : [3.5, 5, 7][wi - 1] }; render(); return; }
+      if (tool === "dim") { cur = { t: "dim", a: sp, b: sp, c2: col, w: lw(), mw: mw(), fs: photo ? 25 * U : [3.5, 5, 7][wi - 1] * zf() }; render(); return; }
       if (tool === "shape") { cur = Object.assign(skShapeFrom(shapeK, sp, sp), { c2: col, w: lw(), mw: mw(), o: sp }); if (ls) cur.ls = ls; render(); return; }
       cur = { t: "path", p: [p], c2: col, w: lw(), mw: mw() }; if (ls) cur.ls = ls; snapped = null; startHold(p); render();
     }
@@ -5851,6 +6056,15 @@ function appStart() {
       if (drag) {
         if (drag.mode === "erase") { eraseAt(p); return; }
         var ids = selIds();
+        if (drag.mode === "tip" || drag.mode === "knee") {
+          var de = els[drag.i], dd = [p[0] - drag.p0[0], p[1] - drag.p0[1]];
+          if (!drag.moved && Math.hypot(dd[0], dd[1]) * S < 3) return;
+          drag.moved = true;
+          var kw = drag.kw0;
+          if (drag.mode === "tip") de.a = snapPt([drag.a0[0] + dd[0], drag.a0[1] + dd[1]], de);
+          else kw = gsnap([drag.kw0[0] + dd[0], drag.kw0[1] + dd[1]]);
+          de.lp = skRot([kw[0] - de.a[0], kw[1] - de.a[1]], [0, 0], -(de.rot || 0)); render(); return;
+        }
         if (drag.mode === "move") {
           var d = [p[0] - drag.p0[0], p[1] - drag.p0[1]];
           if (!drag.moved && Math.hypot(d[0], d[1]) * S < 4) return;
@@ -5871,7 +6085,13 @@ function appStart() {
       }
       if (!cur) return;
       if (cur.t === "dim") cur.b = endPt(cur.a, p);
-      else if (cur.o) { var o = cur.o, b = shapeK === "line" || shapeK === "arrow" ? endPt(o, p) : snapPt(p); cur = Object.assign(skShapeFrom(shapeK, o, b), { c2: cur.c2, w: cur.w, mw: cur.mw, o: o }); if (ls) cur.ls = ls; }
+      else if (cur.o) {
+        var o = cur.o, b = shapeK === "line" || shapeK === "arrow" ? endPt(o, p) : snapPt(p), shp;
+        if (shapeC && shapeK === "circ") { var rr0 = skDist(o, b); shp = { t: "ell", c: o.slice(), rx: rr0, ry: rr0 }; }
+        else if (shapeC && shapeK === "sq") { var mm0 = Math.max(Math.abs(b[0] - o[0]), Math.abs(b[1] - o[1])); shp = { t: "rect", a: [o[0] - mm0, o[1] - mm0], b: [o[0] + mm0, o[1] + mm0] }; }
+        else shp = skShapeFrom(shapeK, shapeC ? [2 * o[0] - b[0], 2 * o[1] - b[1]] : o, b);
+        cur = Object.assign(shp, { c2: cur.c2, w: cur.w, mw: cur.mw, o: o }); if (ls) cur.ls = ls;
+      }
       else if (snapped) {
         if (snapped.base.t === "line") cur.b = endPt(cur.a, p);
         else { var k2 = skDist(snapped.c, p) / Math.max(1e-6, skDist(snapped.c, snapped.p0)); cur = snapEl(skScaled(snapped.base, snapped.c, k2, k2)); }
@@ -5883,7 +6103,7 @@ function appStart() {
     }
     function up() {
       if (lp) { clearTimeout(lp); lp = null; }
-      if (drag) { var dm = drag.mode; if (dm === "move" && !drag.moved) hist.pop(); if (dm === "erase" && !erased) hist.pop(); drag = null; render(); updOpts(); return; }
+      if (drag) { var dm = drag.mode; if ((dm === "move" || dm === "tip" || dm === "knee") && !drag.moved) hist.pop(); else if (dm === "erase" && !erased) hist.pop(); else refill(); drag = null; render(); updOpts(); return; }
       if (hold) { clearTimeout(hold.t); hold = null; }
       if (!cur) return;
       var el = cur; cur = null; snapped = null; delete el.o;
@@ -5894,7 +6114,7 @@ function appStart() {
       } else if (el.t === "ell") { if ((el.rx + el.ry) * S < 6) { render(); return; } }
       else if (el.t === "rect" || el.t === "poly") { var b = skBox(el, U); if ((b[2] - b[0] + b[3] - b[1]) * S < 6) { render(); return; } }
       else if (el.a && el.b && skDist(el.a, el.b) * S < 6) { render(); return; }
-      push(); els.push(newEl(el)); render();
+      push(); els.push(newEl(el)); refill(); render();
       if (el.t === "dim") {
         var idx = els.length - 1, L = skDist(el.a, el.b);
         ask("Maß, z. B. 3000", photo ? "" : String(Math.round(L)), "decimal", function (v) { if (v == null) { els.splice(idx, 1); hist.pop(); } else els[idx].s = v; render(); });
@@ -5938,7 +6158,7 @@ function appStart() {
       if (ptrs[ev.pointerId]) ptrs[ev.pointerId] = [ev.clientX, ev.clientY];
       if (gest) {
         if (Object.keys(ptrs).length < 2) return;
-        var g = gInfo(), nS = Math.max(fitS * 0.4, Math.min(fitS * 80, gest.S0 * g.d / gest.d0)), lx = (gest.m0[0] - gest.OX0) / gest.S0, ly = (gest.m0[1] - gest.OY0) / gest.S0;
+        var g = gInfo(), nS = Math.max(minS(), Math.min(maxS(), gest.S0 * g.d / gest.d0)), lx = (gest.m0[0] - gest.OX0) / gest.S0, ly = (gest.m0[1] - gest.OY0) / gest.S0;
         S = nS; OX = g.m[0] - lx * S; OY = g.m[1] - ly * S; render(); return;
       }
       if (lock || swallow || !ptrs[ev.pointerId]) return;
@@ -5963,7 +6183,7 @@ function appStart() {
       var e = els[i];
       if (e.t === "text" || e.t === "dim" || e.t === "sym") { sel = { ids: [i] }; editSel(); render(); updOpts(); return; }
       if (tool !== "sel") return;
-      sel = { unit: { i: i, k: skUnitAt(e, p, 14 * px() + (e.w || 0) / 2) } }; render(); updOpts();
+      sel = { unit: { i: i, p: p } }; render(); updOpts();
     });
     cv.addEventListener("wheel", function (ev) {
       ev.preventDefault(); var r = cv.getBoundingClientRect(), m = [ev.clientX - r.left, ev.clientY - r.top];
@@ -5976,11 +6196,34 @@ function appStart() {
       var ids = selIds(), el = ids.length === 1 ? els[ids[0]] : null; if (!el) return;
       ask(el.t === "dim" ? "Maß" : "Text", el.s || "", el.t === "dim" ? "decimal" : "text", function (v) { if (v == null) return; push(); el.s = v; render(); });
     }
-    function exportImg() {
-      var k = Math.min(1600 / Math.max(W, Hh), photo ? 1 : 8), c = document.createElement("canvas"); c.width = Math.round(W * k); c.height = Math.round(Hh * k);
+    function exportImg(maxSide, q) { return exportCv(maxSide).toDataURL("image/jpeg", q || 0.88); }
+    function exportCv(maxSide) {
+      var bx0 = 0, by0 = 0, bw = W, bh = Hh;
+      if (endless()) { var bb = contentBox() || [W / 2 - 200, Hh / 2 - 140, W / 2 + 200, Hh / 2 + 140], pd = Math.max(10, 0.06 * Math.max(bb[2] - bb[0], bb[3] - bb[1])); bx0 = bb[0] - pd; by0 = bb[1] - pd; bw = bb[2] - bb[0] + 2 * pd; bh = bb[3] - bb[1] + 2 * pd; }
+      var k = Math.min((maxSide || 1600) / Math.max(bw, bh), photo ? 1 : 8), c = document.createElement("canvas"); c.width = Math.round(bw * k); c.height = Math.round(bh * k);
       var x = c.getContext("2d"); x.fillStyle = photo ? "#fff" : paper.c; x.fillRect(0, 0, c.width, c.height);
       if (im) x.drawImage(im, 0, 0, c.width, c.height);
-      x.setTransform(k, 0, 0, k, 0, 0); skPaint(x, sc(), { px: 1 / k }); return c.toDataURL("image/jpeg", 0.88);
+      x.setTransform(k, 0, 0, k, -bx0 * k, -by0 * k);
+      if (paper.gp && gridVis()) { var eg = photo ? Math.max(W, Hh) / 40 : paper.iso ? 10 : 5; if (endless()) eg = SK_GRIDS.filter(function (v) { return bw / v <= 80; })[0] || 10000; skGrid(x, paper, eg, [bx0, by0, bx0 + bw, by0 + bh], 1 / k, 1.3 / k, photo ? SK_GC.photo : isDark() ? SK_GC.dark : SK_GC.print); }
+      skPaint(x, sc(), { px: 1 / k }); return c;
+    }
+    // Export nur dieses Blatts oder Bilds (zum Drucken oder Weitergeben)
+    function exportOne(kind) {
+      var name = String(opts.fileName || opts.title || "Zeichnung").replace(/[^\wäöüÄÖÜß-]+/g, "_"), keep = sel; sel = null;
+      try {
+        if (kind === "dxf") saveFile(name + ".dxf", new Blob([skDxf({ els: els, layers: layers, paper: paper })], { type: "application/dxf" }));
+        else if (kind === "jpg") fetch(exportImg(photo ? 1600 : 3200, 0.92)).then(function (r) { return r.blob(); }).then(function (bl) { saveFile(name + ".jpg", bl); });
+        else if (!photo && !endless()) skPrintPdf({ els: els, layers: layers, paper: paper }, name);
+        else {
+          var c = exportCv(photo ? 1600 : 3600), url = c.toDataURL("image/jpeg", 0.92), land = c.width > c.height, doc = new PdfDoc(), A = photo ? SK_FMT.A4 : SK_FMT.A3;
+          doc.W = (land ? A[1] : A[0]) * 72 / 25.4; doc.H = (land ? A[0] : A[1]) * 72 / 25.4; doc.page();
+          var m = 28, k = Math.min((doc.W - 2 * m) / c.width, (doc.H - 2 * m) / c.height), iw = c.width * k, ih = c.height * k;
+          var id = doc.addImage({ bin: atob(url.split(",")[1]), w: c.width, h: c.height });
+          doc.image(id, (doc.W - iw) / 2, (doc.H - ih) / 2, iw, ih);
+          saveFile(name + ".pdf", doc.build());
+        }
+      } catch (e) { say("Export hat nicht geklappt."); }
+      sel = keep; render();
     }
     function close() { ov.remove(); document.removeEventListener("keydown", onKey, true); window.removeEventListener("resize", fit); }
     function onKey(e) {
@@ -5996,22 +6239,38 @@ function appStart() {
     function pi(attr, img, lab, on) { return '<button type="button" class="sk-pi' + (on ? " on" : "") + '" ' + attr + ">" + img + "<span>" + lab + "</span></button>"; }
     function popHtml(k) {
       var ids = selIds(), e = ids.length === 1 ? els[ids[0]] : null;
-      if (k === "shape") return "<h4>Grundformen</h4>" + SK_SHAPES.map(function (s) { var el = Object.assign(skShapeFrom(s[0], [14, 12], [76, 54]), { c2: "#2A2B2E", w: 2.2 }); if (s[0] === "line" || s[0] === "arrow") { el.a = [14, 50]; el.b = [76, 14]; } return pi('data-shape="' + s[0] + '"', '<img src="' + skPreview(el, 90, 66) + '" alt="">', s[1], tool === "shape" && shapeK === s[0]); }).join("");
+      if (k === "shape") return "<h4>Grundformen</h4>" + SK_SHAPES.map(function (s) { var el = Object.assign(skShapeFrom(s[0], [14, 12], [76, 54]), { c2: "#2A2B2E", w: 2.2 }); if (s[0] === "line" || s[0] === "arrow") { el.a = [14, 50]; el.b = [76, 14]; } return pi('data-shape="' + s[0] + '"', '<img src="' + skPreview(el, 90, 66) + '" alt="">', s[1], tool === "shape" && shapeK === s[0]); }).join("") +
+        "<h4>Aufziehen</h4>" + pi('data-sorg="0"', skSvg('<rect x="5" y="6" width="14" height="12" rx="1"/><circle cx="5" cy="6" r="2.2" fill="currentColor"/>', 30), "Aus der Ecke", !shapeC) +
+        pi('data-sorg="1"', skSvg('<rect x="5" y="6" width="14" height="12" rx="1"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>', 30), "Aus der Mitte", shapeC);
       if (k === "sym") return "<h4>Zeichen</h4>" + SK_SYMS.map(function (s) { return pi('data-sym="' + s[0] + '"', '<img src="' + skPreview({ t: "sym", k: s[0], a: [30, 46], r: 17, s: s[2].length > 7 ? s[2].split(" ")[0] : s[2], c2: "#2A2B2E", w: 1.8 }, 90, 66) + '" alt="">', s[1], tool === "sym" && symK === s[0]); }).join("");
       if (k === "fill") return "<h4>Füllung · Schraffur</h4>" + SK_FILLS.map(function (f) { var cur0 = e ? (e.t === "fill" ? e.k : e.fill) || "" : null; return pi('data-fill="' + f[0] + '"', '<img src="' + skPreview({ t: "rect", a: [6, 6], b: [84, 60], fill: f[0], c2: "#2A2B2E", w: 1.6 }, 90, 66, null, 0.42) + '" alt="">', f[1], cur0 === f[0]); }).join("");
       if (k === "ls") return "<h4>Linienart</h4>" + SK_LS.map(function (l) { return pi('data-ls="' + l[0] + '"', '<img src="' + skPreview({ t: "line", a: [8, 33], b: [82, 33], ls: l[0], c2: "#2A2B2E", w: 2.4 }, 90, 66) + '" alt="">', l[1], ((e ? e.ls : ls) || "") === l[0]); }).join("");
       if (k === "col") return "<h4>Farbe</h4>" + SK_COLS.map(function (c) { return pi('data-c="' + c[0] + '"', '<i class="sw" style="background:' + c[0] + '"></i>', c[1], (e && e.c2 ? e.c2 : col) === c[0]); }).join("");
-      if (k === "paper") return "<h4>Format</h4>" + pi('data-pf="A4"', '<i class="sk-fmt h a4"></i>', "A4", paper.f === "A4") + pi('data-pf="A3"', '<i class="sk-fmt h"></i>', "A3", paper.f === "A3") +
+      if (k === "paper" && photo) return "<h4>Raster über dem Foto</h4>" + pi('data-pg="kar"', '<i class="sk-fmt g"></i>', "Kariert", paper.grid === "kar") + pi('data-pg="dot"', '<i class="sk-fmt d"></i>', "Gepunktet", paper.grid === "dot") + pi('data-pg="none"', '<i class="sk-fmt h"></i>', "Ohne", paper.grid === "none") +
+        pi('data-piso="1"', '<i class="sk-fmt iso' + (paper.iso ? " i" + paper.iso : "") + '"></i>', paper.iso ? "Iso " + paper.iso + "°" : "Iso aus", !!paper.iso) +
+        pi('data-psnap="1"', '<i class="sk-fmt s"></i>', paper.snap ? "Fangen ist an" : "Am Raster fangen", paper.snap);
+      if (k === "paper") return "<h4>Format</h4>" + pi('data-pf="A4"', '<i class="sk-fmt h a4"></i>', "A4", paper.f === "A4") + pi('data-pf="A3"', '<i class="sk-fmt h"></i>', "A3", paper.f === "A3") + pi('data-pf="E"', '<i class="sk-fmt e"></i>', "Endlos", paper.f === "E") +
         pi('data-po="h"', '<i class="sk-fmt h"></i>', "Hochformat", paper.o !== "q") + pi('data-po="q"', '<i class="sk-fmt q"></i>', "Querformat", paper.o === "q") +
         "<h4>Papier</h4>" + pi('data-pg="kar"', '<i class="sk-fmt g"></i>', "Kariert", paper.grid === "kar") + pi('data-pg="dot"', '<i class="sk-fmt d"></i>', "Gepunktet", paper.grid === "dot") + pi('data-pg="none"', '<i class="sk-fmt h"></i>', "Blanko", paper.grid === "none") +
+        pi('data-piso="1"', '<i class="sk-fmt iso' + (paper.iso ? " i" + paper.iso : "") + '"></i>', paper.iso ? "Iso " + paper.iso + "°" : "Iso aus", !!paper.iso) +
         pi('data-psnap="1"', '<i class="sk-fmt s"></i>', paper.snap ? "Fangen ist an" : "Am Raster fangen", paper.snap) +
         "<h4>Blattfarbe</h4>" + SK_PAPER.map(function (c) { return pi('data-pc="' + c[0] + '"', '<i class="sw sq" style="background:' + c[0] + '"></i>', c[1], paper.c === c[0]); }).join("");
+      if (k === "exp") {
+        var ic = function (d) { return skSvg(d, 30); }, pdfI = ic('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M8 13h8M8 17h5"/>');
+        return "<h4>Nur " + (photo ? "dieses Bild" : "dieses Blatt") + " ausgeben</h4>" +
+          pi('data-ex="pdf"', pdfI, photo ? "PDF (A4)" : endless() ? "PDF (A3 eingepasst)" : "PDF 1:1 (" + paper.f + ")") +
+          pi('data-ex="jpg"', ic('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/>'), "Bild (JPG)") +
+          (photo ? "" : pi('data-ex="dxf"', ic('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'), "DXF (CAD)"));
+      }
       if (k === "layers") return "<h4>Ebenen</h4>" + layers.slice().reverse().map(function (L) {
         var n = els.filter(function (x) { return (x.ly || layers[0].id) === L.id; }).length;
         return '<div class="sk-ly' + (L.id === active ? " on" : "") + '"><button type="button" class="sk-lyv" data-lyv="' + L.id + '" aria-label="Ein- oder ausblenden">' + skSvg(SK_IC[L.vis === false ? "eyeoff" : "eye"], 18) + "</button>" +
           '<button type="button" class="sk-lyn" data-lya="' + L.id + '"><b>' + esc(L.name) + "</b><small>" + n + (n === 1 ? " Teil" : " Teile") + (L.id === active ? " · aktiv, antippen zum Umbenennen" : "") + "</small></button>" +
           (layers.length > 1 ? '<button type="button" class="sk-lyd" data-lyd="' + L.id + '" aria-label="Ebene löschen">' + skSvg(SK_IC.del, 18) + "</button>" : "") + "</div>";
-      }).join("") + '<button type="button" class="sk-pi sk-lyadd" data-lyadd="1"><span>+ Neue Ebene</span></button>';
+      }).join("") + (skGridOn(paper) ? '<div class="sk-ly sk-lyg"><button type="button" class="sk-lyv" data-gv="1" aria-label="Raster ein- oder ausblenden">' + skSvg(SK_IC[paper.gv === false ? "eyeoff" : "eye"], 18) + "</button>" +
+          '<button type="button" class="sk-lyn" data-gp="1"><b>Raster</b><small>' + (paper.iso ? "Iso " + paper.iso + "°" : paper.grid === "dot" ? "Gepunktet" : "Kariert") + " · " + (paper.gp ? "wird mit exportiert" : "nur Ansicht") + ", antippen zum Umschalten</small></button>" +
+          '<button type="button" class="sk-lyd" data-gdel="1" aria-label="Raster entfernen">' + skSvg(SK_IC.del, 18) + "</button></div>" : "") +
+        '<button type="button" class="sk-pi sk-lyadd" data-lyadd="1"><span>+ Neue Ebene</span></button>' + (skGridOn(paper) ? "" : '<button type="button" class="sk-pi sk-lyadd" data-gadd="1"><span>+ Raster-Ebene</span></button>');
       return "";
     }
     function openPop(k, anchor) {
@@ -6026,14 +6285,14 @@ function appStart() {
     function setTool(t) { tool = t; if (t !== "sel") sel = null; [].forEach.call(ov.querySelectorAll("[data-t]"), function (x) { x.classList.toggle("on", x.getAttribute("data-t") === t); }); render(); updOpts(); }
     function applyFill(k) {
       var ids = selIds(), e = ids.length === 1 ? els[ids[0]] : null;
-      if (sel && sel.region) { if (!k) return; push(); els.push(newEl({ t: "fill", p: sel.region, k: k, c2: col === "#FFFFFF" && !isDark() ? "#111111" : col })); sel = { ids: [els.length - 1] }; }
+      if (sel && sel.region) { if (!k) return; push(); els.push(newEl({ t: "fill", p: sel.region, sp: sel.sp, ft: sel.ft, k: k, c2: col === "#FFFFFF" && !isDark() ? "#111111" : col })); sel = { ids: [els.length - 1] }; }
       else if (e && e.t === "fill") { push(); if (k) e.k = k; else { els.splice(ids[0], 1); sel = null; } }
       else if (e) { push(); if (k) e.fill = k; else delete e.fill; }
       render(); updOpts();
     }
     function act(x, b) {
       var ids = selIds();
-      if (x === "col" || x === "ls" || x === "fill" || x === "paper" || x === "layers") { openPop(x, b); return; }
+      if (x === "col" || x === "ls" || x === "fill" || x === "paper" || x === "layers" || x === "exp") { openPop(x, b); return; }
       closePop();
       if (x === "wide") { wi = wi === 1 ? 2 : wi === 2 ? 3 : 1; b.querySelector("span").textContent = wi === 1 ? "Dünn" : wi === 2 ? "Mittel" : "Dick"; if (ids.length) { push(); ids.forEach(function (i) { var e = els[i]; if (e.t === "text") e.fs = photo ? [24, 31, 46][wi - 1] * U : [3.5, 5, 7][wi - 1]; else if (e.t !== "fill") { e.w = lw(); e.mw = mw(); } }); render(); } updOpts(); return; }
       if (x === "undo") { undo(); return; }
@@ -6070,7 +6329,7 @@ function appStart() {
       if (x === "ok") {
         if (!tin.hidden) tinDone(true);
         var keep = sel; sel = null;
-        var out = { els: els, layers: layers, s: els.length || !photo ? exportImg() : null, txt: txa ? txa.value : "", recog: opts.recog || "", paper: paper };
+        var out = { els: els, layers: layers, s: els.length || !photo || (paper.gp && gridVis()) ? exportImg() : null, txt: txa ? txa.value : "", recog: opts.recog || "", paper: paper };
         sel = keep; close(); opts.onDone(out);
       }
     }
@@ -6089,8 +6348,15 @@ function appStart() {
         if (b.hasAttribute("data-pf")) paper.f = b.getAttribute("data-pf"); else paper.o = b.getAttribute("data-po");
         var wh = skPaperWH(paper); W = wh[0]; Hh = wh[1]; refreshPop(); fit(); return;
       }
-      if (b.hasAttribute("data-pg")) { paper.grid = b.getAttribute("data-pg"); refreshPop(); render(); return; }
+      if (b.hasAttribute("data-pg")) { paper.grid = b.getAttribute("data-pg"); paper.gv = true; refreshPop(); render(); return; }
+      if (b.hasAttribute("data-piso")) { paper.iso = !paper.iso ? 30 : paper.iso === 30 ? 45 : 0; refreshPop(); render(); say(paper.iso ? "Isometrie-Raster " + paper.iso + "°" : "Isometrie-Raster aus", 1400); return; }
+      if (b.hasAttribute("data-sorg")) { shapeC = b.getAttribute("data-sorg") === "1"; prefs.skShapeC = shapeC; save(K_PREFS, prefs); refreshPop(); return; }
       if (b.hasAttribute("data-psnap")) { paper.snap = !paper.snap; refreshPop(); render(); say(paper.snap ? "Fangen an: Punkte springen auf das Raster, Drehen in 10°-Schritten" : "Fangen aus", 2200); return; }
+      if (b.hasAttribute("data-ex")) { closePop(); exportOne(b.getAttribute("data-ex")); return; }
+      if (b.hasAttribute("data-gv")) { paper.gv = paper.gv === false; refreshPop(); render(); return; }
+      if (b.hasAttribute("data-gp")) { paper.gp = !paper.gp; refreshPop(); return; }
+      if (b.hasAttribute("data-gdel")) { paper.grid = "none"; paper.iso = 0; paper.gv = true; refreshPop(); render(); return; }
+      if (b.hasAttribute("data-gadd")) { paper.grid = "kar"; paper.gv = true; refreshPop(); render(); return; }
       if (b.hasAttribute("data-lyadd")) { push(); var id = "l" + Date.now().toString(36), n = layers.length + 1; layers.push({ id: id, name: "Ebene " + n, vis: true }); active = id; refreshPop(); return; }
       if (b.hasAttribute("data-lyv")) { var L = layers.filter(function (l) { return l.id === b.getAttribute("data-lyv"); })[0]; if (L) { push(); L.vis = L.vis === false; sel = null; refreshPop(); render(); } return; }
       if (b.hasAttribute("data-lya")) {
@@ -6120,7 +6386,7 @@ function appStart() {
     var sk = r.sketch ? { els: r.sketch.els || [], layers: r.sketch.layers || null, txt: r.sketch.txt || "", paper: r.sketch.paper || null, s: load(K_AIMG + r.id + "_sk", null) } : null;
     return { id: r.id, project: r.project && r.project !== "Ohne Projekt" ? r.project : "", h: r.h != null ? r.h : d[0] || "", b: r.b != null ? r.b : d[1] || "", l: r.l != null ? r.l : d[2] || "",
       note: note, manual: (r.manual || []).slice(), ov: JSON.parse(JSON.stringify(r.ov || {})), sketch: sk,
-      photos: (load(K_AIMG + r.id, []) || []).map(function (p) { return { id: p.id || genId(), s: p.s, o: p.o || null, els: p.els || null, layers: p.layers || null, d: p.d || "" }; }), created: r.created, dirty: false };
+      photos: (load(K_AIMG + r.id, []) || []).map(function (p) { return { id: p.id || genId(), s: p.s, o: p.o || null, els: p.els || null, layers: p.layers || null, paper: p.paper || null, d: p.d || "" }; }), created: r.created, dirty: false };
   }
   function amDraft() { if (!st.am) st.am = amNew(); return st.am; }
   // Kacheln ein- und ausblenden
@@ -6212,8 +6478,10 @@ function appStart() {
   function amSketchHtml(d) {
     var sk = d.sketch;
     if (!sk || !sk.s) return '<button type="button" class="tb am-skb" data-act="am-sk"><b>+ Zeichnung anlegen</b></button>';
-    return '<figure class="am-sk"><button type="button" class="am-skimg" data-act="am-sk" aria-label="Zeichnung bearbeiten"><img src="' + sk.s + '" alt="Zeichnung"></button>' +
+    var fold = !!prefs.amSkFold, chev = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="' + (fold ? "M6 9l6 6 6-6" : "M6 15l6-6 6 6") + '"/></svg>';
+    return '<figure class="am-sk' + (fold ? " fold" : "") + '">' + (fold ? '<button type="button" class="am-skbar" data-act="am-sk-fold"><b>Zeichnung</b><small>eingeklappt</small></button>' : '<button type="button" class="am-skimg" data-act="am-sk" aria-label="Zeichnung bearbeiten"><img src="' + sk.s + '" alt="Zeichnung"></button>') +
       '<button type="button" class="am-phx" data-act="am-sk-del" aria-label="Zeichnung entfernen">×</button>' +
+      '<button type="button" class="am-phd am-phf" data-act="am-sk-fold" aria-label="' + (fold ? "Zeichnung ausklappen" : "Zeichnung einklappen") + '">' + chev + "</button>" +
       (sk.txt ? "<figcaption>" + esc(sk.txt) + "</figcaption>" : "") + "</figure>";
   }
   var AM_SAVE_ICO = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><path d="M7 21v-7h10v7"/></svg>';
@@ -6321,19 +6589,21 @@ function appStart() {
   // In ein Bild zeichnen: das schlaue Zeichenfenster mit dem Foto als Hintergrund
   function amOpenPhotoFor(d, pid, done) {
     var i = -1, p = d.photos.filter(function (x, k) { if (x.id === pid) i = k; return x.id === pid; })[0]; if (!p) return;
-    skOpen({ bg: p.o || p.s, els: p.els || [], layers: p.layers, title: "Bild " + (i + 1), onDone: function (out) {
+    skOpen({ bg: p.o || p.s, els: p.els || [], layers: p.layers, paper: p.paper, title: "Bild " + (i + 1), fileName: "Bild-" + (i + 1) + "-" + (d.project || "Aufmass"), onDone: function (out) {
+      p.paper = out.paper && (skGridOn(out.paper) || out.paper.snap) ? out.paper : null;
       if (!p.o) p.o = p.s;
+      var gpr = !!(p.paper && p.paper.gp && p.paper.gv !== false && skGridOn(p.paper));
       p.els = out.els.length ? out.els : null;
       p.layers = p.els ? out.layers : null;
-      p.s = out.els.length && out.s ? out.s : p.o;
-      if (!p.els) p.o = null;
+      p.s = (out.els.length || gpr) && out.s ? out.s : p.o;
+      if (!p.els && !gpr) p.o = null;
       if (out.recog) p.d = (p.d ? p.d.replace(/\s+$/, "") + "\n" : "") + out.recog;
       d.dirty = true; done();
     } });
   }
   function amOpenSketchFor(d, done) {
     var sk = d.sketch || {};
-    skOpen({ els: sk.els || [], layers: sk.layers, txt: sk.txt || "", paper: sk.paper, title: "Zeichnung", textPanel: true, ocr: true, onDone: function (out) {
+    skOpen({ els: sk.els || [], layers: sk.layers, txt: sk.txt || "", paper: sk.paper, title: "Zeichnung", fileName: "Zeichnung-" + (d.project || "Aufmass"), textPanel: true, ocr: true, onDone: function (out) {
       d.sketch = out.els.length || out.txt.trim() ? { els: out.els, layers: out.layers, txt: out.txt.trim(), s: out.s, paper: out.paper } : null;
       d.dirty = true; done();
     } });
@@ -6351,11 +6621,17 @@ function appStart() {
     };
     if (which === "sk") amOpenSketchFor(d, done); else amOpenPhotoFor(d, which, done);
   }
+  function amSkName(r) { return "Zeichnung-" + String(r.project || "Aufmass").replace(/[^\wäöüÄÖÜß-]+/g, "_") + "-" + String(r.updated || r.created || "").slice(0, 10); }
+  function amSkDxf(recId) {
+    var r = aufList().filter(function (x) { return x.id === recId; })[0]; if (!r || !r.sketch) return;
+    try { saveFile(amSkName(r) + ".dxf", new Blob([skDxf(r.sketch)], { type: "application/dxf" })); }
+    catch (e) { uiAlert("DXF konnte nicht erstellt werden."); }
+  }
   function amSkPdf(recId) {
     var r = aufList().filter(function (x) { return x.id === recId; })[0]; if (!r || !r.sketch) return;
     hintToast("PDF wird erstellt …");
     setTimeout(function () {
-      try { skPrintPdf(r.sketch, "Zeichnung-" + String(r.project || "Aufmass").replace(/[^\wäöüÄÖÜß-]+/g, "_") + "-" + String(r.updated || r.created || "").slice(0, 10)); }
+      try { skPrintPdf(r.sketch, amSkName(r)); }
       catch (e) { uiAlert("PDF konnte nicht erstellt werden."); }
     }, 40);
   }
@@ -6365,7 +6641,7 @@ function appStart() {
     var rec = { id: d.id, project: d.project || "Ohne Projekt", h: d.h, b: d.b, l: d.l, note: d.note, manual: d.manual, ov: d.ov, nPhotos: d.photos.length,
       sketch: d.sketch ? { els: d.sketch.els, layers: d.sketch.layers || null, txt: d.sketch.txt, paper: d.sketch.paper || null } : null, created: d.created || now, updated: now };
     save(K_AUF, aufList().filter(function (r) { return r.id !== d.id; }).concat([rec]));
-    save(K_AIMG + d.id, d.photos.map(function (p) { var o = { id: p.id, s: p.s, d: p.d }; if (p.o) o.o = p.o; if (p.els) o.els = p.els; if (p.layers) o.layers = p.layers; return o; }));
+    save(K_AIMG + d.id, d.photos.map(function (p) { var o = { id: p.id, s: p.s, d: p.d }; if (p.o) o.o = p.o; if (p.els) o.els = p.els; if (p.layers) o.layers = p.layers; if (p.paper) o.paper = p.paper; return o; }));
     if (d.sketch && d.sketch.s) save(K_AIMG + d.id + "_sk", d.sketch.s); else del(K_AIMG + d.id + "_sk");
     d.dirty = false;
   }
@@ -6386,14 +6662,15 @@ function appStart() {
     if (!list.length) return "";
     return '<div class="sec"><h2>Aufmaß</h2><span>' + list.length + "</span></div>" + list.map(function (r) {
       var d = amFromRec(r), its = amItems(d), th = (d.sketch && d.sketch.s ? [{ s: d.sketch.s, id: "sk" }] : []).concat(d.photos).slice(0, 8);
-      return '<div class="am-pcard" data-id="' + esc(r.id) + '"><button type="button" class="am-srow" data-act="am-open" data-id="' + esc(r.id) + '" data-val="' + esc(name) + '"><span><b>Aufmaß vom ' + new Date(r.updated || r.created).toLocaleDateString("de-DE") + "</b><small>" +
+      return '<div class="am-pcard" data-act="am-open" data-id="' + esc(r.id) + '" data-val="' + esc(name) + '"><button type="button" class="am-srow" data-act="am-open" data-id="' + esc(r.id) + '" data-val="' + esc(name) + '"><span><b>Aufmaß vom ' + new Date(r.updated || r.created).toLocaleDateString("de-DE") + "</b><small>" +
         esc([d.photos.length ? d.photos.length + (d.photos.length === 1 ? " Bild" : " Bilder") : "", d.sketch && d.sketch.s ? "Zeichnung" : "", its.length ? its.length + " Positionen" : ""].filter(Boolean).join(" · ") || "Leer") + "</small></span>" + ICO_R + "</button>" +
         (th.length ? '<div class="am-thumbs">' + th.map(function (p) { return '<span class="am-th"><img src="' + p.s + '" alt="" data-act="view-img"><button type="button" class="am-phd" data-act="am-pedit" data-id="' + esc(r.id) + '" data-val="' + esc(p.id) + '" aria-label="Zeichnung bearbeiten"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></span>'; }).join("") + "</div>" : "") +
         (d.sketch && d.sketch.s ? "" : '<button type="button" class="am-pdfb" data-act="am-pedit" data-id="' + esc(r.id) + '" data-val="sk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg><b>Zeichnung anlegen</b></button>') +
         (d.note ? '<p class="am-pnote">' + esc(d.note) + "</p>" : "") +
         (its.length ? '<div class="am-mlist">' + its.map(function (it) { return amRowHtml(it, true); }).join("") + "</div>" : "") +
         '<button type="button" class="am-pdfb" data-act="am-pdf" data-id="' + esc(r.id) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><b>Aufmaßprotokoll als PDF</b></button>' +
-        (d.sketch && d.sketch.els && d.sketch.els.length ? '<button type="button" class="am-pdfb" data-act="am-skpdf" data-id="' + esc(r.id) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/></svg><b>Zeichnung als PDF 1:1 (' + esc(skPaperDef(d.sketch.paper).f) + ', 300 dpi)</b></button>' : "") + "</div>";
+        (d.sketch && d.sketch.els && d.sketch.els.length ? (skPaperDef(d.sketch.paper).f !== "E" ? '<button type="button" class="am-pdfb" data-act="am-skpdf" data-id="' + esc(r.id) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 13h6M9 17h6"/></svg><b>Zeichnung als PDF 1:1 (' + esc(skPaperDef(d.sketch.paper).f) + ', 300 dpi)</b></button>' : "") +
+          '<button type="button" class="am-pdfb" data-act="am-skdxf" data-id="' + esc(r.id) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><b>Zeichnung als DXF (CAD, z. B. Fusion 360)</b></button>' : "") + "</div>";
     }).join("");
   }
   // ---------- PDF ohne Fremdbibliothek: Text (Helvetica), Linien, Flächen, JPEG-Bilder ----------
@@ -9292,6 +9569,8 @@ function appStart() {
     "am-sk": function () { amSketchOpen(); },
     "am-pedit": function (t, id) { amEditDrawing(id, t.getAttribute("data-val")); },
     "am-skpdf": function (t, id) { amSkPdf(id); },
+    "am-skdxf": function (t, id) { amSkDxf(id); },
+    "am-sk-fold": function () { prefs.amSkFold = !prefs.amSkFold; save(K_PREFS, prefs); renderMain(); },
     "am-sk-del": function () {
       uiConfirm("Zeichnung aus dem Aufmaß entfernen?", "Entfernen", true).then(function (ok) { if (!ok) return; var d = amDraft(); d.sketch = null; d.dirty = true; renderMain(); });
     },
