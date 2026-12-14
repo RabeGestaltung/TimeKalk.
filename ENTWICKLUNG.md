@@ -301,3 +301,5 @@ Diese Datei liegt im GitHub-Repository und im Artifact „zeiterfassung-offline�
     - „Erkannt“-Zeile über `codeInfo` mit „In Notiz übernehmen“
     - Unterlagen (`DOC_TYPES`), gespeichert unter `zeit_cdoc_<id>`; `rec.docs` enthält nur die Kurzinfo. Große Fotos werden auf 2000 px verkleinert, Grenze 15 MB.
   - **Einstellungen → Downloads** (`downloadsHtml`, `dlMake`): Art und Gegenstände wählen, Deckblatt mit Inhaltsverzeichnis, eine PDF-Datei über `vendor/pdf-lib.min.js` (MIT, wird erst bei Bedarf geladen). Ohne pdf-lib wird eine HTML-Übersicht gespeichert.
+  - **Verfahrenskachel in der Zeiterfassung** (`renderParamArea`): Die Überschrift über der Kachel ist weg. Jede Kachel zeigt ein Symbol (`.pt-ic`), den Verfahrensnamen und „n Werte“. Die Werte selbst erscheinen erst nach dem Antippen.
+  - **Symbole:** `PI` (Linienstil 24×24), Zuordnung über `PI_PROC` (Verfahren) bzw. `PI_GROUP` (Gruppe als Ersatz), ausgegeben von `procIcon(k)`. Alle Symbole sind selbst gezeichnet, nicht aus Büchern oder dem Internet übernommen.
