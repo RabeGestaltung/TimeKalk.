@@ -86,6 +86,9 @@
   .detail-head .sub { margin: 4px 0 0; }
 
 
+  .s-answer { padding: 14px 16px; margin-bottom: 8px; border-left: 3px solid #2A78D6; }
+  .s-answer b { display: block; text-transform: uppercase; font-size: 12px; letter-spacing: .04em; margin-bottom: 4px; }
+  html body #main .s-answer p { margin: 0 0 6px; font-size: 14px; line-height: 1.4; text-transform: none !important; letter-spacing: 0; font-weight: 400; }
   .searchrow { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; height: 48px; margin-bottom: 14px; }
   .searchrow svg { color: var(--muted); flex-shrink: 0; }
   .searchrow input { flex: 1; height: 100%; border: none; outline: none; background: transparent; font-size: 16px; color: var(--ink); }
@@ -6565,6 +6568,17 @@ function appStart() {
         renderMain();
         return;
       }
+      if (kind === "calc") { closeSearch(false); st.view = "calendar"; st.calcId = id; st.detail = null; st.group = null; st.entryId = null; renderMain(); return; }
+      if (kind === "kw") { closeSearch(false); st.view = "params"; st.detail = null; st.entryId = null; renderMain(); H["kw-edit"](t, id); return; }
+      if (kind === "proc") {
+        closeSearch(false); st.view = "params"; st.detail = null; st.entryId = null; renderMain();
+        st.kwEditId = null; st.kwDraft = { word: "", process: "", params: [] };
+        H["kw-proc"]({ getAttribute: function () { return id; } });
+        return;
+      }
+      if (kind === "cons") { closeSearch(false); st.view = "consumables"; st.lagerSub = "cons"; st.kohleOpen = false; st.detail = null; st.entryId = null; renderMain(); var cx = consList().filter(function (y) { return y.id === id; })[0]; if (cx) consForm(cx); return; }
+      if (kind === "sup") { closeSearch(false); st.view = "consumables"; st.lagerSub = "sup"; st.kohleOpen = false; st.detail = null; st.entryId = null; renderMain(); H["sup-edit"](t, id); return; }
+      if (kind === "auf") { closeSearch(false); st.view = "aufmass"; st.detail = null; st.entryId = null; renderMain(); return; }
       if (kind === "customer") {
         closeSearch(false);
         st.view = "customers"; st.custEdit = id; st.custPrefill = null; st.custReadOnly = true;
@@ -9080,15 +9094,31 @@ function appStart() {
 
   // ---------- Globale Suche ----------
   var FUNCS = [
-    { key: "timer", title: "Zeiterfassung", sub: "Timer starten, pausieren, stoppen", kw: "zeit time timer uhr stoppen start pause erfassen" },
-    { key: "projects", title: "Dateien", sub: "Projekte und Baugruppen", kw: "dateien projekte ordner baugruppen liste" },
-    { key: "new", title: "Neues Projekt", sub: "Projekt anlegen", kw: "neu anlegen projekt hinzufügen" },
-    { key: "params", title: "Keywords", sub: "Parameter und Verfahren", kw: "keyword keywords parameter parameters verfahren wert werte" },
-    { key: "settings", title: "Einstellungen", sub: "Anzeige ein- und ausblenden", kw: "einstellungen optionen schalter zahnrad" },
-    { key: "settings-files", title: "Einstellungen: Dateien", sub: "Suche und Sortierung", kw: "suche sortierung lupe dateien einstellungen" },
-    { key: "settings-time", title: "Einstellungen: Zeiterfassung", sub: "Eingabefelder ein- und ausblenden", kw: "name stückzahl projekt baugruppe bilder zeiterfassung einstellungen" }
+    { key: "timer", title: "Zeiterfassung", sub: "Timer starten, pausieren, stoppen", kw: "zeit time timer uhr stoppuhr stoppen start pause erfassen stempeln arbeitszeit" },
+    { key: "home", title: "Startseite", sub: "Übersicht", kw: "start startseite home uebersicht cockpit" },
+    { key: "projects", title: "Projekte", sub: "Projekte und Baugruppen", kw: "dateien projekte ordner baugruppen liste auftraege" },
+    { key: "new", title: "Neues Projekt", sub: "Projekt anlegen", kw: "neu anlegen projekt hinzufuegen erstellen auftrag" },
+    { key: "customers", title: "Kunden", sub: "Kontakte und Anschriften", kw: "kunden kunde kontakte adressen auftraggeber" },
+    { key: "calendar", title: "Kalkulation", sub: "Angebote und Rechnungen berechnen", kw: "kalkulation angebot rechnung preis kosten berechnen" },
+    { key: "consumables", title: "Lager", sub: "Verbrauchsgegenstände und Händler", kw: "lager verbrauch material bestand vorrat" },
+    { key: "l:cons", title: "Verbrauchsgegenstände", sub: "Lager", kw: "verbrauchsgegenstaende verbrauchsmaterial material draht gas lot kleber" },
+    { key: "l:sup", title: "Zulieferer / Händler", sub: "Lager", kw: "haendler zulieferer lieferant shop route" },
+    { key: "params", title: "Keywords", sub: "Parameter und Verfahren", kw: "keyword keywords parameter verfahren wert werte stichwort" },
+    { key: "aufmass", title: "Aufmaß", sub: "Maße aufnehmen", kw: "aufmass masse messen vermessen" },
+    { key: "restore", title: "Restaurierung", sub: "Denkmalschutz", kw: "restaurierung restaurieren denkmal denkmalschutz" },
+    { key: "trash", title: "Papierkorb", sub: "Gelöschtes wiederherstellen", kw: "papierkorb geloescht loeschen wiederherstellen muell" },
+    { key: "help", title: "Hilfe", sub: "Antworten zu allen Funktionen", kw: "hilfe anleitung erklaerung fragen" },
+    { key: "settings", title: "Einstellungen", sub: "Alle Einstellungen", kw: "einstellungen optionen schalter zahnrad" },
+    { key: "s:general", title: "Einstellungen: Allgemein", sub: "Sprache, Werkstattmodus, Farbe", kw: "allgemein sprache werkstattmodus dunkel hell farbe englisch" },
+    { key: "s:mbar", title: "Einstellungen: Hauptleiste", sub: "Leiste am Handy", kw: "hauptleiste leiste menue navigation tasten" },
+    { key: "s:tset", title: "Einstellungen: Zeiterfassung", sub: "Felder und Reihenfolge", kw: "zeiterfassung felder reihenfolge name stueckzahl projekt baugruppe bilder" },
+    { key: "s:files", title: "Einstellungen: Projekte", sub: "Suche und Sortierung", kw: "projekte suche sortierung lupe" },
+    { key: "s:consumables", title: "Einstellungen: Verbrauch", sub: "Kohle, Koks und mehr", kw: "verbrauch kohle koks esse feuer" },
+    { key: "s:calc", title: "Einstellungen: Kalkulation", sub: "Firmenkopf, MwSt, Kosten", kw: "firma firmenkopf mwst steuer stundensatz kosten logo" },
+    { key: "s:report", title: "Einstellungen: Auswertung", sub: "Stunden, CSV-Export", kw: "auswertung statistik bericht csv export stunden" },
+    { key: "s:storage", title: "Einstellungen: Speicher", sub: "Sicherung, Cloud, Bilder, Karten", kw: "speicher sicherung backup cloud sync synchronisieren github token mapbox karten" },
+    { key: "s:downloads", title: "Einstellungen: Downloads", sub: "Datenblätter als PDF", kw: "downloads datenblatt sicherheitsdatenblatt sdb pdf drucken unterlagen" }
   ];
-  function lowerOf(x) { return String(x == null ? "" : x).toLowerCase(); }
   function groupName(id) {
     var g = st.groups.filter(function (x) { return x.id === id; })[0];
     return g ? g.name : "";
@@ -9110,83 +9140,155 @@ function appStart() {
     }
     return prev[b.length];
   }
-  // Tippfehler-tolerant: ein Suchwort passt, wenn es in einem Wort vorkommt oder nur ein bis zwei Buchstaben abweichen
-  function fuzzyWord(t, words) {
-    var tol = t.length <= 4 ? 1 : 2;
-    return words.some(function (w) {
-      if (w.indexOf(t) >= 0) return true;
-      return levDist(t, w) <= tol || levDist(t, w.slice(0, t.length + 1)) <= tol;
-    });
-  }
-  function fuzzyAll(hay, toks) {
-    var h = nrm(hay), words = h.split(/[^a-z0-9ß]+/).filter(Boolean);
-    return toks.every(function (t) {
-      var n = nrm(t);
-      if (!n) return true;
-      return h.indexOf(n) >= 0 || (n.length >= 3 && fuzzyWord(n, words));
-    });
-  }
   function helpSearchHits(q) {
-    var toks = nrm(q).split(/[^a-z0-9ß]+/).filter(function (w) { return w.length >= 3 && HELP_STOP.indexOf(w) < 0; });
+    var toks = nrm(q).split(/[^a-z0-9ß]+/).filter(function (w) { return w.length >= 3 && SEARCH_STOP.indexOf(w) < 0; });
     if (!toks.length) return [];
+    var syns = toks.map(sSyns);
     return HELP.map(function (h) {
-      var tw = nrm(h.title + " " + (h.kw || "")).split(/[^a-z0-9ß]+/).filter(Boolean);
-      var bw = nrm(h.body.join(" ")).split(/[^a-z0-9ß]+/).filter(Boolean);
-      var tk = toks.filter(function (t) { return fuzzyWord(t, tw); }).length;
-      var bm = toks.filter(function (t) { return fuzzyWord(t, bw); }).length;
-      return { h: h, score: tk * 2 + bm, tk: tk };
-    }).filter(function (x) { return x.tk > 0 || x.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 6).map(function (x) { return x.h; });
+      var t = sScore(toks, syns, h.title + " " + (h.kw || "")), bo = sScore(toks, syns, h.body.join(" "));
+      return { h: h, score: t.sum * 2 + bo.sum, tk: Math.max(t.hit, bo.hit) };
+    }).filter(function (x) { return x.tk >= Math.ceil(toks.length / 2); }).sort(function (a, b) { return b.score - a.score; }).slice(0, 6).map(function (x) { return x.h; });
   }
-  function helpSearchHtml() {
-    var q = (st.query || "").trim();
-    if (q.length < 3) return "";
-    var hits = helpSearchHits(q);
-    if (!hits.length) return "";
-    return '<div class="sec"><h2>Hilfe</h2><span>' + hits.length + '</span></div><div class="list">' + hits.map(function (h) {
-      return '<button class="help-row" data-act="help-go" data-id="' + esc(h.id) + '">' + esc(h.title) + "</button>";
-    }).join("") + "</div>";
+  // ---------- Smarte Suche: aktuelle Seite zuerst, Synonyme, Fragen, Tippfehler und Klang egal ----------
+  var SEARCH_SYN = [
+    "kunde kunden auftraggeber kontakt kontakte adresse anschrift bauherr",
+    "projekt projekte auftrag auftraege job baustelle ordner dateien",
+    "kalkulation kalkulieren angebot rechnung preis preise kosten stundensatz",
+    "lager verbrauch verbrauchsgegenstand verbrauchsgegenstaende material bestand vorrat",
+    "haendler lieferant lieferanten zulieferer shop",
+    "zeit zeiterfassung stoppuhr uhr timer stunden arbeitszeit stempeln",
+    "keyword keywords stichwort verfahren parameter werte arbeitsgang",
+    "arbeitsschritt arbeitsschritte eintrag eintraege taetigkeit",
+    "einstellung einstellungen optionen zahnrad konfiguration",
+    "sicherung backup speicher export cloud sync synchronisieren",
+    "loeschen geloescht papierkorb muell wiederherstellen",
+    "datenblatt datenblaetter sicherheitsdatenblatt sdb unterlagen downloads",
+    "aufmass messen masse vermessen",
+    "foto fotos bild bilder kamera",
+    "hilfe anleitung erklaerung",
+    "auswertung statistik bericht report csv",
+    "kohle koks esse feuer",
+    "neu anlegen hinzufuegen erstellen",
+    "denkmal denkmalschutz restaurierung restaurieren"
+  ];
+  var SEARCH_STOP = HELP_STOP.concat(["wie","wo","finde","finden","zeig","zeige","zeigen","alle","gibt","welche","welcher","welches","hab","habe","hat","ich","mir","mich","bitte","nach","noch","schon","da","dort","hier","um","aus","ueber","zum","zur","mache","machen","mach","macht","tun","geht","funktioniert","klappt","kriege","krieg"]);
+  // Kölner Phonetik: gleich klingende Wörter finden (fergüten = vergüten, schweisen = schweißen)
+  function kph(w) {
+    w = nrm(w).replace(/[^a-z]/g, "");
+    var out = "", last = "", i, c, p, n, code;
+    for (i = 0; i < w.length; i++) {
+      c = w[i]; p = w[i - 1] || ""; n = w[i + 1] || "";
+      if ("aeijouy".indexOf(c) >= 0) code = "0";
+      else if (c === "h") code = "";
+      else if (c === "b") code = "1";
+      else if (c === "p") code = n === "h" ? "3" : "1";
+      else if (c === "d" || c === "t") code = "csz".indexOf(n) >= 0 ? "8" : "2";
+      else if ("fvw".indexOf(c) >= 0) code = "3";
+      else if ("gkq".indexOf(c) >= 0) code = "4";
+      else if (c === "c") code = i === 0 ? ("ahkloqrux".indexOf(n) >= 0 ? "4" : "8") : ("sz".indexOf(p) >= 0 ? "8" : "ahkoqux".indexOf(n) >= 0 ? "4" : "8");
+      else if (c === "x") code = "ckq".indexOf(p) >= 0 ? "8" : "48";
+      else if (c === "l") code = "5";
+      else if (c === "m" || c === "n") code = "6";
+      else if (c === "r") code = "7";
+      else code = "8";
+      if (code !== last) out += code;
+      if (code !== "") last = code;
+    }
+    return out[0] + out.slice(1).replace(/0/g, "");
   }
-  // Hilfe-Treffer kommen ganz unten, nach allen anderen Treffern
-  function searchHtml() { return searchHtmlBase() + helpSearchHtml(); }
-  function searchHtmlBase() {
-    var toks = st.query.trim().toLowerCase().split(/\s+/);
-    var fn = FUNCS.filter(function (f) { return fuzzyAll(lowerOf(f.title + " " + f.sub + " " + f.kw), toks); });
-    var prj = st.projects.filter(function (p) { return fuzzyAll(lowerOf(p), toks); });
-    var grp = st.groups.filter(function (g) { return fuzzyAll(lowerOf(g.name + " " + g.project), toks); });
-    var cus = st.customers.filter(function (c) { return fuzzyAll(lowerOf([c.name, c.address, c.phone, c.email].join(" ")), toks); });
-    var ent = st.entries.filter(function (e) {
+  function sTokens(q) {
+    return nrm(q).split(/[^a-z0-9ß]+/).filter(function (w) { return w && (w.length >= 2 || /\d/.test(w)) && SEARCH_STOP.indexOf(w) < 0; });
+  }
+  function sIsQuestion(q) { return /\?\s*$/.test(q) || /^\s*(wie|wo|was|wann|warum|wieso|weshalb|kann|gibt|welche|welcher|welches|muss|soll)\b/i.test(q); }
+  // Synonyme eines Suchworts: eigene Gruppen plus die Begriffsgruppen der Keywords
+  function sSyns(t) {
+    var out = [];
+    if (t.length < 3) return out;
+    SEARCH_SYN.concat(SYN.map(function (c) { return c.t; })).forEach(function (g) {
+      var terms = g.split(" ");
+      if (terms.some(function (x) { return x === t || (t.length >= 4 && termHit(t, x)); })) terms.forEach(function (x) { if (x !== t && out.indexOf(x) < 0) out.push(x); });
+    });
+    return out;
+  }
+  // Wert eines Suchworts in einem Text: 3 genau, 2 Tippfehler oder Klang, 1 Synonym, 0 nichts
+  function sWordScore(t, words, joined) {
+    if (joined.indexOf(t) >= 0) return words.some(function (w) { return w.indexOf(t) === 0; }) ? 3 : 2.6;
+    var tol = t.length >= 10 ? 2 : t.length >= 5 ? 1 : 0;
+    if (tol && words.some(function (w) { return Math.abs(w.length - t.length) <= tol && levDist(t, w) <= tol || (t.length >= 6 && w.length > t.length && levDist(t, w.slice(0, t.length)) <= tol); })) return 2;
+    if (t.length >= 4) { var k = kph(t); if (k.length >= 3 && words.some(function (w) { return w.length >= 3 && (kph(w) === k || (k.length >= 3 && kph(w).indexOf(k) === 0)); })) return 2; }
+    return 0;
+  }
+  function sScore(toks, syns, hay) {
+    var h = nrm(hay), words = h.split(/[^a-z0-9ß]+/).filter(Boolean), sum = 0, hit = 0;
+    toks.forEach(function (t, i) {
+      var v = sWordScore(t, words, h);
+      if (!v && syns[i].some(function (x) { return h.indexOf(x) >= 0 && words.some(function (w) { return w.indexOf(x) === 0; }); })) v = 1;
+      if (v) { hit++; sum += v; }
+    });
+    return { hit: hit, sum: sum };
+  }
+  function sItems() {
+    var it = [];
+    var add = function (sec, kind, id, title, sub, hay, extra, here) { it.push({ sec: sec, kind: kind, id: id, title: title, sub: sub, hay: title + " " + sub + " " + hay, extra: extra || "", here: !!here }); };
+    var v = st.view, inPrj = v === "projects" && st.detail;
+    FUNCS.forEach(function (f) { add("fn", "fn", f.key, f.title, f.sub, f.kw, "", v === "settings" && f.key.indexOf("s:") === 0); });
+    st.projects.forEach(function (p) { add("project", "project", p, p, "Projekt", "", "", v === "projects" && !st.detail); });
+    st.groups.forEach(function (g) { add("group", "group", g.id, g.name, "Baugruppe in " + g.project, g.project, ' data-proj="' + esc(g.project) + '"', inPrj && g.project === st.detail); });
+    st.entries.slice().sort(byNewest).forEach(function (e) {
       var descs = photosOf(e).map(function (x) { return x.d || ""; }).join(" ");
-      var dd = new Date(e.start), dateTxt = pad(dd.getDate()) + "." + pad(dd.getMonth() + 1) + "." + dd.getFullYear() + " " + fmtWhen(dd.getTime()).slice(0, 10);
-      return fuzzyAll(lowerOf([e.name, e.project, groupName(e.groupId), descs, e.qty ? e.qty + " stück" : "", dateTxt].join(" ")), toks);
-    }).sort(byNewest);
-    var out = "";
-    if (fn.length) {
-      out += '<div class="sec"><h2>Funktionen</h2><span>' + fn.length + "</span></div><div class=\"list\">" +
-        fn.map(function (f) { return srRow("fn", f.key, f.title, f.sub); }).join("") + "</div>";
+      var dd = new Date(e.start), dateTxt = pad(dd.getDate()) + "." + pad(dd.getMonth() + 1) + "." + dd.getFullYear();
+      var pv = (Array.isArray(e.params) ? e.params : []).map(function (q) { return [q.label, q.value, q.proc].join(" "); }).join(" ");
+      var sub = [e.project, groupName(e.groupId), hms(e.duration), e.qty ? e.qty + " Stk." : ""].filter(Boolean).join(" · ");
+      add("entry", "entry", e.id, e.name || "Ohne Beschreibung", sub, [descs, dateTxt, pv].join(" "), "", (inPrj && e.project === st.detail) || v === "timer");
+    });
+    st.customers.forEach(function (c) { add("customer", "customer", c.id, c.name, c.address || "Kunde", [c.phone, c.email, c.note].join(" "), "", v === "customers"); });
+    (load("zeit_calcs", []) || []).forEach(function (k) {
+      var cu = k.customerId ? st.customers.filter(function (c) { return c.id === k.customerId; })[0] : null;
+      add("calc", "calc", k.id, k.name || "Kalkulation", ["Kalkulation", k.project, cu ? cu.name : ""].filter(Boolean).join(" · "), "", "", v === "calendar");
+    });
+    st.keywords.forEach(function (k) {
+      add("kw", "kw", k.word, kwDisp(k.word), (k.process ? k.process + " · " : "") + (k.params || []).length + " Werte", k.word + " " + (k.params || []).map(function (q) { return q.label + " " + (q.opts || []).join(" "); }).join(" "), "", v === "params" || v === "timer");
+    });
+    PROC_LIB.forEach(function (pr, i) {
+      if (st.keywords.some(function (k) { return k.process === pr.name; })) return;
+      add("proc", "proc", String(i), pr.name, (pr.group || "Verfahren") + " · noch ohne Keyword", (pr.params || []).map(function (q) { return q.label; }).join(" "), "", v === "params");
+    });
+    var lagerHere = v === "consumables";
+    consList().forEach(function (x) { add("cons", "cons", x.id, x.name, [x.category, x.supplier].filter(Boolean).join(" · ") || "Verbrauchsgegenstand", [x.note, x.code, (x.kwUse || []).join(" ")].join(" "), "", lagerHere && st.lagerSub !== "sup"); });
+    supList().forEach(function (x) { add("sup", "sup", x.name, x.name, x.address || "Händler", "", "", lagerHere && st.lagerSub !== "cons"); });
+    aufList().forEach(function (r) { add("auf", "auf", r.id || "", r.name || "Ohne Bezeichnung", "Aufmaß · " + (r.project || "Ohne Projekt"), "", "", v === "aufmass"); });
+    return it;
+  }
+  var S_SECS = [["project", "Projekte"], ["entry", "Arbeitsschritte"], ["group", "Baugruppen"], ["customer", "Kunden"], ["calc", "Kalkulationen"], ["kw", "Keywords"], ["proc", "Verfahren ohne Keyword"], ["cons", "Verbrauchsgegenstände"], ["sup", "Händler"], ["auf", "Aufmaß"], ["fn", "Funktionen und Einstellungen"]];
+  function searchHtml() {
+    var q = st.query.trim(), toks = sTokens(q);
+    if (!toks.length) toks = nrm(q).split(/\s+/).filter(Boolean);
+    var syns = toks.map(sSyns), ask = sIsQuestion(q);
+    var all = sItems().map(function (x) { var r = sScore(toks, syns, x.hay); x.hit = r.hit; x.score = r.sum + (x.here ? 0.5 : 0); return x; });
+    var need = ask ? Math.max(1, Math.ceil(toks.length / 2)) : toks.length;
+    var hits = all.filter(function (x) { return x.hit >= need; });
+    if (!hits.length && need > 1) { need = Math.max(1, Math.ceil(need / 2)); hits = all.filter(function (x) { return x.hit >= need; }); }
+    hits.sort(function (a, b) { return b.score - a.score; });
+    var help = helpSearchHits(q);
+    var out = "", here = hits.filter(function (x) { return x.here; }).slice(0, 12);
+    var row = function (x) { return srRow(x.kind, x.id, x.title, x.sub, x.extra); };
+    // Frage: beste Hilfe-Antwort direkt oben
+    if (ask && help.length) {
+      out += '<div class="card s-answer"><b>' + esc(help[0].title) + "</b><p>" + esc(help[0].body[0]) + '</p><button class="inline-link" data-act="help-go" data-id="' + esc(help[0].id) + '">Ganze Antwort ›</button></div>';
     }
-    if (prj.length) {
-      out += '<div class="sec"><h2>Projekte</h2><span>' + prj.length + "</span></div><div class=\"list\">" +
-        prj.slice(0, 25).map(function (p) { return srRow("project", p, p, "Projekt"); }).join("") + "</div>";
-    }
-    if (cus.length) {
-      out += '<div class="sec"><h2>Kunden</h2><span>' + cus.length + '</span></div><div class="list">' +
-        cus.slice(0, 25).map(function (c) { return srRow("customer", c.id, c.name, c.address || "Kunde"); }).join("") + "</div>";
-    }
-    if (grp.length) {
-      out += '<div class="sec"><h2>Baugruppen</h2><span>' + grp.length + "</span></div><div class=\"list\">" +
-        grp.slice(0, 25).map(function (g) {
-          return srRow("group", g.id, g.name, "Baugruppe in " + g.project, ' data-proj="' + esc(g.project) + '"');
-        }).join("") + "</div>";
-    }
-    if (ent.length) {
-      out += '<div class="sec"><h2>Arbeitsschritte</h2><span>' + ent.length + "</span></div><div class=\"list\">" +
-        ent.slice(0, 40).map(function (e) {
-          var sub = [e.project, groupName(e.groupId), hms(e.duration), e.qty ? e.qty + " Stk." : ""].filter(Boolean).join(" · ");
-          return srRow("entry", e.id, e.name, sub);
-        }).join("") + "</div>";
-    }
-    if (!out && !helpSearchHits(st.query).length) out = '<div class="empty">Keine Treffer für „' + esc(st.query) + "“.</div>";
-    return "<h1>Suche</h1><p class=\"sub\">Dateien, Baugruppen, Arbeitsschritte und Funktionen</p>" + out;
+    if (here.length) out += '<div class="sec"><h2>Auf dieser Seite</h2><span>' + here.length + '</span></div><div class="list">' + here.map(row).join("") + "</div>";
+    var rest = hits.filter(function (x) { return here.indexOf(x) < 0; });
+    var secs = S_SECS.map(function (s, i) {
+      var xs = rest.filter(function (x) { return x.sec === s[0]; });
+      return { k: s[0], t: s[1], xs: xs, rank: xs.length ? Math.round(xs[0].score) * 100 - i : -1 };
+    }).filter(function (s) { return s.xs.length; }).sort(function (a, b) { return b.rank - a.rank; });
+    secs.forEach(function (s) {
+      out += '<div class="sec"><h2>' + s.t + "</h2><span>" + s.xs.length + '</span></div><div class="list">' + s.xs.slice(0, s.k === "entry" ? 30 : 15).map(row).join("") + "</div>";
+    });
+    var helpRest = ask && help.length ? help.slice(1) : help;
+    if (helpRest.length) out += '<div class="sec"><h2>Hilfe</h2><span>' + helpRest.length + '</span></div><div class="list">' + helpRest.map(function (h) { return '<button class="help-row" data-act="help-go" data-id="' + esc(h.id) + '">' + esc(h.title) + "</button>"; }).join("") + "</div>";
+    if (!out) out = '<div class="empty">Keine Treffer für „' + esc(q) + "“. Versuche ein anderes Wort.</div>";
+    return "<h1>Suche</h1><p class=\"sub\">Diese Seite zuerst, dann alles andere</p>" + out;
   }
   function syncTopbar() {
     var box = $("sbox");
@@ -9206,13 +9308,14 @@ function appStart() {
   function goFn(key) {
     closeSearch(false);
     st.detail = null; st.group = null; st.showNew = false; st.showNewGroup = false;
-    if (key === "timer") { st.view = "timer"; }
-    else if (key === "projects") { st.view = "projects"; }
-    else if (key === "new") { st.view = "projects"; st.showNew = true; }
-    else if (key === "params") { st.view = "params"; }
+    st.entryId = null; st.calcId = null; st.kohleOpen = false; st.lagerSub = null; st.custEdit = null;
+    if (key === "new") { st.view = "projects"; st.showNew = true; }
     else if (key === "settings") { st.view = "settings"; st.settingsPanel = null; }
     else if (key === "settings-files") { st.view = "settings"; st.settingsPanel = "files"; }
     else if (key === "settings-time") { st.view = "settings"; st.settingsPanel = "time"; }
+    else if (key.indexOf("s:") === 0) { st.view = "settings"; st.settingsPanel = key.slice(2); }
+    else if (key.indexOf("l:") === 0) { st.view = "consumables"; st.lagerSub = key.slice(2); }
+    else st.view = key;
     renderMain();
   }
 
