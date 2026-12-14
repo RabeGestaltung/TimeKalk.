@@ -2395,9 +2395,21 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body #main .calc-add-row .tb { font-size: 13px !important; white-space: nowrap !important; letter-spacing: .02em !important; }
   #main .wr-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.15); }
   #main .calc-total .kv small.calc-ek .wr-sw { width: 9px; height: 9px; margin-right: 4px; }
+  #main .fx-f { margin: 0 0 8px; font-size: 13px; line-height: 1.5; color: #2A2B2E; text-transform: none; letter-spacing: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  body.dark #main .fx-f { color: #E5E5EA; }
+  #main .fx-card { scroll-margin-top: 70px; margin-bottom: 14px; }
+  #main .fx-card.fx-hit .fx-f { background: var(--accent-soft); border-radius: 6px; }
+  #main .fx-card .calc-total { margin-bottom: 4px; }
+  #main details.wr-ext { margin-top: 6px; border-top: 1px solid var(--line); }
+  #main details.wr-ext > summary { cursor: pointer; padding: 12px 0; font-size: 13px; color: var(--link, #2457D6); list-style: none; text-transform: none; letter-spacing: 0; }
+  #main details.wr-ext > summary::after { content: " ▸"; }
+  #main details.wr-ext[open] > summary::after { content: " ▾"; }
+  #main .tl.tl-text > input { text-align: left !important; }
+  html body :is(#main, #sheet) .tform.wr-form .tl:not(.tl-st) { flex-direction: column !important; align-items: stretch !important; justify-content: center !important; gap: 2px !important; }
+  html body :is(#main, #sheet) .tform.wr-form .tl:not(.tl-st) > input { height: auto !important; text-align: left !important; width: 100% !important; min-width: 0 !important; }
   .wr-hint { margin: 2px 0 6px !important; font-size: 12px !important; color: #6B7079 !important; text-transform: none !important; letter-spacing: 0 !important; line-height: 1.35 !important; }
   #main .wr-form .tl > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  html body #main .wr-form select, html body #main #wrOut .kv b, html body #main .wr-page .tf-meta { text-transform: none !important; }
+  html body #main .wr-form select, html body #main #wrOut .kv b, html body #main .fx-card .kv b, html body #main .wr-page .tf-meta { text-transform: none !important; }
   html body #main .wr-page .tf-meta { letter-spacing: 0 !important; font-size: 12px !important; line-height: 1.45 !important; }
   #main .calc-total .kv { gap: 12px; align-items: center; }
   #main .calc-total .kv > span { flex: 1 1 auto; min-width: 0; }
@@ -2422,7 +2434,7 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
       <button class="dtop-btn" data-act="nav" data-view="consumables">Lager</button>
       <button class="dtop-btn" data-act="nav" data-view="aufmass">Aufmaß</button>
       <button class="dtop-btn" data-act="nav" data-view="calendar">Kalkulation</button>
-      <button class="dtop-btn" data-act="nav" data-view="werkstatt">Rechner</button>
+      <button class="dtop-btn" data-act="nav" data-view="werkstatt">Werkstattbuch</button>
       <button class="dtop-btn" data-act="nav" data-view="restore">Restaurierung</button>
       <button class="dtop-btn" data-act="nav" data-view="trash">Papierkorb</button>
       <button class="dtop-btn" data-act="nav" data-view="help">Hilfe</button>
@@ -3305,7 +3317,7 @@ function appStart() {
     { view: "consumables", label: "Lager", short: "Lager" },
     { view: "aufmass", label: "Aufmaß", short: "Aufmaß" },
     { view: "calendar", label: "Kalkulation", short: "Kalk." },
-    { view: "werkstatt", label: "Werkstattrechner", short: "Rechner" },
+    { view: "werkstatt", label: "Werkstattbuch", short: "Buch" },
     { view: "restore", label: "Restaurierung", short: "Restaur." },
     { view: "trash", label: "Papierkorb", short: "Papierkorb" },
     { view: "help", label: "Hilfe", short: "Hilfe" },
@@ -8066,6 +8078,7 @@ function appStart() {
     if (!k || !st.wrTab || t.tagName !== "SELECT") return;
     wrSet(st.wrTab, k, t.value);
     if (st.wrTab === "bohren" && (k === "proc" || k === "mat")) wrSet("bohren", "vc", "");
+    if (st.wrTab === "umrechnen" && k === "q") wrSet("umrechnen", "u", "");
     renderMain();
   });
   document.addEventListener("input", function (ev) {
@@ -8935,8 +8948,8 @@ function appStart() {
     { id: "aufmass", area: "Kunden und Material", title: "Aufmaß", kw: "aufmass aufmaß maß messen projekt bezeichnung",
       body: ["Hält Maße je Projekt fest: Bezeichnung, H × B × L in mm, Menge und Notiz. Zu finden im Menü und unten links."],
       see: [], open: "aufmass" },
-    { id: "werkstatt", area: "Kalkulation", title: "Werkstattrechner", kw: "rechner formel richtwert gewicht zuschnitt biegen abkanten scheren schweissen draht gas brennschneiden drehzahl kernloch schmieden gluehfarben",
-      body: ["Unter Rechner findest du Materialgewicht, Zuschnittlänge von Biegeteilen (DIN 6935), Ringe und Rohrbögen, Abkanten mit Presskraft und Rückfederung, Scheren und Lochen, Schweißen mit Zeit, Draht und Gas, Brenn- und Plasmaschneiden, Drehzahl und Gewinde sowie Schmiede- und Härtetemperaturen.", "Gewicht, Zuschnitt, Schweißen und Brennschneiden übernimmst du mit einem Tipp als Positionen in eine Kalkulation. In der Kalkulation führt „+ Rechner“ direkt hierher und wieder zurück. Preise für Material, Draht, Gas, Sauerstoff und Acetylen kommen aus Einstellungen › Kalkulation.", "Alle Werte sind Richtwerte, Herstellerangaben gehen vor."],
+    { id: "werkstatt", area: "Kalkulation", title: "Werkstattbuch", kw: "werkstattbuch rechner formel formeln umrechnen einheiten gewicht zuschnitt biegen abkanten scheren schweissen draht gas brennschneiden drehzahl kernloch schmieden gluehfarben treppe gelaender statik",
+      body: ["Das Werkstattbuch hat drei Teile: Rechner für Verbrauch und Werte (Materialgewicht, Zuschnitt nach DIN 6935, Ringe, Abkanten, Scheren, Schweißen, Brennschneiden, Drehzahl und Gewinde, Schmieden), Formeln für Schmiede und Metallbau mit kleinem Rechner je Formel (Geometrie, Treppen und Geländer, Statik, Schmieden und Wärme, Werkstoffe, Mechanik und Strom, Zerspanen, Oberfläche, Preise) und Einheiten umrechnen.", "Die Kalkulation rechnet mit deinen aufgezeichneten Zeiten. Beim Schweißen und Brennschneiden zeigt das Werkstattbuch deine eigene Zeit je Meter aus den Aufzeichnungen (dafür beim Erfassen Nahtlänge bzw. Schnittlänge eintragen). Zeiten nach Formel stehen nur aufgeklappt unter „Erweiterte Werte“.", "„In Kalkulation übernehmen“ legt Positionen an: Verbrauch wie Draht, Gas, Sauerstoff, Material, dazu die Arbeit mit deiner eigenen Zeit oder leer zum Eintragen. Alle Werte sind Richtwerte."],
       see: ["calc"], open: "werkstatt" },
     { id: "calc", area: "Kalkulation", title: "Kalkulation", kw: "kalkulation kalk fixkosten variable kosten kosten je km",
       body: ["Unter Kalk. legst du Kalkulationen an. Fixkosten und variable Kosten richtest du unter Einstellungen → Kalkulation ein, z. B. Kosten je km."],
@@ -9264,16 +9277,16 @@ function appStart() {
     { key: "l:sup", title: "Zulieferer / Händler", sub: "Lager", kw: "haendler zulieferer lieferant shop route" },
     { key: "params", title: "Keywords", sub: "Parameter und Verfahren", kw: "keyword keywords parameter verfahren wert werte stichwort" },
     { key: "aufmass", title: "Aufmaß", sub: "Maße aufnehmen", kw: "aufmass masse messen vermessen" },
-    { key: "werkstatt", title: "Werkstattrechner", sub: "Formeln und Richtwerte", kw: "rechner werkstattrechner formel richtwert tabellenbuch berechnen" },
-    { key: "w:gewicht", title: "Materialgewicht", sub: "Werkstattrechner", kw: "gewicht kg kilo flachstahl rundstahl rohr blech traeger ipe hea heb upn profil dichte" },
-    { key: "w:zuschnitt", title: "Zuschnittlänge Biegeteil", sub: "Werkstattrechner", kw: "zuschnitt gestreckte laenge ausgleichswert biegen din 6935 abwicklung" },
-    { key: "w:ring", title: "Ring, Bogen, Rohrbogen", sub: "Werkstattrechner", kw: "ring bogen rohrbogen bogenlaenge anwaermlaenge rohr biegen kreis" },
-    { key: "w:abkanten", title: "Abkanten", sub: "Werkstattrechner", kw: "abkanten kantbank presskraft v-oeffnung gesenk rueckfederung biegeradius" },
-    { key: "w:scheren", title: "Scheren und Lochen", sub: "Werkstattrechner", kw: "scheren schere lochen stanzen schneidkraft tafelschere" },
-    { key: "w:schweissen", title: "Schweißen: Zeit, Draht, Gas", sub: "Werkstattrechner", kw: "schweissen schweisszeit schweissdauer drahtverbrauch gasverbrauch nahtgewicht draht gas mag mig wig elektrode a-mass kehlnaht v-naht strom spannung" },
-    { key: "w:brennen", title: "Brenn- und Plasmaschneiden", sub: "Werkstattrechner", kw: "brennschneiden autogen acetylen sauerstoff plasma schnittgeschwindigkeit" },
-    { key: "w:bohren", title: "Drehzahl und Gewinde", sub: "Werkstattrechner", kw: "drehzahl bohren schnittgeschwindigkeit vc kernloch gewinde anzugsmoment senken reiben drehen saegen schleifscheibe" },
-    { key: "w:schmieden", title: "Schmieden und Härten", sub: "Werkstattrechner", kw: "schmieden schmiedetemperatur gluehfarbe anlassfarbe haerten anlassen blaubruch rohlaenge abbrand" },
+    { key: "werkstatt", title: "Werkstattbuch", sub: "Formeln, Rechner, Umrechnen", kw: "werkstattbuch rechner werkstattrechner formel formelsammlung richtwert tabellenbuch berechnen umrechnen" },
+    { key: "w:gewicht", title: "Materialgewicht", sub: "Werkstattbuch", kw: "gewicht kg kilo flachstahl rundstahl rohr blech traeger ipe hea heb upn profil dichte" },
+    { key: "w:zuschnitt", title: "Zuschnittlänge Biegeteil", sub: "Werkstattbuch", kw: "zuschnitt gestreckte laenge ausgleichswert biegen din 6935 abwicklung" },
+    { key: "w:ring", title: "Ring, Bogen, Rohrbogen", sub: "Werkstattbuch", kw: "ring bogen rohrbogen bogenlaenge anwaermlaenge rohr biegen kreis" },
+    { key: "w:abkanten", title: "Abkanten", sub: "Werkstattbuch", kw: "abkanten kantbank presskraft v-oeffnung gesenk rueckfederung biegeradius" },
+    { key: "w:scheren", title: "Scheren und Lochen", sub: "Werkstattbuch", kw: "scheren schere lochen stanzen schneidkraft tafelschere" },
+    { key: "w:schweissen", title: "Schweißen: Zeit, Draht, Gas", sub: "Werkstattbuch", kw: "schweissen schweisszeit schweissdauer drahtverbrauch gasverbrauch nahtgewicht draht gas mag mig wig elektrode a-mass kehlnaht v-naht strom spannung" },
+    { key: "w:brennen", title: "Brenn- und Plasmaschneiden", sub: "Werkstattbuch", kw: "brennschneiden autogen acetylen sauerstoff plasma schnittgeschwindigkeit" },
+    { key: "w:bohren", title: "Drehzahl und Gewinde", sub: "Werkstattbuch", kw: "drehzahl bohren schnittgeschwindigkeit vc kernloch gewinde anzugsmoment senken reiben drehen saegen schleifscheibe" },
+    { key: "w:schmieden", title: "Schmieden und Härten", sub: "Werkstattbuch", kw: "schmieden schmiedetemperatur gluehfarbe anlassfarbe haerten anlassen blaubruch rohlaenge abbrand" },
     { key: "restore", title: "Restaurierung", sub: "Denkmalschutz", kw: "restaurierung restaurieren denkmal denkmalschutz" },
     { key: "trash", title: "Papierkorb", sub: "Gelöschtes wiederherstellen", kw: "papierkorb geloescht loeschen wiederherstellen muell" },
     { key: "help", title: "Hilfe", sub: "Antworten zu allen Funktionen", kw: "hilfe anleitung erklaerung fragen" },
@@ -9484,7 +9497,11 @@ function appStart() {
     else if (key === "settings-time") { st.view = "settings"; st.settingsPanel = "time"; }
     else if (key.indexOf("s:") === 0) { st.view = "settings"; st.settingsPanel = key.slice(2); }
     else if (key.indexOf("l:") === 0) { st.view = "consumables"; st.lagerSub = key.slice(2); }
-    else if (key.indexOf("w:") === 0) { st.view = "werkstatt"; st.wrTab = key.slice(2); }
+    else if (key.indexOf("w:") === 0) {
+      st.view = "werkstatt"; st.wrTab = key.slice(2).split("#")[0];
+      var anc = key.split("#")[1];
+      if (anc) setTimeout(function () { var el = $("fxc_" + anc); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("fx-hit"); } }, 80);
+    }
     else if (key === "werkstatt") { st.view = "werkstatt"; st.wrTab = null; }
     else st.view = key;
     renderMain();
@@ -11190,7 +11207,8 @@ function appStart() {
         r.lagen = Math.max(1, Math.ceil(A / (p === "ehand" ? 20 : p === "wig" ? 12 : 30)));
         if (nt === "kehl" && r.t) { r.amin = Math.max(3, Math.sqrt(r.t) - 0.5); r.amax = 0.7 * r.t; }
         r.rate = calcRate(); r.eurZus = wrPreset("zusatz"); r.eurGas = wrPreset("schweissgas");
-        r.cost = r.h * r.rate + r.kgZus * r.eurZus + r.gasL * r.eurGas;
+        r.own = wrOwnTime({ mag: /mag|mig/, ehand: /elektrode|e-hand|ehand/, wig: /wig/ }[p], /nahtl|laenge/, r.a || 0); r.ownH = r.own.secPerM * r.L / 3600;
+        r.cost = (r.own.n ? r.ownH * r.rate : 0) + r.kgZus * r.eurZus + r.gasL * r.eurGas;
         var pn = { mag: m.spr === "al" ? "MIG" : "MAG", ehand: "E-Hand", wig: "WIG" }[p], nn = { kehl: "Kehlnaht a " + wrF(r.a || 0), i: "I-Naht " + wrF(s) + " mm", v: "V-Naht " + wrF(s) + " mm", hv: "HV-Naht " + wrF(s) + " mm", x: "X-Naht " + wrF(s) + " mm" }[nt];
         r.name = "Schweißen " + pn + " " + nn + ", " + wrF(r.L, 2) + " m"; r.pn = pn; r.zusName = p === "ehand" ? "Stabelektroden Ø " + wrF(r.de) : p === "wig" ? "WIG-Schweißstab" : "Schweißdraht " + String(dd).replace(".", ",") + " mm";
         r.gasName = p === "mag" && m.spr === "st" ? "Mischgas (Ar/CO₂)" : "Argon";
@@ -11198,20 +11216,19 @@ function appStart() {
       },
       out: function (r) {
         var cur = Array.isArray(r.I) ? wrF(r.I[0]) + "–" + wrF(r.I[1]) + " A" : "ca. " + wrF(r.I) + " A, " + wrF(r.U, 1) + " V";
-        return wrKv("Nahtquerschnitt", wrF(r.A, 1) + " mm²", "", "inkl. Nahtüberhöhung · etwa " + r.lagen + (r.lagen === 1 ? " Lage" : " Lagen")) +
-          wrKv("Schweißgut", wrF(r.mpm) + " g/m", "", wrF(r.kgNaht, 2) + " kg auf " + wrF(r.L, 2) + " m") +
-          wrKv("Zusatzwerkstoff", wrF(r.kgZus, 2) + " kg", "", "Ausbringung " + wrF(r.eta * 100) + " %" + (r.elStk ? " · ca. " + r.elStk + " Elektroden à 350 mm" : "")) +
-          wrKv("Abschmelzleistung", wrF(r.pk, 2) + " kg/h") +
-          wrKv("Lichtbogenzeit", hms(Math.round(r.th * 3600))) +
-          wrKv("Arbeitszeit", hms(Math.round(r.h * 3600)), "calc-big", "mit Heften, Wechseln, Schlacke: Lichtbogen " + wrF(r.ed * 100) + " % der Zeit") +
-          (r.gasL ? wrKv("Schutzgas", wrF(r.gasL) + " l", "", r.gasName + ", inkl. 10 % Vor- und Nachströmen") : "") +
+        return wrOwnKv(r.own, r.L, "Nahtlänge", r.a ? "a-Maß" : "") +
+          wrKv("Zusatzwerkstoff", wrF(r.kgZus, 2) + " kg", "", "Schweißgut " + wrF(r.mpm) + " g/m, Ausbringung " + wrF(r.eta * 100) + " %" + (r.elStk ? " · ca. " + r.elStk + " Elektroden à 350 mm" : "")) +
+          (r.gasL ? wrKv("Schutzgas", wrF(r.gasL) + " l", "", r.gasName + ", inkl. Vor- und Nachströmen") : "") +
           wrKv("Einstellwert", cur, "", r.p === "mag" ? "Draht " + String(r.wire).replace(".", ",") + " mm, Spannung ≈ 14 + 0,05 × Strom" : r.p === "ehand" ? "Strom ≈ 35–45 × Elektroden-Ø" : "Gleichstrom Minuspol, Alu mit Wechselstrom") +
           (r.amin ? wrKv("a-Maß zulässig", wrF(r.amin, 1) + "–" + wrF(r.amax, 1) + " mm", r.a < r.amin || r.a > r.amax ? "calc-bad" : "calc-good", "a ≥ √t − 0,5 und ≥ 3 mm, a ≤ 0,7 × t") : "") +
-          (r.rate || r.eurZus || r.eurGas ? wrKv("Kosten", eur2(r.cost), "", [r.rate ? "Lohn " + eur2(r.h * r.rate) : "", r.eurZus ? "Zusatz " + eur2(r.kgZus * r.eurZus) : "", r.eurGas ? "Gas " + eur2(r.gasL * r.eurGas) : ""].filter(Boolean).join(" · ")) : "");
+          (r.cost ? wrKv("Kosten", eur2(r.cost), "", [r.own.n && r.rate ? "Lohn " + eur2(r.ownH * r.rate) : "ohne Lohn", r.eurZus ? "Zusatz " + eur2(r.kgZus * r.eurZus) : "", r.eurGas ? "Gas " + eur2(r.gasL * r.eurGas) : ""].filter(Boolean).join(" · ")) : "") +
+          wrExt(wrKv("Nahtquerschnitt", wrF(r.A, 1) + " mm²", "", "inkl. Nahtüberhöhung · etwa " + r.lagen + (r.lagen === 1 ? " Lage" : " Lagen")) +
+            wrKv("Abschmelzleistung", wrF(r.pk, 2) + " kg/h") + wrKv("Lichtbogenzeit", hms(Math.round(r.th * 3600))) +
+            wrKv("Zeit nach Formel", hms(Math.round(r.h * 3600)), "", "Lichtbogen " + wrF(r.ed * 100) + " % der Arbeitszeit"));
       },
-      note: "Schweißgut = Nahtquerschnitt × Länge × Dichte. Zeit = Schweißgut ÷ Abschmelzleistung ÷ Lichtbogenanteil. MAG: Abschmelzleistung aus Drahtvorschub × Drahtquerschnitt × Dichte. Gasmenge etwa 10 × Draht-Ø in l/min. Preise für Schweißzusatz (€/kg) und Gas (€/l) kommen aus den Einstellungen.",
+      note: "Deine Zeit = Dauer ÷ Nahtlänge aus deinen Aufzeichnungen (Nahtlänge beim Erfassen eintragen, ähnliches a-Maß zählt zuerst). Schweißgut = Nahtquerschnitt × Länge × Dichte. Formel-Zeit = Schweißgut ÷ Abschmelzleistung ÷ Lichtbogenanteil, nur unter Erweiterte Werte. MAG: Abschmelzleistung aus Drahtvorschub × Drahtquerschnitt × Dichte. Gasmenge etwa 10 × Draht-Ø in l/min. Preise für Schweißzusatz (€/kg) und Gas (€/l) kommen aus den Einstellungen.",
       lines: function (r) {
-        var L = [{ name: r.name, qty: wrF(r.h, 2), unit: "h", price: "", type: "arbeit" }, { name: r.zusName, qty: wrF(r.kgZus, 2), unit: "kg", price: r.eurZus ? wrF(r.eurZus, 2) : "", type: "verbrauch" }];
+        var L = [wrWorkLine(r.name, r.own, r.ownH), { name: r.zusName, qty: wrF(r.kgZus, 2), unit: "kg", price: r.eurZus ? wrF(r.eurZus, 2) : "", type: "verbrauch" }];
         if (r.gasL) L.push({ name: "Schutzgas " + r.gasName, qty: wrF(r.gasL, 0), unit: "l", price: r.eurGas ? wrF(r.eurGas, 3) : "", type: "verbrauch" });
         return L;
       }
@@ -11228,19 +11245,20 @@ function appStart() {
         } else { r.v = wrLerp(WR_PLASMA.s, WR_PLASMA.v, s); r.tw = 3; r.tooThick = s > 20; }
         r.tCut = L * 1000 / r.v; r.tAll = r.tCut + a * r.tw / 60; r.h = r.tAll / 60 * 1.3; // 1,3 für Anreißen, Ausrichten, Nacharbeit
         if (p === "autogen") { r.o2 = r.o2h * r.tAll / 60; r.c2 = r.c2h * r.tAll / 60; r.eO2 = wrPreset("sauerstoff"); r.eC2 = wrPreset("acetylen"); }
+        r.own = wrOwnTime(p === "autogen" ? /brenn|autogen/ : /plasma/, /schnittl|laenge/, s); r.ownH = r.own.secPerM * L / 3600;
         r.rate = calcRate(); r.name = (p === "autogen" ? "Brennschneiden " : "Plasmaschneiden ") + wrF(s) + " mm, " + wrF(L, 2) + " m";
         return r;
       },
       out: function (r) {
-        return wrKv("Vorschub", wrF(r.v) + " mm/min", "", r.p === "autogen" ? "Schneidsauerstoff ca. " + wrF(r.bar, 1) + " bar, Anwärmen ca. " + wrF(r.tw) + " s je Anschnitt" : "Druckluft ca. 5 bar") +
-          wrKv("Brennzeit", wrF(r.tAll, 1) + " min") +
-          wrKv("Arbeitszeit", hms(Math.round(r.h * 3600)), "calc-big", "Brennzeit × 1,3 für Anreißen, Ausrichten und Säubern") +
+        return wrOwnKv(r.own, r.L, "Schnittlänge", "Dicke") +
           (r.p === "autogen" ? wrKv("Sauerstoff", wrF(r.o2 * 1000) + " l", "", wrF(r.o2h, 1) + " m³/h" + (r.eO2 ? " · " + eur2(r.o2 * r.eO2) : "")) + wrKv("Acetylen", wrF(r.c2 * 1000) + " l", "", wrF(r.c2h, 2) + " m³/h" + (r.eC2 ? " · " + eur2(r.c2 * r.eC2) : "")) : "") +
-          (r.p === "autogen" ? wrKv("Werkstoff", "nur unlegierter Stahl", "", "Edelstahl, Alu und Kupfer mit Plasma schneiden") : r.tooThick ? wrKv("Hinweis", "zu dick für Handplasma", "calc-bad") : "");
+          wrKv("Einstellwert", r.p === "autogen" ? "ca. " + wrF(r.bar, 1) + " bar" : "Druckluft ca. 5 bar", "", r.p === "autogen" ? "Schneidsauerstoff, Anwärmen ca. " + wrF(r.tw) + " s je Anschnitt" : "") +
+          (r.p === "autogen" ? wrKv("Werkstoff", "nur unlegierter Stahl", "", "Edelstahl, Alu und Kupfer mit Plasma schneiden") : r.tooThick ? wrKv("Hinweis", "zu dick für Handplasma", "calc-bad") : "") +
+          wrExt(wrKv("Vorschub", wrF(r.v) + " mm/min") + wrKv("Brennzeit", wrF(r.tAll, 1) + " min") + wrKv("Zeit nach Formel", hms(Math.round(r.h * 3600)), "", "Brennzeit × 1,3 für Anreißen, Ausrichten, Säubern"));
       },
-      note: "Brennzeit = Schnittlänge ÷ Geschwindigkeit + Anwärmzeit je Anschnitt. Gasverbrauch = Verbrauch je Stunde × Brennzeit. Richtwerte für Handbrenner; Düse nach Blechdicke wählen. Preise für Sauerstoff und Acetylen (€/m³) unter Einstellungen › Kalkulation › Verbrauch.",
+      note: "Deine Zeit = Dauer ÷ Schnittlänge aus deinen Aufzeichnungen (ähnliche Dicke zählt zuerst). Brennzeit nach Formel = Schnittlänge ÷ Geschwindigkeit + Anwärmzeit je Anschnitt. Gasverbrauch = Verbrauch je Stunde × Brennzeit. Richtwerte für Handbrenner; Düse nach Blechdicke wählen. Preise für Sauerstoff und Acetylen (€/m³) unter Einstellungen › Kalkulation › Verbrauch.",
       lines: function (r) {
-        var L = [{ name: r.name, qty: wrF(r.h, 2), unit: "h", price: "", type: "arbeit" }];
+        var L = [wrWorkLine(r.name, r.own, r.ownH)];
         if (r.p === "autogen") { L.push({ name: "Sauerstoff", qty: wrF(r.o2, 3), unit: "m³", price: r.eO2 ? wrF(r.eO2, 2) : "", type: "verbrauch" }); L.push({ name: "Acetylen", qty: wrF(r.c2, 3), unit: "m³", price: r.eC2 ? wrF(r.eC2, 2) : "", type: "verbrauch" }); }
         return L;
       }
@@ -11312,19 +11330,291 @@ function appStart() {
     ed: { mag: 35, ehand: 30, wig: 40 },
     gas: function (p, dd, mat) { if (p === "wig") return "8"; var g = { "0.8": 10, "1.0": 12, "1.2": 14 }[dd] || 12; return String(wrMat(mat).spr === "al" ? Math.round(g * 1.2) : g); }
   };
+  // Eigene Zeit aus den Aufzeichnungen: Dauer ÷ erfasste Länge (Parameter Nahtlänge/Schnittlänge), ähnliche Dicke bzw. a-Maß zuerst
+  function wrOwnTime(re, lenRe, near) {
+    var list = (st.entries || []).filter(function (e) {
+      if (!(e.duration > 0)) return false;
+      var ps = Array.isArray(e.params) ? e.params : [];
+      return re.test(nrm(e.name || "")) || ps.some(function (q) { return re.test(nrm(q.word || q.proc || "")); });
+    });
+    var rows = list.map(function (e) {
+      var ps = Array.isArray(e.params) ? e.params : [];
+      var lp = ps.filter(function (q) { return lenRe.test(nrm(q.label || "")); })[0];
+      var v = lp ? wrN(lp.value, 0) : 0, u = nrm((lp && lp.unit) || "mm");
+      var m = u === "m" ? v : u === "cm" ? v / 100 : v / 1000;
+      var ap = ps.filter(function (q) { return /a-ma|dicke/.test(nrm(q.label || "")); })[0];
+      return { sec: e.duration, m: m * (e.qty || 1), a: ap ? wrN(ap.value, 0) : 0 };
+    }).filter(function (x) { return x.m > 0; });
+    var similar = false;
+    if (near) { var nr = rows.filter(function (x) { return x.a && Math.abs(x.a - near) <= Math.max(1, near * 0.25); }); if (nr.length) { rows = nr; similar = true; } }
+    var sec = rows.reduce(function (a, x) { return a + x.sec; }, 0), m = rows.reduce(function (a, x) { return a + x.m; }, 0);
+    return { n: rows.length, all: list.length, secPerM: m > 0 ? sec / m : 0, similar: similar };
+  }
+  function wrOwnKv(o, L, lenLab, nearLab) {
+    if (o.n) return wrKv("Deine Zeit", hms(Math.round(o.secPerM * L)), "calc-big", "aus " + o.n + (o.n === 1 ? " Aufzeichnung" : " Aufzeichnungen") + (o.similar && nearLab ? " mit ähnlichem " + nearLab : "") + " · " + wrF(o.secPerM / 60, 1) + " min je m");
+    return wrKv("Deine Zeit", "noch keine", "", o.all ? o.all + (o.all === 1 ? " Aufzeichnung" : " Aufzeichnungen") + " ohne " + lenLab + ": beim Erfassen " + lenLab + " eintragen" : "Arbeit erfassen und " + lenLab + " eintragen, dann rechnet die App mit deiner Zeit");
+  }
+  function wrWorkLine(name, o, h) {
+    return o.n ? { name: name + " (eigene Zeit)", qty: wrF(h, 2), unit: "h", price: "", type: "arbeit" } : { name: name + " (Zeit eintragen)", qty: "", unit: "h", price: "", type: "arbeit" };
+  }
+  function wrExt(html) {
+    return '<details class="wr-ext"' + (st.wrExtOpen ? " open" : "") + '><summary>Erweiterte Werte (Formel)</summary>' + html + "</details>";
+  }
+  document.addEventListener("toggle", function (ev) { if (ev.target && ev.target.classList && ev.target.classList.contains("wr-ext")) st.wrExtOpen = ev.target.open; }, true);
   function m_rminTxt(r) { return wrF(r.rmin, 1) + " mm (" + r.m.n + ")"; }
-  function wrResult(tab) { var C = WR[tab]; return C.out(C.calc(wrV(tab))); }
+  // ---------- Werkstattbuch: Formeln für Schmieden und Metallbau, jede mit kleinem Rechner ----------
+  // v: [Schlüssel, Bezeichnung, Vorgabe, Auswahl?]; r(x) liefert die Ergebniszeilen
+  var ALPHA = [["0.012", "Stahl"], ["0.016", "Edelstahl"], ["0.024", "Alu"], ["0.017", "Kupfer"], ["0.019", "Messing"]];
+  var EMOD = [["210000", "Stahl"], ["200000", "Edelstahl"], ["70000", "Alu"], ["120000", "Kupfer"]];
+  var RHO = [["7.85", "Stahl"], ["7.9", "Edelstahl"], ["2.7", "Alu"], ["8.9", "Kupfer"], ["8.45", "Messing"]];
+  var FX_G = [
+    ["geo", "Geometrie und Flächen"], ["treppe", "Treppen und Geländer"], ["stat", "Festigkeit und Statik"], ["schmied", "Schmieden und Wärme"],
+    ["werk", "Werkstoffe"], ["mech", "Mechanik, Antrieb, Strom"], ["span", "Bohren und Zerspanen"], ["ober", "Oberfläche"], ["kost", "Preise und Kosten"]
+  ];
+  var FPI = Math.PI, RAD = FPI / 180;
+  var FX = [
+    { id: "kreis", g: "geo", t: "Kreis", f: "U = π · d   ·   A = π · d² ÷ 4", v: [["d", "Ø mm", 100]],
+      r: function (x) { return [["Umfang", wrF(FPI * x.d, 1) + " mm"], ["Fläche", wrF(FPI * x.d * x.d / 4) + " mm²"]]; } },
+    { id: "kring", g: "geo", t: "Kreisring und Rohrquerschnitt", f: "A = π ÷ 4 · (D² − d²)", v: [["D", "Außen-Ø", 60], ["d", "Innen-Ø", 50]],
+      r: function (x) { return [["Fläche", wrF(FPI / 4 * (x.D * x.D - x.d * x.d)) + " mm²"], ["Wand", wrF((x.D - x.d) / 2, 1) + " mm"]]; } },
+    { id: "bogen", g: "geo", t: "Bogenlänge und Sehne", f: "b = π · r · α ÷ 180   ·   s = 2 · r · sin(α ÷ 2)   ·   h = r − √(r² − s²÷4)", v: [["r", "Radius mm", 500], ["a", "Winkel °", 60]],
+      r: function (x) { var s = 2 * x.r * Math.sin(x.a * RAD / 2); return [["Bogenlänge", wrF(FPI * x.r * x.a / 180, 1) + " mm"], ["Sehne", wrF(s, 1) + " mm"], ["Stichhöhe", wrF(x.r - Math.sqrt(Math.max(0, x.r * x.r - s * s / 4)), 1) + " mm"]]; } },
+    { id: "radius", g: "geo", t: "Radius aus Sehne und Stich", f: "r = (s² ÷ 4 + h²) ÷ (2 · h)", n: "Für Bögen, Korbbögen und Rundbögen über Türen und Toren.", v: [["s", "Sehne mm", 1000], ["h", "Stichhöhe mm", 150]],
+      r: function (x) { var r = (x.s * x.s / 4 + x.h * x.h) / (2 * x.h); return [["Radius", wrF(r, 1) + " mm"], ["Bogenlänge", wrF(2 * r * Math.asin(Math.min(1, x.s / 2 / r)), 1) + " mm"]]; } },
+    { id: "pyth", g: "geo", t: "Diagonale und Schräge", f: "c = √(a² + b²)   ·   α = arctan(a ÷ b)", n: "Prüfmaß für rechte Winkel: 3-4-5 (z. B. 600 / 800 / 1000 mm).", v: [["a", "Höhe a", 300], ["b", "Länge b", 400]],
+      r: function (x) { return [["Diagonale", wrF(Math.sqrt(x.a * x.a + x.b * x.b), 1) + " mm"], ["Winkel", wrF(Math.atan2(x.a, x.b) / RAD, 1) + "°"], ["Gehrung je Seite", wrF(Math.atan2(x.a, x.b) / RAD / 2, 1) + "°"]]; } },
+    { id: "gef", g: "geo", t: "Steigung und Gefälle", f: "p = h ÷ l · 100 %   ·   α = arctan(h ÷ l)", v: [["h", "Höhe mm", 50], ["l", "Länge mm", 1000]],
+      r: function (x) { return [["Gefälle", wrF(x.h / x.l * 100, 2) + " %"], ["Winkel", wrF(Math.atan2(x.h, x.l) / RAD, 2) + "°"], ["Je Meter", wrF(x.h / x.l * 1000, 1) + " mm"]]; } },
+    { id: "lochkr", g: "geo", t: "Lochkreis teilen", f: "s = D · sin(180° ÷ n)", n: "Abstand zum Abgreifen mit dem Zirkel von Loch zu Loch.", v: [["D", "Lochkreis-Ø", 200], ["n", "Löcher", 6]],
+      r: function (x) { return [["Abstand Loch zu Loch", wrF(x.D * Math.sin(FPI / Math.max(1, x.n)), 2) + " mm"], ["Winkel", wrF(360 / Math.max(1, x.n), 2) + "°"]]; } },
+    { id: "teil", g: "geo", t: "Gleichmäßig teilen", f: "Abstand = (L − n · b) ÷ (n + 1)   ·   Teilung = Abstand + b", v: [["L", "Länge mm", 2000], ["n", "Teile", 9], ["b", "Breite mm", 20]],
+      r: function (x) { var a = (x.L - x.n * x.b) / (x.n + 1); return [["Lichter Abstand", wrF(a, 1) + " mm"], ["Teilung (Mitte–Mitte)", wrF(a + x.b, 1) + " mm"], ["Erste Mitte ab Anfang", wrF(a + x.b / 2, 1) + " mm"]]; } },
+    { id: "flaeche", g: "geo", t: "Beschichtungsfläche", f: "Flach: 2 · (b + s) · L   ·   Rohr: π · D · L   ·   Rohr eckig: 2 · (a + b) · L", n: "Für Lack, Pulver und Verzinkung.", v: [["form", "Form", "flach", [["flach", "Flach / Vierkant"], ["rund", "Rund / Rohr"], ["eck", "Rohr eckig"]]], ["a", "Breite / Ø", 40], ["b", "Dicke / Höhe", 8], ["L", "Länge m", 6]],
+      r: function (x) { var u = x.form === "rund" ? FPI * x.a : 2 * (x.a + x.b); return [["Fläche", wrF(u * x.L / 1000, 2) + " m²"], ["Je Meter", wrF(u / 1000, 3) + " m²"]]; } },
+    { id: "masse", g: "geo", t: "Volumen und Masse", f: "V = A · L   ·   m = V · ρ", v: [["A", "Querschnitt mm²", 320], ["L", "Länge mm", 1000], ["rho", "Werkstoff", "7.85", RHO]],
+      r: function (x) { var V = x.A * x.L; return [["Volumen", wrF(V / 1000, 1) + " cm³"], ["Masse", wrF(V / 1e6 * x.rho, 3) + " kg"]]; } },
+
+    { id: "treppe", g: "treppe", t: "Treppe: Steigung und Auftritt", f: "2 · h + a = 630 mm (Schrittmaß 590–650)   ·   n = H ÷ h", n: "Wohnhaus üblich: Steigung 170–190 mm, Auftritt 250–280 mm. Landesbauordnung beachten.", v: [["H", "Geschosshöhe mm", 2800], ["h", "Wunsch-Steigung", 180]],
+      r: function (x) { var n = Math.max(1, Math.round(x.H / x.h)), h = x.H / n, a = 630 - 2 * h; return [["Steigungen", String(n)], ["Steigung", wrF(h, 1) + " mm"], ["Auftritt", wrF(a, 0) + " mm"], ["Lauflänge", wrF((n - 1) * a, 0) + " mm"], ["Neigung", wrF(Math.atan2(h, a) / RAD, 1) + "°"]]; } },
+    { id: "wange", g: "treppe", t: "Treppenwange", f: "Länge = √(Lauflänge² + Höhe²)", v: [["l", "Lauflänge mm", 3500], ["H", "Höhe mm", 2800]],
+      r: function (x) { return [["Wangenlänge", wrF(Math.sqrt(x.l * x.l + x.H * x.H), 0) + " mm"], ["Neigung", wrF(Math.atan2(x.H, x.l) / RAD, 1) + "°"]]; } },
+    { id: "gel", g: "treppe", t: "Geländer: Füllstäbe", f: "n = ⌈(L − e) ÷ (e + d)⌉   ·   e = (L − n · d) ÷ (n + 1)", n: "Lichter Abstand höchstens 120 mm (Kinderschutz). Geländerhöhe meist 900 mm, ab 12 m Absturzhöhe 1100 mm; Landesrecht beachten.", v: [["L", "Lichte Länge mm", 1500], ["d", "Stab mm", 20], ["e", "Abstand max.", 120]],
+      r: function (x) { var n = Math.max(0, Math.ceil((x.L - x.e) / (x.e + x.d))), e = (x.L - n * x.d) / (n + 1); return [["Stäbe", String(n)], ["Lichter Abstand", wrF(e, 1) + " mm"], ["Teilung", wrF(e + x.d, 1) + " mm"]]; } },
+    { id: "handl", g: "treppe", t: "Handlauf an der Treppe", f: "Länge = Lauflänge ÷ cos α + Überstände", v: [["l", "Lauflänge mm", 3500], ["w", "Neigung °", 35], ["u", "Überstände mm", 300]],
+      r: function (x) { return [["Handlauflänge", wrF(x.l / Math.cos(x.w * RAD) + x.u, 0) + " mm"]]; } },
+
+    { id: "sig", g: "stat", t: "Spannung und Pressung", f: "σ = F ÷ A   ·   p = F ÷ A", v: [["F", "Kraft N", 10000], ["A", "Fläche mm²", 100]],
+      r: function (x) { return [["Spannung", wrF(x.F / x.A, 1) + " N/mm²"]]; } },
+    { id: "hooke", g: "stat", t: "Längung unter Last", f: "Δl = F · l ÷ (E · A)", v: [["F", "Kraft N", 10000], ["l", "Länge mm", 1000], ["A", "Fläche mm²", 100], ["E", "Werkstoff", "210000", EMOD]],
+      r: function (x) { return [["Längung", wrF(x.F * x.l / (x.E * x.A), 3) + " mm"], ["Spannung", wrF(x.F / x.A, 1) + " N/mm²"]]; } },
+    { id: "balken", g: "stat", t: "Träger auf zwei Stützen", f: "M = F · l ÷ 4 (Last Mitte)   ·   σ = M ÷ W   ·   f = F · l³ ÷ (48 · E · I)", n: "Grob-Abschätzung, ersetzt keine Statik. Zul. Spannung S235 ca. 160 N/mm², Durchbiegung meist ≤ l ÷ 300.",
+      v: [["form", "Querschnitt", "rect", [["rect", "Flach hochkant"], ["rund", "Rund voll"], ["rohr", "Rohr rund"]]], ["b", "Breite / Ø", 10], ["h", "Höhe / Wand", 60], ["l", "Stützweite mm", 1000], ["F", "Last kg", 100]],
+      r: function (x) {
+        var W, I;
+        if (x.form === "rund") { W = FPI * Math.pow(x.b, 3) / 32; I = FPI * Math.pow(x.b, 4) / 64; }
+        else if (x.form === "rohr") { var D = x.b, d = Math.max(0, x.b - 2 * x.h); I = FPI * (Math.pow(D, 4) - Math.pow(d, 4)) / 64; W = I / (D / 2); }
+        else { W = x.b * x.h * x.h / 6; I = x.b * Math.pow(x.h, 3) / 12; }
+        var F = x.F * 9.81, M = F * x.l / 4, sg = M / W, f = F * Math.pow(x.l, 3) / (48 * 210000 * I);
+        return [["Biegemoment", wrF(M / 1000, 1) + " Nm"], ["Biegespannung", wrF(sg, 0) + " N/mm²", sg > 160 ? "calc-bad" : "calc-good"], ["Durchbiegung", wrF(f, 2) + " mm", f > x.l / 300 ? "calc-bad" : "calc-good"], ["W / I", wrF(W / 1000, 2) + " cm³ / " + wrF(I / 10000, 2) + " cm⁴"]];
+      } },
+    { id: "naht", g: "stat", t: "Schweißnaht tragfähig?", f: "τ = F ÷ Σ(a · l)", n: "Zul. Nahtspannung S235 grob 110–130 N/mm²; genaue Bemessung nach Eurocode 3.", v: [["F", "Kraft kg", 1000], ["a", "a-Maß mm", 4], ["l", "Nahtlänge mm", 100], ["n", "Nähte", 2]],
+      r: function (x) { var t = x.F * 9.81 / (x.a * x.l * x.n); return [["Nahtspannung", wrF(t, 1) + " N/mm²", t > 120 ? "calc-bad" : "calc-good"]]; } },
+    { id: "abscher", g: "stat", t: "Bolzen, Niete, Schraube auf Abscheren", f: "τ = F ÷ (n · m · π · d² ÷ 4)", n: "m = Schnittigkeit (1 einschnittig, 2 zweischnittig). Zul. τ für 4.6 grob 110 N/mm², 8.8 grob 210 N/mm².", v: [["F", "Kraft kg", 1000], ["d", "Ø mm", 12], ["n", "Anzahl", 2], ["m", "Schnitte", 1]],
+      r: function (x) { return [["Scherspannung", wrF(x.F * 9.81 / (x.n * x.m * FPI * x.d * x.d / 4), 1) + " N/mm²"]]; } },
+    { id: "knick", g: "stat", t: "Stütze: Schlankheit", f: "λ = l_k ÷ i   ·   i = √(I ÷ A)", n: "Rohr rund: i ≈ 0,35 · D. λ über 150 vermeiden, bei Geländerpfosten und Stützen Knickgefahr.", v: [["l", "Knicklänge mm", 2500], ["D", "Rohr-Ø mm", 60.3], ["s", "Wand mm", 3]],
+      r: function (x) { var d = x.D - 2 * x.s, I = FPI * (Math.pow(x.D, 4) - Math.pow(d, 4)) / 64, A = FPI / 4 * (x.D * x.D - d * d), i = Math.sqrt(I / A), l = x.l / i; return [["Trägheitsradius", wrF(i, 1) + " mm"], ["Schlankheit λ", wrF(l, 0), l > 150 ? "calc-bad" : "calc-good"]]; } },
+
+    { id: "waerme", g: "schmied", t: "Wärmeausdehnung und Schrumpfmaß", f: "Δl = α · l · Δt", n: "α in mm je m und K. Beim Warmmaß rechnet man die Länge im heißen Zustand; nach dem Abkühlen schrumpft das Teil um Δl.", v: [["l", "Länge mm", 1000], ["dt", "Erwärmung um K", 800], ["a", "Werkstoff", "0.012", ALPHA]],
+      r: function (x) { var d = x.a * x.l / 1000 * x.dt; return [["Längenänderung", wrF(d, 2) + " mm"], ["Länge warm", wrF(x.l + d, 1) + " mm"]]; } },
+    { id: "recken", g: "schmied", t: "Strecken (Recken)", f: "l₁ = l₀ · A₀ ÷ A₁", n: "Das Volumen bleibt gleich; Abbrand je Hitze ca. 1–2 %.", v: [["A0", "Ausgang mm²", 400], ["A1", "Ziel mm²", 144], ["l0", "Ausgang mm", 100]],
+      r: function (x) { return [["Länge danach", wrF(x.l0 * x.A0 / x.A1, 0) + " mm"], ["Streckgrad", wrF(x.A0 / x.A1, 2)]]; } },
+    { id: "stauch", g: "schmied", t: "Stauchen (Bund, Kopf)", f: "l = D² · H ÷ d²   ·   freie Länge ≤ 2,5 · d", n: "Mehr als das 2,5-fache frei gestaucht knickt aus: dann in Stufen oder im Gesenk stauchen.", v: [["d", "Stab-Ø", 20], ["D", "Kopf-Ø", 36], ["H", "Kopfhöhe", 15]],
+      r: function (x) { var l = x.D * x.D * x.H / (x.d * x.d); return [["Benötigte Stablänge", wrF(l, 1) + " mm"], ["Stauchverhältnis", wrF(l / x.d, 2), l / x.d > 2.5 ? "calc-bad" : "calc-good"]]; } },
+    { id: "abbrand", g: "schmied", t: "Abbrand über mehrere Hitzen", f: "m = m₀ · (1 − a)ⁿ", v: [["m", "Anfang kg", 5], ["a", "Abbrand % je Hitze", 1.5], ["n", "Hitzen", 6]],
+      r: function (x) { var e = x.m * Math.pow(1 - x.a / 100, x.n); return [["Masse danach", wrF(e, 3) + " kg"], ["Verlust", wrF(x.m - e, 3) + " kg (" + wrF((1 - e / x.m) * 100, 1) + " %)"]]; } },
+    { id: "ringst", g: "schmied", t: "Ring oder Schnecke aus Stab", f: "L = π · (D_i + s) · Windungen", v: [["di", "Innen-Ø mm", 60], ["s", "Stab mm", 12], ["n", "Windungen", 1]],
+      r: function (x) { return [["Gestreckte Länge", wrF(FPI * (x.di + x.s) * x.n, 0) + " mm"]]; } },
+    { id: "spirale", g: "schmied", t: "Spirale (Schnecke) flach", f: "L ≈ π · n · (D_a + D_i) ÷ 2", n: "Für Zierschnecken, Voluten und C-Bögen.", v: [["da", "Außen-Ø mm", 120], ["di", "Innen-Ø mm", 20], ["n", "Windungen", 3]],
+      r: function (x) { return [["Gestreckte Länge", wrF(FPI * x.n * (x.da + x.di) / 2, 0) + " mm"]]; } },
+    { id: "hammer", g: "schmied", t: "Schlagenergie Hammer", f: "E = m · g · h   (Fallhammer)   ·   E = m · v² ÷ 2", v: [["m", "Bär kg", 50], ["h", "Fallhöhe m", 0.6]],
+      r: function (x) { var E = x.m * 9.81 * x.h; return [["Energie", wrF(E, 0) + " J"], ["Aufprall", wrF(Math.sqrt(2 * 9.81 * x.h), 2) + " m/s"]]; } },
+    { id: "gluehen", g: "schmied", t: "Wärmemenge zum Erwärmen", f: "Q = m · c · Δt", n: "c Stahl ca. 0,5 kJ/(kg·K) (heiß eher 0,65). 1 kWh = 3600 kJ; Koks ca. 8 kWh/kg, Wirkungsgrad Esse oft nur 5–15 %.", v: [["m", "Masse kg", 2], ["dt", "Δt K", 1100], ["c", "c kJ/(kg·K)", 0.6]],
+      r: function (x) { var Q = x.m * x.c * x.dt; return [["Wärme", wrF(Q, 0) + " kJ = " + wrF(Q / 3600, 2) + " kWh"], ["Koks bei 10 %", "ca. " + wrF(Q / 3600 / 8 / 0.1, 2) + " kg"]]; } },
+
+    { id: "kurz", g: "werk", t: "Stahl-Kurznamen entschlüsseln", f: "C45 → 0,45 % C   ·   42CrMo4 → 0,42 % C, 1 % Cr   ·   X5CrNi18-10 → 18 % Cr, 10 % Ni   ·   S235 → Streckgrenze 235 N/mm²", n: "Teiler bei legierten Stählen: Cr, Co, Mn, Ni, Si, W ÷ 4 · Al, Cu, Mo, Ti, V ÷ 10 · C, N, P, S ÷ 100 · B ÷ 1000.", v: [["k", "Kurzname", "42CrMo4", null, true]],
+      r: function (x) { return wrSteelName(String(x.k || "")); } },
+    { id: "haerte", g: "werk", t: "Härte und Festigkeit umrechnen", f: "Rm ≈ 3,3 · HB ≈ 3,1 · HV (unlegierter Stahl, Richtwert)", v: [["hv", "Härte HV", 300]],
+      r: function (x) { var hb = x.hv * 0.95, hrc = x.hv >= 240 ? wrLerp([240, 266, 302, 345, 392, 446, 513, 595, 697, 832], [20, 25, 30, 35, 40, 45, 50, 55, 60, 65], x.hv) : 0; return [["Brinell", "ca. " + wrF(hb, 0) + " HB"], ["Rockwell", hrc ? "ca. " + wrF(hrc, 0) + " HRC" : "unter 20 HRC"], ["Zugfestigkeit", "ca. " + wrF(x.hv * 3.2, 0) + " N/mm²"]]; } },
+    { id: "kgm", g: "werk", t: "Gewicht je Meter", f: "m′ = A · ρ ÷ 1000 (kg/m, A in mm²)", v: [["A", "Querschnitt mm²", 320], ["rho", "Werkstoff", "7.85", RHO]],
+      r: function (x) { return [["Gewicht", wrF(x.A * x.rho / 1000, 3) + " kg/m"]]; } },
+
+    { id: "hebel", g: "mech", t: "Hebel", f: "F₁ · l₁ = F₂ · l₂", v: [["F", "Kraft kg", 50], ["l1", "Kraftarm mm", 800], ["l2", "Lastarm mm", 100]],
+      r: function (x) { return [["Last", wrF(x.F * x.l1 / x.l2, 1) + " kg"]]; } },
+    { id: "flasch", g: "mech", t: "Flaschenzug und Seil", f: "F = G ÷ n (n = tragende Stränge)", v: [["G", "Last kg", 500], ["n", "Stränge", 4]],
+      r: function (x) { return [["Zugkraft", wrF(x.G / x.n, 1) + " kg"], ["Seilweg je m Hub", wrF(x.n, 0) + " m"]]; } },
+    { id: "moment", g: "mech", t: "Drehmoment und Leistung", f: "M = 9550 · P ÷ n   (Nm, kW, 1/min)", v: [["P", "Leistung kW", 1.5], ["n", "Drehzahl 1/min", 1400]],
+      r: function (x) { return [["Drehmoment", wrF(9550 * x.P / x.n, 2) + " Nm"]]; } },
+    { id: "ueber", g: "mech", t: "Übersetzung Riemen und Zahnrad", f: "i = n₁ ÷ n₂ = d₂ ÷ d₁ = z₂ ÷ z₁", v: [["n1", "Motor 1/min", 1400], ["d1", "Scheibe Motor", 80], ["d2", "Scheibe Welle", 200]],
+      r: function (x) { return [["Übersetzung", wrF(x.d2 / x.d1, 2)], ["Drehzahl Welle", wrF(x.n1 * x.d1 / x.d2, 0) + " 1/min"]]; } },
+    { id: "strom", g: "mech", t: "Strom: Leistung und Kosten", f: "P = U · I (1-phasig)   ·   P = √3 · U · I · cos φ (Drehstrom)   ·   Kosten = P · t · Preis", v: [["U", "Spannung V", 230], ["I", "Strom A", 16], ["t", "Stunden", 1], ["e", "€ je kWh", 0.35]],
+      r: function (x) { var P = x.U * x.I / 1000; return [["Leistung", wrF(P, 2) + " kW"], ["Drehstrom 400 V", wrF(Math.sqrt(3) * 400 * x.I * 0.85 / 1000, 2) + " kW"], ["Kosten", eur2(P * x.t * x.e)]]; } },
+    { id: "schweissP", g: "mech", t: "Schweißgerät am Netz", f: "P ≈ U₂ · I₂ ÷ η", n: "η Inverter ca. 0,85. Absicherung grob: 230 V bis ca. 160 A Schweißstrom an 16 A.", v: [["I", "Schweißstrom A", 150], ["U", "Lichtbogen V", 22], ["eta", "Wirkungsgrad", 0.85]],
+      r: function (x) { var P = x.U * x.I / x.eta / 1000; return [["Aufnahme", wrF(P, 2) + " kW"], ["Netzstrom 230 V", wrF(P * 1000 / 230, 1) + " A"], ["Netzstrom 400 V", wrF(P * 1000 / (Math.sqrt(3) * 400 * 0.9), 1) + " A"]]; } },
+
+    { id: "drehz", g: "span", t: "Drehzahl", f: "n = vc · 1000 ÷ (π · d)", v: [["vc", "vc m/min", 25], ["d", "Ø mm", 10]],
+      r: function (x) { return [["Drehzahl", wrF(x.vc * 1000 / (FPI * x.d), 0) + " 1/min"]]; } },
+    { id: "vc", g: "span", t: "Schnittgeschwindigkeit", f: "vc = π · d · n ÷ 1000", v: [["d", "Ø mm", 10], ["n", "Drehzahl 1/min", 800]],
+      r: function (x) { return [["vc", wrF(FPI * x.d * x.n / 1000, 1) + " m/min"]]; } },
+    { id: "bohrt", g: "span", t: "Bohrzeit (nur Richtwert)", f: "t = (L + 0,3 · d) ÷ (n · f)", n: "Reine Schnittzeit. Für die Kalkulation zählen deine aufgezeichneten Zeiten.", v: [["L", "Bohrtiefe mm", 20], ["d", "Ø mm", 10], ["n", "1/min", 800], ["f", "Vorschub mm/U", 0.15]],
+      r: function (x) { var t = (x.L + 0.3 * x.d) / (x.n * x.f); return [["Schnittzeit", wrF(t * 60, 1) + " s"]]; } },
+    { id: "kern", g: "span", t: "Kernloch für Gewinde", f: "D_Kern ≈ d − P", v: [["d", "Nenn-Ø mm", 10], ["P", "Steigung mm", 1.5]],
+      r: function (x) { return [["Kernloch", wrF(x.d - x.P, 2) + " mm"]]; } },
+    { id: "senk", g: "span", t: "Senkung für Senkschraube", f: "Senk-Ø ≈ 2 · d (90°)   ·   Tiefe = (D − d_Loch) ÷ 2 ÷ tan 45°", v: [["D", "Kopf-Ø mm", 20], ["dl", "Loch-Ø mm", 11]],
+      r: function (x) { return [["Senktiefe", wrF((x.D - x.dl) / 2, 2) + " mm"]]; } },
+
+    { id: "lack", g: "ober", t: "Farbbedarf", f: "V = A · d ÷ (FK · 10)   (l, m², µm, %)", n: "FK = Festkörperanteil laut Datenblatt. Verlustfaktor Pinsel ca. 1,2, Spritzen ca. 1,5–2.", v: [["A", "Fläche m²", 10], ["d", "Schicht µm", 80], ["fk", "Festkörper %", 50], ["k", "Verlustfaktor", 1.3]],
+      r: function (x) { var V = x.A * x.d / (x.fk * 10) * x.k; return [["Bedarf", wrF(V, 2) + " l"], ["Je m²", wrF(V / x.A * 1000, 0) + " ml"]]; } },
+    { id: "zink", g: "ober", t: "Feuerverzinken", f: "Kosten = Stahlgewicht · Preis je kg   ·   Zinkauflage ≈ 7,14 g/m² je µm", n: "Mindestschicht je nach Dicke 45–85 µm (EN ISO 1461). Hohlkörper brauchen Entlüftungslöcher.", v: [["kg", "Stahl kg", 120], ["e", "€ je kg", 0.9], ["A", "Fläche m²", 6], ["um", "Schicht µm", 85]],
+      r: function (x) { return [["Verzinkung", eur2(x.kg * x.e)], ["Zink", wrF(x.A * x.um * 7.14 / 1000, 2) + " kg"]]; } },
+
+    { id: "aufm", g: "kost", t: "Aufschlag und Marge", f: "Marge = Aufschlag ÷ (100 + Aufschlag)   ·   Aufschlag = Marge ÷ (100 − Marge)", v: [["a", "Aufschlag %", 25]],
+      r: function (x) { return [["Marge", wrF(x.a / (100 + x.a) * 100, 2) + " %"], ["Für 25 % Marge nötig", wrF(25 / 75 * 100, 2) + " % Aufschlag"]]; } },
+    { id: "brutto", g: "kost", t: "Netto und Brutto", f: "Brutto = Netto · (1 + MwSt)   ·   Netto = Brutto ÷ (1 + MwSt)", v: [["n", "Netto €", 100], ["m", "MwSt %", 19]],
+      r: function (x) { return [["Brutto", eur2(x.n * (1 + x.m / 100))], ["Steuer", eur2(x.n * x.m / 100)]]; } },
+    { id: "rabsk", g: "kost", t: "Rabatt und Skonto", f: "Zahlbetrag = Preis · (1 − Rabatt) · (1 − Skonto)", v: [["p", "Preis €", 1000], ["r", "Rabatt %", 3], ["s", "Skonto %", 2]],
+      r: function (x) { var z = x.p * (1 - x.r / 100) * (1 - x.s / 100); return [["Zahlbetrag", eur2(z)], ["Nachlass gesamt", eur2(x.p - z) + " (" + wrF((1 - z / x.p) * 100, 2) + " %)"]]; } },
+    { id: "kmk", g: "kost", t: "Fahrtkosten", f: "Kosten = km · 2 · Fahrten · €/km + Fahrzeit · Stundensatz", v: [["km", "km einfach", 25], ["f", "Fahrten", 2], ["e", "€ je km", 0.5], ["min", "Min. einfach", 30]],
+      r: function (x) { var r = calcRate(); return [["Fahrzeug", eur2(x.km * 2 * x.f * x.e)], ["Fahrzeit", hms(Math.round(x.min * 2 * x.f * 60)) + (r ? " = " + eur2(x.min * 2 * x.f / 60 * r) : "")]]; } },
+    { id: "stdl", g: "kost", t: "Stundensatz aus Jahreskosten", f: "Satz = (Lohn + Gemeinkosten + Gewinn) ÷ produktive Stunden", n: "Produktiv sind meist nur 60–75 % der bezahlten Stunden.", v: [["k", "Kosten im Jahr €", 90000], ["g", "Gewinn %", 10], ["h", "Produktive Std.", 1300]],
+      r: function (x) { return [["Stundensatz netto", eur2(x.k * (1 + x.g / 100) / x.h)]]; } }
+  ];
+  function wrSteelName(k) {
+    var t = k.replace(/\s/g, ""), out = [];
+    var m = t.match(/^([SEPLB])(\d{3})/i);
+    if (m) return [["Stahlgruppe", { S: "Baustahl", E: "Maschinenbaustahl", P: "Druckbehälterstahl", L: "Leitungsrohrstahl", B: "Betonstahl" }[m[1].toUpperCase()]], ["Mindest-Streckgrenze", m[2] + " N/mm²"]];
+    m = t.match(/^C(\d{2,3})/i);
+    if (m && !/^Cr/i.test(t)) return [["Unlegiert", "Kohlenstoff " + wrF(+m[1] / 100, 2) + " %"]];
+    var hi = /^X/i.test(t); m = t.replace(/^X/i, "").match(/^(\d{1,3})([A-Z][a-z]?(?:[A-Z][a-z]?)*)([\d-]+)$/);
+    if (!m) return [["Hinweis", "Kurzname nicht erkannt, z. B. 42CrMo4, X5CrNi18-10, C45, S355"]];
+    out.push(["Kohlenstoff", wrF(+m[1] / 100, 2) + " %"]);
+    var el = m[2].match(/[A-Z][a-z]?/g) || [], nums = m[3].split("-").filter(Boolean);
+    var div = function (e) { return /^(Cr|Co|Mn|Ni|Si|W)$/.test(e) ? 4 : /^(Al|Be|Cu|Mo|Nb|Pb|Ta|Ti|V|Zr)$/.test(e) ? 10 : /^(C|Ce|N|P|S)$/.test(e) ? 100 : e === "B" ? 1000 : 1; };
+    var nm = { Cr: "Chrom", Ni: "Nickel", Mo: "Molybdän", Mn: "Mangan", Si: "Silizium", V: "Vanadium", W: "Wolfram", Co: "Kobalt", Ti: "Titan", Cu: "Kupfer", Al: "Aluminium", B: "Bor", Nb: "Niob", S: "Schwefel", N: "Stickstoff" };
+    el.forEach(function (e, i) { out.push([nm[e] || e, nums[i] != null ? wrF(+nums[i] / (hi ? 1 : div(e)), 2) + " %" : "geringer Anteil"]); });
+    out.push(["Art", hi ? "hochlegiert (Werte direkt in %)" : "niedriglegiert"]);
+    return out;
+  }
+  // Umrechnen: Faktor zur Grundeinheit
+  var UNITS = {
+    laenge: ["Länge", [["mm", 1], ["cm", 10], ["m", 1000], ["km", 1e6], ["Zoll (in)", 25.4], ["Fuß (ft)", 304.8], ["Yard", 914.4], ["Meile", 1609344]]],
+    flaeche: ["Fläche", [["mm²", 1], ["cm²", 100], ["m²", 1e6], ["in²", 645.16], ["ft²", 92903.04]]],
+    volumen: ["Volumen", [["cm³ / ml", 1], ["dm³ / l", 1000], ["m³", 1e6], ["in³", 16.387], ["Gallone US", 3785.41]]],
+    masse: ["Masse", [["g", 1], ["kg", 1000], ["t", 1e6], ["Pfund (lb)", 453.592], ["Unze (oz)", 28.3495]]],
+    kraft: ["Kraft", [["N", 1], ["kN", 1000], ["kp / kg", 9.80665], ["t (Tonnenkraft)", 9806.65], ["lbf", 4.44822]]],
+    druck: ["Druck und Spannung", [["bar", 1e5], ["mbar", 100], ["Pa", 1], ["kPa", 1000], ["MPa = N/mm²", 1e6], ["psi", 6894.76], ["kp/cm² (at)", 98066.5]]],
+    moment: ["Drehmoment", [["Nm", 1], ["kpm", 9.80665], ["ft·lbf", 1.35582], ["in·lbf", 0.112985]]],
+    leistung: ["Leistung", [["W", 1], ["kW", 1000], ["PS", 735.499], ["hp", 745.7]]],
+    energie: ["Energie", [["J", 1], ["kJ", 1000], ["Wh", 3600], ["kWh", 3.6e6], ["kcal", 4186.8]]],
+    tempo: ["Geschwindigkeit", [["m/s", 1], ["m/min", 1 / 60], ["mm/min", 1 / 60000], ["km/h", 1 / 3.6], ["ft/min", 0.00508]]],
+    temp: ["Temperatur", [["°C"], ["°F"], ["K"]]],
+    gefaelle: ["Gefälle und Winkel", [["%"], ["Grad"], ["mm je m"], ["1 : x"]]],
+    rohr: ["Rohr-Zoll in mm", [["Zoll"]]]
+  };
+  var PIPE = [["1/8\"", 10.2, "DN 6"], ["1/4\"", 13.5, "DN 8"], ["3/8\"", 17.2, "DN 10"], ["1/2\"", 21.3, "DN 15"], ["3/4\"", 26.9, "DN 20"], ["1\"", 33.7, "DN 25"], ["1 1/4\"", 42.4, "DN 32"], ["1 1/2\"", 48.3, "DN 40"], ["2\"", 60.3, "DN 50"], ["2 1/2\"", 76.1, "DN 65"], ["3\"", 88.9, "DN 80"], ["4\"", 114.3, "DN 100"]];
+  function wrConvOut() {
+    var V = wrV("umrechnen"), q = V.q || "laenge", U = UNITS[q] || UNITS.laenge, v = wrN(V.val, 1), from = V.u || U[1][0][0];
+    if (q === "rohr") return PIPE.map(function (p) { return wrKv(p[0] + " · " + p[2], wrF(p[1], 1) + " mm"); }).join("");
+    var rows = [];
+    if (q === "temp") {
+      var c = from === "°F" ? (v - 32) * 5 / 9 : from === "K" ? v - 273.15 : v;
+      rows = [["°C", c], ["°F", c * 9 / 5 + 32], ["K", c + 273.15]];
+    } else if (q === "gefaelle") {
+      var p = from === "Grad" ? Math.tan(v * RAD) * 100 : from === "mm je m" ? v / 10 : from === "1 : x" ? (v ? 100 / v : 0) : v;
+      rows = [["%", p], ["Grad", Math.atan(p / 100) / RAD], ["mm je m", p * 10], ["1 : x", p ? 100 / p : Infinity]];
+    } else {
+      var f = (U[1].filter(function (u) { return u[0] === from; })[0] || U[1][0])[1], base = v * f;
+      rows = U[1].map(function (u) { return [u[0], base / u[1]]; });
+    }
+    return rows.map(function (r) { var a = Math.abs(r[1]); return wrKv(r[0], isFinite(r[1]) ? Number(r[1]).toLocaleString("de-DE", { maximumSignificantDigits: a >= 1000 ? 8 : 5 }) : "–", r[0] === from ? "calc-big" : ""); }).join("");
+  }
+  function wrConvHtml() {
+    var V = wrV("umrechnen"), q = V.q || "laenge", U = UNITS[q] || UNITS.laenge;
+    var u = V.u && U[1].some(function (x) { return x[0] === V.u; }) ? V.u : U[1][0][0];
+    var html = wrSel("umrechnen", "q", "Größe", Object.keys(UNITS).map(function (k) { return [k, UNITS[k][0]]; }), "laenge", q === "rohr" ? "" : "c3");
+    if (q !== "rohr") html += wrIn("umrechnen", "val", "Wert", "1", "q") + '<label class="tl tl-st q"><span>Einheit</span><select id="wr_u" data-wr="u">' + U[1].map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === u ? " selected" : "") + ">" + esc(x[0]) + "</option>"; }).join("") + "</select></label>";
+    var hard = [[20, 240, 228, 770], [25, 266, 253, 850], [30, 302, 286, 965], [35, 345, 327, 1110], [40, 392, 371, 1260], [45, 446, 421, 1450], [50, 513, 475, 1650], [55, 595, "–", 1920], [60, 697, "–", "–"], [65, 832, "–", "–"]];
+    return '<div class="tform tf-12 wr-form">' + html + "</div>" +
+      '<div class="sec"><h2>Ergebnis</h2></div><div class="calc-total card" id="wrOut">' + wrConvOut() + "</div>" +
+      '<div class="sec"><h2>Härtevergleich (Richtwerte)</h2></div><div class="calc-total card">' +
+      hard.map(function (h) { return wrKv(h[0] + " HRC", h[1] + " HV · " + h[2] + " HB" + (h[3] !== "–" ? " · " + wrF(h[3]) + " N/mm²" : "")); }).join("") + "</div>" +
+      wrNote("1 kp = 9,81 N · 1 bar = 0,1 N/mm² · 1 PS = 0,735 kW · 1 Zoll = 25,4 mm. Härtewerte nach Vergleichstabellen für unlegierten Stahl, nur als Anhalt.");
+  }
+  function fxVal(f, k, d) { var a = wrV("fx")[f + "." + k]; return a == null || a === "" ? d : a; }
+  function fxNums(f) {
+    var x = {};
+    f.v.forEach(function (v) { var raw = fxVal(f.id, v[0], v[2]); x[v[0]] = v[3] && !/^[\d.]+$/.test(String(raw)) || v[4] ? raw : wrN(raw, wrN(v[2])); });
+    return x;
+  }
+  function fxOut(f) {
+    var rows; try { rows = f.r(fxNums(f)); } catch (e) { rows = [["Fehler", "Eingabe prüfen"]]; }
+    return rows.map(function (r) { return wrKv(r[0], r[1], r[2] || ""); }).join("");
+  }
+  function fxCard(f) {
+    var cls = "c3";
+    var ins = f.v.map(function (v) {
+      var key = f.id + "." + v[0], val = wrV("fx")[key];
+      if (v[3]) {
+        var cur = val == null || val === "" ? v[2] : val;
+        return '<label class="tl tl-st ' + cls + '"><span>' + esc(v[1]) + '</span><select data-fx="' + key + '">' + v[3].map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(cur) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></label>";
+      }
+      return '<label class="tl ' + cls + (v[4] ? " tl-text" : "") + '"><span>' + esc(v[1]) + '</span><input ' + (v[4] ? "" : 'inputmode="decimal" ') + 'data-fx="' + key + '" value="' + esc(val == null ? "" : val) + '" placeholder="' + esc(String(v[2]).replace(".", ",")) + '" autocomplete="off"></label>';
+    }).join("");
+    return '<div class="fx-card" id="fxc_' + f.id + '"><div class="sec"><h2>' + esc(f.t) + "</h2></div>" +
+      '<p class="fx-f">' + esc(f.f) + "</p>" +
+      '<div class="tform tf-12 wr-form">' + ins + "</div>" +
+      '<div class="calc-total card" id="fx_' + f.id + '">' + fxOut(f) + "</div>" + (f.n ? wrNote(esc(f.n)) : "") + "</div>";
+  }
+  function fxGroupHtml(g) {
+    var G = FX_G.filter(function (x) { return x[0] === g; })[0] || FX_G[0];
+    return '<button class="back" data-act="wr-tab" data-id="">' + ICO_L + " Werkstattbuch</button><h1>" + esc(G[1]) + "</h1>" +
+      FX.filter(function (f) { return f.g === G[0]; }).map(fxCard).join("");
+  }
+  document.addEventListener("input", function (ev) {
+    var t = ev.target, k = t && t.getAttribute ? t.getAttribute("data-fx") : null;
+    if (!k) return;
+    wrSet("fx", k, t.value.trim());
+    var f = FX.filter(function (x) { return x.id === k.split(".")[0]; })[0], o = f && $("fx_" + f.id);
+    if (o) o.innerHTML = fxOut(f);
+  });
+  document.addEventListener("change", function (ev) {
+    var t = ev.target, k = t && t.getAttribute ? t.getAttribute("data-fx") : null;
+    if (!k || t.tagName !== "SELECT") return;
+    wrSet("fx", k, t.value);
+    var f = FX.filter(function (x) { return x.id === k.split(".")[0]; })[0], o = f && $("fx_" + f.id);
+    if (o) o.innerHTML = fxOut(f);
+  });
+  // Suche: jede Formelgruppe und jede Formel einzeln auffindbar
+  FX_G.forEach(function (g) { FUNCS.push({ key: "w:f:" + g[0], title: g[1], sub: "Werkstattbuch · Formeln", kw: "formel formeln " + nrm(g[1]) + " " + FX.filter(function (f) { return f.g === g[0]; }).map(function (f) { return nrm(f.t); }).join(" ") }); });
+  FX.forEach(function (f) { FUNCS.push({ key: "w:f:" + f.g + "#" + f.id, title: f.t, sub: "Werkstattbuch · Formel", kw: "formel " + nrm(f.t) + " " + nrm(f.f).replace(/[^a-z0-9 ]/g, " ") }); });
+  FUNCS.push({ key: "w:umrechnen", title: "Umrechnen", sub: "Werkstattbuch", kw: "umrechnen umrechnung einheit einheiten zoll inch mm bar psi kp newton nm ps kw fahrenheit celsius gefaelle prozent grad haerte hrc hv hb rohr dn" });
+  function wrResult(tab) { if (tab === "umrechnen") return wrConvOut(); var C = WR[tab]; return C ? C.out(C.calc(wrV(tab))) : ""; }
   function werkstattHtml() {
     var tab = st.wrTab, calcRef = st.wrCalc ? load("zeit_calcs", []).filter(function (x) { return x.id === st.wrCalc; })[0] : null;
     if (!calcRef) st.wrCalc = null;
     var link = calcRef ? '<p class="kw-meta tf-meta">Übernahme in: <a class="inline-link" data-act="wr-back-calc">' + esc(calcTitleOf(calcRef) || "Kalkulation") + " ›</a></p>" : "";
+    var backB = '<button class="back" data-act="wr-tab" data-id="">' + ICO_L + " Werkstattbuch</button>";
+    if (tab && tab.indexOf("f:") === 0) return '<div class="wr-page">' + link + fxGroupHtml(tab.slice(2)) + "</div>";
+    if (tab === "umrechnen") return '<div class="wr-page">' + backB + "<h1>Umrechnen</h1>" + link + wrConvHtml() + "</div>";
     if (!tab || !WR[tab]) {
-      return '<div class="wr-page">' + "<h1>Werkstattrechner</h1><p class=\"sub\">Richtwerte und Formeln für die Werkstatt</p>" + link + '<div class="list">' +
-        WR_TABS.map(function (t) { return '<button class="card proj" data-act="wr-tab" data-id="' + t.k + '"><div class="proj-main"><div class="proj-name">' + t.t + '</div><div class="proj-sub">' + t.s + '</div></div><span class="chev">' + ICO_R + "</span></button>"; }).join("") +
-        "</div>" + wrNote("Alle Werte sind Richtwerte. Herstellerangaben und Normen gehen vor.") + "</div>";
+      var tile = function (id, t, sub) { return '<button class="card proj" data-act="wr-tab" data-id="' + id + '"><div class="proj-main"><div class="proj-name">' + t + '</div><div class="proj-sub">' + sub + '</div></div><span class="chev">' + ICO_R + "</span></button>"; };
+      return '<div class="wr-page">' + "<h1>Werkstattbuch</h1><p class=\"sub\">Formeln, Rechner und Umrechnungen für Schmiede und Metallbau</p>" + link +
+        '<div class="sec"><h2>Verbrauch und Werte rechnen</h2></div><div class="list">' + WR_TABS.map(function (t) { return tile(t.k, t.t, t.s); }).join("") + "</div>" +
+        '<div class="sec"><h2>Formeln</h2></div><div class="list">' + FX_G.map(function (g) { var fs = FX.filter(function (f) { return f.g === g[0]; }); return tile("f:" + g[0], g[1], fs.length + " Formeln · " + fs.slice(0, 3).map(function (f) { return f.t; }).join(", ")); }).join("") + "</div>" +
+        '<div class="sec"><h2>Umrechnen</h2></div><div class="list">' + tile("umrechnen", "Einheiten umrechnen", "Länge, Druck, Kraft, Drehmoment, Temperatur, Gefälle, Härte, Rohr-Zoll") + "</div>" +
+        wrNote("Kalkuliert wird mit deinen aufgezeichneten Zeiten. Formel-Zeiten stehen hier nur als erweiterte Werte. Alle Zahlen sind Richtwerte, Herstellerangaben und Normen gehen vor.") + "</div>";
     }
     var T = WR_TABS.filter(function (x) { return x.k === tab; })[0], C = WR[tab];
-    return '<div class="wr-page"><button class="back" data-act="wr-tab" data-id="">' + ICO_L + " Werkstattrechner</button>" +
+    return '<div class="wr-page">' + backB +
       "<h1>" + T.t + "</h1>" + link +
       '<div class="tform tf-12 wr-form">' + C.form(tab) + "</div>" +
       '<div class="sec"><h2>Ergebnis</h2></div><div class="calc-total card" id="wrOut">' + wrResult(tab) + "</div>" +
@@ -11746,7 +12036,7 @@ function appStart() {
     return '<h1>Kalkulation</h1>' + topBar + textBlock +
       '<div class="sec"><h2>Positionen</h2></div>' +
       '<div class="calc-lines">' + rows + "</div>" +
-      '<div class="tform tf-12 calc-add-row">' + tbBtn("calc-line-add", null, "+ Position", false, "c3", "frei") + tbBtn("calc-pick-cons", null, "+ Lager", false, "c3", "Gegenstand") + tbBtn("calc-pick-mach", null, "+ Maschine", false, "c3", "oder Esse") + tbBtn("calc-to-wr", null, "+ Rechner", false, "c3", "Werkstatt") + "</div>" +
+      '<div class="tform tf-12 calc-add-row">' + tbBtn("calc-line-add", null, "+ Position", false, "c3", "frei") + tbBtn("calc-pick-cons", null, "+ Lager", false, "c3", "Gegenstand") + tbBtn("calc-pick-mach", null, "+ Maschine", false, "c3", "oder Esse") + tbBtn("calc-to-wr", null, "+ Werkstattbuch", false, "c3", "Verbrauch, Gewicht") + "</div>" +
       extra + sum +
       '<div class="sheet-row"><button class="sheet-btn half" data-act="calc-tpl-save">Als Vorlage speichern</button>' +
       '<button class="sheet-btn half" data-act="calc-tpl-pick">Aus Vorlage übernehmen</button></div>' +
