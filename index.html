@@ -2621,6 +2621,11 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   .sk-ly button { margin: 0; border: 1px solid #E4E4E4; border-radius: 6px; background: #fff; color: #2A2B2E; font: inherit; cursor: pointer; }
   .sk-lyv, .sk-lyd { flex: 0 0 50px; height: 50px; display: flex; align-items: center; justify-content: center; padding: 0; }
   .sk-lyd { color: #E53935; }
+  .am-draw .sk-scl { display: block; font-size: 17px; font-weight: 700; color: #2A2B2E; letter-spacing: 0; line-height: 30px; }
+  .sk-ly .sk-lyk.on { color: #2457D6; border-color: #2457D6; background: #EEF3FF; }
+  .sk-tin.mini.grow { transform: translate(0, -50%); }
+  .sk-loupe { position: absolute; z-index: 6; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,.3); pointer-events: none; }
+  .sk-loupe[hidden] { display: none; }
   .sk-lyn { flex: 1 1 auto; min-width: 0; text-align: left; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
   .sk-lyn b { font-size: 14px; } .sk-lyn small { font-size: 11px; color: #8A8A8E; }
   .sk-ly.on .sk-lyn { border-color: #2457D6; background: #EAF1FD; }
@@ -5260,6 +5265,7 @@ function appStart() {
     fit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
     share: '<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/>',
     edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/>',
+    more: '<path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/>',
     eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
     eyeoff: '<path d="M3 3l18 18M10.6 6.1A10 10 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.6 6.7C3.7 8.4 2 12 2 12s3.5 6 10 6c1.6 0 3-.4 4.3-1"/>'
   };
@@ -5281,6 +5287,97 @@ function appStart() {
     return SK_SAMPLE;
   }
   function skCl(o) { return JSON.parse(JSON.stringify(o)); }
+  // Maßlinie: bei Abstand (off) parallel versetzt, bei Durchmesser über den Mittelpunkt hinaus
+  function skDimL(el) {
+    var a = el.a, b = el.b;
+    if (el.dk === "d") return [[2 * a[0] - b[0], 2 * a[1] - b[1]], b];
+    if (!el.off || el.dk) return [a, b];
+    var L = skDist(a, b) || 1, n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L];
+    return [[a[0] + n[0] * el.off, a[1] + n[1] * el.off], [b[0] + n[0] * el.off, b[1] + n[1] * el.off]];
+  }
+  function skLineX(a, b, c, d) { var r = [b[0] - a[0], b[1] - a[1]], q = [d[0] - c[0], d[1] - c[1]], den = r[0] * q[1] - r[1] * q[0]; if (Math.abs(den) < 1e-9) return null; var t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den; return [a[0] + r[0] * t, a[1] + r[1] * t]; }
+  // Winkelmaß: p = [Scheitel, Punkt auf Schenkel 1, Punkt auf Schenkel 2]
+  function skAngA(el) { var v = el.p[0], a1 = Math.atan2(el.p[1][1] - v[1], el.p[1][0] - v[0]), a2 = Math.atan2(el.p[2][1] - v[1], el.p[2][0] - v[0]), d = a2 - a1; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return { v: v, r: skDist(v, el.p[1]), a1: a1, d: d }; }
+  function skAngPts(el, U) { var A = skAngA(el), o = [A.v.slice()], fs = el.fs || 25 * U; for (var i = 0; i <= 12; i++) { var t = A.a1 + A.d * i / 12; o.push([A.v[0] + A.r * Math.cos(t), A.v[1] + A.r * Math.sin(t)]); } var am = A.a1 + A.d / 2; o.push([A.v[0] + (A.r + fs * 1.6) * Math.cos(am), A.v[1] + (A.r + fs * 1.6) * Math.sin(am)]); return o; }
+  function skScaleRaw(e, f) {
+    var m = function (q) { return [q[0] * f, q[1] * f]; };
+    if (e.p) e.p = e.p.map(m); ["a", "b", "c", "sp"].forEach(function (k) { if (e[k]) e[k] = m(e[k]); });
+    if (e.rx != null) { e.rx *= f; e.ry *= f; } if (e.off) e.off *= f; if (e.lp) e.lp = m(e.lp); if (e.fs) e.fs *= f; if (e.r) e.r *= f; if (e.w) e.w *= f;
+    return e;
+  }
+  // ---- Bearbeiten: Versatz, Spiegeln, Ecken abrunden/fasen, Profile ----
+  function skOffPts(pts, closed, d) {
+    var n = pts.length, A = 0, i; if (n < 2) return pts.slice();
+    if (closed) { for (i = 0; i < n; i++) { var q = pts[i], r = pts[(i + 1) % n]; A += q[0] * r[1] - r[0] * q[1]; } }
+    var sg = closed && A < 0 ? -1 : 1, segs = [];
+    for (i = 0; i < (closed ? n : n - 1); i++) { var a = pts[i], b = pts[(i + 1) % n], L = skDist(a, b) || 1, nx = (b[1] - a[1]) / L * d * sg, ny = -(b[0] - a[0]) / L * d * sg; segs.push([[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny]]); }
+    var out = [];
+    for (i = 0; i < n; i++) {
+      var s0 = closed ? segs[(i - 1 + segs.length) % segs.length] : segs[i - 1], s1 = closed ? segs[i] : segs[i];
+      if (!s0) { out.push(s1[0]); continue; } if (!s1) { out.push(s0[1]); continue; }
+      var x = skLineX(s0[0], s0[1], s1[0], s1[1]);
+      out.push(x && skDist(x, pts[i]) < 4 * Math.abs(d) ? x : skMid(s0[1], s1[0]));
+    }
+    return out;
+  }
+  function skOffsetEl(e, d) {
+    var o = skCl(e); delete o.fill; delete o.gid;
+    if (e.t === "ell") { if (e.rx + d <= 0 || e.ry + d <= 0) return null; o.rx = e.rx + d; o.ry = e.ry + d; return o; }
+    if (e.t === "line" || e.t === "arrow") { var L = skDist(e.a, e.b) || 1, nx = (e.b[1] - e.a[1]) / L * d, ny = -(e.b[0] - e.a[0]) / L * d; o.a = [e.a[0] + nx, e.a[1] + ny]; o.b = [e.b[0] + nx, e.b[1] + ny]; return o; }
+    if (e.t === "rect") { var x0 = Math.min(e.a[0], e.b[0]) - d, y0 = Math.min(e.a[1], e.b[1]) - d, x1 = Math.max(e.a[0], e.b[0]) + d, y1 = Math.max(e.a[1], e.b[1]) + d; if (x1 <= x0 || y1 <= y0) return null; o.a = [x0, y0]; o.b = [x1, y1]; return o; }
+    if (e.t === "poly" || e.t === "path") { var c = skIsClosed(e), pts = skPts(e).map(function (q) { return q.slice(); }); if (c && pts.length > 2 && skDist(pts[0], pts[pts.length - 1]) < 1e-9) pts.pop(); o.p = skOffPts(pts, c, d); delete o.sm; o.closed = c; return o; }
+    return null;
+  }
+  function skMirror(e, c, ax) {
+    var o = skCl(e), M = ax === "x" ? function (q) { return [2 * c[0] - q[0], q[1]]; } : function (q) { return [q[0], 2 * c[1] - q[1]]; };
+    ["a", "b", "sp"].forEach(function (k) { if (o[k]) o[k] = M(o[k]); });
+    if (o.p) o.p = o.p.map(M);
+    if (o.t === "ell") { o.c = M(o.c); if (o.rot) o.rot = -o.rot; }
+    if ((o.t === "text" || o.t === "sym") && o.rot) o.rot = -o.rot;
+    if (o.lp) o.lp = ax === "x" ? [-o.lp[0], o.lp[1]] : [o.lp[0], -o.lp[1]];
+    if (o.t === "dim" && o.off) o.off = -o.off;
+    return o;
+  }
+  function skCorner(e, r, mode) {
+    var closed = e.t === "rect" || skIsClosed(e), pts = (e.t === "rect" ? skRectPts(e) : skPts(e) || []).map(function (q) { return q.slice(); });
+    if (closed && pts.length > 2 && skDist(pts[0], pts[pts.length - 1]) < 1e-9) pts.pop();
+    var n = pts.length, out = [], hit = 0; if (n < 3) return null;
+    for (var i = 0; i < n; i++) {
+      var v = pts[i]; if (!closed && (i === 0 || i === n - 1)) { out.push(v); continue; }
+      var pv = pts[(i - 1 + n) % n], nx = pts[(i + 1) % n], l1 = skDist(v, pv), l2 = skDist(v, nx); if (!l1 || !l2) { out.push(v); continue; }
+      var u1 = [(pv[0] - v[0]) / l1, (pv[1] - v[1]) / l1], u2 = [(nx[0] - v[0]) / l2, (nx[1] - v[1]) / l2], th = Math.acos(Math.max(-1, Math.min(1, u1[0] * u2[0] + u1[1] * u2[1])));
+      if (th > Math.PI - 0.02 || th < 0.02) { out.push(v); continue; }
+      var t = Math.min(mode === "round" ? r / Math.tan(th / 2) : r, l1 * 0.5, l2 * 0.5), p1 = [v[0] + u1[0] * t, v[1] + u1[1] * t], p2 = [v[0] + u2[0] * t, v[1] + u2[1] * t]; hit++;
+      if (mode !== "round") { out.push(p1, p2); continue; }
+      var rr = t * Math.tan(th / 2), wl = Math.hypot(u1[0] + u2[0], u1[1] + u2[1]) || 1, w = [(u1[0] + u2[0]) / wl, (u1[1] + u2[1]) / wl], dc = rr / Math.sin(th / 2), cc = [v[0] + w[0] * dc, v[1] + w[1] * dc];
+      var a1 = Math.atan2(p1[1] - cc[1], p1[0] - cc[0]), a2 = Math.atan2(p2[1] - cc[1], p2[0] - cc[0]), da = a2 - a1; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+      for (var j = 0; j <= 8; j++) out.push([cc[0] + rr * Math.cos(a1 + da * j / 8), cc[1] + rr * Math.sin(a1 + da * j / 8)]);
+    }
+    if (!hit) return null;
+    var o = skCl(e); delete o.a; delete o.b; delete o.sm; o.t = "poly"; o.p = out; o.closed = closed; return o;
+  }
+  // Profile als Querschnitt: Maße in mm, Rückgabe: Liste von Teilen um (0,0)
+  var SK_IPE = { 80: [80, 46, 3.8, 5.2], 100: [100, 55, 4.1, 5.7], 120: [120, 64, 4.4, 6.3], 140: [140, 73, 4.7, 6.9], 160: [160, 82, 5, 7.4], 180: [180, 91, 5.3, 8], 200: [200, 100, 5.6, 8.5], 220: [220, 110, 5.9, 9.2], 240: [240, 120, 6.2, 9.8], 270: [270, 135, 6.6, 10.2], 300: [300, 150, 7.1, 10.7], 330: [330, 160, 7.5, 11.5], 360: [360, 170, 8, 12.7], 400: [400, 180, 8.6, 13.5] };
+  var SK_PROFS = [["flach", "Flachstahl", "40 x 8", "Breite x Dicke"], ["rund", "Rundstahl", "20", "Durchmesser"], ["rohr", "Rohr", "42,4 x 2,6", "Ø x Wand"], ["vkt", "Vierkant\u00adrohr", "40 x 40 x 3", "B x H x Wand"], ["wink", "Winkel\u00adprofil", "40 x 40 x 4", "H x B x Dicke"], ["tprof", "T-Profil", "40 x 40 x 5", "H x B x Dicke"], ["uprof", "U-Profil", "100 x 50 x 6", "H x B x Dicke"], ["ipe", "IPE-Träger", "200", "IPE Höhe"]];
+  function skProfile(k, v) {
+    var P = function (pts) { var b = skBoxOf(pts), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; return pts.map(function (q) { return [q[0] - cx, q[1] - cy]; }); };
+    var poly = function (pts) { return { t: "poly", p: P(pts), closed: true }; }, rc = function (w, h) { return { t: "rect", a: [-w / 2, -h / 2], b: [w / 2, h / 2] }; };
+    var a = v[0], b = v[1] || v[0], t = v[2] || v[1] || 1;
+    if (k === "flach") return [rc(a, v[1] || 8)];
+    if (k === "rund") return [{ t: "ell", c: [0, 0], rx: a / 2, ry: a / 2 }];
+    if (k === "rohr") { var tw = v[1] || 2; return a / 2 - tw > 0 ? [{ t: "ell", c: [0, 0], rx: a / 2, ry: a / 2 }, { t: "ell", c: [0, 0], rx: a / 2 - tw, ry: a / 2 - tw }] : null; }
+    if (k === "vkt") { var w3 = v.length > 2 ? v[2] : v[1] || 2, H = v.length > 2 ? v[1] : a; return a - 2 * w3 > 0 && H - 2 * w3 > 0 ? [rc(a, H), rc(a - 2 * w3, H - 2 * w3)] : null; }
+    if (k === "wink") return [poly([[0, 0], [0, -a], [t, -a], [t, -t], [b, -t], [b, 0]])];
+    if (k === "tprof") return [poly([[-b / 2, 0], [b / 2, 0], [b / 2, t], [t / 2, t], [t / 2, a], [-t / 2, a], [-t / 2, t], [-b / 2, t]])];
+    if (k === "uprof") return [poly([[0, 0], [b, 0], [b, t], [t, t], [t, a - t], [b, a - t], [b, a], [0, a]])];
+    if (k === "ipe") { var d = SK_IPE[Math.round(a)]; if (!d) return null; var h = d[0], bb = d[1], w2 = d[2] / 2, f = d[3]; return [poly([[-bb / 2, 0], [bb / 2, 0], [bb / 2, f], [w2, f], [w2, h - f], [bb / 2, h - f], [bb / 2, h], [-bb / 2, h], [-bb / 2, h - f], [-w2, h - f], [-w2, f], [-bb / 2, f]])]; }
+    return null;
+  }
+  function skSegX(a, b, c, d) {
+    var r = [b[0] - a[0], b[1] - a[1]], q = [d[0] - c[0], d[1] - c[1]], den = r[0] * q[1] - r[1] * q[0]; if (Math.abs(den) < 1e-12) return null;
+    var t = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+    return t >= -1e-9 && t <= 1 + 1e-9 && u >= -1e-9 && u <= 1 + 1e-9 ? [a[0] + r[0] * t, a[1] + r[1] * t] : null;
+  }
   function skMid(a, b) { return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
   function skDist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
   function skSegD(p, a, b) {
@@ -5468,7 +5565,9 @@ function appStart() {
       var b = skLocalBox(el, U), a = el.a, rt = el.rot || 0;
       return skBoxOf([[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].map(function (q) { return skRot([a[0] + q[0], a[1] + q[1]], a, rt); }));
     }
-    if (el.t === "dim" || el.t === "line" || el.t === "arrow" || el.t === "img") return skBoxOf([el.a, el.b]);
+    if (el.t === "dim") return skBoxOf([el.a, el.b].concat(skDimL(el)));
+    if (el.t === "ang") return skBoxOf(skAngPts(el, U));
+    if (el.t === "line" || el.t === "arrow" || el.t === "img") return skBoxOf([el.a, el.b]);
     var p = skPts(el); return p ? skBoxOf(p) : [0, 0, 0, 0];
   }
   function skMove(el, dx, dy) {
@@ -5489,6 +5588,7 @@ function appStart() {
     if (e.b) e.b = mp(e.b);
     if (e.c) { e.c = mp(e.c); e.rx *= kx; e.ry *= ky; }
     if (e.sp) e.sp = mp(e.sp);
+    if (e.off) e.off *= (kx + ky) / 2;
     if (e.lp) e.lp = [e.lp[0] * kx, e.lp[1] * kx];
     if (e.t === "text") e.fs = (el.fs || 10) * kx;
     if (e.t === "sym") e.r = (el.r || 10) * kx;
@@ -5516,7 +5616,8 @@ function appStart() {
   }
   function skHit(el, p, tol, U) {
     if (el.t === "text" || el.t === "sym") { var q = skRot(p, el.a, -(el.rot || 0)), b = skLocalBox(el, U), x = q[0] - el.a[0], y = q[1] - el.a[1]; return x > b[0] - tol && x < b[2] + tol && y > b[1] - tol && y < b[3] + tol; }
-    if (el.t === "dim") return skSegD(p, el.a, el.b) < tol * 1.6;
+    if (el.t === "dim") { var dl = skDimL(el); return skSegD(p, dl[0], dl[1]) < tol * 1.6; }
+    if (el.t === "ang") { var ap = skAngPts(el, U); for (var k = 2; k < ap.length - 1; k++) if (skSegD(p, ap[k - 1], ap[k]) < tol * 1.6) return true; return skDist(p, ap[ap.length - 1]) < tol * 2; }
     if (el.t === "img") { var ib = skBoxOf([el.a, el.b]); return p[0] > ib[0] - tol && p[0] < ib[2] + tol && p[1] > ib[1] - tol && p[1] < ib[3] + tol; }
     if (el.t === "fill") return false;
     var s = skSegs(el); for (var i = 0; i < s.length; i++) if (skSegD(p, s[i][0], s[i][1]) < tol) return true;
@@ -5762,19 +5863,26 @@ function appStart() {
       if (el.t === "arrow") skHead(ctx, el.a, el.b, Math.max(10 * U, lw * 4));
     } else if (el.t === "rect" || el.t === "ell") { skShapePath(ctx, el); ctx.stroke(); }
     else if (el.t === "dim") {
-      var a = el.a, b = el.b, ang = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(ang), ny = Math.cos(ang), tk = 7 * U, hs = Math.max(10 * U, lw * 3.2);
+      var DL = skDimL(el), a = DL[0], b = DL[1], ang = Math.atan2(b[1] - a[1], b[0] - a[0]), nx = -Math.sin(ang), ny = Math.cos(ang), tk = 7 * U, hs = Math.max(10 * U, lw * 3.2);
       ctx.setLineDash([]); ctx.lineWidth = Math.max(lw * 0.7, px);
       ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
-      ctx.moveTo(a[0] + nx * tk, a[1] + ny * tk); ctx.lineTo(a[0] - nx * tk, a[1] - ny * tk);
-      ctx.moveTo(b[0] + nx * tk, b[1] + ny * tk); ctx.lineTo(b[0] - nx * tk, b[1] - ny * tk); ctx.stroke();
-      skHead(ctx, b, a, hs); skHead(ctx, a, b, hs);
+      if (!el.dk) { ctx.moveTo(a[0] + nx * tk, a[1] + ny * tk); ctx.lineTo(a[0] - nx * tk, a[1] - ny * tk); ctx.moveTo(b[0] + nx * tk, b[1] + ny * tk); ctx.lineTo(b[0] - nx * tk, b[1] - ny * tk); }
+      if (el.off && !el.dk) { var sg = el.off > 0 ? 1 : -1, gp = 1.5 * U * sg, ov = tk * 0.6 * sg; [[el.a, a], [el.b, b]].forEach(function (q) { ctx.moveTo(q[0][0] + nx * gp, q[0][1] + ny * gp); ctx.lineTo(q[1][0] + nx * ov, q[1][1] + ny * ov); }); }
+      ctx.stroke();
+      if (el.dk === "r") skHead(ctx, a, b, hs); else { skHead(ctx, b, a, hs); skHead(ctx, a, b, hs); }
       if (el.s) {
         var fs = el.fs || 25 * U, rot = ang; if (rot > Math.PI / 2 || rot < -Math.PI / 2) rot += Math.PI;
-        var side = skDimSide(el, fs, U, env.segs);
+        var side = el.off && !el.dk ? (el.off > 0 === (rot === ang) ? 1 : -1) : skDimSide({ a: a, b: b, s: el.s }, fs, U, env.segs);
         ctx.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); ctx.rotate(rot);
         ctx.font = "700 " + fs + "px " + SK_FONT; ctx.textAlign = "center"; ctx.textBaseline = side < 0 ? "bottom" : "top";
         ctx.fillText(el.s, 0, side < 0 ? -1.5 * U : 1.5 * U);
       }
+    } else if (el.t === "ang") {
+      var A = skAngA(el), v = A.v, hs2 = Math.max(10 * U, lw * 3.2), da = Math.min(Math.abs(A.d) / 3, hs2 / Math.max(A.r, 1e-6)) * (A.d < 0 ? -1 : 1), e1 = A.a1, e2 = A.a1 + A.d;
+      var P = function (t, r) { return [v[0] + (r || A.r) * Math.cos(t), v[1] + (r || A.r) * Math.sin(t)]; };
+      ctx.setLineDash([]); ctx.lineWidth = Math.max(lw * 0.7, px); ctx.beginPath(); ctx.arc(v[0], v[1], A.r, e1, e2, A.d < 0); ctx.stroke();
+      skHead(ctx, P(e1 + da), P(e1), hs2); skHead(ctx, P(e2 - da), P(e2), hs2);
+      if (el.s) { var fa = el.fs || 25 * U, tp = P(A.a1 + A.d / 2, A.r + fa * 0.9); ctx.font = "700 " + fa + "px " + SK_FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(el.s, tp[0], tp[1]); }
     } else if (el.t === "text") {
       var f2 = skFont(el, U);
       ctx.translate(el.a[0], el.a[1]); ctx.rotate(el.rot || 0);
@@ -5859,23 +5967,45 @@ function appStart() {
     }
   }
   function skGridOn(paper) { return (paper.grid !== "none" || !!paper.iso); }
-  function skRenderJpeg(sc, S, y0, hpx, q) {
-    var cv = document.createElement("canvas"); cv.width = Math.round(sc.W * S); cv.height = hpx;
-    var c = cv.getContext("2d"); c.fillStyle = sc.paper.c; c.fillRect(0, 0, cv.width, cv.height);
-    c.setTransform(S, 0, 0, S, 0, -y0 * S);
-    if (sc.paper.gp && skGridOn(sc.paper)) skGrid(c, sc.paper, sc.paper.iso ? 10 : 5, [0, y0, sc.W, y0 + hpx / S], 0.12, 0.3, SK_GC.print);
-    skPaint(c, sc, { px: 0 });
-    var url = cv.toDataURL("image/jpeg", q || 0.92); cv.width = cv.height = 1;
-    return { bin: atob(url.split(",")[1]), w: Math.round(sc.W * S), h: hpx };
+  // Schriftfeld unten rechts (Maße in mm auf dem Papier)
+  function skTitle(c, fw, fh, tb, n) {
+    var w = Math.min(110, fw - 20), h = 22, x = fw - 10 - w, y = fh - 10 - h, firm = ((load(K_FIRMA, {}) || {}).name || "");
+    var fit = function (t, fs, mw, wt) { t = String(t || ""); while (t.length > 1 && skMeasure(t, fs, wt) > mw) t = t.slice(0, -2) + "…"; return t; };
+    var T = function (t, tx, ty, fs, wt, col, al) { c.font = (wt || 600) + " " + fs + "px " + SK_FONT; c.fillStyle = col || "#111"; c.textAlign = al || "left"; c.textBaseline = "alphabetic"; c.fillText(t, tx, ty); };
+    c.save(); c.fillStyle = "#fff"; c.fillRect(x, y, w, h); c.strokeStyle = "#111"; c.lineWidth = 0.35; c.strokeRect(x, y, w, h);
+    c.lineWidth = 0.25; c.beginPath(); c.moveTo(x, y + 11); c.lineTo(x + w, y + 11); c.moveTo(x + w * 0.5, y + 11); c.lineTo(x + w * 0.5, y + h); c.moveTo(x + w * 0.75, y + 11); c.lineTo(x + w * 0.75, y + h); c.stroke();
+    T("PROJEKT", x + 2, y + 3.4, 2, 600, "#777"); if (firm) T(fit(firm, 2.4, w * 0.45, 700), x + w - 2, y + 3.4, 2.4, 700, "#111", "right");
+    T(fit(tb.proj || "–", 4, w - 4, 700), x + 2, y + 8.8, 4, 700);
+    T("ZEICHNUNG", x + 2, y + 14, 2, 600, "#777"); T(fit(tb.title || "Zeichnung", 3.2, w * 0.5 - 4, 600), x + 2, y + 19.6, 3.2);
+    T("MASSSTAB", x + w * 0.5 + 2, y + 14, 2, 600, "#777"); T("1:" + n, x + w * 0.5 + 2, y + 19.6, 3.2, 700);
+    var d = new Date(); T("DATUM", x + w * 0.75 + 2, y + 14, 2, 600, "#777"); T(("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear(), x + w * 0.75 + 2, y + 19.6, 3.2);
+    c.restore();
   }
-  function skPrintPdf(sk, name) {
-    var sc = skSceneOf(sk), dpi = 300, S = dpi / 25.4, Hpx = Math.round(sc.H * S), strip = 900;
-    var doc = new PdfDoc(); doc.W = sc.W * 72 / 25.4; doc.H = sc.H * 72 / 25.4; doc.page();
+  // PDF in Originalgröße: Blatt 1:1 (Maßstab des Blatts), Endlos automatisch im passenden Maßstab auf A3
+  function skPrintPdf(sk, name, tb) {
+    var sc = skSceneOf(sk), P = sc.paper, E = P.f === "E", fw = sc.W, fh = sc.H, x0 = 0, y0 = 0, n = 1, lab = !E && P.sc > 1 ? P.sc : 1;
+    if (E) {
+      var bb = null; sc.els.forEach(function (e) { if (!skLayerVis(sc, e)) return; var b = skBox(e, sc.U); bb = bb ? [Math.min(bb[0], b[0]), Math.min(bb[1], b[1]), Math.max(bb[2], b[2]), Math.max(bb[3], b[3])] : b; });
+      if (!bb) bb = [0, 0, 100, 100];
+      var bw = Math.max(1, bb[2] - bb[0]), bh = Math.max(1, bb[3] - bb[1]), land = bw >= bh * 1.1, F = SK_FMT.A3; fw = land ? F[1] : F[0]; fh = land ? F[0] : F[1];
+      var aw = fw - 20, ah = fh - 20 - (tb ? 26 : 0);
+      n = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000, 2000].filter(function (v) { return bw / v <= aw && bh / v <= ah; })[0] || 5000; lab = n;
+      x0 = (bb[0] + bb[2]) / 2 - fw * n / 2; y0 = bb[1] - (10 + (ah - bh / n) / 2) * n;
+    }
+    var dpi = 300, S = dpi / 25.4, Wpx = Math.round(fw * S), Hpx = Math.round(fh * S), strip = 900;
+    var doc = new PdfDoc(); doc.W = fw * 72 / 25.4; doc.H = fh * 72 / 25.4; doc.page();
     for (var y = 0; y < Hpx; y += strip) {
-      var h = Math.min(strip, Hpx - y), im = skRenderJpeg(sc, S, y / S, h, 0.9), id = doc.addImage(im);
+      var h = Math.min(strip, Hpx - y), cv = document.createElement("canvas"); cv.width = Wpx; cv.height = h;
+      var c = cv.getContext("2d"); c.fillStyle = E ? "#FFFFFF" : P.c; c.fillRect(0, 0, Wpx, h);
+      c.setTransform(S / n, 0, 0, S / n, -x0 * S / n, -y0 * S / n - y);
+      if (!E && P.gp && skGridOn(P)) skGrid(c, P, P.iso ? 10 : 5, [0, y / S, fw, (y + h) / S], 0.12, 0.3, SK_GC.print);
+      skPaint(c, sc, E ? { px: 0.18 * n, hu: sc.U * n } : { px: 0 });
+      if (tb) { c.setTransform(S, 0, 0, S, 0, -y); skTitle(c, fw, fh, tb, lab); }
+      var url = cv.toDataURL("image/jpeg", 0.9); cv.width = cv.height = 1;
+      var id = doc.addImage({ bin: atob(url.split(",")[1]), w: Wpx, h: h });
       doc.image(id, 0, y / S * 72 / 25.4, doc.W, h / S * 72 / 25.4);
     }
-    return saveFile(name + "-" + sc.paper.f + ".pdf", doc.build());
+    return saveFile(name + "-" + (E ? "A3-1zu" + n : P.f + (lab > 1 ? "-1zu" + lab : "")) + ".pdf", doc.build());
   }
   function skPreview(el, w, h, bg, pu) {
     var c = document.createElement("canvas"); c.width = w * 2; c.height = h * 2;
@@ -5975,7 +6105,8 @@ function appStart() {
   }
   // DXF (R12) für CAD-Programme wie Fusion 360: Linien, Polylinien, Kreise, Maße und Text, in mm
   function skDxf(sk) {
-    var sc = skSceneOf(sk), E = sc.paper.f === "E", els = sc.els.filter(function (e) { return skLayerVis(sc, e); }), bb = null;
+    var sc = skSceneOf(sk), E = sc.paper.f === "E", ks = !E && sc.paper.sc > 1 ? sc.paper.sc : 1, els = sc.els.filter(function (e) { return skLayerVis(sc, e); }), bb = null;
+    if (ks !== 1) { els = els.map(function (e) { return skScaleRaw(skCl(e), ks); }); sc.W *= ks; sc.H *= ks; }
     els.forEach(function (e) { if (e.t === "fill" || e.t === "img") return; var b = skBox(e, sc.U); bb = bb ? [Math.min(bb[0], b[0]), Math.min(bb[1], b[1]), Math.max(bb[2], b[2]), Math.max(bb[3], b[3])] : b; });
     var ox = E && bb ? bb[0] : 0, oy = E && bb ? bb[3] : sc.H;
     var f = function (v) { return String(Math.round(v * 1000) / 1000); }, X = function (p) { return f(p[0] - ox); }, Y = function (p) { return f(oy - p[1]); };
@@ -5996,8 +6127,12 @@ function appStart() {
       else if (e.t === "poly" || e.t === "path") { var c = skIsClosed(e), p = skPts(e).slice(); if (c && p.length > 2 && skDist(p[0], p[p.length - 1]) < 1e-9) p.pop(); if (p.length > 1) pl(p, c, L); }
       else if (e.t === "ell") { if (Math.abs(e.rx - e.ry) < 1e-6) { g(0, "CIRCLE"); g(8, L); g(10, X(e.c)); g(20, Y(e.c)); g(30, 0); g(40, f(e.rx)); } else pl(skEllPts(e, 96), true, L); }
       else if (e.t === "dim") {
-        line(e.a, e.b, "MASSE");
-        if (e.s) { var an = Math.atan2(e.b[1] - e.a[1], e.b[0] - e.a[0]); if (an > Math.PI / 2 || an < -Math.PI / 2) an += Math.PI; var hgt = e.fs || 3.5, nx = Math.sin(an) * hgt * 0.4, ny = -Math.cos(an) * hgt * 0.4, tw = skMeasure(e.s, hgt, 700) / 2; text([(e.a[0] + e.b[0]) / 2 - Math.cos(an) * tw + nx, (e.a[1] + e.b[1]) / 2 - Math.sin(an) * tw + ny], hgt, e.s, an, "MASSE"); }
+        var dL = skDimL(e), da0 = dL[0], db0 = dL[1];
+        line(da0, db0, "MASSE"); if (e.off && !e.dk) { line(e.a, da0, "MASSE"); line(e.b, db0, "MASSE"); }
+        if (e.s) { var an = Math.atan2(db0[1] - da0[1], db0[0] - da0[0]); if (an > Math.PI / 2 || an < -Math.PI / 2) an += Math.PI; var hgt = e.fs || 3.5, nx = Math.sin(an) * hgt * 0.4, ny = -Math.cos(an) * hgt * 0.4, tw = skMeasure(e.s, hgt, 700) / 2; text([(da0[0] + db0[0]) / 2 - Math.cos(an) * tw + nx, (da0[1] + db0[1]) / 2 - Math.sin(an) * tw + ny], hgt, e.s, an, "MASSE"); }
+      } else if (e.t === "ang") {
+        var ap = skAngPts(e, sc.U); pl(ap.slice(1, ap.length - 1), false, "MASSE");
+        if (e.s) { var h2 = e.fs || 3.5, tq = ap[ap.length - 1]; text([tq[0] - skMeasure(e.s, h2, 700) / 2, tq[1] + h2 * 0.35], h2, e.s, 0, "MASSE"); }
       } else if (e.t === "text") String(e.s).split("\n").forEach(function (s, i) { var fs = e.fs || 5; text(skRot([e.a[0], e.a[1] + i * fs * 1.2], e.a, e.rot || 0), fs, s, e.rot, "TEXT"); });
     });
     var W = E && bb ? bb[2] - bb[0] : sc.W, Hh = E && bb ? bb[3] - bb[1] : sc.H, h = [];
@@ -6016,7 +6151,7 @@ function appStart() {
     var photo = !!opts.bg, paper = skPaperDef(photo ? Object.assign({ grid: "none" }, opts.paper || {}) : opts.paper), layers = skLayers(opts), active = layers[layers.length - 1].id;
     var els = photo ? skCl(opts.els || []) : skMigrate(opts.els || [], opts.paper);
     paper.mm = true;
-    var spl = null, refMode = false;
+    var spl = null, refMode = false, chainLast = null, angPick = null;
     layers.forEach(function (l) { delete l.fr; delete l.ax; });   // frühere 3D-Ansichtsebenen werden normale Ebenen
     var shapeC = !!prefs.skShapeC, hist = [], redo = [], tool = "pen", shapeK = "rect", symK = "bohr", wi = 2, ls = "", sel = null, cur = null, drag = null, hold = null, snapped = null, erased = false;
     var isDark = function () { return !photo && (paper.c === "#1C1C1E" || paper.c === "#2457D6"); };
@@ -6031,11 +6166,11 @@ function appStart() {
         '<button type="button" class="sk-tile dd" data-x="col"><i class="sk-sw"></i><span>Farbe</span></button>' +
         '<button type="button" class="sk-tile" data-x="wide"><i class="sk-lw"></i><span>Mittel</span></button>' +
         '<button type="button" class="sk-tile dd" data-x="ls"><i class="sk-lsi"></i><span>Linie</span></button>' +
-        T("fill", "fill", "Füllung", "dd", " hidden") + T("edit", "edit", "Ändern", "", " hidden") + T("del", "del", "Löschen", "", " hidden") +
+        T("fill", "fill", "Füllung", "dd", " hidden") + T("edit", "edit", "Ändern", "", " hidden") + T("del", "del", "Löschen", "", " hidden") + T("more", "more", "Mehr", "dd", " hidden") +
         T("paper", "paper", photo ? "Raster" : "Blatt", "dd") + T("layers", "layers", "Ebenen", "dd") +
         T("undo", "undo", "Zurück") + T("redo", "redo", "Vor") + "</div></div>" +
       (opts.textPanel ? '<div class="sk-txt"><textarea rows="2" placeholder="Text für die Materialliste, z. B. 4x 16er Rund 900mm">' + esc(opts.txt || "") + "</textarea>" + (opts.ocr ? T("ocr", "ocr", "Lesen") : "") + "</div>" : "") + "</div>" +
-      '<div class="sk-stage"><canvas></canvas><span class="sk-gl"></span>' + T("fit", "fit", "Einpassen", "sk-fitb", " hidden") + "</div>" +
+      '<div class="sk-stage"><canvas></canvas><canvas class="sk-loupe" hidden></canvas><span class="sk-gl"></span>' + T("fit", "fit", "Einpassen", "sk-fitb", " hidden") + "</div>" +
       '<div class="sk-pop" hidden></div>' +
       '<div class="sk-tin" hidden><input type="text" autocomplete="off"><button type="button" data-x="tin-ok" class="sk-tile blue"><span>OK</span></button><button type="button" data-x="tin-x" class="sk-tile"><span>×</span></button></div>' +
       '<p class="sk-msg" hidden></p><input type="file" accept="image/*" capture="environment" class="sk-fcam" hidden><input type="file" accept="image/*" class="sk-ffile" hidden>';
@@ -6053,13 +6188,19 @@ function appStart() {
     function px() { return 1 / S; }
     function sc() { return { els: els, layers: layers, U: U }; }
     // mm je Zeicheneinheit: Blatt = 1, Foto nur mit Referenzmaß
-    function mmK() { if (!photo) return 1; var r = paper.ref; return r && r.mm > 0 && skDist(r.a, r.b) > 0 ? r.mm / skDist(r.a, r.b) : 0; }
+    function mmK() { if (!photo) return endless() ? 1 : (paper.sc || 1); var r = paper.ref; return r && r.mm > 0 && skDist(r.a, r.b) > 0 ? r.mm / skDist(r.a, r.b) : 0; }
+    function actL() { return layers.filter(function (l) { return l.id === active; })[0] || layers[0]; }
+    function dimT() { return prefs.skDimT || "lin"; }
+    function dimPre(e) { return e.dk === "d" ? "Ø " : e.dk === "r" ? "R " : ""; }
+    function dimLen(e) { return skDist(e.a, e.b) * (e.dk === "d" ? 2 : 1); }
+    function dimTxtPt(e) { if (e.t === "ang") { var ap = skAngPts(e, U); return ap[ap.length - 1]; } var dl = skDimL(e); return skMid(dl[0], dl[1]); }
     function dimAuto() { return (paper.dm || prefs.skDim || "auto") === "auto"; }
     function fmtMm(v) { return String(Math.round(v * 10) / 10).replace(".", ","); }
     // Schraffur-Einheit für den aktuellen Zoom (Zweierstufen, damit das Muster ruhig bleibt)
     function hatchU() { var t = 0.583 / S / U, e = Math.max(-8, Math.min(12, Math.round(Math.log(t) / Math.LN2))); return U * Math.pow(2, e); }
-    function gridStep() { var min = paper.grid === "dot" || paper.iso ? 14 : 12, rk = photo ? mmK() : 0; if (rk) { for (var j = 0; j < SK_GRIDS.length; j++) if (SK_GRIDS[j] / rk * S >= min) return SK_GRIDS[j] / rk; return SK_GRIDS[SK_GRIDS.length - 1] / rk; } for (var i = 0; i < SK_GRIDS.length; i++) if (SK_GRIDS[i] * S >= min) return SK_GRIDS[i]; return SK_GRIDS[SK_GRIDS.length - 1]; }
+    function gridStep() { var min = paper.grid === "dot" || paper.iso ? 14 : 12, rk = photo ? mmK() : (!endless() && paper.sc > 1 ? paper.sc : 0); if (rk) { for (var j = 0; j < SK_GRIDS.length; j++) if (SK_GRIDS[j] / rk * S >= min) return SK_GRIDS[j] / rk; return SK_GRIDS[SK_GRIDS.length - 1] / rk; } for (var i = 0; i < SK_GRIDS.length; i++) if (SK_GRIDS[i] * S >= min) return SK_GRIDS[i]; return SK_GRIDS[SK_GRIDS.length - 1]; }
     function snapOn() { return !!paper.snap; }
+    function clampP(p) { return endless() ? p : [Math.max(0, Math.min(W, p[0])), Math.max(0, Math.min(Hh, p[1]))]; }
     function gridVis() { return paper.gv !== false && skGridOn(paper); }
     function gsnap(p) {
       if (!snapOn()) return p; var g = gridStep();
@@ -6068,16 +6209,33 @@ function appStart() {
     }
     function visEls() { return els.filter(function (e) { return skLayerVis(sc(), e); }); }
     // Fangpunkte: Enden und Ecken vorhandener Linien
-    function vsnap(p, skip) {
-      var best = null, bd = 10 * px();
+    // Fangpunkte wie im CAD: Endpunkt, Mitte, Schnittpunkt, Mittelpunkt, Lotfußpunkt (von „from“ aus)
+    var snapHint = null;
+    function vsnap(p, skip, from) {
+      var best = null, bd = 10 * px(), near = [], nt = 14 * px();
+      var cand = function (q, k, bias) { var d = skDist(p, q) * (bias || 1); if (d < bd) { bd = d; best = { p: q.slice(), k: k }; } };
       els.forEach(function (e) {
         if (e === skip || !skLayerVis(sc(), e)) return;
-        var pts = e.t === "line" || e.t === "arrow" || e.t === "dim" ? [e.a, e.b] : e.t === "rect" ? skRectPts(e) : (e.t === "poly" || e.t === "path") && e.p.length < 40 ? e.p : e.t === "sym" || e.t === "ell" ? [e.a || e.c] : [];
-        pts.forEach(function (q) { var d = skDist(p, q); if (d < bd) { bd = d; best = q.slice(); } });
+        var pts = e.t === "line" || e.t === "arrow" || e.t === "dim" ? [e.a, e.b] : e.t === "rect" ? skRectPts(e) : (e.t === "poly" || e.t === "path") && !e.sm && e.p.length < 40 ? e.p : e.t === "sym" ? [e.a] : [];
+        pts.forEach(function (q) { cand(q, "end"); });
+        if (e.t === "ell") cand(e.c, "cen");
+        if (!skGeom(e)) return;
+        var sg = skSegs(e), few = sg.length < 60;
+        sg.forEach(function (g) {
+          if (few && e.t !== "ell" && !e.sm) cand(skMid(g[0], g[1]), "mid", 1.15);
+          if (skSegD(p, g[0], g[1]) < nt && near.length < 40) near.push(g);
+        });
       });
+      for (var i = 0; i < near.length; i++) for (var j = i + 1; j < near.length; j++) { var x = skSegX(near[i][0], near[i][1], near[j][0], near[j][1]); if (x) cand(x, "int", 0.9); }
+      if (!best && from) near.forEach(function (g) { var dx = g[1][0] - g[0][0], dy = g[1][1] - g[0][1], L2 = dx * dx + dy * dy; if (!L2) return; var t = ((from[0] - g[0][0]) * dx + (from[1] - g[0][1]) * dy) / L2; if (t < 0 || t > 1) return; cand([g[0][0] + dx * t, g[0][1] + dy * t], "per", 1.1); });
       return best;
     }
-    function snapPt(p, skip) { return vsnap(p, skip) || gsnap(p); }
+    function snapAt(p, skip, from) {
+      var v = vsnap(p, skip, from); if (v) { snapHint = v; return v.p; }
+      if (snapOn()) { var g = gsnap(p); snapHint = { p: g, k: "grid" }; return g; }
+      snapHint = null; return null;
+    }
+    function snapPt(p, skip) { return snapAt(p, skip) || p; }
     function snapEl(e) {
       if (!snapOn()) return e;
       if (e.a) e.a = gsnap(e.a); if (e.b) e.b = gsnap(e.b); if (e.p) e.p = e.p.map(gsnap);
@@ -6127,11 +6285,25 @@ function appStart() {
         var p = px();
         if (sel && sel.region) { cx.save(); cx.beginPath(); sel.region.forEach(function (q, i) { if (i) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.closePath(); cx.fillStyle = "rgba(36,87,214,.16)"; cx.fill(); cx.strokeStyle = "#2457D6"; cx.lineWidth = 2 * p; cx.setLineDash([6 * p, 4 * p]); cx.stroke(); cx.restore(); }
         if (sel && sel.unit && els[sel.unit.i]) { var rmv = trimAt(sel.unit.i, sel.unit.p).rm; if (rmv) { cx.save(); cx.strokeStyle = "rgba(36,87,214,.55)"; cx.lineWidth = 7 * p; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath(); rmv.forEach(function (q, k) { if (k) cx.lineTo(q[0], q[1]); else cx.moveTo(q[0], q[1]); }); cx.stroke(); cx.restore(); } }
+        if (snapHint && (cur || spl || (drag && drag.moved))) {
+          var sq = snapHint.p, z = 6 * p; cx.save(); cx.strokeStyle = "#E8590C"; cx.fillStyle = "#E8590C"; cx.lineWidth = 1.8 * p; cx.beginPath();
+          if (snapHint.k === "end") cx.rect(sq[0] - z, sq[1] - z, 2 * z, 2 * z);
+          else if (snapHint.k === "mid") { cx.moveTo(sq[0], sq[1] - z * 1.2); cx.lineTo(sq[0] + z * 1.1, sq[1] + z * 0.8); cx.lineTo(sq[0] - z * 1.1, sq[1] + z * 0.8); cx.closePath(); }
+          else if (snapHint.k === "cen") cx.arc(sq[0], sq[1], z, 0, Math.PI * 2);
+          else if (snapHint.k === "int") { cx.moveTo(sq[0] - z, sq[1] - z); cx.lineTo(sq[0] + z, sq[1] + z); cx.moveTo(sq[0] + z, sq[1] - z); cx.lineTo(sq[0] - z, sq[1] + z); }
+          else if (snapHint.k === "per") { cx.moveTo(sq[0] - z, sq[1] + z); cx.lineTo(sq[0] + z, sq[1] + z); cx.moveTo(sq[0], sq[1] + z); cx.lineTo(sq[0], sq[1] - z); }
+          else { cx.moveTo(sq[0] - z * 0.7, sq[1]); cx.lineTo(sq[0] + z * 0.7, sq[1]); cx.moveTo(sq[0], sq[1] - z * 0.7); cx.lineTo(sq[0], sq[1] + z * 0.7); }
+          cx.stroke();
+          var lab = { end: "Endpunkt", mid: "Mitte", cen: "Mittelpunkt", int: "Schnittpunkt", per: "Lot" }[snapHint.k];
+          if (lab) { cx.font = "600 " + 11 * p + "px " + SK_FONT; cx.textBaseline = "bottom"; cx.fillText(lab, sq[0] + z * 1.6, sq[1] - z * 1.2); }
+          cx.restore();
+        }
+        if (angPick) { cx.save(); cx.strokeStyle = "rgba(36,87,214,.55)"; cx.lineWidth = 7 * p; cx.lineCap = "round"; cx.beginPath(); cx.moveTo(angPick.g[0][0], angPick.g[0][1]); cx.lineTo(angPick.g[1][0], angPick.g[1][1]); cx.stroke(); cx.restore(); }
         var dsl = dimSel();
         if (dsl) {
           var dmv = drag && /^dim/.test(drag.mode) ? drag : null;
           cx.save(); cx.globalAlpha = 0.35; skDrawEl(cx, Object.assign({}, dsl, { c2: "#2457D6", mw: (dsl.mw || 1.2) + 4 }), U, { px: p }); cx.restore();
-          cx.save(); [[dsl.a, "dimA"], [dsl.b, "dimB"], [skMid(dsl.a, dsl.b), "dimM"]].forEach(function (h) { var on = dmv && dmv.armed && dmv.mode === h[1]; cx.beginPath(); cx.arc(h[0][0], h[0][1], (h[1] === "dimM" ? 5 : 7) * p * (on ? 1.5 : 1), 0, Math.PI * 2); cx.fillStyle = on ? "#2457D6" : "#fff"; cx.fill(); cx.strokeStyle = "#2457D6"; cx.lineWidth = 1.8 * p; cx.stroke(); }); cx.restore();
+          cx.save(); [[dsl.a, "dimA"], [dsl.b, "dimB"], [dimTxtPt(dsl), "dimM"]].forEach(function (h) { var on = dmv && dmv.armed && dmv.mode === h[1]; cx.beginPath(); cx.arc(h[0][0], h[0][1], (h[1] === "dimM" ? 5 : 7) * p * (on ? 1.5 : 1), 0, Math.PI * 2); cx.fillStyle = on ? "#2457D6" : "#fff"; cx.fill(); cx.strokeStyle = "#2457D6"; cx.lineWidth = 1.8 * p; cx.stroke(); }); cx.restore();
         }
         var lsl = leadSel();
         if (lsl) {
@@ -6156,7 +6328,7 @@ function appStart() {
       }
       var rk0 = photo ? mmK() : 0;
       if (photo) gl.textContent = "Foto" + (rk0 ? " · Referenz " + fmtMm(paper.ref.mm) + " mm" : "") + (gridVis() ? " · Raster" + (rk0 ? " " + fmtMm(g * rk0) + " mm" : "") + (paper.iso ? " Iso " + paper.iso + "°" : "") : "") + (paper.snap ? " · Fangen" : "");
-      else gl.textContent = (paper.f === "E" ? "Endlos" : paper.f) + (paper.iso ? " · Iso " + paper.iso + "°" : "") + " · Raster " + (g >= 1000 ? (g / 1000).toLocaleString("de-DE") + " m" : g + " mm") + (paper.snap ? " · Fangen" : "") + (drag && drag.mode === "rot" ? " · " + Math.round(drag.ang * 180 / Math.PI) + "°" : "");
+      else gl.textContent = (paper.f === "E" ? "Endlos" : paper.f) + (!endless() && paper.sc > 1 ? " · 1:" + paper.sc : "") + (paper.iso ? " · Iso " + paper.iso + "°" : "") + " · Raster " + (function (gr) { gr = Math.round(gr * 1000) / 1000; return gr >= 1000 ? (gr / 1000).toLocaleString("de-DE") + " m" : gr + " mm"; })(g * (!endless() && paper.sc > 1 ? paper.sc : 1)) + (paper.snap ? " · Fangen" : "") + (drag && drag.mode === "rot" ? " · " + Math.round(drag.ang * 180 / Math.PI) + "°" : "");
       gl.hidden = photo && !gridVis() && !paper.snap && !rk0;
       ov.querySelector(".sk-fitb").hidden = Math.abs(S / fitS - 1) < 0.02 && Math.abs(OX - (cw - W * S) / 2) < 2;
     }
@@ -6167,20 +6339,28 @@ function appStart() {
     window.addEventListener("resize", fit);
     function pt(ev) { var r = cv.getBoundingClientRect(); return [(ev.clientX - r.left - OX) / S, (ev.clientY - r.top - OY) / S]; }
     // at: Zeichenpunkt -> nur eine kleine Maßkachel an dieser Stelle, die Tastatur geht auf
-    function ask(ph, val, mode, cb, at) {
+    // grow: Kachel beginnt links am Punkt und wächst mit dem Text
+    function ask(ph, val, mode, cb, at, grow) {
       tinIn.value = val || ""; tinIn.placeholder = ph; tinIn.setAttribute("inputmode", mode || "text"); tinCb = cb;
-      tin.classList.toggle("mini", !!at); tin.style.left = tin.style.top = ""; tinIn.style.width = "";
+      tin.classList.toggle("mini", !!at); tin.classList.toggle("grow", !!(at && grow)); tin.style.left = tin.style.top = ""; tinIn.style.width = "";
       tin.hidden = false;
       if (at) {
-        var r = cv.getBoundingClientRect(), o = ov.getBoundingClientRect(), wv = Math.max(76, Math.min(190, (String(val || ph).length + 2) * 10));
-        tinIn.style.width = wv + "px";
-        tin.style.left = Math.max(wv / 2 + 6, Math.min(o.width - wv / 2 - 6, r.left - o.left + OX + at[0] * S)) + "px";
+        var r = cv.getBoundingClientRect(), o = ov.getBoundingClientRect();
+        tin.setAttribute("data-x0", r.left - o.left + OX + at[0] * S);
         tin.style.top = Math.max(24, Math.min(o.height - 24, r.top - o.top + OY + at[1] * S)) + "px";
+        tinFit();
       }
       try { tinIn.focus(); tinIn.select(); } catch (e) { /* */ }
       setTimeout(function () { tinIn.focus(); tinIn.select(); }, 30);
     }
-    function tinDone(ok) { var cb = tinCb; tinCb = null; tin.hidden = true; tin.classList.remove("mini"); tinIn.blur(); if (cb) cb(ok ? tinIn.value.trim() : null); }
+    function tinFit() {
+      if (!tin.classList.contains("mini")) return;
+      var o = ov.getBoundingClientRect(), x0 = +tin.getAttribute("data-x0") || 0, wv = Math.max(76, Math.min(o.width - 16, skMeasure(tinIn.value || tinIn.placeholder || "", 16, 700) + 30));
+      tinIn.style.width = wv + "px";
+      tin.style.left = (tin.classList.contains("grow") ? Math.max(8, Math.min(o.width - wv - 8, x0)) : Math.max(wv / 2 + 6, Math.min(o.width - wv / 2 - 6, x0))) + "px";
+    }
+    tinIn.addEventListener("input", tinFit);
+    function tinDone(ok) { var cb = tinCb; tinCb = null; tin.hidden = true; tin.classList.remove("mini"); tin.classList.remove("grow"); tinIn.blur(); if (cb) cb(ok ? tinIn.value.trim() : null); }
     tinIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tinDone(true); } else if (e.key === "Escape") tinDone(false); });
     function snap() { return JSON.stringify({ e: els, l: layers, a: active }); }
     function setSnap(s) { var o = JSON.parse(s); els = o.e; layers = o.l; active = o.a; }
@@ -6191,8 +6371,9 @@ function appStart() {
       var q = function (x) { return ov.querySelector('[data-x="' + x + '"]'); }, ids = selIds(), one = ids.length === 1 ? els[ids[0]] : null, any = !!sel;
       var onlyTS = ids.length && ids.every(function (i) { return /text|sym|fill|img/.test(els[i].t); });
       q("fill").hidden = !((sel && sel.region) || (one && (one.t === "fill" || (one.fill && skIsClosed(one)))));
-      q("edit").hidden = !(one && (one.t === "text" || one.t === "dim" || (one.t === "sym" && SK_SYMS.some(function (s) { return s[0] === one.k && s[2]; }))));
+      q("edit").hidden = !(one && (one.t === "text" || one.t === "dim" || one.t === "ang" || (one.t === "sym" && SK_SYMS.some(function (s) { return s[0] === one.k && s[2]; }))));
       q("del").hidden = !(ids.length || (sel && sel.unit));
+      q("more").hidden = !ids.some(function (i) { return skGeom(els[i]) || els[i].t === "text" || els[i].t === "sym" || els[i].t === "dim"; });
       q("ls").hidden = !!(onlyTS || (sel && sel.region));
       if (q("paper")) q("paper").hidden = any;
       q("layers").hidden = any;
@@ -6203,7 +6384,7 @@ function appStart() {
     // Gruppe: alle Teile, die sich berühren (Linien, Flächen, Maße daran)
     function groupOf(i0) {
       var e0 = els[i0]; if (!skGeom(e0)) return [i0];
-      var tol = 5 * px(), segs = els.map(function (e) { return skLayerVis(sc(), e) && (skGeom(e) || e.t === "fill") ? skSegs(e) : null; });
+      var tol = 5 * px(), segs = els.map(function (e) { return edOk(e) && (skGeom(e) || e.t === "fill") ? skSegs(e) : null; });
       var boxes = segs.map(function (s) { if (!s || !s.length) return null; var b = skBoxOf([].concat.apply([], s)); return [b[0] - tol, b[1] - tol, b[2] + tol, b[3] + tol]; });
       var inG = {}, q = [i0]; inG[i0] = 1;
       var touch = function (a, b) { if (!boxes[a] || !boxes[b]) return false; var A = boxes[a], B = boxes[b]; if (A[0] > B[2] || B[0] > A[2] || A[1] > B[3] || B[1] > A[3]) return false; for (var x = 0; x < segs[a].length; x++) for (var y = 0; y < segs[b].length; y++) if (skSegSegD(segs[a][x][0], segs[a][x][1], segs[b][y][0], segs[b][y][1]) < tol) return true; return false; };
@@ -6212,14 +6393,18 @@ function appStart() {
         for (var j = 0; j < els.length; j++) { if (inG[j] || !segs[j]) continue; if (touch(a, j)) { inG[j] = 1; if (els[j].t !== "fill") q.push(j); } }
       }
       els.forEach(function (e, j) {
-        if (e.t !== "dim" || inG[j] || !skLayerVis(sc(), e)) return;
+        if (e.t !== "dim" || inG[j] || !edOk(e)) return;
         var on = function (p) { return Object.keys(inG).some(function (k) { return segs[k] && segs[k].some(function (s) { return skSegD(p, s[0], s[1]) < tol; }); }); };
         if (on(e.a) && on(e.b)) inG[j] = 1;
       });
+      var gids = {}; Object.keys(inG).forEach(function (k) { if (els[k].gid) gids[els[k].gid] = 1; });
+      els.forEach(function (e, j) { if (e.gid && gids[e.gid] && edOk(e)) inG[j] = 1; });
       return Object.keys(inG).map(Number).sort(function (a, b) { return a - b; });
     }
-    function hitAt(p) { var tol = 11 * px(); for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (skLayerVis(sc(), e) && skHit(e, p, tol + (e.w || 0) / 2, U)) return i; } return -1; }
-    function fillAt(p) { for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (skLayerVis(sc(), e) && (e.t === "fill" || (e.fill && skIsClosed(e))) && skInside(e, p)) return i; } return -1; }
+    function lyOf(e) { var id = e.ly || layers[0].id; return layers.filter(function (l) { return l.id === id; })[0] || layers[0]; }
+    function edOk(e) { var L = lyOf(e); return L.vis !== false && !L.lock; }
+    function hitAt(p) { var tol = 11 * px(); for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (edOk(e) && skHit(e, p, tol + (e.w || 0) / 2, U)) return i; } return -1; }
+    function fillAt(p) { for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (edOk(e) && (e.t === "fill" || (e.fill && skIsClosed(e))) && skInside(e, p)) return i; } return -1; }
     function trimAt(i, p) { return skTrim(els, i, p, 6 * px(), function (o) { return skGeom(o) && skLayerVis(sc(), o); }); }
     // nur das Stück zwischen den Schnittpunkten löschen, der Rest bleibt als eigenes Teil stehen
     function deleteUnit(i, p) {
@@ -6245,7 +6430,7 @@ function appStart() {
     }
     function eraseAt(p) {
       var tol = 14 * px();
-      for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (!skLayerVis(sc(), e) || e.t === "fill" || e.t === "img") continue; if (skHit(e, p, tol + (e.w || 0) / 2, U)) { deleteUnit(i, p); erased = true; if (drag) drag.line = true; refill(); render(); return; } }
+      for (var i = els.length - 1; i >= 0; i--) { var e = els[i]; if (!edOk(e) || e.t === "fill" || e.t === "img") continue; if (skHit(e, p, tol + (e.w || 0) / 2, U)) { deleteUnit(i, p); erased = true; if (drag) drag.line = true; refill(); render(); return; } }
       if (drag && drag.line) return;
       var f = fillAt(p); if (f >= 0) { if (els[f].t === "fill") els.splice(f, 1); else delete els[f].fill; erased = true; render(); }
     }
@@ -6284,13 +6469,16 @@ function appStart() {
         if (hd && skDist(p, hd.rt) < 16 * px()) { push(); drag = { mode: "rot", o: selIds().map(function (i) { return skCl(els[i]); }), c: hd.c, a0: Math.atan2(p[1] - hd.c[1], p[0] - hd.c[0]), ang: 0, moved: true }; return; }
         if (hd && skDist(p, hd.sc) < 20 * px()) { push(); var bx = hd.b; drag = { mode: "scale", o: selIds().map(function (i) { return skCl(els[i]); }), org: [bx[0], bx[1]], w: Math.max(1e-6, bx[2] - bx[0]), h: Math.max(1e-6, bx[3] - bx[1]), moved: true }; return; }
         var i = hitAt(p), le = i >= 0 && els[i].t === "sym" && SK_LEAD[els[i].k] ? els[i] : null;
+        var ds0 = dimSel(); if (ds0 && (skDist(p, ds0.a) < 14 * px() || skDist(p, ds0.b) < 14 * px())) i = selIds()[0];
+        if (i >= 0 && (els[i].t === "ang")) { sel = { ids: [i] }; push(); drag = { mode: "move", p0: p, o: [skCl(els[i])], ref: selBox().slice(0, 2), moved: false, tap: Date.now() }; render(); updOpts(); return; }
         if (i >= 0 && els[i].t === "dim") {
           // Maßpfeil: Mitte halten = ganz verschieben, Pfeilspitze halten = nur dieses Ende, kurz tippen = Zahl ändern
-          var dm0 = els[i], dl = skDist(dm0.a, dm0.b) * S, er = Math.min(20, dl / 4) * px();
-          var md = skDist(p, dm0.a) < er ? "dimA" : skDist(p, dm0.b) < er ? "dimB" : "dimM";
+          var dm0 = els[i], DL0 = skDimL(dm0), dl = skDist(DL0[0], DL0[1]) * S, er = Math.min(20, dl / 4) * px();
+          var md = skDist(p, dm0.a) < er || skDist(p, DL0[0]) < er ? "dimA" : skDist(p, dm0.b) < er || skDist(p, DL0[1]) < er ? "dimB" : "dimM";
+          if (dm0.dk && md === "dimA") md = "dimM";
           var wasSel = selIds().length === 1 && selIds()[0] === i;
           sel = { ids: [i] }; push();
-          drag = { mode: md, i: i, p0: p, a0: dm0.a.slice(), b0: dm0.b.slice(), moved: false, armed: !touch, t0: Date.now(), wasSel: wasSel };
+          drag = { mode: md, i: i, p0: p, a0: dm0.a.slice(), b0: dm0.b.slice(), off0: dm0.off || 0, moved: false, armed: !touch, t0: Date.now(), wasSel: wasSel };
           if (touch) lp = setTimeout(function () { lp = null; if (!drag || drag.i !== i || drag.dead) return; drag.armed = true; render(); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) { /* */ } say(md === "dimM" ? "Maß verschieben" : "Pfeilspitze verschieben", 900); }, 320);
           render(); updOpts(); return;
         }
@@ -6318,24 +6506,50 @@ function appStart() {
         render(); updOpts(); return;
       }
       sel = null; updOpts();
+      if (actL().lock) { say("Diese Ebene ist gesperrt. Unter „Ebenen“ entsperren oder eine andere Ebene wählen.", 2600); return; }
       if (tool === "erase") { push(); erased = false; drag = { mode: "erase" }; eraseAt(p); return; }
       if (tool === "text") {
         var tp = snapPt(p), tz = zf(); render();
-        ask("Text, z. B. 2x 16er Rund 900mm", "", "text", function (v) { if (!v) return; push(); els.push(newEl({ t: "text", a: tp, s: v, c2: col, fs: photo ? [24, 31, 46][wi - 1] * U : [3.5, 5, 7][wi - 1] * tz })); render(); });
+        var tfs = photo ? [24, 31, 46][wi - 1] * U : [3.5, 5, 7][wi - 1] * tz;
+        ask("Text", "", "text", function (v) { if (!v) return; push(); els.push(newEl({ t: "text", a: tp, s: v, c2: col, fs: tfs })); render(); }, [tp[0], tp[1] - tfs * 0.35], true);
         return;
       }
       if (tool === "sym") {
         var def = SK_SYMS.filter(function (s) { return s[0] === symK; })[0], el = newEl({ t: "sym", k: symK, a: snapPt(p), r: photo ? [28, 40, 56][wi - 1] * U : [6, 8, 12][wi - 1] * zf(), s: def[2], c2: col, w: lw(), mw: mw() });
         push(); els.push(el); render();
-        if (def[2]) ask(def[1] + ", z. B. " + def[2], def[2], "text", function (v) { if (v != null && v !== "") { el.s = v; render(); } });
+        if (def[2]) ask(def[1], def[2], "text", function (v) { if (v != null && v !== "") { el.s = v; render(); } }, skLeadW(el, U), true);
         return;
       }
       var sp = snapPt(p);
-      if (tool === "dim") { cur = { t: "dim", a: sp, b: sp, c2: col, w: lw(), mw: mw(), fs: photo ? 25 * U : [3.5, 5, 7][wi - 1] * zf() }; render(); return; }
+      if (tool === "dim" && (dimT() === "rad" || dimT() === "dia")) {
+        var ci = hitAt(p), ce = ci >= 0 ? els[ci] : null; if (!ce || ce.t !== "ell") { say("Einen Kreis antippen", 1600); return; }
+        var cang = Math.atan2(p[1] - ce.c[1], p[0] - ce.c[0]), rr = dimT() === "dia" ? "d" : "r";
+        push(); els.push(newEl({ t: "dim", dk: rr, a: ce.c.slice(), b: [ce.c[0] + ce.rx * Math.cos(cang), ce.c[1] + ce.ry * Math.sin(cang)], c2: col, w: lw(), mw: mw(), fs: photo ? 25 * U : [3.5, 5, 7][wi - 1] * zf() }));
+        render(); dimValue(els.length - 1); return;
+      }
+      if (tool === "dim" && dimT() === "ang") {
+        var li = hitAt(p), lg = li >= 0 ? els[li] : null; if (!lg || !skGeom(lg)) { say(angPick ? "Zweite Linie antippen" : "Erste Linie antippen", 1600); return; }
+        var bs = null, bd2 = Infinity; skSegs(lg).forEach(function (g) { var d = skSegD(p, g[0], g[1]); if (d < bd2) { bd2 = d; bs = g; } });
+        if (!angPick) { angPick = { g: bs, q: p }; render(); say("Zweite Linie antippen", 2000); return; }
+        var A0 = angPick; angPick = null; var vx = skLineX(A0.g[0], A0.g[1], bs[0], bs[1]);
+        if (!vx) { render(); say("Die Linien sind parallel", 1800); return; }
+        var dir = function (g, q) { var L = skDist(g[0], g[1]) || 1, d = [(g[1][0] - g[0][0]) / L, (g[1][1] - g[0][1]) / L]; return (q[0] - vx[0]) * d[0] + (q[1] - vx[1]) * d[1] < 0 ? [-d[0], -d[1]] : d; };
+        var d1 = dir(A0.g, A0.q), d2 = dir(bs, p), ra = Math.max(14 * px(), Math.min(skDist(vx, A0.q), skDist(vx, p)) * 0.7);
+        var deg = Math.acos(Math.max(-1, Math.min(1, d1[0] * d2[0] + d1[1] * d2[1]))) * 180 / Math.PI;
+        push(); els.push(newEl({ t: "ang", p: [vx, [vx[0] + d1[0] * ra, vx[1] + d1[1] * ra], [vx[0] + d2[0] * ra, vx[1] + d2[1] * ra]], s: fmtMm(deg) + "°", c2: col, w: lw(), mw: mw(), fs: photo ? 25 * U : [3.5, 5, 7][wi - 1] * zf() }));
+        render(); return;
+      }
+      var chn = tool === "dim" && dimT() === "chain" && chainLast && els.indexOf(chainLast) >= 0 ? chainLast : null;
+      if (chn) {
+        var cL = skDist(chn.a, chn.b) || 1, cu = [(chn.b[0] - chn.a[0]) / cL, (chn.b[1] - chn.a[1]) / cL], cperp = Math.abs((p[0] - chn.a[0]) * cu[1] - (p[1] - chn.a[1]) * cu[0]);
+        if (cperp * S < 60) { var ct = (sp[0] - chn.a[0]) * cu[0] + (sp[1] - chn.a[1]) * cu[1]; cur = { t: "dim", a: chn.b.slice(), b: clampP([chn.a[0] + cu[0] * ct, chn.a[1] + cu[1] * ct]), ch: 1, u: cu, off: chn.off, c2: chn.c2, w: chn.w, mw: chn.mw, fs: chn.fs }; render(); return; }
+      }
+      if (tool === "dim") { sp = clampP(sp); cur = { t: "dim", a: sp, b: sp, c2: col, w: lw(), mw: mw(), fs: photo ? 25 * U : [3.5, 5, 7][wi - 1] * zf() }; render(); return; }
+      if (tool === "shape" && /^prof:/.test(shapeK)) { render(); placeProfile(shapeK.slice(5), sp); return; }
       if (tool === "shape") { cur = Object.assign(skShapeFrom(shapeK, sp, sp), { c2: col, w: lw(), mw: mw(), o: sp }); if (ls) cur.ls = ls; render(); return; }
       cur = { t: "path", p: [p], c2: col, w: lw(), mw: mw() }; if (ls) cur.ls = ls; snapped = null; startHold(p); render();
     }
-    function endPt(a, p) { var v = vsnap(p); if (v) return v; if (snapOn()) return gsnap(p); return skSnap(a, p); }
+    function endPt(a, p) { return snapAt(p, null, a) || skSnap(a, p); }
     function move(p) {
       if (drag) {
         if (drag.mode === "erase") { eraseAt(p); return; }
@@ -6345,10 +6559,14 @@ function appStart() {
           if (!drag.armed) { if (Math.hypot(dv[0], dv[1]) * S > 8) { drag.dead = true; if (lp) { clearTimeout(lp); lp = null; } } return; }
           if (!drag.moved && Math.hypot(dv[0], dv[1]) * S < 3) return;
           drag.moved = true;
-          if (drag.mode === "dimM") { if (snapOn()) { var na = gsnap([drag.a0[0] + dv[0], drag.a0[1] + dv[1]]); dv = [na[0] - drag.a0[0], na[1] - drag.a0[1]]; } dme.a = [drag.a0[0] + dv[0], drag.a0[1] + dv[1]]; dme.b = [drag.b0[0] + dv[0], drag.b0[1] + dv[1]]; }
-          else if (drag.mode === "dimA") dme.a = snapPt([drag.a0[0] + dv[0], drag.a0[1] + dv[1]], dme);
-          else dme.b = snapPt([drag.b0[0] + dv[0], drag.b0[1] + dv[1]], dme);
-          var kk = mmK(); if (dme.au && kk && drag.mode !== "dimM") dme.s = fmtMm(skDist(dme.a, dme.b) * kk);
+          if (drag.mode === "dimM" && dme.off && !dme.dk) { var DLn = skDist(dme.a, dme.b) || 1; dme.off = drag.off0 + (dv[0] * -(dme.b[1] - dme.a[1]) + dv[1] * (dme.b[0] - dme.a[0])) / DLn; }
+          else if (drag.mode === "dimM") {
+            if (snapOn()) { var na = gsnap([drag.a0[0] + dv[0], drag.a0[1] + dv[1]]); dv = [na[0] - drag.a0[0], na[1] - drag.a0[1]]; }
+            if (!endless()) { dv[0] = Math.max(-Math.min(drag.a0[0], drag.b0[0]), Math.min(W - Math.max(drag.a0[0], drag.b0[0]), dv[0])); dv[1] = Math.max(-Math.min(drag.a0[1], drag.b0[1]), Math.min(Hh - Math.max(drag.a0[1], drag.b0[1]), dv[1])); }
+            dme.a = [drag.a0[0] + dv[0], drag.a0[1] + dv[1]]; dme.b = [drag.b0[0] + dv[0], drag.b0[1] + dv[1]]; }
+          else if (drag.mode === "dimA") dme.a = clampP(snapPt([drag.a0[0] + dv[0], drag.a0[1] + dv[1]], dme));
+          else dme.b = clampP(snapPt([drag.b0[0] + dv[0], drag.b0[1] + dv[1]], dme));
+          var kk = mmK(); if (dme.au && kk && drag.mode !== "dimM") dme.s = dimPre(dme) + fmtMm(dimLen(dme) * kk);
           if (dme.rf && drag.mode !== "dimM") paper.ref = { a: dme.a.slice(), b: dme.b.slice(), mm: paper.ref ? paper.ref.mm : 0 };
           render(); return;
         }
@@ -6381,7 +6599,7 @@ function appStart() {
       }
       if (spl && cur === spl) { spl.p[spl.p.length - 1] = snapPt(p); render(); return; }
       if (!cur) return;
-      if (cur.t === "dim") cur.b = endPt(cur.a, p);
+      if (cur.t === "dim") { var nb0 = clampP(endPt(cur.a, p)); if (cur.ch) { var tt = (nb0[0] - cur.a[0]) * cur.u[0] + (nb0[1] - cur.a[1]) * cur.u[1]; nb0 = clampP([cur.a[0] + cur.u[0] * tt, cur.a[1] + cur.u[1] * tt]); } cur.b = nb0; }
       else if (cur.o) {
         var o = cur.o, b = shapeK === "line" || shapeK === "arrow" ? endPt(o, p) : snapPt(p), shp;
         if (shapeC && shapeK === "circ") { var rr0 = skDist(o, b); shp = { t: "ell", c: o.slice(), rx: rr0, ry: rr0 }; }
@@ -6400,6 +6618,7 @@ function appStart() {
     }
     function up() {
       if (lp) { clearTimeout(lp); lp = null; }
+      if (drag && drag.tap && !drag.moved) { drag = null; hist.pop(); render(); updOpts(); editSel(); return; }
       if (drag && /^dim/.test(drag.mode)) {
         var dg = drag; drag = null;
         if (!dg.moved) { hist.pop(); if (!dg.dead && dg.mode === "dimM" && Date.now() - dg.t0 < 320) { render(); updOpts(); editSel(); return; } }
@@ -6408,6 +6627,7 @@ function appStart() {
       }
       if (drag) { var dm = drag.mode; if ((dm === "move" || dm === "tip" || dm === "knee") && !drag.moved) hist.pop(); else if (dm === "erase" && !erased) hist.pop(); else refill(); drag = null; render(); updOpts(); return; }
       if (hold) { clearTimeout(hold.t); hold = null; }
+      snapHint = null;
       if (spl) { render(); return; }
       if (!cur) return;
       var el = cur, o0 = el.o, wasRec = !!snapped; cur = null; snapped = null; delete el.o;
@@ -6418,10 +6638,10 @@ function appStart() {
       } else if (el.t === "ell") { if ((el.rx + el.ry) * S < 6) { render(); return; } }
       else if (el.t === "rect" || el.t === "poly") { var b = skBox(el, U); if ((b[2] - b[0] + b[3] - b[1]) * S < 6) { render(); return; } }
       else if (el.a && el.b && skDist(el.a, el.b) * S < 6) { render(); return; }
+      if (el.t === "dim") { delete el.ch; delete el.u; if (!el.dk && el.off == null && prefs.skDimOff) el.off = -(photo ? 40 * U : 8 * zf()); }
       push(); els.push(newEl(el)); refill(); render();
       var idx = els.length - 1;
       if (el.t === "dim") {
-        var L = skDist(el.a, el.b), k0 = mmK(), pre = k0 ? fmtMm(L * k0) : "";
         if (refMode) {
           refMode = false;
           say("Echte Länge dieser Strecke in mm eingeben", 3000);
@@ -6434,15 +6654,48 @@ function appStart() {
           }, skMid(el.a, el.b));
           return;
         }
-        if (dimAuto() && pre) { els[idx].s = pre; els[idx].au = 1; render(); return; }
-        if (dimAuto() && photo && !k0) say("Für automatische Maße im Foto zuerst ein Referenzmaß setzen (Maß › Referenzmaß)", 3200);
-        ask("Maß", pre, "decimal", function (v) { if (v == null || v === "") { els.splice(idx, 1); hist.pop(); } else { els[idx].s = v; if (pre && v === pre) els[idx].au = 1; } render(); }, skMid(el.a, el.b));
+        chainLast = dimT() === "chain" ? els[idx] : null;
+        dimValue(idx);
         return;
       }
       if (tool === "shape" || wasRec) askSize(idx, o0);
     }
     // Maße nach dem Referenzmaß neu rechnen (nur automatisch eingetragene)
-    function reDims() { var k = mmK(); if (!k) return; els.forEach(function (d) { if (d.t === "dim" && d.au && !d.rf) d.s = fmtMm(skDist(d.a, d.b) * k); }); }
+    function reDims() { var k = mmK(); if (!k) return; els.forEach(function (d) { if (d.t === "dim" && d.au && !d.rf) d.s = dimPre(d) + fmtMm(dimLen(d) * k); }); }
+    // Wert für ein neues Maß: automatisch übernehmen oder in der kleinen Kachel eingeben
+    function dimValue(idx) {
+      var e = els[idx], k0 = mmK(), pre = k0 ? dimPre(e) + fmtMm(dimLen(e) * k0) : "";
+      if (dimAuto() && pre) { e.s = pre; e.au = 1; render(); return; }
+      if (dimAuto() && photo && !k0) say("Für automatische Maße im Foto zuerst ein Referenzmaß setzen (Maß › Referenz setzen)", 3200);
+      ask("Maß", pre || dimPre(e), e.dk ? "text" : "decimal", function (v) {
+        var e2 = els[idx]; if (!e2) return;
+        if (v == null || v === "" || v === dimPre(e2).trim()) { els.splice(idx, 1); hist.pop(); render(); return; }
+        e2.s = v; if (pre && v === pre) e2.au = 1; else if (prefs.skDimGeo) dimToGeo(e2, v);
+        render();
+      }, dimTxtPt(e));
+    }
+    // Maß ändert das Bauteil: Ende b und alle Punkte, die dort liegen, rücken auf die neue Länge
+    function dimToGeo(el, v) {
+      var k = mmK(), mv = parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, "")); if (!k || !(mv > 0) || el.dk || el.rf) return false;
+      var L = skDist(el.a, el.b); if (L < 1e-9) return false;
+      var u = [(el.b[0] - el.a[0]) / L, (el.b[1] - el.a[1]) / L], dl = mv / k - L, D = [u[0] * dl, u[1] * dl], b = el.b, tol = Math.max(3 * px(), L * 1e-6), n = 0;
+      // Strecken wie im CAD: im zusammenhängenden Bauteil rückt alles hinter dem Maßende mit
+      var touch = -1; els.forEach(function (e, j) { if (touch < 0 && e !== el && edOk(e) && skGeom(e) && skSegs(e).some(function (g) { return skSegD(b, g[0], g[1]) < tol; })) touch = j; });
+      if (touch < 0) { el.b = [b[0] + D[0], b[1] + D[1]]; return false; }
+      var grp = groupOf(touch), beyond = function (q) { return (q[0] - el.a[0]) * u[0] + (q[1] - el.a[1]) * u[1] >= L - tol; }, sh = function (q) { n++; return [q[0] + D[0], q[1] + D[1]]; };
+      grp.forEach(function (j) {
+        var e = els[j]; if (e === el) return;
+        if (e.p) e.p = e.p.map(function (q) { return beyond(q) ? sh(q) : q; });
+        if (e.t === "rect") { if (Math.abs(u[1]) < 1e-6 || Math.abs(u[0]) < 1e-6) { var ax = Math.abs(u[0]) > 0.5 ? 0 : 1; [e.a, e.b].forEach(function (q) { if (beyond(q)) { q[ax] += D[ax]; n++; } }); } else if (skRectPts(e).every(beyond)) { skMove(e, D[0], D[1]); n++; } }
+        else if (e.t === "ell") { if (beyond(e.c)) { e.c = sh(e.c); } }
+        else if (e.a && e.b) { if (beyond(e.a)) e.a = sh(e.a); if (beyond(e.b)) e.b = sh(e.b); }
+        else if (e.a && beyond(e.a)) e.a = sh(e.a);
+      });
+      el.b = [b[0] + D[0], b[1] + D[1]];
+      els.forEach(function (d) { if (d !== el && d.t === "dim" && d.au && !d.rf) d.s = dimPre(d) + fmtMm(dimLen(d) * k); });
+      if (n) { refill(); say("Bauteil auf " + fmtMm(mv) + " mm angepasst", 1600); }
+      return n > 0;
+    }
     // Wie im CAD: nach dem Zeichnen das genaue Maß eingeben (Länge, Breite × Höhe, Durchmesser)
     function askSize(idx, o0) {
       var e = els[idx], k = mmK(); if (!e || !k) return;
@@ -6485,7 +6738,7 @@ function appStart() {
       if (ev.pointerType === "mouse" && (ev.button === 1 || ev.button === 2)) { panM = [ev.clientX, ev.clientY, OX, OY]; try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* */ } return; }
       ptrs[ev.pointerId] = [ev.clientX, ev.clientY];
       var n = Object.keys(ptrs).length;
-      if (n === 2) { cancelAction(); dInfo = null; var g = gInfo(); gest = { d0: g.d, m0: g.m, S0: S, OX0: OX, OY0: OY }; return; }
+      if (n === 2) { lpc.hidden = true; cancelAction(); dInfo = null; var g = gInfo(); gest = { d0: g.d, m0: g.m, S0: S, OX0: OX, OY0: OY }; return; }
       if (n > 2 || lock) return;
       try { cv.setPointerCapture(ev.pointerId); } catch (e) { /* */ }
       var touch = ev.pointerType !== "mouse", now = Date.now();
@@ -6513,8 +6766,24 @@ function appStart() {
       if (lock || swallow || !ptrs[ev.pointerId]) return;
       if (dInfo && Math.hypot(ev.clientX - dInfo.x, ev.clientY - dInfo.y) > 8) dInfo.moved = true;
       ev.preventDefault(); move(pt(ev));
+      if (dInfo && dInfo.touch && Object.keys(ptrs).length === 1) loupe(ev); else lpc.hidden = true;
     });
+    // Lupe über dem Finger: zeigt, wo der Punkt genau landet
+    var lpc = ov.querySelector(".sk-loupe"), LR = 58;
+    function loupe(ev) {
+      var on = cur || spl || (drag && drag.moved && drag.mode !== "erase" && drag.mode !== "rot" && drag.mode !== "scale");
+      if (!on) { lpc.hidden = true; return; }
+      var r = cv.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, Z = 2.2, k = dpr;
+      lpc.width = lpc.height = Math.round(2 * LR * k); lpc.style.width = lpc.style.height = 2 * LR + "px";
+      var c2 = lpc.getContext("2d"), sw = 2 * LR / Z * k;
+      c2.save(); c2.beginPath(); c2.arc(LR * k, LR * k, LR * k, 0, Math.PI * 2); c2.clip(); c2.fillStyle = "#fff"; c2.fillRect(0, 0, lpc.width, lpc.height);
+      c2.drawImage(cv, x * k - sw / 2, y * k - sw / 2, sw, sw, 0, 0, lpc.width, lpc.height);
+      c2.strokeStyle = "rgba(232,89,12,.9)"; c2.lineWidth = k; c2.beginPath(); c2.moveTo(LR * k - 9 * k, LR * k); c2.lineTo(LR * k + 9 * k, LR * k); c2.moveTo(LR * k, LR * k - 9 * k); c2.lineTo(LR * k, LR * k + 9 * k); c2.stroke(); c2.restore();
+      var top = y - LR - 96; if (top < 4) top = y + 60;
+      lpc.style.left = Math.max(4, Math.min(cw - 2 * LR - 4, x - LR)) + cv.offsetLeft + "px"; lpc.style.top = top + cv.offsetTop + "px"; lpc.hidden = false;
+    }
     function ptrUp(ev) {
+      lpc.hidden = true;
       if (panM) { panM = null; return; }
       var had = !!ptrs[ev.pointerId]; delete ptrs[ev.pointerId];
       var n = Object.keys(ptrs).length;
@@ -6530,7 +6799,7 @@ function appStart() {
     cv.addEventListener("dblclick", function (ev) {
       var p = pt(ev), i = hitAt(p); if (i < 0) return;
       var e = els[i];
-      if (e.t === "text" || e.t === "dim" || e.t === "sym") { sel = { ids: [i] }; editSel(); render(); updOpts(); return; }
+      if (e.t === "text" || e.t === "dim" || e.t === "ang" || e.t === "sym") { sel = { ids: [i] }; editSel(); render(); updOpts(); return; }
       if (tool !== "sel") return;
       sel = { unit: { i: i, p: p } }; render(); updOpts();
     });
@@ -6543,12 +6812,64 @@ function appStart() {
     }, { passive: false });
     function editSel() {
       var ids = selIds(), el = ids.length === 1 ? els[ids[0]] : null; if (!el) return;
-      var dm = el.t === "dim", old = el.s || "";
-      ask(dm ? (el.rf ? "Referenz mm" : "Maß") : "Text", old, dm ? "decimal" : "text", function (v) {
+      var dm = el.t === "dim" || el.t === "ang", old = el.s || "";
+      ask(dm ? (el.rf ? "Referenz mm" : "Maß") : "Text", old, dm && !el.dk && el.t === "dim" ? "decimal" : "text", function (v) {
         if (v == null || v === old) return; if (dm && v === "") return; push(); el.s = v; delete el.au;
         if (el.rf) { var mv = parseFloat(String(v).replace(",", ".")); if (mv > 0) { paper.ref = { a: el.a.slice(), b: el.b.slice(), mm: mv }; reDims(); } }
+        else if (el.t === "dim" && prefs.skDimGeo) dimToGeo(el, v);
         render();
-      }, dm ? skMid(el.a, el.b) : null);
+      }, dm ? dimTxtPt(el) : el.t === "sym" ? skLeadW(el, U) : el.a, !dm);
+    }
+    // Bearbeiten-Menü
+    function newGids(list) { var m = {}; list.forEach(function (e) { if (e.gid) { if (!m[e.gid]) m[e.gid] = "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); e.gid = m[e.gid]; } }); }
+    function doOp(op) {
+      var ids = selIds(); if (!ids.length) return;
+      var bx = selBox(), c = [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2], k = mmK(), num = function (t) { return parseFloat(String(t).replace(",", ".")); };
+      if (op === "mirx" || op === "miry") { push(); ids.forEach(function (i) { els[i] = skMirror(els[i], c, op === "mirx" ? "x" : "y"); }); refill(); render(); return; }
+      if (op === "mirc") { push(); var cp = ids.map(function (i) { return skMirror(els[i], [bx[2], c[1]], "x"); }); newGids(cp); var n0 = els.length; els.push.apply(els, cp); sel = { ids: cp.map(function (x, j) { return n0 + j; }) }; refill(); render(); updOpts(); return; }
+      if (!k) { say("Für Werte in mm zuerst ein Referenzmaß setzen (Maß › Referenz setzen)", 2600); return; }
+      if (op === "arr") {
+        say("Anzahl x Abstand in mm, Richtung dazu: 5 x 120/90 = nach oben", 3200);
+        ask("Anzahl x Abstand", "3 x " + fmtMm(Math.round((bx[2] - bx[0]) * k * 1.5 / 10) * 10 || 100), "text", function (v) {
+          var m = String(v || "").replace(/,/g, ".").match(/^\s*(\d+)\s*[x×*]\s*(-?\d+(?:\.\d+)?)(?:\s*\/\s*(-?\d+(?:\.\d+)?))?/); if (!m) return;
+          var n = Math.min(200, +m[1]), dd = +m[2] / k, an = -(m[3] != null ? +m[3] : 0) * Math.PI / 180, dx = Math.cos(an) * dd, dy = Math.sin(an) * dd, nids = [];
+          push();
+          for (var j = 1; j <= n; j++) { var cp = ids.map(function (i) { var e2 = skCl(els[i]); skMove(e2, dx * j, dy * j); return e2; }); newGids(cp); cp.forEach(function (e2) { els.push(e2); nids.push(els.length - 1); }); }
+          sel = { ids: nids }; refill(); render(); updOpts();
+        }, c);
+        return;
+      }
+      var gi = ids.filter(function (i) { return skGeom(els[i]); }); if (!gi.length) return;
+      if (op === "off") {
+        say("Abstand in mm: plus = nach außen bzw. oben, minus = nach innen bzw. unten", 3200);
+        ask("Abstand mm", "10", "text", function (v) {
+          var d = num(v); if (!d) return; push(); var nids = [];
+          gi.forEach(function (i) { var o = skOffsetEl(els[i], d / k); if (o) { els.push(o); nids.push(els.length - 1); } });
+          if (!nids.length) { hist.pop(); say("Versatz geht hier nicht", 1600); return; }
+          sel = { ids: nids }; refill(); render(); updOpts();
+        }, c);
+        return;
+      }
+      if (op === "round" || op === "cham") {
+        ask(op === "round" ? "Radius mm" : "Fase mm", "5", "decimal", function (v) {
+          var r = num(v); if (!(r > 0)) return; var o = skCorner(els[gi[0]], r / k, op); if (!o) { say("Keine Ecke gefunden", 1400); return; }
+          push(); els[gi[0]] = o; sel = { ids: [gi[0]] }; refill(); render(); updOpts();
+        }, c);
+      }
+    }
+    // Profil an der angetippten Stelle einsetzen
+    function placeProfile(pk, at) {
+      var def = SK_PROFS.filter(function (x) { return x[0] === pk; })[0], k = mmK();
+      if (!k) { say("Für Profile in mm zuerst ein Referenzmaß setzen (Maß › Referenz setzen)", 2600); return; }
+      say(def[1].replace("\u00ad", "") + ": " + def[3] + " in mm", 2600);
+      ask(def[3], prefs["skProf_" + pk] || def[2], "text", function (v) {
+        if (!v) return; var vals = String(v).replace(/,/g, ".").split(/[^\d.]+/).map(parseFloat).filter(function (x) { return x > 0; }); if (!vals.length) return;
+        var parts = skProfile(pk, vals); if (!parts) { say(pk === "ipe" ? "IPE-Höhe gibt es so nicht (80 bis 400)" : "Diese Maße passen nicht zusammen", 2000); return; }
+        prefs["skProf_" + pk] = v; save(K_PREFS, prefs);
+        var gid = "g" + Date.now().toString(36), n0 = els.length; push();
+        parts.forEach(function (q) { var e = skScaleRaw(q, 1 / k); skMove(e, at[0], at[1]); els.push(newEl(Object.assign(e, { c2: col, w: lw(), mw: mw(), gid: gid }))); });
+        setTool("sel"); sel = { ids: parts.map(function (x, j) { return n0 + j; }) }; refill(); render(); updOpts();
+      }, at);
     }
     function exportImg(maxSide, q) { return exportCv(maxSide).toDataURL("image/jpeg", q || 0.88); }
     function exportCv(maxSide) {
@@ -6567,7 +6888,7 @@ function appStart() {
       try {
         if (kind === "dxf") saveFile(name + ".dxf", new Blob([skDxf({ els: els, layers: layers, paper: paper })], { type: "application/dxf" }));
         else if (kind === "jpg") fetch(exportImg(photo ? 1600 : 3200, 0.92)).then(function (r) { return r.blob(); }).then(function (bl) { saveFile(name + ".jpg", bl); });
-        else if (!photo && !endless()) skPrintPdf({ els: els, layers: layers, paper: paper }, name);
+        else if (!photo) skPrintPdf({ els: els, layers: layers, paper: paper }, name, prefs.skTb !== false ? { proj: opts.proj || "", title: opts.title || "Zeichnung" } : null);
         else {
           var c = exportCv(photo ? 1600 : 3600), url = c.toDataURL("image/jpeg", 0.92), land = c.width > c.height, doc = new PdfDoc(), A = photo ? SK_FMT.A4 : SK_FMT.A3;
           doc.W = (land ? A[1] : A[0]) * 72 / 25.4; doc.H = (land ? A[0] : A[1]) * 72 / 25.4; doc.page();
@@ -6617,12 +6938,35 @@ function appStart() {
       if (k === "shape") return "<h4>Grundformen</h4>" + SK_SHAPES.map(function (s) { var el = Object.assign(skShapeFrom(s[0], [14, 12], [76, 54]), { c2: "#2A2B2E", w: 2.2 }); if (s[0] === "line" || s[0] === "arrow") { el.a = [14, 50]; el.b = [76, 14]; } return pi('data-shape="' + s[0] + '"', '<img src="' + skPreview(el, 90, 66) + '" alt="">', s[1], tool === "shape" && shapeK === s[0]); }).join("") +
         "<h4>Aufziehen</h4>" + pi('data-sorg="0"', skSvg('<rect x="5" y="6" width="14" height="12" rx="1"/><circle cx="5" cy="6" r="2.2" fill="currentColor"/>', 30), "Aus der Ecke", !shapeC) +
         pi('data-sorg="1"', skSvg('<rect x="5" y="6" width="14" height="12" rx="1"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/>', 30), "Aus der Mitte", shapeC) +
+        "<h4>Profile (Querschnitt)</h4>" + SK_PROFS.map(function (f) { var pr = skProfile(f[0], f[2].replace(/,/g, ".").split(/[^\d.]+/).map(parseFloat)) || [], bb = null; pr.forEach(function (q) { var x = skBox(q, 1); bb = bb ? [Math.min(bb[0], x[0]), Math.min(bb[1], x[1]), Math.max(bb[2], x[2]), Math.max(bb[3], x[3])] : x; });
+          var kk = bb ? 46 / Math.max(bb[2] - bb[0], bb[3] - bb[1]) : 1, c0 = document.createElement("canvas"); c0.width = 180; c0.height = 132; var x0 = c0.getContext("2d"); x0.scale(2, 2);
+          pr.forEach(function (q) { var e = skScaleRaw(skCl(q), kk); skMove(e, 45, 33); skDrawEl(x0, Object.assign(e, { c2: "#2A2B2E", w: 1.6 }), 0.14, { px: 0 }); });
+          return pi('data-shape="prof:' + f[0] + '"', '<img src="' + c0.toDataURL() + '" alt="">', f[1], tool === "shape" && shapeK === "prof:" + f[0]); }).join("") +
         "<h4>Frei</h4>" + pi('data-shape="spl"', '<img src="' + skPreview({ t: "path", sm: 1, p: [[10, 52], [28, 16], [50, 46], [80, 14]], c2: "#2A2B2E", w: 2.2 }, 90, 66) + '" alt="">', "Spline (freier Bogen)", tool === "shape" && shapeK === "spl");
       if (k === "sym") return "<h4>Zeichen</h4>" + SK_SYMS.map(function (s) { return pi('data-sym="' + s[0] + '"', '<img src="' + skPreview({ t: "sym", k: s[0], a: [30, 46], r: 17, s: s[2].length > 7 ? s[2].split(" ")[0] : s[2], c2: "#2A2B2E", w: 1.8 }, 90, 66) + '" alt="">', s[1], tool === "sym" && symK === s[0]); }).join("");
-      if (k === "dim") return "<h4>Bemaßung</h4>" + pi('data-dm="auto"', skSvg('<path d="M3 12h18M3 8v8M21 8v8"/><path d="M8 5h8" stroke-dasharray="2 2"/>', 30), "Automatisch", dimAuto()) +
+      if (k === "dim") return "<h4>Maßart</h4>" +
+        pi('data-dt="lin"', skSvg('<path d="M3 12h18M3 8v8M21 8v8"/>', 30), "Einzelmaß", dimT() === "lin") +
+        pi('data-dt="chain"', skSvg('<path d="M2 12h20M2 8v8M9 8v8M15 8v8M22 8v8"/>', 30), "Kettenmaß", dimT() === "chain") +
+        pi('data-dt="ang"', skSvg('<path d="M4 20h16M4 20L16 6"/><path d="M11 20a7 7 0 0 0-2-5"/>', 30), "Winkel", dimT() === "ang") +
+        pi('data-dt="rad"', skSvg('<circle cx="12" cy="12" r="8"/><path d="M12 12l6-5"/>', 30), "Radius", dimT() === "rad") +
+        pi('data-dt="dia"', skSvg('<circle cx="12" cy="12" r="8"/><path d="M6 18L18 6"/>', 30), "Durch\u00admesser", dimT() === "dia") +
+        "<h4>Optionen</h4>" + pi('data-doff="1"', skSvg('<path d="M4 20V9M20 20V9M4 11h16"/><rect x="3" y="18" width="18" height="3"/>', 30), "Mit Hilfs\u00adlinien", !!prefs.skDimOff) +
+        pi('data-dgeo="1"', skSvg('<path d="M3 17h12M3 13v8M15 13v8"/><path d="M15 17h6M18 14l3 3-3 3"/>', 30), "Maß ändert Bauteil", !!prefs.skDimGeo) +
+        "<h4>Wert</h4>" + pi('data-dm="auto"', skSvg('<path d="M3 12h18M3 8v8M21 8v8"/><path d="M8 5h8" stroke-dasharray="2 2"/>', 30), "Automatisch", dimAuto()) +
         pi('data-dm="hand"', skSvg('<path d="M3 12h18M3 8v8M21 8v8"/><rect x="8" y="3" width="8" height="5" rx="1"/>', 30), "Von Hand", !dimAuto()) +
         (photo ? pi('data-pref="1"', skSvg('<path d="M3 12h18M3 8v8M21 8v8M7 12v-2M11 12v-3M15 12v-2"/>', 30), mmK() ? "Referenz " + fmtMm(paper.ref.mm) : "Referenz setzen", !!mmK()) : "") +
-        '<p class="sk-pnote">' + (photo ? "Automatisch: Strecke nach dem Referenzmaß im Foto." : "Automatisch: Strecke nach Raster und Maßstab.") + " Von Hand: jedes Maß eintippen. Mit Auswahl: Maß antippen = Zahl ändern, Mitte halten = verschieben, Pfeilspitze halten = nur dieses Ende.</p>";
+        '<p class="sk-pnote">' + (photo ? "Automatisch: Strecke nach dem Referenzmaß im Foto." : "Automatisch: Strecke nach Raster und Maßstab.") + " Von Hand: jedes Maß eintippen. Kettenmaß: jedes weitere Maß setzt am Ende des vorigen an. Winkel: zwei Linien antippen. Radius/Durchmesser: Kreis antippen. Mit Hilfslinien: Maßlinie steht im Abstand zum Bauteil. Maß ändert Bauteil: neue Zahl verlängert oder kürzt die bemaßte Linie. Mit Auswahl: Maß antippen = Zahl ändern, Mitte halten = verschieben, Pfeilspitze halten = nur dieses Ende.</p>";
+      if (k === "more") {
+        var gi = ids.filter(function (i) { return skGeom(els[i]); }), cornerOk = gi.length === 1 && (els[gi[0]].t === "rect" || ((els[gi[0]].t === "poly" || els[gi[0]].t === "path") && !els[gi[0]].sm && els[gi[0]].p.length > 2));
+        var ic2 = function (d) { return skSvg(d, 30); };
+        return "<h4>Bearbeiten</h4>" +
+          (gi.length ? pi('data-op="off"', ic2('<rect x="7" y="7" width="10" height="10"/><rect x="3" y="3" width="18" height="18" stroke-dasharray="3 2"/>'), "Versatz", false) : "") +
+          pi('data-op="arr"', ic2('<rect x="2" y="9" width="5" height="6"/><rect x="10" y="9" width="5" height="6"/><rect x="18" y="9" width="4" height="6"/>'), "Kopieren in Reihe", false) +
+          pi('data-op="mirx"', ic2('<path d="M12 3v18" stroke-dasharray="2 2"/><path d="M9 6L3 18h6zM15 6l6 12h-6z"/>'), "Spiegeln ↔", false) +
+          pi('data-op="miry"', ic2('<path d="M3 12h18" stroke-dasharray="2 2"/><path d="M6 9L18 3v6zM6 15l12 6v-6z"/>'), "Spiegeln ↕", false) +
+          pi('data-op="mirc"', ic2('<path d="M12 3v18" stroke-dasharray="2 2"/><path d="M10 6L4 18h6zM14 6l6 12h-6z"/>'), "Symmetrisch ergänzen", false) +
+          (cornerOk ? pi('data-op="round"', ic2('<path d="M4 20V10a6 6 0 0 1 6-6h10"/>'), "Ecken abrunden", false) + pi('data-op="cham"', ic2('<path d="M4 20V9l5-5h11"/>'), "Ecken fasen", false) : "");
+      }
       if (k === "fill") return "<h4>Füllung · Schraffur</h4>" + SK_FILLS.map(function (f) { var cur0 = e ? (e.t === "fill" ? e.k : e.fill) || "" : null; return pi('data-fill="' + f[0] + '"', '<img src="' + skPreview({ t: "rect", a: [6, 6], b: [84, 60], fill: f[0], c2: "#2A2B2E", w: 1.6 }, 90, 66, null, 0.42) + '" alt="">', f[1], cur0 === f[0]); }).join("");
       if (k === "ls") return "<h4>Linienart</h4>" + SK_LS.map(function (l) { return pi('data-ls="' + l[0] + '"', '<img src="' + skPreview({ t: "line", a: [8, 33], b: [82, 33], ls: l[0], c2: "#2A2B2E", w: 2.4 }, 90, 66) + '" alt="">', l[1], ((e ? e.ls : ls) || "") === l[0]); }).join("");
       if (k === "col") return "<h4>Farbe</h4>" + SK_COLS.map(function (c) { return pi('data-c="' + c[0] + '"', '<i class="sw" style="background:' + c[0] + '"></i>', c[1], (e && e.c2 ? e.c2 : col) === c[0]); }).join("");
@@ -6636,17 +6980,20 @@ function appStart() {
         "<h4>Papier</h4>" + pi('data-pg="kar"', '<i class="sk-fmt g"></i>', "Kariert", paper.grid === "kar") + pi('data-pg="dot"', '<i class="sk-fmt d"></i>', "Gepunktet", paper.grid === "dot") + pi('data-pg="none"', '<i class="sk-fmt h"></i>', "Blanko", paper.grid === "none") +
         pi('data-piso="1"', '<i class="sk-fmt iso' + (paper.iso ? " i" + paper.iso : "") + '"></i>', paper.iso ? "Iso " + paper.iso + "°" : "Iso aus", !!paper.iso) +
         pi('data-psnap="1"', '<i class="sk-fmt s"></i>', paper.snap ? "Fangen ist an" : "Am Raster fangen", paper.snap) +
+        (endless() ? "" : "<h4>Maßstab</h4>" + [1, 2, 5, 10, 20, 50].map(function (n) { return pi('data-psc="' + n + '"', '<b class="sk-scl">1:' + n + "</b>", n === 1 ? "Original" : "1 mm = " + n + " mm", (paper.sc || 1) === n); }).join("")) +
         "<h4>Blattfarbe</h4>" + SK_PAPER.map(function (c) { return pi('data-pc="' + c[0] + '"', '<i class="sw sq" style="background:' + c[0] + '"></i>', c[1], paper.c === c[0]); }).join("") + "<h4>Bild einfügen</h4>" + pi('data-imgadd="cam"', skSvg('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', 30), "Foto aufnehmen") + pi('data-imgadd="file"', skSvg('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/>', 30), "Bild wählen");
       if (k === "exp") {
         var ic = function (d) { return skSvg(d, 30); }, pdfI = ic('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M8 13h8M8 17h5"/>');
         return "<h4>Nur " + (photo ? "dieses Bild" : "dieses Blatt") + " ausgeben</h4>" +
-          pi('data-ex="pdf"', pdfI, photo ? "PDF (A4)" : endless() ? "PDF (A3 eingepasst)" : "PDF 1:1 (" + paper.f + ")") +
+          pi('data-ex="pdf"', pdfI, photo ? "PDF (A4)" : endless() ? "PDF A3 (Maßstab passend)" : "PDF " + paper.f + " 1:" + (paper.sc || 1)) +
           pi('data-ex="jpg"', ic('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/>'), "Bild (JPG)") +
-          (photo ? "" : pi('data-ex="dxf"', ic('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'), "DXF (CAD)"));
+          (photo ? "" : pi('data-ex="dxf"', ic('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'), "DXF (CAD)") +
+            "<h4>PDF</h4>" + pi('data-tb="1"', ic('<rect x="3" y="4" width="18" height="16"/><path d="M11 14h10M11 14v6M16 14v6"/>'), prefs.skTb !== false ? "Schriftfeld an" : "Schriftfeld aus", prefs.skTb !== false));
       }
       if (k === "layers") return "<h4>Ebenen</h4>" + layers.slice().reverse().map(function (L) {
         var n = els.filter(function (x) { return (x.ly || layers[0].id) === L.id; }).length;
         return '<div class="sk-ly' + (L.id === active ? " on" : "") + '"><button type="button" class="sk-lyv" data-lyv="' + L.id + '" aria-label="Ein- oder ausblenden">' + skSvg(SK_IC[L.vis === false ? "eyeoff" : "eye"], 18) + "</button>" +
+          '<button type="button" class="sk-lyv sk-lyk' + (L.lock ? " on" : "") + '" data-lyk="' + L.id + '" aria-label="Sperren">' + skSvg(L.lock ? '<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>' : '<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>', 18) + "</button>" +
           '<button type="button" class="sk-lyn" data-lya="' + L.id + '"><b>' + esc(L.name) + "</b><small>" + n + (n === 1 ? " Teil" : " Teile") + (L.id === active ? " · aktiv, antippen zum Umbenennen" : "") + "</small></button>" +
           (layers.length > 1 ? '<button type="button" class="sk-lyd" data-lyd="' + L.id + '" aria-label="Ebene löschen">' + skSvg(SK_IC.del, 18) + "</button>" : "") + "</div>";
       }).join("") + (skGridOn(paper) ? '<div class="sk-ly sk-lyg"><button type="button" class="sk-lyv" data-gv="1" aria-label="Raster ein- oder ausblenden">' + skSvg(SK_IC[paper.gv === false ? "eyeoff" : "eye"], 18) + "</button>" +
@@ -6665,7 +7012,7 @@ function appStart() {
       else { pop.style.top = top + "px"; pop.style.left = Math.max(8, Math.min(o.width - pw - 8, r.left - o.left + r.width / 2 - pw / 2)) + "px"; }
     }
     function refreshPop() { var k = pop.getAttribute("data-k"); if (k && !pop.hidden) pop.innerHTML = popHtml(k); }
-    function setTool(t) { if (spl && !(t === "shape" && shapeK === "spl")) splEnd(); tool = t; if (t !== "sel") sel = null; [].forEach.call(ov.querySelectorAll("[data-t]"), function (x) { x.classList.toggle("on", x.getAttribute("data-t") === t); }); render(); updOpts(); }
+    function setTool(t) { chainLast = null; angPick = null; if (spl && !(t === "shape" && shapeK === "spl")) splEnd(); tool = t; if (t !== "sel") sel = null; [].forEach.call(ov.querySelectorAll("[data-t]"), function (x) { x.classList.toggle("on", x.getAttribute("data-t") === t); }); render(); updOpts(); }
     function applyFill(k) {
       var ids = selIds(), e = ids.length === 1 ? els[ids[0]] : null;
       if (sel && sel.region) { if (!k) return; push(); els.push(newEl({ t: "fill", p: sel.region, sp: sel.sp, ft: sel.ft, k: k, c2: col === "#FFFFFF" && !isDark() ? "#111111" : col })); sel = { ids: [els.length - 1] }; }
@@ -6675,7 +7022,7 @@ function appStart() {
     }
     function act(x, b) {
       var ids = selIds();
-      if (x === "col" || x === "ls" || x === "fill" || x === "paper" || x === "layers" || x === "exp") { openPop(x, b); return; }
+      if (x === "col" || x === "ls" || x === "fill" || x === "paper" || x === "layers" || x === "exp" || x === "more") { openPop(x, b); return; }
       closePop();
       if (x === "wide") { wi = wi === 1 ? 2 : wi === 2 ? 3 : 1; b.querySelector("span").textContent = wi === 1 ? "Dünn" : wi === 2 ? "Mittel" : "Dick"; if (ids.length) { push(); ids.forEach(function (i) { var e = els[i]; if (e.t === "text") e.fs = photo ? [24, 31, 46][wi - 1] * U : [3.5, 5, 7][wi - 1]; else if (e.t !== "fill") { e.w = lw(); e.mw = mw(); } }); render(); } updOpts(); return; }
       if (x === "undo") { undo(); return; }
@@ -6722,8 +7069,12 @@ function appStart() {
       ev.stopPropagation();
       var ids = selIds();
       if (b.hasAttribute("data-t")) { var t = b.getAttribute("data-t"); if (t === "shape" || t === "sym" || t === "dim") { setTool(t); openPop(t, b); return; } closePop(); setTool(t); return; }
-      if (b.hasAttribute("data-shape")) { shapeK = b.getAttribute("data-shape"); setTool("shape"); closePop(); say(shapeK === "spl" ? "Spline: Punkte nacheinander setzen" : "Rahmen aufziehen: " + SK_SHAPES.filter(function (s) { return s[0] === shapeK; })[0][1], 1800); return; }
+      if (b.hasAttribute("data-shape")) { shapeK = b.getAttribute("data-shape"); setTool("shape"); closePop(); say(shapeK === "spl" ? "Spline: Punkte nacheinander setzen" : /^prof:/.test(shapeK) ? "Antippen, wo das Profil hin soll" : "Rahmen aufziehen: " + SK_SHAPES.filter(function (s) { return s[0] === shapeK; })[0][1], 1800); return; }
       if (b.hasAttribute("data-imgadd")) { closePop(); ov.querySelector(b.getAttribute("data-imgadd") === "cam" ? ".sk-fcam" : ".sk-ffile").click(); return; }
+      if (b.hasAttribute("data-op")) { closePop(); doOp(b.getAttribute("data-op")); return; }
+      if (b.hasAttribute("data-dt")) { prefs.skDimT = b.getAttribute("data-dt"); save(K_PREFS, prefs); setTool("dim"); closePop(); say({ lin: "Einzelmaß: Strecke aufziehen", chain: "Kettenmaß: erstes Maß aufziehen, dann jeweils bis zum nächsten Punkt", ang: "Winkel: erste Linie antippen", rad: "Radius: Kreis antippen", dia: "Durchmesser: Kreis antippen" }[prefs.skDimT], 2400); return; }
+      if (b.hasAttribute("data-doff")) { prefs.skDimOff = !prefs.skDimOff; save(K_PREFS, prefs); refreshPop(); return; }
+      if (b.hasAttribute("data-dgeo")) { prefs.skDimGeo = !prefs.skDimGeo; save(K_PREFS, prefs); refreshPop(); return; }
       if (b.hasAttribute("data-dm")) { paper.dm = b.getAttribute("data-dm"); prefs.skDim = paper.dm; save(K_PREFS, prefs); setTool("dim"); closePop(); say(dimAuto() ? "Maße übernehmen die gemessene Strecke automatisch" : "Jedes Maß wird nach dem Ziehen eingegeben", 2200); return; }
       if (b.hasAttribute("data-pref")) { closePop(); refMode = true; setTool("dim"); say("Referenzmaß: eine Strecke mit bekannter Länge im Foto aufziehen", 3600); return; }
       if (b.hasAttribute("data-prefx")) { push(); delete paper.ref; els.forEach(function (d) { delete d.rf; }); refreshPop(); render(); return; }
@@ -6736,6 +7087,8 @@ function appStart() {
         if (b.hasAttribute("data-pf")) paper.f = b.getAttribute("data-pf"); else paper.o = b.getAttribute("data-po");
         var wh = skPaperWH(paper); W = wh[0]; Hh = wh[1]; refreshPop(); fit(); return;
       }
+      if (b.hasAttribute("data-psc")) { var nsc = +b.getAttribute("data-psc"); if (nsc > 1) paper.sc = nsc; else delete paper.sc; reDims(); refreshPop(); render(); say(nsc > 1 ? "Maßstab 1:" + nsc + ": Maße, Raster und Eingaben rechnen in echten mm" : "Maßstab 1:1", 2400); return; }
+      if (b.hasAttribute("data-tb")) { prefs.skTb = prefs.skTb === false; save(K_PREFS, prefs); refreshPop(); return; }
       if (b.hasAttribute("data-pg")) { paper.grid = b.getAttribute("data-pg"); paper.gv = true; refreshPop(); render(); return; }
       if (b.hasAttribute("data-piso")) { paper.iso = !paper.iso ? 30 : paper.iso === 30 ? 45 : 0; refreshPop(); render(); say(paper.iso ? "Isometrie-Raster " + paper.iso + "°" : "Isometrie-Raster aus", 1400); return; }
       if (b.hasAttribute("data-sorg")) { shapeC = b.getAttribute("data-sorg") === "1"; prefs.skShapeC = shapeC; save(K_PREFS, prefs); refreshPop(); return; }
@@ -6746,6 +7099,7 @@ function appStart() {
       if (b.hasAttribute("data-gdel")) { paper.grid = "none"; paper.iso = 0; paper.gv = true; refreshPop(); render(); return; }
       if (b.hasAttribute("data-gadd")) { paper.grid = "kar"; paper.gv = true; refreshPop(); render(); return; }
       if (b.hasAttribute("data-lyadd")) { push(); var id = "l" + Date.now().toString(36), n = layers.length + 1; layers.push({ id: id, name: "Ebene " + n, vis: true }); active = id; refreshPop(); return; }
+      if (b.hasAttribute("data-lyk")) { var LK = layers.filter(function (l) { return l.id === b.getAttribute("data-lyk"); })[0]; if (LK) { push(); LK.lock = !LK.lock; sel = null; refreshPop(); render(); updOpts(); say(LK.lock ? "Ebene „" + LK.name + "“ gesperrt" : "Ebene entsperrt", 1400); } return; }
       if (b.hasAttribute("data-lyv")) { var L = layers.filter(function (l) { return l.id === b.getAttribute("data-lyv"); })[0]; if (L) { push(); L.vis = L.vis === false; sel = null; refreshPop(); render(); } return; }
       if (b.hasAttribute("data-lya")) {
         var L2 = layers.filter(function (l) { return l.id === b.getAttribute("data-lya"); })[0]; if (!L2) return;
@@ -6980,7 +7334,7 @@ function appStart() {
   // In ein Bild zeichnen: das schlaue Zeichenfenster mit dem Foto als Hintergrund
   function amOpenPhotoFor(d, pid, done) {
     var i = -1, p = d.photos.filter(function (x, k) { if (x.id === pid) i = k; return x.id === pid; })[0]; if (!p) return;
-    skOpen({ bg: p.o || p.s, els: p.els || [], layers: p.layers, paper: p.paper, title: "Bild " + (i + 1), fileName: "Bild-" + (i + 1) + "-" + (d.project || "Aufmass"), onDone: function (out) {
+    skOpen({ bg: p.o || p.s, els: p.els || [], layers: p.layers, paper: p.paper, proj: d.project || "", title: "Bild " + (i + 1), fileName: "Bild-" + (i + 1) + "-" + (d.project || "Aufmass"), onDone: function (out) {
       p.paper = out.paper && (skGridOn(out.paper) || out.paper.snap || out.paper.ref) ? out.paper : null;
       if (!p.o) p.o = p.s;
       var gpr = !!(p.paper && p.paper.gp && p.paper.gv !== false && skGridOn(p.paper));
@@ -6994,7 +7348,7 @@ function appStart() {
   }
   function amOpenSketchFor(d, done) {
     var sk = d.sketch || {};
-    skOpen({ els: sk.els || [], layers: sk.layers, txt: sk.txt || "", paper: sk.paper, title: "Zeichnung", fileName: "Zeichnung-" + (d.project || "Aufmass"), textPanel: true, ocr: true, onDone: function (out) {
+    skOpen({ els: sk.els || [], layers: sk.layers, txt: sk.txt || "", paper: sk.paper, proj: d.project || "", title: "Zeichnung", fileName: "Zeichnung-" + (d.project || "Aufmass"), textPanel: true, ocr: true, onDone: function (out) {
       d.sketch = out.els.length || out.txt.trim() ? { els: out.els, layers: out.layers, txt: out.txt.trim(), s: out.s, paper: out.paper } : null;
       d.dirty = true; done();
     } });
@@ -7022,7 +7376,7 @@ function appStart() {
     var r = aufList().filter(function (x) { return x.id === recId; })[0]; if (!r || !r.sketch) return;
     hintToast("PDF wird erstellt …");
     setTimeout(function () {
-      try { skPrintPdf(r.sketch, amSkName(r)); }
+      try { skPrintPdf(r.sketch, amSkName(r), prefs.skTb !== false ? { proj: r.project || "", title: "Zeichnung" } : null); }
       catch (e) { uiAlert("PDF konnte nicht erstellt werden."); }
     }, 40);
   }
@@ -10261,7 +10615,7 @@ function appStart() {
     "upload": function () { $("fileInput").click(); },
     "img-draw": function (t) {
       var i = parseInt(t.getAttribute("data-i"), 10), im = st.imgs[i]; if (!im) return;
-      skOpen({ bg: im.o || im.s, els: im.els || [], layers: im.layers, paper: im.paper, title: "Bild " + (i + 1), fileName: "Bild-" + (i + 1) + "-" + ((st.modal && st.modal.name) || "Zeiterfassung"), onDone: function (out) {
+      skOpen({ bg: im.o || im.s, els: im.els || [], layers: im.layers, paper: im.paper, proj: (st.modal && st.modal.project) || "", title: "Bild " + (i + 1), fileName: "Bild-" + (i + 1) + "-" + ((st.modal && st.modal.name) || "Zeiterfassung"), onDone: function (out) {
         var pp = out.paper && (skGridOn(out.paper) || out.paper.snap || out.paper.ref) ? out.paper : null;
         if (!im.o) im.o = im.s;
         var gpr = !!(pp && pp.gp && pp.gv !== false && skGridOn(pp));
@@ -11804,7 +12158,7 @@ function appStart() {
       body: ["Ein Aufmaß gehört zu einem Projekt: Kachel „Projekt“ antippen und ein Projekt wählen oder ein neues anlegen. Ohne Projekt fragt die App beim Speichern danach. Nach dem Speichern öffnet sich der Projektordner.",
         "Die Kachel „Zeichnung anlegen“ (unter der Notiz, über den Filter ein- und ausblendbar) öffnet ein Blatt in Originalgröße. Unter „Blatt“: A4, A3 oder Endlos (unbegrenzte Fläche bis etwa 150 × 150 m, Start bei 10-mm-Raster, beim Herauszoomen Raster bis 500 mm, 1 m und mehr), Hoch- oder Querformat, kariert, gepunktet oder blanko, Iso-Raster (die Taste schaltet aus → 30° → 45° → aus), Blattfarbe und „Am Raster fangen“. Der Rasterabstand passt sich beim Zoomen an (unten links angezeigt), so lässt sich 1:1 zeichnen. Ein Bild antippen öffnet dasselbe Zeichenmodul auf dem Foto, mit allen Werkzeugen, Fangen und Schraffuren; das Foto ist dann die Zeichenfläche. Unter „Raster“ lässt sich ein Raster über das Foto legen; es ist in „Ebenen“ eine eigene Ebene, die man ausblenden, mit ausgeben oder jederzeit entfernen kann, ohne die Zeichnung zu ändern (bei Skizzen genauso). Werkzeuge: Stift, Formen (Linie, Pfeil, Rechteck, Kreis, Dreieck, Trapez, Raute, Sechseck …; unter „Aufziehen“ wählen: aus der Ecke oder aus der Mitte), Maß, Text, Zeichen (Bohrlochmitte, Bohrung, Gewinde, Senkung, Langloch, Schweißnähte, Oberfläche, Schnitt, Höhenkote, Position, Achse, Nordpfeil), Radierer und Auswahl.",
         "Mit dem Stift frei zeichnen und am Ende kurz halten: Die Form wird erkannt und begradigt, weiter ziehen ändert die Größe. Linien rasten in 10°-Schritten ein; mit Fangen springen Punkte, Maße, Zeichen und Verschiebungen auf das Raster. Doppeltipp auf das Blatt macht den letzten Schritt rückgängig. Auswahl: Linie antippen wählt alle Teile, die sich berühren, zum Verschieben. Am Rechner Doppelklick wählt nur diese eine Linie (Entf löscht sie), am Handy und iPad gedrückt halten löscht sie. In eine von Linien umschlossene Fläche tippen und unter „Füllung“ eine Schraffur nach DIN ISO 128-50 / DIN 1356 wählen (Grundschraffur, feste Stoffe, Metalle, Stahl legiert, Beton, Beton bewehrt, Ziegelmauerwerk, Dämmstoff, Isolierstoff, Kunststoffe, Gummi, Glas, Holz, Hirnholz, Holzwerkstoff, Gipsplatte, Dichtstoff, Boden geschüttet, Erdreich, Kies, Sand). Füllungen lassen sich nicht drehen: Sie passen sich selbst der umschlossenen Fläche an und nehmen sie automatisch ein, wenn der Raum größer wird (z. B. nach dem Wegradieren einer Trennlinie). Dämmstoff legt sich wie im CAD als Schlaufenlinie in Richtung der Schicht, die Schlaufenhöhe entspricht der Dämmdicke. Zeichen mit Bezugspfeil (Bohrung, Gewinde, Senkung, Schweißnaht, Hinweis) haben zwei Griffe: am Text verschieben, dann bleibt die Pfeilspitze stehen und der Pfeil dreht mit; oder an der Pfeilspitze umsetzen. Ecke unten rechts ändert die Größe, der runde Griff oben dreht (mit Fangen in 10°-Schritten). Der Radierer stutzt wie im CAD: Er löscht nur das Stück bis zum nächsten Schnittpunkt, über das man streicht; was an andere Linien anschließt, bleibt als eigener Körper stehen. Über eine Füllung gestrichen nur die Füllung. „Ebenen“: Ebenen anlegen, ein- und ausblenden, umbenennen, löschen. „Export“ oben gibt nur dieses Blatt oder Bild aus: als PDF, JPG oder DXF. Zwei Finger, Strg plus Mausrad oder Mausrad zoomen.",
-        "Maßeingabe wie im CAD: Nach dem Zeichnen einer Linie, eines Rechtecks oder Kreises erscheint am Teil eine kleine Maßkachel mit Tastatur (Länge, z. B. 1200 oder 1200/45 mit Winkel; Breite x Höhe; Durchmesser). Daneben tippen übernimmt, Esc behält die gezeichnete Größe. Unter „Maß“ wählen: „Automatisch“ übernimmt die gezogene Strecke nach Raster und Maßstab (auf Fotos nach dem Referenzmaß), „Jedes Maß eingeben“ fragt bei jedem Maßpfeil nach der Zahl. Ein Maß mit „Auswahl“ kurz antippen ändert die Zahl; die Mitte gedrückt halten und ziehen verschiebt das ganze Maß; eine Pfeilspitze gedrückt halten verschiebt nur dieses Ende, das andere bleibt stehen. Schraffuren und Dämmung passen sich dem Zoom an und bleiben sauber lesbar. Unter Formen › Frei gibt es die Spline-Linie für freie Bögen: Punkte antippen, letzten Punkt erneut antippen (oder OK) beendet, ersten Punkt antippen schließt die Form. Unter „Ebenen“ beliebig viele 2D-Ebenen anlegen; der DXF-Export enthält alle Ebenen als Layer. Unter „Blatt“ (bei Fotos „Raster“) › Bild einfügen: Foto aufnehmen oder Bild wählen; das Bild liegt dann auf der Seite und lässt sich mit „Auswahl“ verschieben und an der Ecke vergrößern. Auf Fotos setzt Maß › „Referenzmaß setzen“ eine Referenz-Maßlinie mit bekannter Länge; danach richten sich alle Maße und das Raster danach. Auch Bilder in der Zeiterfassung lassen sich über den Stift am Bild bemalen und bemaßen.",
+        "Maßeingabe wie im CAD: Nach dem Zeichnen einer Linie, eines Rechtecks oder Kreises erscheint am Teil eine kleine Maßkachel mit Tastatur (Länge, z. B. 1200 oder 1200/45 mit Winkel; Breite x Höhe; Durchmesser). Daneben tippen übernimmt, Esc behält die gezeichnete Größe. Unter „Maß“ wählen: „Automatisch“ übernimmt die gezogene Strecke nach Raster und Maßstab (auf Fotos nach dem Referenzmaß), „Jedes Maß eingeben“ fragt bei jedem Maßpfeil nach der Zahl. Ein Maß mit „Auswahl“ kurz antippen ändert die Zahl; die Mitte gedrückt halten und ziehen verschiebt das ganze Maß; eine Pfeilspitze gedrückt halten verschiebt nur dieses Ende, das andere bleibt stehen. Schraffuren und Dämmung passen sich dem Zoom an und bleiben sauber lesbar. Unter Formen › Frei gibt es die Spline-Linie für freie Bögen: Punkte antippen, letzten Punkt erneut antippen (oder OK) beendet, ersten Punkt antippen schließt die Form. Unter „Ebenen“ beliebig viele 2D-Ebenen anlegen; der DXF-Export enthält alle Ebenen als Layer. Unter „Blatt“ (bei Fotos „Raster“) › Bild einfügen: Foto aufnehmen oder Bild wählen; das Bild liegt dann auf der Seite und lässt sich mit „Auswahl“ verschieben und an der Ecke vergrößern. Auf Fotos setzt Maß › „Referenzmaß setzen“ eine Referenz-Maßlinie mit bekannter Länge; danach richten sich alle Maße und das Raster danach. Auch Bilder in der Zeiterfassung lassen sich über den Stift am Bild bemalen und bemaßen. Beim Zeichnen mit dem Finger zeigt eine Lupe über dem Finger, wo der Punkt landet; ein oranges Zeichen zeigt den Fangpunkt (Endpunkt, Mitte, Schnittpunkt, Mittelpunkt, Lot). Unter „Maß“: Einzelmaß, Kettenmaß, Winkel (zwei Linien antippen), Radius und Durchmesser (Kreis antippen), „Mit Hilfslinien“ (Maßlinie im Abstand zum Bauteil, Mitte halten verschiebt den Abstand) und „Maß ändert Bauteil“ (neue Zahl streckt das Bauteil). Maße bleiben innerhalb des Blatts. Text wird in einer kleinen Kachel direkt am Punkt eingegeben. Mit „Auswahl“ › „Mehr“: Versatz, Kopieren in Reihe (z. B. 5 x 120 oder 5 x 120/90 nach oben), Spiegeln, Symmetrisch ergänzen, Ecken abrunden oder fasen. Unter Formen › Profile: Flachstahl, Rundstahl, Rohr, Vierkantrohr, Winkel, T, U und IPE als Querschnitt nach Maß. Unter „Blatt“ › Maßstab 1:1 bis 1:50: Maße, Raster und Eingaben rechnen dann in echten mm, die DXF auch. Das PDF hat ein Schriftfeld (Projekt, Zeichnung, Maßstab, Datum, Firma; unter Export abschaltbar); Endlos-Zeichnungen kommen auf A3 im passenden Maßstab. Unter „Ebenen“ lässt sich jede Ebene mit dem Schloss sperren.",
         "Die Materialliste liest Bildunterschriften, Notiz und den Text aus Zeichnung und Bildern, z. B. „30er T-Profil 3x3000mm“, „12er Rund“, „M8x40 Sechskantschraube verzinkt“, „Träger 200“, „Maueranker“ oder „Spengler: Rinne anpassen“. Gleiche Teile werden zusammengezählt, nach Materialart sortiert, Stäbe à 6 m gerechnet, Dichtungen als Meterware geführt und andere Gewerke eigens aufgelistet. Regel: Alles in einem Satz ergibt ein Material, egal in welcher Reihenfolge. „Messing Winkel 30x40x3 mm 1000 mm lang 10 Stk“ und „1000mm Winkelprofil 30x40x3 Messing“ ergeben dasselbe. Mehrere Materialien in einem Satz werden an „und“, „oder“ und Komma getrennt; „4x 1200 und 2x 800“ zählt als Teile desselben Materials. Werkstoffe wie Messing, Bronze, Edelstahl oder Alu werden an das Material gehängt. Erkannt werden außerdem Gegenstände aus dem Lager (mit Menge, z. B. „5 kg Schweißdraht“), Fertigungsverfahren (Schweißen, Verzinken, Pulverbeschichten, Biegen, Bohren, Montage und die hinterlegten Verfahren) und alles rund um die Baustelle: Gerüst, Kran, Hubsteiger, Stapler, Hebezeug, Strom, Absperrung, Container, Transport, Genehmigungen. Diese Zeilen stehen orange markiert oben und im Protokoll unter „Baustelle und Geräte“, mit „Miete“ bei geliehen oder gemietet und „bauseits“, wenn der Kunde es stellt.",
         "Unter „Material / Verbrauchsgegenstände“ schlägt die App beim Tippen Teile aus dem Lager und bekannte Materialien vor. Eine Zeile antippen zum Ändern.",
         "„Lesen“ in der Zeichnung erkennt handgeschriebenen Text, wenn die App in Claude läuft.",
