@@ -2014,7 +2014,9 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   /* Aufnahmeknopf auf der Zeitseite größer und mittig über der Leiste */
   body.v-timer #mbC .mb-main { width: 76px !important; height: 76px !important; margin-top: -30px !important; border-radius: 18px !important; box-shadow: 0 0 0 5px var(--bg-analog, #ECECEC), 0 10px 22px rgba(0,0,0,.18) !important; }
   body.v-timer #mbC .mb-main svg { width: 32px !important; height: 32px !important; }
-  body.v-timer #mbC.two { flex-direction: row !important; gap: 10px !important; margin-left: 0 !important; margin-right: 0 !important; }
+  /* Doppelknopf: ein gemeinsamer Rahmen mit Kachelradius, in der Mitte nur eine feine graue Linie */
+  body.v-timer #mbC.two { flex-direction: row !important; gap: 0 !important; margin: -22px 4px 0 !important; height: 76px; align-self: flex-start; overflow: hidden; border-radius: var(--r-tile, 6px) !important; border: 1px solid var(--key-line, #E1E1E1); background: linear-gradient(var(--key-line, #DADADA), var(--key-line, #DADADA)) center / 1px 44px no-repeat, var(--key, #FAFAFA); box-shadow: 0 0 0 5px var(--bg-analog, #ECECEC), 0 10px 22px rgba(0,0,0,.18); }
+  body.v-timer #mbC.two .mb-main { margin-top: 0 !important; height: 74px !important; width: 78px !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; }
   body.v-timer #mbC.two .mb-main.stop svg { width: 30px !important; height: 30px !important; }
   #mbC .mb-main.stop svg rect { fill: #D93A3A; stroke: none; }
   #mbC .mb-main.undo svg { stroke: #2A78D6 !important; fill: none !important; }
