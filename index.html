@@ -2014,6 +2014,9 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   /* Aufnahmeknopf auf der Zeitseite größer und mittig über der Leiste */
   body.v-timer #mbC .mb-main { width: 76px !important; height: 76px !important; margin-top: -30px !important; border-radius: 18px !important; box-shadow: 0 0 0 5px var(--bg-analog, #ECECEC), 0 10px 22px rgba(0,0,0,.18) !important; }
   body.v-timer #mbC .mb-main svg { width: 32px !important; height: 32px !important; }
+  body.v-timer #mbC.two { flex-direction: row !important; gap: 10px !important; margin-left: 0 !important; margin-right: 0 !important; }
+  body.v-timer #mbC.two .mb-main.stop svg { width: 30px !important; height: 30px !important; }
+  #mbC .mb-main.stop svg rect { fill: #D93A3A; stroke: none; }
   body.v-timer #mbC .mb-main.start::before, body.v-timer #mbC .mb-main.resume::before { width: 32px !important; height: 32px !important; }
   /* X halten: rote Füllung zeigt den Fortschritt */
   .del-x { position: relative; overflow: hidden; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
@@ -8782,7 +8785,9 @@ function appStart() {
     $("ctrlbar").innerHTML = "";
     if (!c) return;
     var r = st.running;
+    c.classList.toggle("two", !!r && st.view === "timer" && !manualActive());
     var elapsed = r ? elapsedOf(r) : (st.draft ? (st.draft.dur || 0) : 0);
+    var MB_STOP = '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="#D93A3A"/></svg>';
     var main = function (cls, act2, ico, label, dis) {
       return '<button class="mb-main ' + cls + '" data-act="' + act2 + '" aria-label="' + label + '"' + (dis ? " disabled" : "") + ">" + ico + "</button>";
     };
@@ -8807,8 +8812,9 @@ function appStart() {
       c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
     } else {
       var paused = !!r.pauseStart;
-      c.innerHTML = main(paused ? "resume" : "pause", "pause", paused ? PLAY_BTN : PAUSE_BTN, paused ? "Weiter" : "Pause"); lb = paused ? "Weiter" : "Pause";
-      cap = '<button class="ctl stop" data-act="stop" aria-label="Stop">' + STOP + " Stop</button>";
+      // Pause und Stopp gleich groß nebeneinander in der Leiste; Stopp nur als rotes Viereck
+      c.innerHTML = main(paused ? "resume" : "pause", "pause", paused ? PLAY_BTN : PAUSE_BTN, paused ? "Weiter" : "Pause") +
+        main("stop", "stop", MB_STOP, "Stop"); lb = paused ? "Weiter" : "Pause";
     }
     c.innerHTML += '<span class="mb-lb">' + lb + "</span>";
     act.innerHTML = cap ? '<div class="act-col"><div class="act-row">' + cap + "</div></div>" : "";
