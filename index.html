@@ -4826,7 +4826,7 @@ function appStart() {
     var sum = statsOf(entries), c = g ? groupColor(g) : colorFor(project);
     var icon = g ? iconBox("g", g.id, c.bg, c.dot, 30, true)
       : '<div class="proj-icon big" style="background:' + c.bg + '">' + folderIco(c.dot, 30) + "</div>";
-    var head = '<button class="back" data-act="back">' + ICO_L + " " + esc(project) + "</button>" +
+    var head = '<button class="back" data-act="back">' + ICO_L + " " + (g ? "Baugruppen" : esc(project)) + "</button>" +
       '<div class="detail-head">' + icon +       "<div class=\"dh-text\"><h1" + (g ? ' class="gh"' : "") + ">" + esc(title) + '</h1><p class="sub mono">Gesamtzeit ' + hms(sum.total) + "</p></div>" + (g ? '<button class="dots-btn dots-inline" data-act="grp-menu" data-id="' + esc(g.id) + '" aria-label="Menü"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>' : "") + "</div>";
     var hint = "";
     var body = (g && g.view === "photos") ? photosHtml(entries)
@@ -9398,7 +9398,10 @@ function appStart() {
       renderMain();
     },
     "back": function () {
-      if (st.group) { st.group = null; }
+      // Eine Ebene zurück: Arbeitsschritte einer Baugruppe → Baugruppen → Projekt → Projekte
+      var bg = st.group && st.groups.filter(function (x) { return x.id === st.group; })[0];
+      if (bg) { st.detail = bg.project; st.group = "FOLDERS:" + bg.project; }
+      else if (st.group) { st.group = null; }
       else { st.detail = null; st.showNewGroup = false; }
       renderMain();
     },
