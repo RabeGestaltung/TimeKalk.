@@ -2017,6 +2017,8 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   body.v-timer #mbC.two { flex-direction: row !important; gap: 10px !important; margin-left: 0 !important; margin-right: 0 !important; }
   body.v-timer #mbC.two .mb-main.stop svg { width: 30px !important; height: 30px !important; }
   #mbC .mb-main.stop svg rect { fill: #D93A3A; stroke: none; }
+  #mbC .mb-main.undo svg { stroke: #2A78D6 !important; fill: none !important; }
+  #actions .ctl.undo { background: #2A78D6 !important; color: #fff !important; }
   body.v-timer #mbC .mb-main.start::before, body.v-timer #mbC .mb-main.resume::before { width: 32px !important; height: 32px !important; }
   /* X halten: rote Füllung zeigt den Fortschritt */
   .del-x { position: relative; overflow: hidden; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
@@ -8751,6 +8753,17 @@ function appStart() {
     startTick();
     renderMain();
   }
+  // Versehentlich gestoppt: Aufnahme mit derselben Startzeit fortsetzen
+  function undoStop() {
+    var lr = st.lastRun, d = st.draft;
+    if (!lr || !d || d.start !== lr.startIso) return;
+    st.running = lr; st.lastRun = null;
+    d.start = ""; d.end = ""; d.dur = 0;
+    save(K_RUN, st.running);
+    if (!lr.pauseStart) startTick();
+    renderMain();
+  }
+  function canUndoStop() { return !!(st.lastRun && st.draft && st.draft.start && st.draft.start === st.lastRun.startIso); }
   function togglePause() {
     var r = st.running;
     if (!r) return;
@@ -8772,6 +8785,7 @@ function appStart() {
     d.end = new Date().toISOString();
     d.dur = elapsedOf(r);
     stopTick();
+    st.lastRun = JSON.parse(JSON.stringify(r));
     st.running = null;
     del(K_RUN);
     st.draft = d;
@@ -8785,8 +8799,10 @@ function appStart() {
     $("ctrlbar").innerHTML = "";
     if (!c) return;
     var r = st.running;
-    c.classList.toggle("two", !!r && st.view === "timer" && !manualActive());
+    var undo = !r && st.view === "timer" && !manualActive() && canUndoStop() && st.draft.dur > 0;
+    c.classList.toggle("two", (!!r || undo) && st.view === "timer" && !manualActive());
     var elapsed = r ? elapsedOf(r) : (st.draft ? (st.draft.dur || 0) : 0);
+    var MB_BACK = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2A78D6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
     var MB_STOP = '<svg width="26" height="26" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="#D93A3A"/></svg>';
     var main = function (cls, act2, ico, label, dis) {
       return '<button class="mb-main ' + cls + '" data-act="' + act2 + '" aria-label="' + label + '"' + (dis ? " disabled" : "") + ">" + ico + "</button>";
@@ -8806,7 +8822,7 @@ function appStart() {
       c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
       cap = "";
     } else if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
-      c.innerHTML = main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
+      c.innerHTML = (undo ? main("undo", "stop-undo", MB_BACK, "Weiter aufnehmen") : "") + main("save", "save", SAVE_ICO, "Speichern"); lb = "Speichern";
       cap = "";
     } else if (!r) {
       c.innerHTML = main("start", "start", PLAY_BTN, "Start"); lb = "Start";
@@ -8840,6 +8856,7 @@ function appStart() {
     var btns;
     if (!r && st.draft && st.draft.start && st.draft.dur > 0) {
       btns = '<button class="ctl del del-x" data-act="draft-hold" aria-label="Aufnahme löschen (kurz halten)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93A3A" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+        (canUndoStop() ? '<button class="ctl undo" data-act="stop-undo" aria-label="Weiter aufnehmen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg> Weiter</button>' : "") +
         '<button class="ctl save" data-act="save" aria-label="Speichern">' + SAVE_ICO + " Speichern</button>";
     } else if (!r) {
       btns = '<button class="ctl start" data-act="start" aria-label="Start">' + PLAY_BTN + " Start</button>";
@@ -9882,6 +9899,7 @@ function appStart() {
     "big-toggle": function () { prefs.bigUi = !prefs.bigUi; save(K_PREFS, prefs); renderMain(); },
     "pause": function () { togglePause(); },
     "stop": function () { stopTimer(); },
+    "stop-undo": function () { undoStop(); },
     "cust-cols": function (t) { pmClose(); prefs.custCols = t.getAttribute("data-val") === "2" ? 2 : 1; save(K_PREFS, prefs); renderMain(); },
     "photo-view": function (t) {
       prefs.photoView = t.getAttribute("data-val");
