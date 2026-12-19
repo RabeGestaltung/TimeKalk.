@@ -2397,6 +2397,18 @@ body.dark .seg-btn.on, body.dark .qchip.on, body.dark .quick-chip.on, body.dark 
   html body .mbar2 .mb-it, html body .mbar2 .mb-it.on { flex: 1 1 0 !important; width: auto !important; padding: 0 !important; background: none !important; box-shadow: none !important; }
   html body .mbar2 .mb-it.on .mb-lb { display: none !important; }
   html body .mbar2 .mb-it.on, html body .mbar2 .mb-it.on .mb-ico, html body.theme-grau .mbar2 .mb-it.on .mb-ico, html body.dark .mbar2 .mb-it.on .mb-ico { color: #2A78D6 !important; }
+  /* Uhr in der Mitte (außerhalb der Zeiterfassung) ohne Kasten, wie die anderen Symbole; beim Tippen blau */
+  html body .mbar2 .mb-main.go, html body.theme-grau .mbar2 .mb-main.go, html body.dark .mbar2 .mb-main.go { width: 56px !important; height: 48px !important; margin-top: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; animation: none !important; color: #8E8E93 !important; }
+  html body .mbar2 .mb-main.go svg { width: 26px !important; height: 26px !important; }
+  html body .mbar2 .mb-main.go.run { color: #D93A3A !important; }
+  html body .mbar2 .mb-main.go:active, html body .mbar2 .mb-it:active, html body .mbar2 .mb-it:active .mb-ico { color: #2A78D6 !important; }
+  html body:has(#sheet.more-sheet.open) .mbar2 [data-act="mb-more"], html body:has(#sheet.more-sheet.open) .mbar2 [data-act="mb-more"] .mb-ico { color: #2A78D6 !important; }
+  /* Alle Bereiche: offener Bereich blau hinterlegt */
+  html body #sheet .more-tile.on .more-ico { background: #2A78D6 !important; border-color: #2A78D6 !important; color: #fff !important; box-shadow: none !important; }
+  html body #sheet .more-tile.on .more-ico svg { stroke: #fff !important; color: #fff !important; }
+  html body #sheet .more-tile.on > span:last-child { color: #2A78D6 !important; }
+  /* Plus/Filter neben dem Titel: Abstand zur Kachel darunter */
+  #main h1.pm-host:not(:has(~ .sub)) { margin-bottom: 12px !important; }
   html body :is(#main, #sheet) .tform.tf-12 { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; }
   html body :is(#main, #sheet) .tform.tf-12 > * { grid-column: span 12 !important; }
   html body :is(#main, #sheet) .tform.tf-12 > .c3 { grid-column: span 6 !important; }
